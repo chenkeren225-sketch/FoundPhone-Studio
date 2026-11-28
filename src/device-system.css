@@ -1324,3 +1324,5 @@
   grid-template-rows: repeat(6, 99px);
   grid-auto-rows: 99px;
 }
+
+.phone-screen-off{position:absolute;inset:0;z-index:10000;background:#000;pointer-events:none;}
