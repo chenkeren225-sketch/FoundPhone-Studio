@@ -39,7 +39,7 @@ import {
 } from "lucide-react";
 import { motion } from "motion/react";
 import type { Work } from "./schema";
-export const KeyboardContext = createContext<(open: boolean, value?: string, onSubmit?: () => void, onProgress?: (text: string) => void) => void>(() => {});
+export const KeyboardContext = createContext<(open: boolean, value?: string, onProgress?: (text: string) => void) => void>(() => {});
 export function NativeComposer({
   creator,
   onAdd,
@@ -407,12 +407,10 @@ export function ControlCenter({
 export function DeviceKeyboard({
   close,
   value,
-  onSubmit,
   onProgress,
 }: {
   close: () => void;
   value: string;
-  onSubmit: () => void;
   onProgress?: (text: string) => void;
 }) {
   const [shift, setShift] = useState(false),
@@ -420,30 +418,15 @@ export function DeviceKeyboard({
     [typedCount, setTypedCount] = useState(0);
   useEffect(() => setTypedCount(0), [value]);
   const characters = Array.from(value);
-  const typedValue = characters.slice(0, typedCount).join("");
   const typeNext = () => setTypedCount((count) => { const next = Math.min(characters.length, count + 1); onProgress?.(characters.slice(0, next).join("")); return next; });
   const eraseOne = () => setTypedCount((count) => { const next = Math.max(0, count - 1); onProgress?.(characters.slice(0, next).join("")); return next; });
   return (
     <div className="device-keyboard" role="dialog" aria-label="屏幕键盘">
-      <div className="keyboard-draft">
-        <input
-          aria-label="正在输入的消息"
-          value={typedValue}
-          readOnly
-          inputMode="none"
-          placeholder="输入消息"
-        />
-        <button aria-label="发送预设回复" onClick={onSubmit} disabled={typedCount < characters.length}>
-          <ArrowUp />
-        </button>
+      <div className="keyboard-row keyboard-top-tools">
+        <span>中文</span>
         <button aria-label="收起键盘" onClick={close}>
           <ChevronDown />
         </button>
-      </div>
-      <div className="keyboard-candidates">
-        <span>剧情回复</span>
-        <span>已自动填入</span>
-        <span>不可编辑</span>
       </div>
       {(numbers
         ? ["1234567890", "-/:;()¥&@", ".,?!'"]
