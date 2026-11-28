@@ -39,7 +39,7 @@ import {
 } from "lucide-react";
 import { motion } from "motion/react";
 import type { Work } from "./schema";
-export const KeyboardContext = createContext<(open: boolean, value?: string, onSubmit?: () => void) => void>(() => {});
+export const KeyboardContext = createContext<(open: boolean, value?: string, onSubmit?: () => void, onProgress?: (text: string) => void) => void>(() => {});
 export function NativeComposer({
   creator,
   onAdd,
@@ -408,10 +408,12 @@ export function DeviceKeyboard({
   close,
   value,
   onSubmit,
+  onProgress,
 }: {
   close: () => void;
   value: string;
   onSubmit: () => void;
+  onProgress?: (text: string) => void;
 }) {
   const [shift, setShift] = useState(false),
     [numbers, setNumbers] = useState(false),
@@ -419,8 +421,8 @@ export function DeviceKeyboard({
   useEffect(() => setTypedCount(0), [value]);
   const characters = Array.from(value);
   const typedValue = characters.slice(0, typedCount).join("");
-  const typeNext = () => setTypedCount((count) => Math.min(characters.length, count + 1));
-  const eraseOne = () => setTypedCount((count) => Math.max(0, count - 1));
+  const typeNext = () => setTypedCount((count) => { const next = Math.min(characters.length, count + 1); onProgress?.(characters.slice(0, next).join("")); return next; });
+  const eraseOne = () => setTypedCount((count) => { const next = Math.max(0, count - 1); onProgress?.(characters.slice(0, next).join("")); return next; });
   return (
     <div className="device-keyboard" role="dialog" aria-label="屏幕键盘">
       <div className="keyboard-draft">
