@@ -34,8 +34,23 @@ export type DeviceLayout = z.infer<typeof layoutSchema>;
 export type Widget = z.infer<typeof widgetSchema>;
 export type AppConfig = Work["apps"][number];
 export function ensureAppStore(work: Work): Work {
-  // App Store is optional; do not inject it into every phone desktop.
-  return work;
+  return work.apps.some((a) => a.id === "appstore")
+    ? work
+    : {
+        ...work,
+        apps: [
+          ...work.apps,
+          {
+            id: "appstore",
+            name: "App Store",
+            installed: true,
+            visible: true,
+            dock: false,
+            folder: "",
+            icon: "",
+          },
+        ],
+      };
 }
 export function defaultLayout(input: Work): DeviceLayout {
   const w = ensureAppStore(input);
@@ -44,14 +59,14 @@ export function defaultLayout(input: Work): DeviceLayout {
     workId: w.id,
     previewLayoutRevision: w.id === "ui-test-phone-v2" ? 1 : 0,
     apps: structuredClone(w.apps).map((a) =>
-      a.id === "appstore"
+      w.id === "shiyu-phone-story-v3" && a.id === "appstore"
         ? { ...a, installed: false, visible: false, folder: "", dock: false }
-        : ["twitter", "threads"].includes(a.id)
+        : w.id === "shiyu-phone-story-v3" && ["twitter", "threads"].includes(a.id)
           ? { ...a, installed: true, visible: true, folder: "", dock: false }
           : a,
     ),
     widgets: [],
-    order: ["twitter", "threads"],
+    order: w.id === "shiyu-phone-story-v3" ? ["twitter", "threads"] : [],
     cleared: [],
     positions: {},
   };
@@ -73,27 +88,29 @@ export function validateLayout(raw: unknown, input: Work) {
   layout.apps.push(
     ...w.apps.filter((a) => !layout.apps.some((b) => b.id === a.id)),
   );
-  const store = layout.apps.find((a) => a.id === "appstore");
-  if (store) {
-    store.installed = false;
-    store.visible = false;
-    store.folder = "";
-    store.dock = false;
-  }
-  for (const id of ["twitter", "threads"]) {
-    const social = layout.apps.find((a) => a.id === id);
-    if (social) {
-      social.installed = true;
-      social.visible = true;
-      social.folder = "";
-      social.dock = false;
+  if (w.id === "shiyu-phone-story-v3") {
+    const store = layout.apps.find((a) => a.id === "appstore");
+    if (store) {
+      store.installed = false;
+      store.visible = false;
+      store.folder = "";
+      store.dock = false;
     }
+    for (const id of ["twitter", "threads"]) {
+      const social = layout.apps.find((a) => a.id === id);
+      if (social) {
+        social.installed = true;
+        social.visible = true;
+        social.folder = "";
+        social.dock = false;
+      }
+    }
+    layout.order = [
+      "twitter",
+      "threads",
+      ...layout.order.filter((id) => id !== "twitter" && id !== "threads"),
+    ];
   }
-  layout.order = [
-    "twitter",
-    "threads",
-    ...layout.order.filter((id) => id !== "twitter" && id !== "threads"),
-  ];
   if (w.id === "ui-test-phone-v2" && layout.previewLayoutRevision < 1) {
     const visibleApps = ["wechat", "douyin"];
     for (const app of layout.apps) {
