@@ -972,24 +972,6 @@ function AppContent({
       : app.id === "whatsapp"
         ? WhatsAppSkin
         : (catalogSkins[app.id as keyof typeof catalogSkins] ?? null);
-  if (!creator && !["kakao", "instagram", "notes"].includes(app.id)) {
-    return (
-      <>
-        <div className="app-nav">
-          <button onClick={onBack} aria-label="返回">
-            <ChevronLeft size={23} />
-          </button>
-          <strong>{name}</strong>
-          <span />
-        </div>
-        <div className="phone-content empty-app">
-          <app.icon size={36} />
-          <h3>暂无内容</h3>
-          <p>这里暂时没有可查看的信息。</p>
-        </div>
-      </>
-    );
-  }
   const detailView = detail ? (
     <div className="phone-content detail-content">
       {detail.password && !creator && !unlocks.includes(detail.id) ? (
