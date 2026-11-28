@@ -53,7 +53,13 @@ export function SystemNotifications({
                 if (info.offset.x < -80) onDismiss(index);
               }}
             >
-              <button className="notice-open" onClick={() => onOpen(n.appId)}>
+              <button
+                className="notice-open"
+                onClick={() => {
+                  onOpen(n.appId);
+                  onDismiss(index);
+                }}
+              >
                 <span className="notice-app-art">
                   <AppArtwork id={n.appId} />
                 </span>
