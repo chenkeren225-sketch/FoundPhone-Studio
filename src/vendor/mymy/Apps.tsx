@@ -199,7 +199,7 @@ export function MymyKakao(p: SkinProps) {
             <input
               aria-label="KKT消息"
               placeholder="输入消息"
-              value={p.creator ? draft : fixedReply}
+              value={p.creator ? draft : ""}
               maxLength={2000}
               readOnly={!p.creator}
               inputMode={p.creator ? undefined : "none"}
