@@ -1,4 +1,4 @@
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, copyFile } from "node:fs/promises";
 import { createServer } from "vite";
 const [
   mode = "validate",
@@ -102,6 +102,21 @@ try {
     );
   } else if (mode === "build") {
     await mkdir("public", { recursive: true });
+    await mkdir("public/photos", { recursive: true });
+    for (const name of [
+      "IMG_2115.jpeg",
+      "IMG_2116.jpeg",
+      "IMG_2117.jpeg",
+      "IMG_2118.jpeg",
+      "IMG_2119.jpeg",
+      "IMG_2120(1).jpeg",
+      "IMG_2121(1).jpeg",
+      "IMG_2124(1).jpeg",
+      "IMG_2128(1).jpeg",
+      "IMG_2129(1).jpeg",
+    ]) {
+      await copyFile(name, "public/photos/" + name);
+    }
     await writeFile("public/work.json", JSON.stringify(work, null, 2) + "\n");
     const blank = compileStory(
       JSON.parse(await readFile("stories/blank/story.json", "utf8")),
