@@ -79,9 +79,15 @@ export function MymyKakao(p: SkinProps) {
     [query, setQuery] = useState(""),
     [menu, setMenu] = useState(false);
   const openKeyboard = useContext(KeyboardContext);
-  const scriptedReplies = ["对不起…我好像不记得你了", "车祸？我出车祸了？"];
+  const scriptedReplies = [
+    "对不起…我好像不记得你了",
+    "车祸？我出车祸了？",
+    "已经起来了，刚刚医生来看过了说没有什么问题。就是医生叫我要写日记，有助于我恢复记忆。",
+  ];
   const replyIndex = Number(p.ui?.replyCount ?? 0);
-  const fixedReply = scriptedReplies[Math.min(replyIndex, 1)] || "";
+  const dayTwoReplyEnabled = p.items.some((item) => item.id === "d2-shiyu-01");
+  const maxReplies = dayTwoReplyEnabled ? 3 : 2;
+  const fixedReply = scriptedReplies[replyIndex] || "";
   const submitReply = () => {
     if (p.creator) {
       if (!draft.trim()) return;
@@ -89,7 +95,7 @@ export function MymyKakao(p: SkinProps) {
       setDraft("");
       return;
     }
-    if (p.appId !== "kakao" || replyIndex >= 2 || draft !== fixedReply) return;
+    if (p.appId !== "kakao" || replyIndex >= maxReplies || draft !== fixedReply) return;
     const latestIncoming = p.items
       .filter((item) => item.title === p.thread)
       .reduce((latest, item) => Math.max(latest, clockMinutes(item.time.slice(-5))), 0);
@@ -106,24 +112,28 @@ export function MymyKakao(p: SkinProps) {
     );
     setSent([...sent, JSON.stringify([p.thread, fixedReply, sentTime])]);
     if (replyIndex === 1) p.onUi?.("replyTime", sentTime);
-    p.onUi?.("replyCount", Math.min(2, replyIndex + 1));
+    if (replyIndex === 2) p.onUi?.("day2ReplyTime", sentTime);
+    p.onUi?.("replyCount", Math.min(maxReplies, replyIndex + 1));
     setDraft("");
     openKeyboard(false);
   };
   const showReplyKeyboard = () => {
-    if (p.creator || p.appId !== "kakao" || replyIndex >= 2 || draft === fixedReply) return;
+    if (p.creator || p.appId !== "kakao" || replyIndex >= maxReplies || draft === fixedReply) return;
     setDraft("");
     openKeyboard(true, fixedReply, setDraft);
   };
   const replyTime = typeof p.ui?.replyTime === "string" ? p.ui.replyTime : "";
+  const day2ReplyTime = typeof p.ui?.day2ReplyTime === "string" ? p.ui.day2ReplyTime : "";
   const replyOffsets = [1, 4, 7, 10];
   const list = grouped(p.items),
     messages = [
       ...p.items.filter((i) => i.title === p.thread).map((item) => {
         const match = /d1-shiyu-reply-0([1-4])$/.exec(item.id);
-        return match && replyTime
-          ? { ...item, time: clockStamp(replyTime, clockMinutes(replyTime.slice(-5)) + replyOffsets[Number(match[1]) - 1]) }
-          : item;
+        if (match && replyTime)
+          return { ...item, time: clockStamp(replyTime, clockMinutes(replyTime.slice(-5)) + replyOffsets[Number(match[1]) - 1]) };
+        if (item.id === "d2-shiyu-reply-01" && day2ReplyTime)
+          return { ...item, time: clockStamp(day2ReplyTime, clockMinutes(day2ReplyTime.slice(-5)) + 2) };
+        return item;
       }),
       ...sent.flatMap((raw, index) => {
         try {
@@ -236,7 +246,7 @@ export function MymyKakao(p: SkinProps) {
               maxLength={2000}
               readOnly={!p.creator}
               inputMode={p.creator ? undefined : "none"}
-              disabled={!p.creator && (p.appId !== "kakao" || replyIndex >= 2)}
+              disabled={!p.creator && (p.appId !== "kakao" || replyIndex >= maxReplies)}
               onClick={showReplyKeyboard}
               onChange={(e) => p.creator && setDraft(e.target.value)}
             />
