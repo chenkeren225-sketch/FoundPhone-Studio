@@ -151,6 +151,8 @@ function PhoneRuntime({
   const [recent, setRecent] = useState<string[]>([]);
   const appSnapshots = useRef(new Map<string, HTMLElement>());
   const [banner, setBanner] = useState("");
+  const [exploreHint, setExploreHint] = useState(false);
+  const exploreHintShown = useRef(false);
   const noticesSeen = useRef(0);
   const [contextApp, setContextApp] = useState("");
   const [deviceScale, setDeviceScale] = useState(0.84);
@@ -201,6 +203,8 @@ function PhoneRuntime({
   const s = external ?? own;
   const runtimeRef = useRef(s);
   runtimeRef.current = s;
+  const freeExploreMode =
+    !creator && app !== "kakao" && Number(s.ui?.kakao?.replyCount ?? 0) >= 2;
   const update = (next: Runtime) => {
     runtimeRef.current = next;
     setOwn(next);
@@ -240,7 +244,7 @@ function PhoneRuntime({
     if (creator || !ready) return;
     const interval = setInterval(() => {
       const previous = runtimeRef.current;
-      const next = advance(work, previous, 1000);
+      const next = advance(work, previous, 1000, freeExploreMode ? 200 : 1000);
       if (app === "kakao") next.notifications = previous.notifications;
       runtimeRef.current = next;
       const changed =
@@ -253,7 +257,7 @@ function PhoneRuntime({
       if (changed) update(next);
     }, 1000);
     return () => clearInterval(interval);
-  }, [creator, ready, app, work.id, work.updatedAt]);
+  }, [creator, ready, app, freeExploreMode, work.id, work.updatedAt]);
   const event = (event: string, target: string) => {
     if (!creator) {
       const next = dispatch(work, runtimeRef.current, event, target);
@@ -339,6 +343,19 @@ function PhoneRuntime({
     }, 4500);
     return () => window.clearTimeout(timer);
   }, [banner]);
+  useEffect(() => {
+    if (
+      creator ||
+      locked ||
+      app === "kakao" ||
+      Number(s.ui?.kakao?.replyCount ?? 0) < 2 ||
+      exploreHintShown.current
+    ) return;
+    exploreHintShown.current = true;
+    setExploreHint(true);
+    const timer = window.setTimeout(() => setExploreHint(false), 4000);
+    return () => window.clearTimeout(timer);
+  }, [creator, locked, app, s.ui?.kakao?.replyCount]);
   if (!ready) return <div className="phone-loading">正在恢复进度…</div>;
   return (
     <div
@@ -444,6 +461,33 @@ function PhoneRuntime({
               </span>
             </button>
           </div>
+          {exploreHint && !locked && (
+            <div
+              role="status"
+              style={{
+                position: "absolute",
+                top: 66,
+                left: 18,
+                right: 18,
+                zIndex: 80,
+                display: "flex",
+                flexDirection: "column",
+                gap: 5,
+                padding: "13px 16px",
+                borderRadius: 16,
+                background: "rgba(24, 24, 26, 0.94)",
+                color: "#fff",
+                boxShadow: "0 8px 28px rgba(0,0,0,.22)",
+                pointerEvents: "none",
+              }}
+            >
+              <strong style={{ fontSize: 13, fontWeight: 650 }}>提示</strong>
+              <span style={{ fontSize: 14 }}>请自由探索手机中的其他软件。</span>
+              <span style={{ fontSize: 11, color: "rgba(255,255,255,.68)" }}>
+                探索期间，时间将继续流逝。
+              </span>
+            </div>
+          )}
           <AnimatePresence mode="wait">
             {locked && !(quickCamera && app === "camera") ? (
               <DeviceLock
