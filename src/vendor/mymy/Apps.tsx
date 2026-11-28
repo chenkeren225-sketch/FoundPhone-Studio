@@ -168,6 +168,12 @@ export function MymyKakao(p: SkinProps) {
                     p.virtualTime || "09:41",
                   ]),
                 ]);
+                if (!p.creator && p.appId === "kakao") {
+                  p.onUi?.(
+                    "replyCount",
+                    Math.min(2, Number(p.ui?.replyCount ?? 0) + 1),
+                  );
+                }
                 setDraft("");
               }
             }}
