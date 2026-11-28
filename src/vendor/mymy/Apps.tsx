@@ -95,7 +95,11 @@ export function MymyKakao(p: SkinProps) {
           return [];
         }
       }),
-    ],
+    ].sort((a, b) => {
+      const stamp = (value: string) =>
+        /^\\d{2}:\\d{2}$/.test(value) ? "2026-01-31 " + value : value;
+      return stamp(a.time).localeCompare(stamp(b.time));
+    }),
     scroll = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const node = scroll.current;
@@ -194,13 +198,23 @@ export function MymyKakao(p: SkinProps) {
               placeholder="输入消息"
               value={draft}
               maxLength={2000}
+              disabled={
+                !p.creator &&
+                p.appId === "kakao" &&
+                Number(p.ui?.replyCount ?? 0) >= 2
+              }
               onChange={(e) => setDraft(e.target.value)}
             />
             <Smile size={22} />
             <button
               className={draft.trim() ? "go" : ""}
               aria-label="发送KKT消息"
-              disabled={!draft.trim()}
+              disabled={
+                !draft.trim() ||
+                (!p.creator &&
+                  p.appId === "kakao" &&
+                  Number(p.ui?.replyCount ?? 0) >= 2)
+              }
             >
               ↑
             </button>
