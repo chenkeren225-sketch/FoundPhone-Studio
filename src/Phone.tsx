@@ -289,7 +289,15 @@ function PhoneRuntime({
           "2026-02-01",
         );
         update(nextDay);
-        window.setTimeout(() => setScreenOff(false), 1200);
+        window.setTimeout(() => {
+          update({
+            ...runtimeRef.current,
+            date: "2026-02-01",
+            time: "11:00",
+            clockRemainderMs: 0,
+          });
+          setScreenOff(false);
+        }, 1200);
       }, 450);
     }
   };
