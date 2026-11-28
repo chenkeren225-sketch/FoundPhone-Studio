@@ -272,7 +272,8 @@ function PhoneRuntime({
   const closeCurrentApp = () => {
     const finishedDayOne =
       app === "notes" &&
-      dayOneNoteRead.current &&
+      (dayOneNoteRead.current ||
+        runtimeRef.current.read.includes("d1-shared-note")) &&
       !dayOneTransitionStarted.current;
     setApp("");
     if (finishedDayOne) {
