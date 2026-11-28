@@ -139,13 +139,11 @@ function PhoneRuntime({
   const [quickCamera, setQuickCamera] = useState(false);
   const [keyboard, setKeyboard] = useState(false);
   const [keyboardValue, setKeyboardValue] = useState("");
-  const [keyboardSubmit, setKeyboardSubmit] = useState<() => void>(() => () => {});
   const [keyboardProgress, setKeyboardProgress] = useState<((text: string) => void) | undefined>();
   const [screenOff, setScreenOff] = useState(false);
-  const keyboardControl = (open: boolean, value = "", submit?: () => void, onProgress?: (text: string) => void) => {
+  const keyboardControl = (open: boolean, value = "", onProgress?: (text: string) => void) => {
     if (open) {
       setKeyboardValue(value);
-      setKeyboardSubmit(() => submit ?? (() => {}));
       setKeyboardProgress(() => onProgress);
     }
     setKeyboard(open);
@@ -284,6 +282,10 @@ function PhoneRuntime({
   };
   const open = (id: string) => {
     if (!work.apps.some((a) => a.id === id && a.installed)) return;
+    if (!creator && id === "instagram" && (s.date || work.phone.date) === "2026-01-31") {
+      setBanner("目前还无法使用这个 App");
+      return;
+    }
     if (!creator && s.variables[`appLocked:${id}`] === true) {
       setBanner("目前还无法使用这个 App");
       return;
@@ -313,16 +315,6 @@ function PhoneRuntime({
   }, [app, work.apps]);
   const displayTime = creator ? work.phone.time : s.time || work.phone.time;
   const plugin = getApp(app);
-  useEffect(() => {
-    const count = s.notifications.length;
-    if (!locked && app !== "kakao" && work.phone.notifications && count > noticesSeen.current) {
-      setBanner(s.notifications.at(-1) || "");
-      const timer = setTimeout(() => setBanner(""), 4500);
-      noticesSeen.current = count;
-      return () => clearTimeout(timer);
-    }
-    noticesSeen.current = count;
-  }, [s.notifications.length, locked, app, work.phone.notifications]);
   const dismissNotice = (index: number) =>
     update({
       ...runtimeRef.current,
@@ -330,6 +322,23 @@ function PhoneRuntime({
         (_, i) => i !== index,
       ),
     });
+  useEffect(() => {
+    const count = s.notifications.length;
+    if (!locked && app !== "kakao" && work.phone.notifications && count > noticesSeen.current) {
+      setBanner(s.notifications.at(-1) || "");
+    }
+    noticesSeen.current = count;
+  }, [s.notifications.length, locked, app, work.phone.notifications]);
+  useEffect(() => {
+    if (!banner) return;
+    const timer = window.setTimeout(() => {
+      const current = runtimeRef.current.notifications;
+      const index = current.lastIndexOf(banner);
+      if (index >= 0) dismissNotice(index);
+      setBanner((visible) => visible === banner ? "" : visible);
+    }, 4500);
+    return () => window.clearTimeout(timer);
+  }, [banner]);
   if (!ready) return <div className="phone-loading">正在恢复进度…</div>;
   return (
     <div
@@ -716,6 +725,9 @@ function PhoneRuntime({
             <button
               className="device-banner"
               onClick={() => {
+                const current = runtimeRef.current.notifications;
+                const index = current.lastIndexOf(banner);
+                if (index >= 0) dismissNotice(index);
                 setBanner("");
                 setPanel("notification");
               }}
@@ -805,7 +817,6 @@ function PhoneRuntime({
             <DeviceKeyboard
               close={() => setKeyboard(false)}
               value={keyboardValue}
-              onSubmit={keyboardSubmit}
               onProgress={keyboardProgress}
             />
           )}
@@ -961,6 +972,24 @@ function AppContent({
       : app.id === "whatsapp"
         ? WhatsAppSkin
         : (catalogSkins[app.id as keyof typeof catalogSkins] ?? null);
+  if (!creator && !["kakao", "instagram", "notes"].includes(app.id)) {
+    return (
+      <>
+        <div className="app-nav">
+          <button onClick={onBack} aria-label="返回">
+            <ChevronLeft size={23} />
+          </button>
+          <strong>{name}</strong>
+          <span />
+        </div>
+        <div className="phone-content empty-app">
+          <app.icon size={36} />
+          <h3>暂无内容</h3>
+          <p>这里暂时没有可查看的信息。</p>
+        </div>
+      </>
+    );
+  }
   const detailView = detail ? (
     <div className="phone-content detail-content">
       {detail.password && !creator && !unlocks.includes(detail.id) ? (
