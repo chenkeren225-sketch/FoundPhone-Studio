@@ -62,6 +62,16 @@ function Back({ onClick }: { onClick: () => void }) {
     </button>
   );
 }
+function clockMinutes(value: string) {
+  const match = /^(?:(\d{4}-\d{2}-\d{2}) )?(\d{2}):(\d{2})$/.exec(value);
+  if (!match) return 0;
+  return Number(match[2]) * 60 + Number(match[3]);
+}
+function clockStamp(template: string, minutes: number) {
+  const date = /^(\d{4}-\d{2}-\d{2}) /.exec(template)?.[1] || "2026-01-31";
+  const value = ((minutes % 1440) + 1440) % 1440;
+  return date + " " + String(Math.floor(value / 60)).padStart(2, "0") + ":" + String(value % 60).padStart(2, "0");
+}
 export function MymyKakao(p: SkinProps) {
   const [tab, setTab] = useSkinState<string>(p, "mymyTab", "聊天"),
     [sent, setSent] = useSkinState<string[]>(p, "mymyKktSent", []),
@@ -80,7 +90,22 @@ export function MymyKakao(p: SkinProps) {
       return;
     }
     if (p.appId !== "kakao" || replyIndex >= 2 || draft !== fixedReply) return;
-    setSent([...sent, JSON.stringify([p.thread, fixedReply, "2026-01-31 " + (p.virtualTime || "11:00")])]);
+    const latestIncoming = p.items
+      .filter((item) => item.title === p.thread)
+      .reduce((latest, item) => Math.max(latest, clockMinutes(item.time.slice(-5))), 0);
+    const latestSent = sent.reduce((latest, raw) => {
+      try {
+        const entry = JSON.parse(raw) as unknown[];
+        return typeof entry[2] === "string" ? Math.max(latest, clockMinutes(entry[2].slice(-5))) : latest;
+      } catch { return latest; }
+    }, 0);
+    const now = clockMinutes(p.virtualTime || "11:00");
+    const sentTime = clockStamp(
+      p.items.find((item) => item.title === p.thread)?.time || "2026-01-31 11:00",
+      Math.max(now, latestIncoming, latestSent) + 1,
+    );
+    setSent([...sent, JSON.stringify([p.thread, fixedReply, sentTime])]);
+    if (replyIndex === 1) p.onUi?.("replyTime", sentTime);
     p.onUi?.("replyCount", Math.min(2, replyIndex + 1));
     setDraft("");
     openKeyboard(false);
@@ -90,9 +115,16 @@ export function MymyKakao(p: SkinProps) {
     setDraft("");
     openKeyboard(true, fixedReply, setDraft);
   };
+  const replyTime = typeof p.ui?.replyTime === "string" ? p.ui.replyTime : "";
+  const replyOffsets = [1, 4, 7, 10];
   const list = grouped(p.items),
     messages = [
-      ...p.items.filter((i) => i.title === p.thread),
+      ...p.items.filter((i) => i.title === p.thread).map((item) => {
+        const match = /d1-shiyu-reply-0([1-4])$/.exec(item.id);
+        return match && replyTime
+          ? { ...item, time: clockStamp(replyTime, clockMinutes(replyTime.slice(-5)) + replyOffsets[Number(match[1]) - 1]) }
+          : item;
+      }),
       ...sent.flatMap((raw, index) => {
         try {
           const entry: unknown = JSON.parse(raw);
