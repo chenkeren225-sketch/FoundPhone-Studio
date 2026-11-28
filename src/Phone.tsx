@@ -141,6 +141,7 @@ function PhoneRuntime({
   const [keyboardValue, setKeyboardValue] = useState("");
   const [keyboardProgress, setKeyboardProgress] = useState<((text: string) => void) | undefined>();
   const [screenOff, setScreenOff] = useState(false);
+  const dayOneExitTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const keyboardControl = (open: boolean, value = "", onProgress?: (text: string) => void) => {
     if (open) {
       setKeyboardValue(value);
@@ -263,6 +264,28 @@ function PhoneRuntime({
       const next = dispatch(work, runtimeRef.current, event, target);
       if (app === "kakao") next.notifications = runtimeRef.current.notifications;
       update(next);
+    }
+  };
+  const closeCurrentApp = () => {
+    const finishedDayOne =
+      app === "notes" && runtimeRef.current.read.includes("d1-shared-note");
+    setApp("");
+    if (finishedDayOne) {
+      if (dayOneExitTimer.current) window.clearTimeout(dayOneExitTimer.current);
+      dayOneExitTimer.current = window.setTimeout(() => {
+        setScreenOff(true);
+        const next = {
+          ...runtimeRef.current,
+          time: "20:00",
+          date: "2026-02-01",
+          clockRemainderMs: 0,
+        };
+        update(next);
+        window.setTimeout(() => {
+          setLocked(true);
+          window.setTimeout(() => setScreenOff(false), 650);
+        }, 500);
+      }, 5000);
     }
   };
   const captureApp = () => {
@@ -414,7 +437,7 @@ function PhoneRuntime({
                 captureApp();
                 setPanel("switcher");
               } else {
-                setApp("");
+                closeCurrentApp();
                 setPanel("");
                 setFolder("");
               }
@@ -530,24 +553,7 @@ function PhoneRuntime({
                   onRead={(id) => event("read", id)}
                   onEdit={(item) => onEdit?.(app, item)}
                   onAdd={() => onAdd?.(app)}
-                  onBack={() => {
-                    const finishedDayOne =
-                      app === "notes" && s.read.includes("d1-shared-note");
-                    setApp("");
-                    if (finishedDayOne) {
-                      // Let the player return to the home screen for five real seconds,
-                      // then end Day 1 with a screen-off transition.
-                      window.setTimeout(() => {
-                        setScreenOff(true);
-                        const next = { ...runtimeRef.current, time: "20:00", date: "2026-02-01", clockRemainderMs: 0 };
-                        update(next);
-                        window.setTimeout(() => {
-                          setLocked(true);
-                          window.setTimeout(() => setScreenOff(false), 650);
-                        }, 500);
-                      }, 5000);
-                    }
-                  }}
+                  onBack={closeCurrentApp}
                   onSettings={onSettings}
                   onUi={(key, value) => {
                     const current = runtimeRef.current;
