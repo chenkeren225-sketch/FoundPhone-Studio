@@ -96,18 +96,20 @@ export function MymyKakao(p: SkinProps) {
       return;
     }
     if (p.appId !== "kakao" || replyIndex >= maxReplies || draft !== fixedReply) return;
+    const activeDate = dayTwoReplyEnabled ? "2026-02-01" : "2026-01-31";
     const latestIncoming = p.items
-      .filter((item) => item.title === p.thread)
+      .filter((item) => item.title === p.thread && item.time.startsWith(activeDate))
       .reduce((latest, item) => Math.max(latest, clockMinutes(item.time.slice(-5))), 0);
     const latestSent = sent.reduce((latest, raw) => {
       try {
         const entry = JSON.parse(raw) as unknown[];
-        return typeof entry[2] === "string" ? Math.max(latest, clockMinutes(entry[2].slice(-5))) : latest;
+        if (typeof entry[2] !== "string" || !entry[2].startsWith(activeDate)) return latest;
+        return Math.max(latest, clockMinutes(entry[2].slice(-5)));
       } catch { return latest; }
     }, 0);
     const now = clockMinutes(p.virtualTime || "11:00");
     const sentTime = clockStamp(
-      p.items.find((item) => item.title === p.thread)?.time || "2026-01-31 11:00",
+      activeDate + " 11:00",
       Math.max(now, latestIncoming, latestSent) + 1,
     );
     setSent([...sent, JSON.stringify([p.thread, fixedReply, sentTime])]);
