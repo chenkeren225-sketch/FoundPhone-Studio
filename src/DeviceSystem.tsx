@@ -414,18 +414,24 @@ export function DeviceKeyboard({
   onSubmit: () => void;
 }) {
   const [shift, setShift] = useState(false),
-    [numbers, setNumbers] = useState(false);
+    [numbers, setNumbers] = useState(false),
+    [typedCount, setTypedCount] = useState(0);
+  useEffect(() => setTypedCount(0), [value]);
+  const characters = Array.from(value);
+  const typedValue = characters.slice(0, typedCount).join("");
+  const typeNext = () => setTypedCount((count) => Math.min(characters.length, count + 1));
+  const eraseOne = () => setTypedCount((count) => Math.max(0, count - 1));
   return (
     <div className="device-keyboard" role="dialog" aria-label="屏幕键盘">
       <div className="keyboard-draft">
         <input
-          aria-label="预设消息"
-          value={value}
+          aria-label="正在输入的消息"
+          value={typedValue}
           readOnly
           inputMode="none"
           placeholder="输入消息"
         />
-        <button aria-label="发送预设回复" onClick={onSubmit}>
+        <button aria-label="发送预设回复" onClick={onSubmit} disabled={typedCount < characters.length}>
           <ArrowUp />
         </button>
         <button aria-label="收起键盘" onClick={close}>
@@ -456,7 +462,7 @@ export function DeviceKeyboard({
               key={k}
               type="button"
               aria-label={k}
-              onClick={() => {}}
+              onClick={typeNext}
             >
               {shift ? k.toUpperCase() : k}
             </button>
@@ -465,7 +471,7 @@ export function DeviceKeyboard({
             <button
               className="key-special"
               aria-label="退格"
-              onClick={() => {}}
+              onClick={eraseOne}
             >
               <Delete size={20} />
             </button>
@@ -476,7 +482,7 @@ export function DeviceKeyboard({
         <button onClick={() => setNumbers(!numbers)}>
           {numbers ? "ABC" : "123"}
         </button>
-        <button className="key-space" onClick={() => {}}>
+        <button className="key-space" onClick={typeNext}>
           空格
         </button>
         <button onClick={close}>完成</button>
