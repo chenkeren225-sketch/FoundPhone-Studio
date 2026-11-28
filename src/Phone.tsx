@@ -140,6 +140,7 @@ function PhoneRuntime({
   const [keyboard, setKeyboard] = useState(false);
   const [keyboardValue, setKeyboardValue] = useState("");
   const [keyboardSubmit, setKeyboardSubmit] = useState<() => void>(() => () => {});
+  const [screenOff, setScreenOff] = useState(false);
   const keyboardControl = (open: boolean, value = "", submit?: () => void) => {
     if (open) {
       setKeyboardValue(value);
@@ -240,6 +241,7 @@ function PhoneRuntime({
     const interval = setInterval(() => {
       const previous = runtimeRef.current;
       const next = advance(work, previous, 1000);
+      if (app === "kakao") next.notifications = previous.notifications;
       runtimeRef.current = next;
       const changed =
         next.time !== previous.time ||
@@ -251,9 +253,13 @@ function PhoneRuntime({
       if (changed) update(next);
     }, 1000);
     return () => clearInterval(interval);
-  }, [creator, ready, work.id, work.updatedAt]);
+  }, [creator, ready, app, work.id, work.updatedAt]);
   const event = (event: string, target: string) => {
-    if (!creator) update(dispatch(work, runtimeRef.current, event, target));
+    if (!creator) {
+      const next = dispatch(work, runtimeRef.current, event, target);
+      if (app === "kakao") next.notifications = runtimeRef.current.notifications;
+      update(next);
+    }
   };
   const captureApp = () => {
     if (!app) return;
@@ -307,14 +313,14 @@ function PhoneRuntime({
   const plugin = getApp(app);
   useEffect(() => {
     const count = s.notifications.length;
-    if (!locked && work.phone.notifications && count > noticesSeen.current) {
+    if (!locked && app !== "kakao" && work.phone.notifications && count > noticesSeen.current) {
       setBanner(s.notifications.at(-1) || "");
       const timer = setTimeout(() => setBanner(""), 4500);
       noticesSeen.current = count;
       return () => clearTimeout(timer);
     }
     noticesSeen.current = count;
-  }, [s.notifications.length, locked, work.phone.notifications]);
+  }, [s.notifications.length, locked, app, work.phone.notifications]);
   const dismissNotice = (index: number) =>
     update({
       ...runtimeRef.current,
@@ -397,6 +403,7 @@ function PhoneRuntime({
             }
           }}
         >
+          {screenOff && <div className="phone-screen-off" aria-hidden="true" />}
           <div className="wallpaper-orb orb-one" />
           <div className="wallpaper-orb orb-two" />
           <div className="status-bar">
@@ -472,7 +479,15 @@ function PhoneRuntime({
                     const finishedDayOne =
                       app === "notes" && s.read.includes("d1-shared-note");
                     setApp("");
-                    if (finishedDayOne) setLocked(true);
+                    if (finishedDayOne) {
+                      setScreenOff(true);
+                      const next = { ...runtimeRef.current, time: "20:00", date: "2026-02-01", clockRemainderMs: 0 };
+                      update(next);
+                      window.setTimeout(() => {
+                        setLocked(true);
+                        window.setTimeout(() => setScreenOff(false), 650);
+                      }, 450);
+                    }
                   }}
                   onSettings={onSettings}
                   onUi={(key, value) => {
