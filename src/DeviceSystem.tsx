@@ -39,7 +39,7 @@ import {
 } from "lucide-react";
 import { motion } from "motion/react";
 import type { Work } from "./schema";
-export const KeyboardContext = createContext<(open: boolean) => void>(() => {});
+export const KeyboardContext = createContext<(open: boolean, value?: string, onSubmit?: () => void) => void>(() => {});
 export function NativeComposer({
   creator,
   onAdd,
@@ -404,32 +404,38 @@ export function ControlCenter({
     </motion.div>
   );
 }
-export function DeviceKeyboard({ close }: { close: () => void }) {
-  const [value, setValue] = useState(""),
-    [shift, setShift] = useState(false),
+export function DeviceKeyboard({
+  close,
+  value,
+  onSubmit,
+}: {
+  close: () => void;
+  value: string;
+  onSubmit: () => void;
+}) {
+  const [shift, setShift] = useState(false),
     [numbers, setNumbers] = useState(false);
   return (
     <div className="device-keyboard" role="dialog" aria-label="屏幕键盘">
       <div className="keyboard-draft">
         <input
-          autoFocus
-          aria-label="消息草稿"
+          aria-label="预设消息"
           value={value}
-          onChange={(e) => setValue(e.target.value)}
+          readOnly
+          inputMode="none"
           placeholder="输入消息"
         />
+        <button aria-label="发送预设回复" onClick={onSubmit}>
+          <ArrowUp />
+        </button>
         <button aria-label="收起键盘" onClick={close}>
           <ChevronDown />
         </button>
       </div>
       <div className="keyboard-candidates">
-        {(value ? [value, "好的", "知道了"] : ["我", "你", "好的"]).map(
-          (v, i) => (
-            <button key={i} onClick={() => setValue(value + v)}>
-              {v}
-            </button>
-          ),
-        )}
+        <span>剧情回复</span>
+        <span>已自动填入</span>
+        <span>不可编辑</span>
       </div>
       {(numbers
         ? ["1234567890", "-/:;()¥&@", ".,?!'"]
@@ -448,7 +454,9 @@ export function DeviceKeyboard({ close }: { close: () => void }) {
           {[...row].map((k) => (
             <button
               key={k}
-              onClick={() => setValue(value + (shift ? k.toUpperCase() : k))}
+              type="button"
+              aria-label={k}
+              onClick={() => {}}
             >
               {shift ? k.toUpperCase() : k}
             </button>
@@ -457,7 +465,7 @@ export function DeviceKeyboard({ close }: { close: () => void }) {
             <button
               className="key-special"
               aria-label="退格"
-              onClick={() => setValue(value.slice(0, -1))}
+              onClick={() => {}}
             >
               <Delete size={20} />
             </button>
@@ -468,14 +476,14 @@ export function DeviceKeyboard({ close }: { close: () => void }) {
         <button onClick={() => setNumbers(!numbers)}>
           {numbers ? "ABC" : "123"}
         </button>
-        <button className="key-space" onClick={() => setValue(value + " ")}>
+        <button className="key-space" onClick={() => {}}>
           空格
         </button>
         <button onClick={close}>完成</button>
       </div>
       <div className="keyboard-accessories">
         <Globe size={24} />
-        <small>草稿</small>
+        <small>固定剧情输入</small>
         <Mic size={23} />
       </div>
     </div>
