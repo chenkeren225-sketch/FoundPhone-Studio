@@ -1181,7 +1181,7 @@
   top: 58px;
   left: 8px;
   right: 8px;
-  background: #f3f3f6e8;
+  background: rgba(243, 243, 246, 0.76);
   backdrop-filter: blur(25px);
   border-radius: 21px;
   display: flex;
