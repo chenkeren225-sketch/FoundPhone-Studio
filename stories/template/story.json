@@ -3,11 +3,11 @@
   "id": "shiyu-phone-story",
   "title": "捡到一部手机",
   "description": "失去部分记忆后，我从手机里重新认识自称是我哥哥的申惟。",
-  "revision": 1,
+  "revision": 2,
   "phone": {
     "owner": "{{playerName}}",
     "date": "2026-01-31",
-    "time": "09:41",
+    "time": "11:00",
     "battery": 86,
     "network": "5G",
     "wallpaper": "sage",
@@ -53,10 +53,10 @@
     },
     {
       "id": "phone",
-      "name": "phone",
+      "name": "电话",
       "installed": true,
-      "visible": false,
-      "dock": false,
+      "visible": true,
+      "dock": true,
       "folder": "",
       "icon": ""
     },
@@ -71,99 +71,99 @@
     },
     {
       "id": "contacts",
-      "name": "contacts",
+      "name": "通讯录",
       "installed": true,
-      "visible": false,
+      "visible": true,
       "dock": false,
       "folder": "",
       "icon": ""
     },
     {
       "id": "camera",
-      "name": "camera",
+      "name": "相机",
       "installed": true,
-      "visible": false,
-      "dock": false,
+      "visible": true,
+      "dock": true,
       "folder": "",
       "icon": ""
     },
     {
       "id": "safari",
-      "name": "safari",
+      "name": "Safari",
       "installed": true,
-      "visible": false,
-      "dock": false,
+      "visible": true,
+      "dock": true,
       "folder": "",
       "icon": ""
     },
     {
       "id": "calendar",
-      "name": "calendar",
+      "name": "日历",
       "installed": true,
-      "visible": false,
+      "visible": true,
       "dock": false,
       "folder": "",
       "icon": ""
     },
     {
       "id": "mail",
-      "name": "mail",
+      "name": "邮件",
       "installed": true,
-      "visible": false,
+      "visible": true,
       "dock": false,
       "folder": "",
       "icon": ""
     },
     {
       "id": "clock",
-      "name": "clock",
+      "name": "时钟",
       "installed": true,
-      "visible": false,
+      "visible": true,
       "dock": false,
       "folder": "",
       "icon": ""
     },
     {
       "id": "reminders",
-      "name": "reminders",
+      "name": "提醒事项",
       "installed": true,
-      "visible": false,
+      "visible": true,
       "dock": false,
       "folder": "",
       "icon": ""
     },
     {
       "id": "files",
-      "name": "files",
+      "name": "文件",
       "installed": true,
-      "visible": false,
+      "visible": true,
       "dock": false,
       "folder": "",
       "icon": ""
     },
     {
       "id": "music",
-      "name": "music",
+      "name": "音乐",
       "installed": true,
-      "visible": false,
-      "dock": false,
+      "visible": true,
+      "dock": true,
       "folder": "",
       "icon": ""
     },
     {
       "id": "maps",
-      "name": "maps",
+      "name": "地图",
       "installed": true,
-      "visible": false,
+      "visible": true,
       "dock": false,
       "folder": "",
       "icon": ""
     },
     {
       "id": "weather",
-      "name": "weather",
+      "name": "天气",
       "installed": true,
-      "visible": false,
+      "visible": true,
       "dock": false,
       "folder": "",
       "icon": ""
@@ -197,27 +197,27 @@
     },
     {
       "id": "calculator",
-      "name": "calculator",
+      "name": "计算器",
       "installed": true,
-      "visible": false,
+      "visible": true,
       "dock": false,
       "folder": "",
       "icon": ""
     },
     {
       "id": "settings",
-      "name": "settings",
+      "name": "设置",
       "installed": true,
-      "visible": false,
+      "visible": true,
       "dock": false,
       "folder": "",
       "icon": ""
     },
     {
       "id": "instagram",
-      "name": "instagram",
+      "name": "Instagram",
       "installed": true,
-      "visible": false,
+      "visible": true,
       "dock": false,
       "folder": "",
       "icon": ""
@@ -245,59 +245,63 @@
         {
           "id": "d1-shiyu-01",
           "body": "{{playerName}}，医生说你醒了",
-          "time": "2026-01-31 09:41",
-          "senderId": "shiyu"
+          "time": "2026-01-31 11:00",
+          "senderId": "shiyu",
+          "hidden": true
         },
         {
           "id": "d1-shiyu-02",
           "body": "你现在还好吗？",
-          "time": "2026-01-31 09:41",
-          "senderId": "shiyu"
+          "time": "2026-01-31 11:01",
+          "senderId": "shiyu",
+          "hidden": true
         },
         {
           "id": "d1-shiyu-03",
           "body": "医生说车祸后可能会出现失忆的症状",
-          "time": "2026-01-31 09:42",
-          "senderId": "shiyu"
+          "time": "2026-01-31 11:03",
+          "senderId": "shiyu",
+          "hidden": true
         },
         {
           "id": "d1-shiyu-04",
           "body": "你还记得我是谁吗？",
-          "time": "2026-01-31 09:42",
-          "senderId": "shiyu"
+          "time": "2026-01-31 11:05",
+          "senderId": "shiyu",
+          "hidden": true
         },
         {
           "id": "d1-shiyu-reply-01",
           "body": "我是你的哥哥，申惟。",
-          "time": "2026-01-31 09:45",
+          "time": "2026-01-31 11:10",
           "senderId": "shiyu",
           "hidden": true
         },
         {
           "id": "d1-shiyu-reply-02",
           "body": "没事，不记得没关系。",
-          "time": "2026-01-31 09:45",
+          "time": "2026-01-31 11:12",
           "senderId": "shiyu",
           "hidden": true
         },
         {
           "id": "d1-shiyu-reply-03",
           "body": "我都会告诉你的，不要着急。",
-          "time": "2026-01-31 09:46",
+          "time": "2026-01-31 11:14",
           "senderId": "shiyu",
           "hidden": true
         },
         {
           "id": "d1-shiyu-reply-04",
           "body": "你现在先好好休息。",
-          "time": "2026-01-31 09:46",
+          "time": "2026-01-31 11:16",
           "senderId": "shiyu",
           "hidden": true
         },
         {
           "id": "d1-shared-note-message",
           "body": "{{playerName}}，我刚刚设置了共享备忘录，把你可能想知道的事情都写在里面了，去看看吧。",
-          "time": "2026-01-31 10:06",
+          "time": "2026-01-31 18:00",
           "senderId": "shiyu",
           "hidden": true
         }
@@ -339,7 +343,7 @@
         "id": "d1-shared-note",
         "title": "",
         "body": "{{playerName}}，有些事情你现在可能还不太清楚，我先写下来给你看。\n\n你前段时间发生了车祸，受了伤。虽然现在醒过来了，但医生说，你会出现一部分记忆缺失的情况。\n\n暂时不要勉强自己回忆以前的事情，如果有什么不舒服，一定要告诉我。\n\n我是你的哥哥，申惟。\n\n这段时间主要由我负责照顾你，包括复诊、日常生活和其他需要处理的事情。\n\n爸爸妈妈那边，我暂时还没有告诉他们具体情况。他们年纪大了，身体也经不起太大的刺激。我想等你身体稳定一些，再考虑怎么跟他们说。所以现在有什么事情，你都可以先找我。\n\n不用担心自己什么都不记得了，好好休息。\n\n——申惟",
-        "time": "2026-01-31 09:28",
+        "time": "2026-01-31 18:00",
         "sender": "申惟",
         "kind": "note",
         "folder": "{{playerName}}的生活记录",
@@ -381,19 +385,97 @@
       "logic": "and",
       "actions": [
         {
+          "type": "time",
+          "key": "",
+          "value": "11:00"
+        },
+        {
+          "type": "unlock",
+          "key": "d1-shiyu-01",
+          "value": true
+        },
+        {
           "type": "notification",
           "key": "",
           "value": "KakaoTalk:{{playerName}}，医生说你醒了"
+        }
+      ],
+      "next": [
+        "d1-initial-2"
+      ],
+      "once": true,
+      "x": 120,
+      "y": 80
+    },
+    {
+      "id": "d1-initial-2",
+      "label": "第一轮消息 · 第2条",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d1-shiyu-02",
+          "value": true
         },
         {
           "type": "notification",
           "key": "",
           "value": "KakaoTalk:你现在还好吗？"
+        }
+      ],
+      "next": [
+        "d1-initial-3"
+      ],
+      "once": true,
+      "delayMs": 3200,
+      "x": 300,
+      "y": 100
+    },
+    {
+      "id": "d1-initial-3",
+      "label": "第一轮消息 · 第3条",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d1-shiyu-03",
+          "value": true
         },
         {
           "type": "notification",
           "key": "",
           "value": "KakaoTalk:医生说车祸后可能会出现失忆的症状"
+        }
+      ],
+      "next": [
+        "d1-initial-4"
+      ],
+      "once": true,
+      "delayMs": 3200,
+      "x": 300,
+      "y": 100
+    },
+    {
+      "id": "d1-initial-4",
+      "label": "第一轮消息 · 第4条",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d1-shiyu-04",
+          "value": true
         },
         {
           "type": "notification",
@@ -403,8 +485,9 @@
       ],
       "next": [],
       "once": true,
-      "x": 120,
-      "y": 80
+      "delayMs": 3200,
+      "x": 300,
+      "y": 100
     },
     {
       "id": "d1-unlock-replies-after-input",
@@ -427,25 +510,99 @@
           "value": true
         },
         {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:我是你的哥哥，申惟。"
+        }
+      ],
+      "next": [
+        "d1-reply-2"
+      ],
+      "once": true,
+      "x": 430,
+      "y": 80
+    },
+    {
+      "id": "d1-reply-2",
+      "label": "申惟的回应 · 第2条",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
           "type": "unlock",
           "key": "d1-shiyu-reply-02",
           "value": true
         },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:没事，不记得没关系。"
+        }
+      ],
+      "next": [
+        "d1-reply-3"
+      ],
+      "once": true,
+      "delayMs": 2800,
+      "x": 300,
+      "y": 100
+    },
+    {
+      "id": "d1-reply-3",
+      "label": "申惟的回应 · 第3条",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
         {
           "type": "unlock",
           "key": "d1-shiyu-reply-03",
           "value": true
         },
         {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:我都会告诉你的，不要着急。"
+        }
+      ],
+      "next": [
+        "d1-reply-4"
+      ],
+      "once": true,
+      "delayMs": 2800,
+      "x": 300,
+      "y": 100
+    },
+    {
+      "id": "d1-reply-4",
+      "label": "申惟的回应 · 第4条",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
           "type": "unlock",
           "key": "d1-shiyu-reply-04",
           "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:你现在先好好休息。"
         }
       ],
       "next": [],
       "once": true,
-      "x": 430,
-      "y": 80
+      "delayMs": 2800,
+      "x": 300,
+      "y": 100
     },
     {
       "id": "d1-unlock-shared-notes-after-photos",
@@ -486,6 +643,11 @@
           "type": "variable",
           "key": "appLocked:notes",
           "value": false
+        },
+        {
+          "type": "time",
+          "key": "",
+          "value": "18:00"
         },
         {
           "type": "notification",
