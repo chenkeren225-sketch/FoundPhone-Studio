@@ -179,3 +179,11 @@ it("keeps time action and delay order identical across tick sizes", () => {
   expect(bulk).toEqual(split);
   expect(bulk.time).toBe("16:59");
 });
+
+
+it("advances five in-game minutes per real second at free-exploration speed", () => {
+  const w = createWork();
+  const start = initialRuntime(w);
+  const result = advance(w, start, 1000, 200);
+  expect(result.time).toBe("09:46");
+});
