@@ -535,13 +535,17 @@ function PhoneRuntime({
                       app === "notes" && s.read.includes("d1-shared-note");
                     setApp("");
                     if (finishedDayOne) {
-                      setScreenOff(true);
-                      const next = { ...runtimeRef.current, time: "20:00", date: "2026-02-01", clockRemainderMs: 0 };
-                      update(next);
+                      // Let the player return to the home screen for five real seconds,
+                      // then end Day 1 with a screen-off transition.
                       window.setTimeout(() => {
-                        setLocked(true);
-                        window.setTimeout(() => setScreenOff(false), 650);
-                      }, 450);
+                        setScreenOff(true);
+                        const next = { ...runtimeRef.current, time: "20:00", date: "2026-02-01", clockRemainderMs: 0 };
+                        update(next);
+                        window.setTimeout(() => {
+                          setLocked(true);
+                          window.setTimeout(() => setScreenOff(false), 650);
+                        }, 500);
+                      }, 5000);
                     }
                   }}
                   onSettings={onSettings}
