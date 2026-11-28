@@ -459,7 +459,12 @@ function PhoneRuntime({
                   onRead={(id) => event("read", id)}
                   onEdit={(item) => onEdit?.(app, item)}
                   onAdd={() => onAdd?.(app)}
-                  onBack={() => setApp("")}
+                  onBack={() => {
+                    const finishedDayOne =
+                      app === "notes" && s.read.includes("d1-shared-note");
+                    setApp("");
+                    if (finishedDayOne) setLocked(true);
+                  }}
                   onSettings={onSettings}
                   onUi={(key, value) => {
                     const current = runtimeRef.current;
