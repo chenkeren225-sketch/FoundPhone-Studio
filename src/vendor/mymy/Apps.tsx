@@ -79,16 +79,16 @@ export function MymyKakao(p: SkinProps) {
       setDraft("");
       return;
     }
-    if (p.appId !== "kakao" || replyIndex >= 2) return;
-    setSent([...sent, JSON.stringify([p.thread, fixedReply, "2026-01-31 " + ["11:06", "11:08"][Math.min(replyIndex, 1)]])]);
+    if (p.appId !== "kakao" || replyIndex >= 2 || draft !== fixedReply) return;
+    setSent([...sent, JSON.stringify([p.thread, fixedReply, "2026-01-31 " + (p.virtualTime || "11:00")])]);
     p.onUi?.("replyCount", Math.min(2, replyIndex + 1));
     setDraft("");
     openKeyboard(false);
   };
   const showReplyKeyboard = () => {
-    if (p.creator || p.appId !== "kakao" || replyIndex >= 2) return;
+    if (p.creator || p.appId !== "kakao" || replyIndex >= 2 || draft === fixedReply) return;
     setDraft("");
-    openKeyboard(true, fixedReply, submitReply, setDraft);
+    openKeyboard(true, fixedReply, setDraft);
   };
   const list = grouped(p.items),
     messages = [
@@ -186,7 +186,7 @@ export function MymyKakao(p: SkinProps) {
             className="kzinp"
             onSubmit={(e) => {
               e.preventDefault();
-              if (p.creator) submitReply();
+              if (p.creator || draft === fixedReply) submitReply();
               else showReplyKeyboard();
             }}
           >
@@ -211,10 +211,10 @@ export function MymyKakao(p: SkinProps) {
             <Smile size={22} />
             <button
               type="button"
-              className={(p.creator ? draft.trim() : fixedReply) ? "go" : ""}
+              className={(p.creator ? draft.trim() : draft === fixedReply) ? "go" : ""}
               aria-label="发送KKT消息"
-              disabled={p.creator ? !draft.trim() : replyIndex >= 2}
-              onClick={() => (p.creator ? submitReply() : showReplyKeyboard())}
+              disabled={p.creator ? !draft.trim() : replyIndex >= 2 || draft !== fixedReply}
+              onClick={submitReply}
             >
               ↑
             </button>
