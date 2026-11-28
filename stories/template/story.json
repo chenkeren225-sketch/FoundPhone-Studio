@@ -3,7 +3,7 @@
   "id": "shiyu-phone-story-v3",
   "title": "捡到一部手机",
   "description": "失去部分记忆后，我从手机里重新认识自称是我哥哥的申惟。",
-  "revision": 3,
+  "revision": 4,
   "phone": {
     "owner": "{{playerName}}",
     "date": "2026-01-31",
@@ -221,6 +221,24 @@
       "dock": false,
       "folder": "",
       "icon": ""
+    },
+    {
+      "id": "twitter",
+      "name": "X",
+      "installed": true,
+      "visible": true,
+      "dock": false,
+      "folder": "",
+      "icon": ""
+    },
+    {
+      "id": "threads",
+      "name": "Threads",
+      "installed": true,
+      "visible": true,
+      "dock": false,
+      "folder": "",
+      "icon": ""
     }
   ],
   "contacts": [
@@ -422,6 +440,120 @@
         "folder": "{{playerName}}的生活记录",
         "hidden": true
       }
+    ],
+    "twitter": [
+      {
+        "id": "d1-x-01",
+        "title": "TWS 오늘도 좋아",
+        "body": "오늘 알고리즘이 또 TWS 무대 영상으로 나를 데려감… 잠깐만 보려고 했는데 한 시간이 사라졌어요. 무대 위 에너지 진짜 좋다 🥹",
+        "time": "2026-01-29 22:14",
+        "sender": "bluehour.zip",
+        "kind": "post",
+        "folder": "时间线",
+        "likes": 128,
+        "comments": [
+          "ㅋㅋㅋ 알고리즘이 제일 열일함",
+          "저도 같은 영상 세 번째 보는 중"
+        ]
+      },
+      {
+        "id": "d1-x-02",
+        "title": "새벽의 플리",
+        "body": "운동할 때 듣던 플레이리스트에 TWS 노래 넣었더니 출근길 기분이 조금 나아짐. 요즘은 첫 곡으로 틀어두는 중.",
+        "time": "2026-01-28 08:42",
+        "sender": "오늘도42",
+        "kind": "post",
+        "folder": "时间线",
+        "likes": 64,
+        "comments": [
+          "어떤 곡부터 넣었어요?",
+          "아침에 듣기 너무 좋죠"
+        ]
+      },
+      {
+        "id": "d1-x-03",
+        "title": "포카 정리",
+        "body": "앨범 포카 정리하다가 같은 멤버가 세 장 연속 나와서 웃음 터짐ㅋㅋ 교환 구해볼까… 일단 바인더에 넣어둔다.",
+        "time": "2026-01-26 19:06",
+        "sender": "mood_for_tws",
+        "kind": "post",
+        "folder": "时间线",
+        "likes": 37,
+        "comments": [
+          "중복도 모이면 행복…",
+          "교환하면 좋은 분 만날 거예요!"
+        ]
+      },
+      {
+        "id": "d1-x-04",
+        "title": "回复",
+        "body": "나도 이 영상 저장해뒀어. 안무 디테일 보는 재미가 있음.",
+        "time": "2026-01-26 19:22",
+        "sender": "bluehour.zip",
+        "kind": "post",
+        "folder": "回复",
+        "likes": 9,
+        "comments": [
+          "맞아 손끝까지 깔끔해요"
+        ]
+      }
+    ],
+    "threads": [
+      {
+        "id": "d1-threads-01",
+        "title": "오늘의 소소한 행복",
+        "body": "오늘은 그냥 TWS 노래 틀어놓고 방 정리했다. 이상하게 좋아하는 노래가 나오면 귀찮던 일도 조금 덜 귀찮아짐.",
+        "time": "2026-01-30 16:32",
+        "sender": "soft_day_02",
+        "kind": "post",
+        "folder": "动态",
+        "likes": 83,
+        "comments": [
+          "완전 공감해요",
+          "플리 공유해 주세요!"
+        ]
+      },
+      {
+        "id": "d1-threads-02",
+        "title": "무대 영상 보는 습관",
+        "body": "한 번만 보고 자려고 했는데 또 직캠까지 찾아보고 있음. 내일의 나야 미안하다…",
+        "time": "2026-01-29 23:48",
+        "sender": "bluepeach",
+        "kind": "post",
+        "folder": "动态",
+        "likes": 112,
+        "comments": [
+          "ㅋㅋㅋㅋ 매일 반복되는 약속",
+          "내일의 나도 이해할 거예요"
+        ]
+      },
+      {
+        "id": "d1-threads-03",
+        "title": "앨범 보관",
+        "body": "앨범이랑 특전 정리할 작은 수납함을 샀다. 이제 책상 위에 쌓아두지 말자고 다짐했는데 벌써 새 자리가 필요해.",
+        "time": "2026-01-27 12:05",
+        "sender": "room_042",
+        "kind": "post",
+        "folder": "动态",
+        "likes": 45,
+        "comments": [
+          "수납함 추천해 주세요",
+          "덕질은 정리부터 장비빨이죠"
+        ]
+      },
+      {
+        "id": "d1-threads-04",
+        "title": "댓글",
+        "body": "나도 오늘 플레이리스트 반복 재생 중. 이런 날엔 익숙한 노래가 최고야.",
+        "time": "2026-01-27 12:18",
+        "sender": "soft_day_02",
+        "kind": "post",
+        "folder": "回复",
+        "likes": 7,
+        "comments": [
+          "오늘도 좋은 하루 보내요"
+        ]
+      }
     ]
   },
   "variables": {
@@ -445,7 +577,9 @@
     "appLocked:find": false,
     "appLocked:calculator": false,
     "appLocked:settings": false,
-    "appLocked:instagram": false
+    "appLocked:instagram": false,
+    "appLocked:twitter": false,
+    "appLocked:threads": false
   },
   "events": [
     {
