@@ -1,7 +1,8 @@
 /* React/data adapters for dudwo5/Mymy UI templates: kt/ktn/KHD/bub,
  * igHome/igProfile/igDM/igSheet, xHome. See NOTICE.txt for permission.
  * Author content, DOM globals, timers and media dependencies are excluded. */
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
+import { KeyboardContext } from "../../DeviceSystem";
 import {
   ArrowLeft,
   Search,
@@ -67,6 +68,27 @@ export function MymyKakao(p: SkinProps) {
     [draft, setDraft] = useState(""),
     [query, setQuery] = useState(""),
     [menu, setMenu] = useState(false);
+  const openKeyboard = useContext(KeyboardContext);
+  const scriptedReplies = ["对不起…我好像不记得你了", "车祸？我出车祸了？"];
+  const replyIndex = Number(p.ui?.replyCount ?? 0);
+  const fixedReply = scriptedReplies[Math.min(replyIndex, 1)] || "";
+  const submitReply = () => {
+    if (p.creator) {
+      if (!draft.trim()) return;
+      setSent([...sent, JSON.stringify([p.thread, draft.trim(), p.virtualTime || "11:00"])]);
+      setDraft("");
+      return;
+    }
+    if (p.appId !== "kakao" || replyIndex >= 2) return;
+    setSent([...sent, JSON.stringify([p.thread, fixedReply, "2026-01-31 " + ["11:06", "11:08"][Math.min(replyIndex, 1)]])]);
+    p.onUi?.("replyCount", Math.min(2, replyIndex + 1));
+    setDraft("");
+    openKeyboard(false);
+  };
+  const showReplyKeyboard = () => {
+    if (p.creator || p.appId !== "kakao" || replyIndex >= 2) return;
+    openKeyboard(true, fixedReply, submitReply);
+  };
   const list = grouped(p.items),
     messages = [
       ...p.items.filter((i) => i.title === p.thread),
@@ -163,29 +185,8 @@ export function MymyKakao(p: SkinProps) {
             className="kzinp"
             onSubmit={(e) => {
               e.preventDefault();
-              if (draft.trim()) {
-                const replyIndex = Number(p.ui?.replyCount ?? 0);
-                const scriptedReplies = [
-                  "对不起……我好像不记得你了。",
-                  "车祸？我出车祸了？"
-                ];
-                setSent([
-                  ...sent,
-                  JSON.stringify([
-                    p.thread,
-                    !p.creator && p.appId === "kakao"
-                      ? (scriptedReplies[Math.min(replyIndex, 1)] || scriptedReplies[1])
-                      : draft.trim(),
-                    !p.creator && p.appId === "kakao"
-                      ? "2026-01-31 " + ["09:43", "09:44"][Math.min(replyIndex, 1)]
-                      : p.virtualTime || "09:41",
-                  ]),
-                ]);
-                if (!p.creator && p.appId === "kakao") {
-                  p.onUi?.("replyCount", Math.min(2, replyIndex + 1));
-                }
-                setDraft("");
-              }
+              if (p.creator) submitReply();
+              else showReplyKeyboard();
             }}
           >
             <button
@@ -198,25 +199,21 @@ export function MymyKakao(p: SkinProps) {
             <input
               aria-label="KKT消息"
               placeholder="输入消息"
-              value={draft}
+              value={p.creator ? draft : fixedReply}
               maxLength={2000}
-              disabled={
-                !p.creator &&
-                p.appId === "kakao" &&
-                Number(p.ui?.replyCount ?? 0) >= 2
-              }
-              onChange={(e) => setDraft(e.target.value)}
+              readOnly={!p.creator}
+              inputMode={p.creator ? undefined : "none"}
+              disabled={!p.creator && (p.appId !== "kakao" || replyIndex >= 2)}
+              onClick={showReplyKeyboard}
+              onChange={(e) => p.creator && setDraft(e.target.value)}
             />
             <Smile size={22} />
             <button
-              className={draft.trim() ? "go" : ""}
+              type="button"
+              className={(p.creator ? draft.trim() : fixedReply) ? "go" : ""}
               aria-label="发送KKT消息"
-              disabled={
-                !draft.trim() ||
-                (!p.creator &&
-                  p.appId === "kakao" &&
-                  Number(p.ui?.replyCount ?? 0) >= 2)
-              }
+              disabled={p.creator ? !draft.trim() : replyIndex >= 2}
+              onClick={() => (p.creator ? submitReply() : showReplyKeyboard())}
             >
               ↑
             </button>
