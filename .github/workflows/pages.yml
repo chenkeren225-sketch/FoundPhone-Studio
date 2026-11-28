@@ -1,3 +1,4 @@
+# Day 1 preview deployment is enabled on this branch.
 name: Validate and deploy Pages
 on:
   push:
