@@ -140,11 +140,13 @@ function PhoneRuntime({
   const [keyboard, setKeyboard] = useState(false);
   const [keyboardValue, setKeyboardValue] = useState("");
   const [keyboardSubmit, setKeyboardSubmit] = useState<() => void>(() => () => {});
+  const [keyboardProgress, setKeyboardProgress] = useState<((text: string) => void) | undefined>();
   const [screenOff, setScreenOff] = useState(false);
-  const keyboardControl = (open: boolean, value = "", submit?: () => void) => {
+  const keyboardControl = (open: boolean, value = "", submit?: () => void, onProgress?: (text: string) => void) => {
     if (open) {
       setKeyboardValue(value);
       setKeyboardSubmit(() => submit ?? (() => {}));
+      setKeyboardProgress(() => onProgress);
     }
     setKeyboard(open);
   };
@@ -804,6 +806,7 @@ function PhoneRuntime({
               close={() => setKeyboard(false)}
               value={keyboardValue}
               onSubmit={keyboardSubmit}
+              onProgress={keyboardProgress}
             />
           )}
           {loadError && (
