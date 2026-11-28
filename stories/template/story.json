@@ -311,31 +311,104 @@
   "content": {
     "photos": [
       {
-        "id": "photo-stage-01",
-        "title": "IMG_2381",
-        "body": "舞台上的灯光把整个场馆照得很亮。",
+        "id": "day1-photo-01",
+        "title": "IMG_2115",
+        "body": "相册里保存的一张照片。",
         "time": "2025-12-14 20:18",
         "sender": "{{playerName}}",
         "kind": "image",
-        "folder": "饭拍"
+        "folder": "饭拍",
+        "media": "./photos/IMG_2115.jpeg"
       },
       {
-        "id": "photo-stage-02",
-        "title": "IMG_2416",
-        "body": "从看台拍下来的舞台，照片有一点模糊。",
+        "id": "day1-photo-02",
+        "title": "IMG_2116",
+        "body": "相册里保存的一张照片。",
+        "time": "2025-12-14 20:25",
+        "sender": "{{playerName}}",
+        "kind": "image",
+        "folder": "饭拍",
+        "media": "./photos/IMG_2116.jpeg"
+      },
+      {
+        "id": "day1-photo-03",
+        "title": "IMG_2117",
+        "body": "相册里保存的一张照片。",
+        "time": "2025-12-14 20:32",
+        "sender": "{{playerName}}",
+        "kind": "image",
+        "folder": "饭拍",
+        "media": "./photos/IMG_2117.jpeg"
+      },
+      {
+        "id": "day1-photo-04",
+        "title": "IMG_2118",
+        "body": "相册里保存的一张照片。",
+        "time": "2025-12-14 20:39",
+        "sender": "{{playerName}}",
+        "kind": "image",
+        "folder": "饭拍",
+        "media": "./photos/IMG_2118.jpeg"
+      },
+      {
+        "id": "day1-photo-05",
+        "title": "IMG_2119",
+        "body": "相册里保存的一张照片。",
         "time": "2025-12-14 20:46",
         "sender": "{{playerName}}",
         "kind": "image",
-        "folder": "饭拍"
+        "folder": "饭拍",
+        "media": "./photos/IMG_2119.jpeg"
       },
       {
-        "id": "photo-stage-03",
-        "title": "IMG_2450",
-        "body": "演出结束以后拍下来的应援灯海。",
-        "time": "2025-12-14 21:12",
+        "id": "day1-photo-06",
+        "title": "IMG_2120(1)",
+        "body": "相册里保存的一张照片。",
+        "time": "2025-12-14 20:53",
         "sender": "{{playerName}}",
         "kind": "image",
-        "folder": "饭拍"
+        "folder": "饭拍",
+        "media": "./photos/IMG_2120(1).jpeg"
+      },
+      {
+        "id": "day1-photo-07",
+        "title": "IMG_2121(1)",
+        "body": "相册里保存的一张照片。",
+        "time": "2025-12-14 21:00",
+        "sender": "{{playerName}}",
+        "kind": "image",
+        "folder": "饭拍",
+        "media": "./photos/IMG_2121(1).jpeg"
+      },
+      {
+        "id": "day1-photo-08",
+        "title": "IMG_2124(1)",
+        "body": "相册里保存的一张照片。",
+        "time": "2025-12-14 21:07",
+        "sender": "{{playerName}}",
+        "kind": "image",
+        "folder": "饭拍",
+        "media": "./photos/IMG_2124(1).jpeg"
+      },
+      {
+        "id": "day1-photo-09",
+        "title": "IMG_2128(1)",
+        "body": "相册里保存的一张照片。",
+        "time": "2025-12-14 21:14",
+        "sender": "{{playerName}}",
+        "kind": "image",
+        "folder": "饭拍",
+        "media": "./photos/IMG_2128(1).jpeg"
+      },
+      {
+        "id": "day1-photo-10",
+        "title": "IMG_2129(1)",
+        "body": "相册里保存的一张照片。",
+        "time": "2025-12-14 21:21",
+        "sender": "{{playerName}}",
+        "kind": "image",
+        "folder": "饭拍",
+        "media": "./photos/IMG_2129(1).jpeg"
       }
     ],
     "notes": [
@@ -352,27 +425,27 @@
     ]
   },
   "variables": {
-    "appLocked:appstore": true,
+    "appLocked:appstore": false,
     "appLocked:notes": true,
-    "appLocked:phone": true,
-    "appLocked:messages": true,
-    "appLocked:contacts": true,
-    "appLocked:camera": true,
-    "appLocked:safari": true,
-    "appLocked:calendar": true,
-    "appLocked:mail": true,
-    "appLocked:clock": true,
-    "appLocked:reminders": true,
-    "appLocked:files": true,
-    "appLocked:music": true,
-    "appLocked:maps": true,
-    "appLocked:weather": true,
-    "appLocked:wallet": true,
-    "appLocked:health": true,
-    "appLocked:find": true,
-    "appLocked:calculator": true,
-    "appLocked:settings": true,
-    "appLocked:instagram": true
+    "appLocked:phone": false,
+    "appLocked:messages": false,
+    "appLocked:contacts": false,
+    "appLocked:camera": false,
+    "appLocked:safari": false,
+    "appLocked:calendar": false,
+    "appLocked:mail": false,
+    "appLocked:clock": false,
+    "appLocked:reminders": false,
+    "appLocked:files": false,
+    "appLocked:music": false,
+    "appLocked:maps": false,
+    "appLocked:weather": false,
+    "appLocked:wallet": false,
+    "appLocked:health": false,
+    "appLocked:find": false,
+    "appLocked:calculator": false,
+    "appLocked:settings": false,
+    "appLocked:instagram": false
   },
   "events": [
     {
