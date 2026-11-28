@@ -176,7 +176,9 @@ export function MymyKakao(p: SkinProps) {
                     !p.creator && p.appId === "kakao"
                       ? (scriptedReplies[Math.min(replyIndex, 1)] || scriptedReplies[1])
                       : draft.trim(),
-                    p.virtualTime || "09:41",
+                    !p.creator && p.appId === "kakao"
+                      ? "2026-01-31 " + ["09:43", "09:44"][Math.min(replyIndex, 1)]
+                      : p.virtualTime || "09:41",
                   ]),
                 ]);
                 if (!p.creator && p.appId === "kakao") {
