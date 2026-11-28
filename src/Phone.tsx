@@ -907,7 +907,7 @@ function PhoneRuntime({
               captureApp();
               setHomeRequest((n) => n + 1);
               setKeyboard(false);
-              setApp("");
+              closeCurrentApp();
               setFolder("");
               setPanel("");
             }}
