@@ -246,6 +246,7 @@ function PhoneRuntime({
   useEffect(() => {
     if (creator || !ready) return;
     const interval = setInterval(() => {
+      if (locked) return;
       const previous = runtimeRef.current;
       const next = advance(work, previous, 1000, freeExploreMode ? 200 : 1000);
       if (app === "kakao") next.notifications = previous.notifications;
@@ -260,7 +261,7 @@ function PhoneRuntime({
       if (changed) update(next);
     }, 1000);
     return () => clearInterval(interval);
-  }, [creator, ready, app, freeExploreMode, work.id, work.updatedAt]);
+  }, [creator, ready, app, locked, freeExploreMode, work.id, work.updatedAt]);
   const event = (event: string, target: string) => {
     if (!creator) {
       const next = dispatch(work, runtimeRef.current, event, target);
