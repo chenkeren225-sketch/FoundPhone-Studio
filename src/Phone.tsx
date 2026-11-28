@@ -142,6 +142,8 @@ function PhoneRuntime({
   const [keyboardProgress, setKeyboardProgress] = useState<((text: string) => void) | undefined>();
   const [screenOff, setScreenOff] = useState(false);
   const dayOneExitTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const dayOneNoteRead = useRef(false);
+  const dayOneTransitionStarted = useRef(false);
   const keyboardControl = (open: boolean, value = "", onProgress?: (text: string) => void) => {
     if (open) {
       setKeyboardValue(value);
@@ -267,31 +269,28 @@ function PhoneRuntime({
     }
   };
   const closeCurrentApp = () => {
-    // Day 1 notes are unlocked only after the main story invitation.
-    // Visiting the Notes app is a more reliable completion signal than relying
-    // on a read callback that may differ between native and themed note views.
     const finishedDayOne =
       app === "notes" &&
-      runtimeRef.current.visited.includes("notes") &&
-      runtimeRef.current.unlocked.includes("d1-shared-note");
+      dayOneNoteRead.current &&
+      !dayOneTransitionStarted.current;
     setApp("");
     if (finishedDayOne) {
+      dayOneTransitionStarted.current = true;
       if (dayOneExitTimer.current) window.clearTimeout(dayOneExitTimer.current);
       dayOneExitTimer.current = window.setTimeout(() => {
-        // Switch the underlying date while the display is fully black, then
-        // reveal the next day's lock screen.
         setScreenOff(true);
         setKeyboard(false);
         setPanel("");
         setLocked(true);
-        update({
-          ...runtimeRef.current,
-          time: "08:00",
-          date: "2026-02-01",
-          clockRemainderMs: 0,
-        });
-        window.setTimeout(() => setScreenOff(false), 1600);
-      }, 5000);
+        const nextDay = dispatch(
+          work,
+          { ...runtimeRef.current, notifications: [] },
+          "__day2__",
+          "2026-02-01",
+        );
+        update(nextDay);
+        window.setTimeout(() => setScreenOff(false), 1200);
+      }, 450);
     }
   };
   const captureApp = () => {
@@ -372,19 +371,18 @@ function PhoneRuntime({
     }, 4500);
     return () => window.clearTimeout(timer);
   }, [banner]);
+  const restMessageSent = s.unlocked.includes("d1-shiyu-reply-04");
   useEffect(() => {
-    if (
-      creator ||
-      locked ||
-      app === "kakao" ||
-      Number(s.ui?.kakao?.replyCount ?? 0) < 2 ||
-      exploreHintShown.current
-    ) return;
+    if (creator || !restMessageSent || exploreHintShown.current) return;
     exploreHintShown.current = true;
-    setExploreHint(true);
-    const timer = window.setTimeout(() => setExploreHint(false), 4000);
+    const timer = window.setTimeout(() => setExploreHint(true), 2000);
     return () => window.clearTimeout(timer);
-  }, [creator, locked, app, s.ui?.kakao?.replyCount]);
+  }, [creator, restMessageSent]);
+  useEffect(() => {
+    if (!exploreHint) return;
+    const timer = window.setTimeout(() => setExploreHint(false), 4500);
+    return () => window.clearTimeout(timer);
+  }, [exploreHint]);
   if (!ready) return <div className="phone-loading">正在恢复进度…</div>;
   return (
     <div
@@ -504,7 +502,7 @@ function PhoneRuntime({
                 gap: 5,
                 padding: "13px 16px",
                 borderRadius: 16,
-                background: "rgba(24, 24, 26, 0.94)",
+                background: "rgba(24, 24, 26, 0.76)",
                 color: "#fff",
                 boxShadow: "0 8px 28px rgba(0,0,0,.22)",
                 pointerEvents: "none",
@@ -556,7 +554,10 @@ function PhoneRuntime({
                   ]}
                   creator={creator}
                   state={s}
-                  onRead={(id) => event("read", id)}
+                  onRead={(id) => {
+                    if (id === "d1-shared-note") dayOneNoteRead.current = true;
+                    event("read", id);
+                  }}
                   onEdit={(item) => onEdit?.(app, item)}
                   onAdd={() => onAdd?.(app)}
                   onBack={closeCurrentApp}
