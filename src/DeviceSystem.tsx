@@ -418,8 +418,16 @@ export function DeviceKeyboard({
     [typedCount, setTypedCount] = useState(0);
   useEffect(() => setTypedCount(0), [value]);
   const characters = Array.from(value);
-  const typeNext = () => setTypedCount((count) => { const next = Math.min(characters.length, count + 1); onProgress?.(characters.slice(0, next).join("")); return next; });
-  const eraseOne = () => setTypedCount((count) => { const next = Math.max(0, count - 1); onProgress?.(characters.slice(0, next).join("")); return next; });
+  const typeNext = () => {
+    const next = Math.min(characters.length, typedCount + 1);
+    setTypedCount(next);
+    onProgress?.(characters.slice(0, next).join(""));
+  };
+  const eraseOne = () => {
+    const next = Math.max(0, typedCount - 1);
+    setTypedCount(next);
+    onProgress?.(characters.slice(0, next).join(""));
+  };
   return (
     <div className="device-keyboard" role="dialog" aria-label="屏幕键盘">
       {(numbers
