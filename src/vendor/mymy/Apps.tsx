@@ -160,19 +160,23 @@ export function MymyKakao(p: SkinProps) {
             onSubmit={(e) => {
               e.preventDefault();
               if (draft.trim()) {
+                const replyIndex = Number(p.ui?.replyCount ?? 0);
+                const scriptedReplies = [
+                  "对不起……我好像不记得你了。",
+                  "车祸？我出车祸了？"
+                ];
                 setSent([
                   ...sent,
                   JSON.stringify([
                     p.thread,
-                    draft.trim(),
+                    !p.creator && p.appId === "kakao"
+                      ? (scriptedReplies[Math.min(replyIndex, 1)] || scriptedReplies[1])
+                      : draft.trim(),
                     p.virtualTime || "09:41",
                   ]),
                 ]);
                 if (!p.creator && p.appId === "kakao") {
-                  p.onUi?.(
-                    "replyCount",
-                    Math.min(2, Number(p.ui?.replyCount ?? 0) + 1),
-                  );
+                  p.onUi?.("replyCount", Math.min(2, replyIndex + 1));
                 }
                 setDraft("");
               }
