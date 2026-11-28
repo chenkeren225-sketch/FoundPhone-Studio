@@ -97,7 +97,7 @@ export function MymyKakao(p: SkinProps) {
       }),
     ].sort((a, b) => {
       const stamp = (value: string) =>
-        /^\\d{2}:\\d{2}$/.test(value) ? "2026-01-31 " + value : value;
+        /^\d{2}:\d{2}$/.test(value) ? "2026-01-31 " + value : value;
       return stamp(a.time).localeCompare(stamp(b.time));
     }),
     scroll = useRef<HTMLDivElement>(null);
