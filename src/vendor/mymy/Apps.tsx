@@ -87,7 +87,8 @@ export function MymyKakao(p: SkinProps) {
   };
   const showReplyKeyboard = () => {
     if (p.creator || p.appId !== "kakao" || replyIndex >= 2) return;
-    openKeyboard(true, fixedReply, submitReply);
+    setDraft("");
+    openKeyboard(true, fixedReply, submitReply, setDraft);
   };
   const list = grouped(p.items),
     messages = [
@@ -199,7 +200,7 @@ export function MymyKakao(p: SkinProps) {
             <input
               aria-label="KKT消息"
               placeholder="输入消息"
-              value={p.creator ? draft : ""}
+              value={draft}
               maxLength={2000}
               readOnly={!p.creator}
               inputMode={p.creator ? undefined : "none"}
