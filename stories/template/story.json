@@ -1,9 +1,9 @@
 {
   "scriptVersion": 1,
-  "id": "shiyu-phone-story",
+  "id": "shiyu-phone-story-v3",
   "title": "捡到一部手机",
   "description": "失去部分记忆后，我从手机里重新认识自称是我哥哥的申惟。",
-  "revision": 2,
+  "revision": 3,
   "phone": {
     "owner": "{{playerName}}",
     "date": "2026-01-31",
@@ -19,7 +19,7 @@
       "id": "appstore",
       "name": "appstore",
       "installed": true,
-      "visible": false,
+      "visible": true,
       "dock": false,
       "folder": "",
       "icon": ""
@@ -64,7 +64,7 @@
       "id": "messages",
       "name": "messages",
       "installed": true,
-      "visible": false,
+      "visible": true,
       "dock": false,
       "folder": "",
       "icon": ""
@@ -172,7 +172,7 @@
       "id": "wallet",
       "name": "wallet",
       "installed": true,
-      "visible": false,
+      "visible": true,
       "dock": false,
       "folder": "",
       "icon": ""
@@ -181,7 +181,7 @@
       "id": "health",
       "name": "health",
       "installed": true,
-      "visible": false,
+      "visible": true,
       "dock": false,
       "folder": "",
       "icon": ""
@@ -190,7 +190,7 @@
       "id": "find",
       "name": "find",
       "installed": true,
-      "visible": false,
+      "visible": true,
       "dock": false,
       "folder": "",
       "icon": ""
@@ -605,28 +605,12 @@
       "y": 100
     },
     {
-      "id": "d1-unlock-shared-notes-after-photos",
-      "label": "浏览相册后解锁共享备忘录",
+      "id": "d1-unlock-shared-notes-at-1800",
+      "label": "第一天 · 18:00 共享备忘录消息",
       "type": "event",
-      "event": "read",
-      "target": "",
-      "conditions": [
-        {
-          "key": "read:photo-stage-01",
-          "op": "eq",
-          "value": true
-        },
-        {
-          "key": "read:photo-stage-02",
-          "op": "eq",
-          "value": true
-        },
-        {
-          "key": "read:photo-stage-03",
-          "op": "eq",
-          "value": true
-        }
-      ],
+      "event": "time",
+      "target": "18:00",
+      "conditions": [],
       "logic": "and",
       "actions": [
         {
@@ -643,11 +627,6 @@
           "type": "variable",
           "key": "appLocked:notes",
           "value": false
-        },
-        {
-          "type": "time",
-          "key": "",
-          "value": "18:00"
         },
         {
           "type": "notification",
@@ -683,19 +662,11 @@
   ],
   "tests": [
     {
-      "name": "DAY 01 · 相册解锁共享备忘录",
+      "name": "DAY 01 · 18:00 自动解锁共享备忘录（不依赖照片）",
       "steps": [
         {
-          "event": "read",
-          "target": "photo-stage-01"
-        },
-        {
-          "event": "read",
-          "target": "photo-stage-02"
-        },
-        {
-          "event": "read",
-          "target": "photo-stage-03"
+          "event": "time",
+          "target": "18:00"
         },
         {
           "event": "__test_only__",
