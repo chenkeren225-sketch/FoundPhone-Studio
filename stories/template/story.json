@@ -1,52 +1,29 @@
 {
   "scriptVersion": 1,
-  "id": "ui-test-phone-v2",
-  "title": "捡手机",
-  "description": "仅用于界面测试，不含剧情",
-  "revision": 2,
+  "id": "shiyu-phone-story",
+  "title": "捡到一部手机",
+  "description": "失去部分记忆后，我从手机里重新认识自称是我哥哥的申惟。",
+  "revision": 1,
   "phone": {
-    "owner": "机主",
-    "date": "2026-10-25",
+    "owner": "{{playerName}}",
+    "date": "2026-01-31",
     "time": "09:41",
-    "battery": 94,
+    "battery": 86,
     "network": "5G",
-    "wallpaper": "apple-wwdc26"
+    "wallpaper": "sage",
+    "theme": "light",
+    "notifications": true
   },
   "installedApps": [
     "appstore",
-    {
-      "id": "wechat",
-      "name": "微信",
-      "installed": true,
-      "visible": true,
-      "dock": false,
-      "folder": "",
-      "icon": ""
-    },
-    {
-      "id": "douyin",
-      "name": "抖音",
-      "installed": true,
-      "visible": true,
-      "dock": false,
-      "folder": "",
-      "icon": ""
-    },
+    "photos",
+    "kakao",
+    "notes",
     "phone",
     "messages",
     "contacts",
-    "photos",
-    {
-      "id": "camera",
-      "name": "相机",
-      "installed": true,
-      "visible": true,
-      "dock": true,
-      "folder": "",
-      "icon": ""
-    },
+    "camera",
     "safari",
-    "notes",
     "calendar",
     "mail",
     "clock",
@@ -60,640 +37,330 @@
     "find",
     "calculator",
     "settings",
-    "qq",
-    "weibo",
-    "redbook",
-    "bilibili",
-    "alipay",
-    "taobao",
-    "netease",
-    "delivery",
-    "forum",
-    "whatsapp",
-    "instagram",
-    "tiktok",
-    "twitter",
-    "telegram",
-    "discord",
-    "youtube",
-    "line",
-    "snapchat",
-    "facebook",
-    "messenger",
-    "reddit",
-    "spotify",
-    "netflix",
-    "pinterest",
-    "threads",
-    "kakao"
+    "instagram"
   ],
   "contacts": [
     {
-      "id": "test-contact",
-      "name": "测试联系人",
+      "id": "shiyu",
+      "name": "申惟",
       "phone": "",
-      "bio": "这是一条测试内容。"
+      "avatar": "",
+      "bio": "哥哥"
     }
   ],
   "chats": [
     {
-      "id": "test-chat-messages",
-      "app": "messages",
-      "title": "测试会话",
-      "participants": [
-        "owner",
-        "test-contact"
-      ],
-      "messages": [
-        {
-          "id": "test-message-messages",
-          "body": "这是一条测试消息。",
-          "senderId": "test-contact"
-        }
-      ]
-    },
-    {
-      "id": "test-chat-wechat",
-      "app": "wechat",
-      "title": "测试会话",
-      "participants": [
-        "owner",
-        "test-contact"
-      ],
-      "messages": [
-        {
-          "id": "test-message-wechat",
-          "body": "这是一条测试消息。",
-          "senderId": "test-contact"
-        }
-      ]
-    },
-    {
-      "id": "test-chat-qq",
-      "app": "qq",
-      "title": "测试会话",
-      "participants": [
-        "owner",
-        "test-contact"
-      ],
-      "messages": [
-        {
-          "id": "test-message-qq",
-          "body": "这是一条测试消息。",
-          "senderId": "test-contact"
-        }
-      ]
-    },
-    {
-      "id": "test-chat-whatsapp",
-      "app": "whatsapp",
-      "title": "测试会话",
-      "participants": [
-        "owner",
-        "test-contact"
-      ],
-      "messages": [
-        {
-          "id": "test-message-whatsapp",
-          "body": "这是一条测试消息。",
-          "senderId": "test-contact"
-        }
-      ]
-    },
-    {
-      "id": "test-chat-telegram",
-      "app": "telegram",
-      "title": "测试会话",
-      "participants": [
-        "owner",
-        "test-contact"
-      ],
-      "messages": [
-        {
-          "id": "test-message-telegram",
-          "body": "这是一条测试消息。",
-          "senderId": "test-contact"
-        }
-      ]
-    },
-    {
-      "id": "test-chat-discord",
-      "app": "discord",
-      "title": "测试会话",
-      "participants": [
-        "owner",
-        "test-contact"
-      ],
-      "messages": [
-        {
-          "id": "test-message-discord",
-          "body": "这是一条测试消息。",
-          "senderId": "test-contact"
-        }
-      ]
-    },
-    {
-      "id": "test-chat-line",
-      "app": "line",
-      "title": "测试会话",
-      "participants": [
-        "owner",
-        "test-contact"
-      ],
-      "messages": [
-        {
-          "id": "test-message-line",
-          "body": "这是一条测试消息。",
-          "senderId": "test-contact"
-        }
-      ]
-    },
-    {
-      "id": "test-chat-messenger",
-      "app": "messenger",
-      "title": "测试会话",
-      "participants": [
-        "owner",
-        "test-contact"
-      ],
-      "messages": [
-        {
-          "id": "test-message-messenger",
-          "body": "这是一条测试消息。",
-          "senderId": "test-contact"
-        }
-      ]
-    },
-    {
-      "id": "test-chat-kakao",
+      "id": "day1-kakao-shiyu",
       "app": "kakao",
-      "title": "测试会话",
+      "title": "申惟",
       "participants": [
         "owner",
-        "test-contact"
+        "shiyu"
       ],
       "messages": [
         {
-          "id": "test-message-kakao",
-          "body": "这是一条测试消息。",
-          "senderId": "test-contact"
+          "id": "d1-shiyu-01",
+          "body": "{{playerName}}，医生说你醒了",
+          "time": "2026-01-31 09:41",
+          "senderId": "shiyu"
         },
         {
-          "id": "test-reply-kakao",
-          "body": "这是一条测试回复。",
-          "senderId": "owner"
+          "id": "d1-shiyu-02",
+          "body": "你现在还好吗？",
+          "time": "2026-01-31 09:41",
+          "senderId": "shiyu"
+        },
+        {
+          "id": "d1-shiyu-03",
+          "body": "医生说车祸后可能会出现失忆的症状",
+          "time": "2026-01-31 09:42",
+          "senderId": "shiyu"
+        },
+        {
+          "id": "d1-shiyu-04",
+          "body": "你还记得我是谁吗？",
+          "time": "2026-01-31 09:42",
+          "senderId": "shiyu"
+        },
+        {
+          "id": "d1-shiyu-reply-01",
+          "body": "我是你的哥哥，申惟。",
+          "time": "2026-01-31 09:44",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d1-shiyu-reply-02",
+          "body": "没事，不记得没关系。",
+          "time": "2026-01-31 09:44",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d1-shiyu-reply-03",
+          "body": "我都会告诉你的，不要着急。",
+          "time": "2026-01-31 09:45",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d1-shiyu-reply-04",
+          "body": "你现在先好好休息。",
+          "time": "2026-01-31 09:45",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d1-shared-note-message",
+          "body": "{{playerName}}，我刚刚设置了共享备忘录，把你可能想知道的事情都写在里面了，去看看吧。",
+          "time": "2026-01-31 10:06",
+          "senderId": "shiyu",
+          "hidden": true
         }
       ]
     }
   ],
   "content": {
-    "phone": [
-      {
-        "id": "test-item-phone",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "contacts": [
-      {
-        "id": "test-item-contacts",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
     "photos": [
       {
-        "id": "test-item-photos",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "camera": [
+        "id": "photo-stage-01",
+        "title": "IMG_2381",
+        "body": "舞台上的灯光把整个场馆照得很亮。",
+        "time": "2025-12-14 20:18",
+        "sender": "{{playerName}}",
+        "kind": "image",
+        "folder": "饭拍"
+      },
       {
-        "id": "test-item-camera",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "safari": [
+        "id": "photo-stage-02",
+        "title": "IMG_2416",
+        "body": "从看台拍下来的舞台，照片有一点模糊。",
+        "time": "2025-12-14 20:46",
+        "sender": "{{playerName}}",
+        "kind": "image",
+        "folder": "饭拍"
+      },
       {
-        "id": "test-item-safari",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
+        "id": "photo-stage-03",
+        "title": "IMG_2450",
+        "body": "演出结束以后拍下来的应援灯海。",
+        "time": "2025-12-14 21:12",
+        "sender": "{{playerName}}",
+        "kind": "image",
+        "folder": "饭拍"
       }
     ],
     "notes": [
       {
-        "id": "test-item-notes",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "calendar": [
-      {
-        "id": "test-item-calendar",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "mail": [
-      {
-        "id": "test-item-mail",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "clock": [
-      {
-        "id": "test-item-clock",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "reminders": [
-      {
-        "id": "test-item-reminders",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "files": [
-      {
-        "id": "test-item-files",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "music": [
-      {
-        "id": "test-item-music",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "maps": [
-      {
-        "id": "test-item-maps",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "weather": [
-      {
-        "id": "test-item-weather",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "wallet": [
-      {
-        "id": "test-item-wallet",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "health": [
-      {
-        "id": "test-item-health",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "find": [
-      {
-        "id": "test-item-find",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "calculator": [
-      {
-        "id": "test-item-calculator",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "settings": [
-      {
-        "id": "test-item-settings",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "weibo": [
-      {
-        "id": "test-item-weibo",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "redbook": [
-      {
-        "id": "test-item-redbook",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "douyin": [
-      {
-        "id": "test-item-douyin",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "bilibili": [
-      {
-        "id": "test-item-bilibili",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "alipay": [
-      {
-        "id": "test-item-alipay",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "taobao": [
-      {
-        "id": "test-item-taobao",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "netease": [
-      {
-        "id": "test-item-netease",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "delivery": [
-      {
-        "id": "test-item-delivery",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "forum": [
-      {
-        "id": "test-item-forum",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "instagram": [
-      {
-        "id": "test-item-instagram",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "tiktok": [
-      {
-        "id": "test-item-tiktok",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "twitter": [
-      {
-        "id": "test-item-twitter",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "youtube": [
-      {
-        "id": "test-item-youtube",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "snapchat": [
-      {
-        "id": "test-item-snapchat",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "facebook": [
-      {
-        "id": "test-item-facebook",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "reddit": [
-      {
-        "id": "test-item-reddit",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "spotify": [
-      {
-        "id": "test-item-spotify",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "netflix": [
-      {
-        "id": "test-item-netflix",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "pinterest": [
-      {
-        "id": "test-item-pinterest",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      }
-    ],
-    "threads": [
-      {
-        "id": "test-item-threads",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
-        "meta": {}
-      },
-      {
-        "id": "test-threads-message-1",
-        "title": "测试会话1",
-        "body": "这是一条测试消息。",
-        "sender": "测试联系人1",
-        "folder": "私信"
-      },
-      {
-        "id": "test-threads-activity-1",
-        "title": "测试动态1",
-        "body": "这是一条测试回复动态。",
-        "sender": "测试用户1",
-        "meta": {
-          "activityType": "reply"
-        }
-      },
-      {
-        "id": "test-threads-message-2",
-        "title": "测试会话2",
-        "body": "这是一条测试消息。",
-        "sender": "测试联系人2",
-        "folder": "私信"
-      },
-      {
-        "id": "test-threads-activity-2",
-        "title": "测试动态2",
-        "body": "这是一条测试回复动态。",
-        "sender": "测试用户2",
-        "meta": {
-          "activityType": "reply"
-        }
-      },
-      {
-        "id": "test-threads-message-3",
-        "title": "测试会话3",
-        "body": "这是一条测试消息。",
-        "sender": "测试联系人3",
-        "folder": "私信"
-      },
-      {
-        "id": "test-threads-activity-3",
-        "title": "测试动态3",
-        "body": "这是一条测试回复动态。",
-        "sender": "测试用户3",
-        "meta": {
-          "activityType": "reply"
-        }
-      }
-    ],
-    "appstore": [
-      {
-        "id": "test-appstore",
-        "title": "测试内容",
-        "body": "这是一条测试内容。"
+        "id": "d1-shared-note",
+        "title": "",
+        "body": "{{playerName}}，有些事情你现在可能还不太清楚，我先写下来给你看。\n\n你前段时间发生了车祸，受了伤。虽然现在醒过来了，但医生说，你会出现一部分记忆缺失的情况。\n\n暂时不要勉强自己回忆以前的事情，如果有什么不舒服，一定要告诉我。\n\n我是你的哥哥，申惟。\n\n这段时间主要由我负责照顾你，包括复诊、日常生活和其他需要处理的事情。\n\n爸爸妈妈那边，我暂时还没有告诉他们具体情况。他们年纪大了，身体也经不起太大的刺激。我想等你身体稳定一些，再考虑怎么跟他们说。所以现在有什么事情，你都可以先找我。\n\n不用担心自己什么都不记得了，好好休息。\n\n——申惟",
+        "time": "2026-01-31 09:28",
+        "sender": "申惟",
+        "kind": "note",
+        "folder": "{{playerName}}的生活记录",
+        "hidden": true
       }
     ]
   },
-  "variables": {},
-  "events": [],
-  "tests": []
+  "variables": {
+    "appLocked:appstore": true,
+    "appLocked:notes": true,
+    "appLocked:phone": true,
+    "appLocked:messages": true,
+    "appLocked:contacts": true,
+    "appLocked:camera": true,
+    "appLocked:safari": true,
+    "appLocked:calendar": true,
+    "appLocked:mail": true,
+    "appLocked:clock": true,
+    "appLocked:reminders": true,
+    "appLocked:files": true,
+    "appLocked:music": true,
+    "appLocked:maps": true,
+    "appLocked:weather": true,
+    "appLocked:wallet": true,
+    "appLocked:health": true,
+    "appLocked:find": true,
+    "appLocked:calculator": true,
+    "appLocked:settings": true,
+    "appLocked:instagram": true
+  },
+  "events": [
+    {
+      "id": "d1-start-notifications",
+      "label": "第一天 · 锁屏通知",
+      "type": "start",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:{{playerName}}，医生说你醒了"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:你现在还好吗？"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:医生说车祸后可能会出现失忆的症状"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:你还记得我是谁吗？"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 120,
+      "y": 80
+    },
+    {
+      "id": "d1-unlock-replies-after-input",
+      "label": "玩家输入两条回复后显示申惟的回应",
+      "type": "event",
+      "event": "variable",
+      "target": "ui:kakao:replyCount",
+      "conditions": [
+        {
+          "key": "ui:kakao:replyCount",
+          "op": "eq",
+          "value": 2
+        }
+      ],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d1-shiyu-reply-01",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d1-shiyu-reply-02",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d1-shiyu-reply-03",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d1-shiyu-reply-04",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 430,
+      "y": 80
+    },
+    {
+      "id": "d1-unlock-shared-notes-after-photos",
+      "label": "浏览相册后解锁共享备忘录",
+      "type": "event",
+      "event": "read",
+      "target": "",
+      "conditions": [
+        {
+          "key": "read:photo-stage-01",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "read:photo-stage-02",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "read:photo-stage-03",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d1-shared-note",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d1-shared-note-message",
+          "value": true
+        },
+        {
+          "type": "variable",
+          "key": "appLocked:notes",
+          "value": false
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:{{playerName}}，我刚刚设置了共享备忘录，把你可能想知道的事情都写在里面了，去看看吧。"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 430,
+      "y": 250
+    },
+    {
+      "id": "d1-test-only-ending",
+      "label": "DAY 01 校验专用终点",
+      "type": "ending",
+      "event": "__test_only__",
+      "target": "day01",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "ending",
+          "key": "",
+          "value": "DAY 01 校验完成"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 740,
+      "y": 80
+    }
+  ],
+  "tests": [
+    {
+      "name": "DAY 01 · 相册解锁共享备忘录",
+      "steps": [
+        {
+          "event": "read",
+          "target": "photo-stage-01"
+        },
+        {
+          "event": "read",
+          "target": "photo-stage-02"
+        },
+        {
+          "event": "read",
+          "target": "photo-stage-03"
+        },
+        {
+          "event": "__test_only__",
+          "target": "day01"
+        }
+      ],
+      "ending": "DAY 01 校验完成",
+      "expectUnlocked": [
+        "d1-shared-note",
+        "d1-shared-note-message"
+      ]
+    }
+  ]
 }
