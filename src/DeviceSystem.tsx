@@ -422,12 +422,6 @@ export function DeviceKeyboard({
   const eraseOne = () => setTypedCount((count) => { const next = Math.max(0, count - 1); onProgress?.(characters.slice(0, next).join("")); return next; });
   return (
     <div className="device-keyboard" role="dialog" aria-label="屏幕键盘">
-      <div className="keyboard-row keyboard-top-tools">
-        <span>中文</span>
-        <button aria-label="收起键盘" onClick={close}>
-          <ChevronDown />
-        </button>
-      </div>
       {(numbers
         ? ["1234567890", "-/:;()¥&@", ".,?!'"]
         : ["qwertyuiop", "asdfghjkl", "zxcvbnm"]
