@@ -267,24 +267,30 @@ function PhoneRuntime({
     }
   };
   const closeCurrentApp = () => {
+    // Day 1 notes are unlocked only after the main story invitation.
+    // Visiting the Notes app is a more reliable completion signal than relying
+    // on a read callback that may differ between native and themed note views.
     const finishedDayOne =
-      app === "notes" && runtimeRef.current.read.includes("d1-shared-note");
+      app === "notes" &&
+      runtimeRef.current.visited.includes("notes") &&
+      runtimeRef.current.unlocked.includes("d1-shared-note");
     setApp("");
     if (finishedDayOne) {
       if (dayOneExitTimer.current) window.clearTimeout(dayOneExitTimer.current);
       dayOneExitTimer.current = window.setTimeout(() => {
+        // Switch the underlying date while the display is fully black, then
+        // reveal the next day's lock screen.
         setScreenOff(true);
-        const next = {
+        setKeyboard(false);
+        setPanel("");
+        setLocked(true);
+        update({
           ...runtimeRef.current,
-          time: "20:00",
+          time: "08:00",
           date: "2026-02-01",
           clockRemainderMs: 0,
-        };
-        update(next);
-        window.setTimeout(() => {
-          setLocked(true);
-          window.setTimeout(() => setScreenOff(false), 650);
-        }, 500);
+        });
+        window.setTimeout(() => setScreenOff(false), 1600);
       }, 5000);
     }
   };
