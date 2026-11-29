@@ -4385,13 +4385,18 @@ label {
 .ig-post-media {
   display: block;
   width: 100%;
+  aspect-ratio: 1 / 1;
   padding: 0;
+  overflow: hidden;
+  background: #111;
 }
 .ig-post-media img,
 .ig-post-media video {
   display: block;
   width: 100%;
-  max-height: 350px;
+  height: 100%;
+  max-height: none;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
 }
 .skin-photo {
