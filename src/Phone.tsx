@@ -863,7 +863,13 @@ function PhoneRuntime({
                     work.apps.find((a) => a.id === app)?.name ?? plugin.name
                   }
                   items={[
-                    ...(work.data[app] ?? []),
+                    ...(work.data[app] ?? []).map((item) =>
+                      app === "notes" &&
+                      item.id === "d5-diary" &&
+                      s.unlocked.includes("d5-diary-addendum")
+                        ? { ...item, body: item.body + "\\n\\n脑残手机，我怎么会喜欢我的哥哥呢" }
+                        : item
+                    ),
                     ...(s.messages[app] ?? []),
                   ]}
                   creator={creator}
