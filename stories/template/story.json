@@ -9660,7 +9660,7 @@
       "label": "第四天 · 打开KakaoTalk后提示写日记",
       "type": "event",
       "event": "read",
-      "target": "申惟",
+      "target": "d4-shiyu-01",
       "conditions": [],
       "logic": "and",
       "actions": [
