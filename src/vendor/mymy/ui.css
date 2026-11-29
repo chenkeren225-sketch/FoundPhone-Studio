@@ -900,3 +900,6 @@
 .mymy-ui .kzxx {
   white-space: pre-line;
 }
+
+/* Instagram account avatars are direct profile links. */
+.mymy-ui .ig-profile-avatar { display: flex; padding: 0; border: 0; background: transparent; border-radius: 50%; cursor: pointer; flex: none; }
