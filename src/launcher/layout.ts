@@ -83,10 +83,17 @@ function alignSocialAppsWithInstagram(layout: DeviceLayout) {
   };
   delete baseline.positions.twitter;
   delete baseline.positions.threads;
-  const instagramCell = packHome(homeEntries(baseline), baseline.positions)
-    .flat()
-    .find((cell) => cell.entry.key === "instagram");
-  const anchor = instagramCell ?? { page: 0, x: 0, y: 0 };
+  const baselinePages = packHome(homeEntries(baseline), baseline.positions);
+  const pageIndex = baselinePages.findIndex((page) =>
+    page.some((cell) => cell.entry.key === "instagram"),
+  );
+  const instagramCell =
+    pageIndex >= 0
+      ? baselinePages[pageIndex].find((cell) => cell.entry.key === "instagram")
+      : undefined;
+  const anchor = instagramCell
+    ? { page: pageIndex, x: instagramCell.x, y: instagramCell.y }
+    : { page: 0, x: 0, y: 0 };
   const adjacent = [0, 1, 2, 3]
     .filter((x) => x !== anchor.x)
     .sort((a, b) => Math.abs(a - anchor.x) - Math.abs(b - anchor.x))
@@ -126,7 +133,7 @@ function alignSocialAppsWithInstagram(layout: DeviceLayout) {
 }
 export function defaultLayout(input: Work): DeviceLayout {
   const w = ensureAppStore(input);
-  return {
+  const layout: DeviceLayout = {
     version: 1,
     workId: w.id,
     previewLayoutRevision: w.id === "ui-test-phone-v2" ? 1 : 0,
