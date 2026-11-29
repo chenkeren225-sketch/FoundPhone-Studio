@@ -415,51 +415,144 @@
           "hidden": true
         },
         {
-          "id": "d4-shiyu-01",
-          "body": "还没睡？",
-          "time": "2026-02-03 22:00",
-          "senderId": "shiyu",
-          "hidden": true
-        },
-        {
           "id": "d4-player-01",
-          "body": "还没，刚准备睡。",
-          "time": "2026-02-03 22:01",
+          "body": "哥哥，我起床了",
+          "time": "2026-02-03 12:00",
           "senderId": "owner",
-          "hidden": true
-        },
-        {
-          "id": "d4-shiyu-02",
-          "body": "我明天要加班，可能没办法过去了。",
-          "time": "2026-02-03 22:02",
-          "senderId": "shiyu",
           "hidden": true
         },
         {
           "id": "d4-player-02",
-          "body": "哦，好。",
-          "time": "2026-02-03 22:03",
+          "body": "你今天要过来吗",
+          "time": "2026-02-03 12:00",
           "senderId": "owner",
           "hidden": true
         },
         {
-          "id": "d4-shiyu-03",
-          "body": "提前跟你说一声，免得你等我。",
-          "time": "2026-02-03 22:04",
+          "id": "d4-shiyu-01",
+          "body": "今天可能要晚一点",
+          "time": "2026-02-03 12:01",
           "senderId": "shiyu",
           "hidden": true
         },
         {
           "id": "d4-player-03",
-          "body": "知道啦，你好好工作。",
-          "time": "2026-02-03 22:05",
+          "body": "是有什么事情吗",
+          "time": "2026-02-03 12:02",
           "senderId": "owner",
           "hidden": true
         },
         {
+          "id": "d4-shiyu-02",
+          "body": "秘密",
+          "time": "2026-02-03 12:03",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d4-shiyu-photo",
+          "body": "照片",
+          "time": "2026-02-03 20:00",
+          "senderId": "shiyu",
+          "hidden": true,
+          "kind": "image",
+          "title": "hzx"
+        },
+        {
+          "id": "d4-player-04",
+          "body": "？？",
+          "time": "2026-02-03 20:01",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d4-player-05",
+          "body": "韩贞仙？",
+          "time": "2026-02-03 20:01",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d4-player-06",
+          "body": "你真去买了？",
+          "time": "2026-02-03 20:02",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d4-player-07",
+          "body": "我只是随口一提",
+          "time": "2026-02-03 20:03",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d4-shiyu-03",
+          "body": "路过",
+          "time": "2026-02-03 20:04",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
           "id": "d4-shiyu-04",
-          "body": "嗯，早点睡吧。晚安。",
+          "body": "顺便买的",
+          "time": "2026-02-03 20:05",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d4-shiyu-05",
+          "body": "吃完甜的就好好睡觉吧",
+          "time": "2026-02-03 22:00",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d4-shiyu-06",
+          "body": "对了",
+          "time": "2026-02-03 22:01",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d4-shiyu-07",
+          "body": "明天真的有事不能过来",
+          "time": "2026-02-03 22:02",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d4-player-08",
+          "body": "好吧",
+          "time": "2026-02-03 22:03",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d4-player-09",
+          "body": "知道了",
+          "time": "2026-02-03 22:04",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d4-shiyu-08",
+          "body": "嗯",
+          "time": "2026-02-03 22:05",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d4-shiyu-09",
+          "body": "早点睡",
           "time": "2026-02-03 22:06",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d4-shiyu-10",
+          "body": "晚安",
+          "time": "2026-02-03 22:07",
           "senderId": "shiyu",
           "hidden": true
         }
@@ -577,7 +670,8 @@
         "kind": "video",
         "folder": "视频",
         "media": "./photos/mango-day3.mov",
-        "hidden": true
+        "hidden": true,
+        "unlock": "d3VideoDay"
       }
     ],
     "notes": [
@@ -919,8 +1013,8 @@
       },
       {
         "id": "x-extra-day2",
-        "title": "医院的饭真的需要一点勇气才能吃下去。",
-        "body": "医院的饭真的需要一点勇气才能吃下去。",
+        "title": "今晚吃什么好",
+        "body": "突然很想吃一份热乎乎的辣炒年糕，最好再加一颗溏心蛋。",
         "time": "2026-02-01 15:42",
         "sender": "bluehour.zip",
         "kind": "post",
@@ -940,8 +1034,8 @@
       },
       {
         "id": "x-extra-day3",
-        "title": "今天的天气看起来很适合出去走走，可惜还得待在医院。",
-        "body": "今天的天气看起来很适合出去走走，可惜还得待在医院。",
+        "title": "舞台回放第八遍",
+        "body": "本来只想看一遍直拍，结果又开始逐帧暂停研究动作了。",
         "time": "2026-02-02 16:18",
         "sender": "bluehour.zip",
         "kind": "post",
@@ -981,8 +1075,8 @@
       },
       {
         "id": "x-daily-01-02",
-        "title": "有人知道医院附近有什么好吃的吗，出院第一顿想吃点",
-        "body": "今天突然很想吃炸鸡，最好是刚出锅、脆到咔嚓响的那种。",
+        "title": "耳机里的惊喜",
+        "body": "随机播放突然放到很久没听的歌，整个人都跟着哼起来。",
         "time": "2026-01-31 08:04",
         "sender": "pocket_day",
         "kind": "post",
@@ -1240,8 +1334,8 @@
       },
       {
         "id": "x-daily-02-03",
-        "title": "出院之后想做的事情已经列了半张纸。",
-        "body": "最近收藏了好多想去的店，感觉周末两天根本不够用。",
+        "title": "咖啡店踩点",
+        "body": "发现一家新开的咖啡店，窗边的位置看起来很适合发呆。",
         "time": "2026-02-01 08:08",
         "sender": "bluepeach",
         "kind": "post",
@@ -1289,8 +1383,8 @@
       },
       {
         "id": "x-daily-02-06",
-        "title": "刚刚听到走廊有人笑，感觉医院也没那么安静。",
-        "body": "刚刚听到隔壁桌在聊八卦，差点没忍住竖起耳朵。",
+        "title": "今天的晚霞",
+        "body": "下班路上抬头刚好看到粉橘色的天空，忍不住停下来拍了几张。",
         "time": "2026-02-01 08:20",
         "sender": "bluehour.zip",
         "kind": "post",
@@ -1511,8 +1605,8 @@
       },
       {
         "id": "x-daily-03-05",
-        "title": "想喝冰的，但还是先听医生的话吧。",
-        "body": "想喝冰美式，但外面风好大，最后还是点了热拿铁。",
+        "title": "舞台好会选歌",
+        "body": "这次的编曲真的很对胃口，副歌一出来就想跟着跳。",
         "time": "2026-02-02 08:16",
         "sender": "mood_for_tws",
         "kind": "post",
@@ -1632,8 +1726,8 @@
       },
       {
         "id": "x-daily-03-12",
-        "title": "希望想吃的东西都能排进出院后的日程。",
-        "body": "想吃的东西已经列成清单了，什么时候才能全部打卡。",
+        "title": "唱片店巡逻中",
+        "body": "每次路过唱片店都告诉自己只看不买，最后还是会在里面待半小时。",
         "time": "2026-02-02 08:44",
         "sender": "stage.archive",
         "kind": "post",
@@ -1752,8 +1846,8 @@
       },
       {
         "id": "x-daily-04-05",
-        "title": "刚刚听到一首歌，差点忘了自己在医院。",
-        "body": "刚刚随机播放到一首老歌，突然想起好多以前的事。",
+        "title": "手机壳选择困难",
+        "body": "购物车里的三个手机壳已经纠结两天了，为什么每个都好看。",
         "time": "2026-02-03 08:16",
         "sender": "filmroll_02",
         "kind": "post",
@@ -1839,8 +1933,8 @@
       },
       {
         "id": "x-daily-04-10",
-        "title": "最近开始对出院后的生活有很多小计划。",
-        "body": "最近开始认真研究周末去哪玩，攻略越存越多。",
+        "title": "小小购物快乐",
+        "body": "买到了很合心意的耳饰，今天照镜子的次数明显变多。",
         "time": "2026-02-03 08:36",
         "sender": "slowly_fan",
         "kind": "post",
@@ -1945,8 +2039,8 @@
       },
       {
         "id": "x-daily-05-02",
-        "title": "出院之后第一件事应该是去晒太阳。",
-        "body": "天气好的时候真的很想出门晒太阳，顺便买杯喜欢的饮料。",
+        "title": "今日穿搭记录",
+        "body": "今天刚好穿了喜欢的配色，出门的时候心情都变好了。",
         "time": "2026-02-04 08:04",
         "sender": "filmroll_02",
         "kind": "post",
@@ -2407,8 +2501,8 @@
       },
       {
         "id": "x-daily-07-01",
-        "title": "周末感到底是什么，医院里好像没有这个概念。",
-        "body": "周末到底应该睡到自然醒还是早起去吃早午餐，好难选。",
+        "title": "天气突然变凉",
+        "body": "终于可以把那件薄外套穿出门了，秋冬衣服真的很会让人快乐。",
         "time": "2026-02-06 08:00",
         "sender": "bluehour.zip",
         "kind": "post",
@@ -2596,8 +2690,8 @@
       },
       {
         "id": "x-daily-07-12",
-        "title": "感觉自己已经快把医院的窗外看熟了。",
-        "body": "今天刷到一只特别会摆pose的猫，反复看了五遍。",
+        "title": "相册容量警报",
+        "body": "相册里全是舞台截图和拍糊了的照片，但一张都舍不得删。",
         "time": "2026-02-06 08:44",
         "sender": "slowly_fan",
         "kind": "post",
@@ -2754,8 +2848,8 @@
       },
       {
         "id": "x-daily-08-07",
-        "title": "如果生活有进度条，我想先跳到出院那一格。",
-        "body": "如果生活有进度条，我想直接跳到周五下班那一格。",
+        "title": "周末计划",
+        "body": "想去看电影、逛书店、吃甜品，感觉一天根本安排不完。",
         "time": "2026-02-07 08:24",
         "sender": "bluepeach",
         "kind": "post",
@@ -2927,8 +3021,8 @@
       },
       {
         "id": "x-daily-09-03",
-        "title": "如果出院后能吃顿好的，我可以开心很久。",
-        "body": "如果今天能吃顿好的，我可以开心很久，真的很好哄。",
+        "title": "甜品新品测评",
+        "body": "路过买了新口味的布丁，第一口就决定下次还要再买。",
         "time": "2026-02-08 08:08",
         "sender": "concert_ready",
         "kind": "post",
@@ -3391,8 +3485,8 @@
       },
       {
         "id": "x-daily-11-02",
-        "title": "出院之后要把欠下的散步补回来。",
-        "body": "最近欠下好多散步和逛街，天气再好一点就出门补上。",
+        "title": "想去海边",
+        "body": "最近好想找个天气好的周末去海边走走，什么也不做也很好。",
         "time": "2026-02-10 08:04",
         "sender": "soft_day_02",
         "kind": "post",
@@ -3632,8 +3726,8 @@
       },
       {
         "id": "x-daily-12-02",
-        "title": "出院之后第一件事还没决定，候选名单很长。",
-        "body": "周末去哪还没决定，咖啡店、展览和逛街都在候选名单里。",
+        "title": "便利店新发现",
+        "body": "便利店居然出了新的冰淇淋口味，包装已经先赢一半了。",
         "time": "2026-02-11 08:04",
         "sender": "pocket_day",
         "kind": "post",
@@ -4114,8 +4208,8 @@
       },
       {
         "id": "x-daily-14-02",
-        "title": "出院后要去的地方已经想好了几个。",
-        "body": "最近收藏了几个想去的地方，等有空一个个打卡。",
+        "title": "朋友的歌单",
+        "body": "朋友分享的歌单意外地好听，今天通勤全靠它续命。",
         "time": "2026-02-13 08:04",
         "sender": "slowly_fan",
         "kind": "post",
@@ -4631,8 +4725,8 @@
       },
       {
         "id": "threads-extra-day2",
-        "title": "今天也在认真思考出院以后第一顿要吃什么。",
-        "body": "今天认真考虑了一下，周末要不要奖励自己一顿烤肉。",
+        "title": "一个很严肃的问题",
+        "body": "为什么人类不能靠睡一觉就自动恢复电量，真的很需要这个功能。",
         "time": "2026-02-01 16:12",
         "sender": "soft_day_02",
         "kind": "post",
@@ -4652,8 +4746,8 @@
       },
       {
         "id": "threads-extra-day3",
-        "title": "感觉在医院待久了，连窗外的云都变得很好看。",
-        "body": "刚刚看到一朵形状很奇怪的云，拍下来像一团棉花糖。",
+        "title": "今天适合发呆",
+        "body": "有时候最好的安排就是没有安排，坐着听歌也能消磨很久。",
         "time": "2026-02-02 17:02",
         "sender": "soft_day_02",
         "kind": "post",
@@ -4914,8 +5008,8 @@
       },
       {
         "id": "threads-daily-02-01",
-        "title": "出院以后第一顿饭想吃什么，认真征集。",
-        "body": "认真征集周末早午餐推荐，最好是不用排队两小时的那种。",
+        "title": "歌真的会记住时间",
+        "body": "某首歌一响起来，就会想起当时走过的路和那天的天气。",
         "time": "2026-02-01 08:00",
         "sender": "soft_day_02",
         "kind": "post",
@@ -5223,8 +5317,8 @@
       },
       {
         "id": "threads-daily-03-05",
-        "title": "我已经开始认真计划出院后的生活了。",
-        "body": "最近开始列自己的快乐清单：吃好吃的、看喜欢的舞台、出去走走。",
+        "title": "购物车观察日记",
+        "body": "购物车像一个平行宇宙，里面住着很多暂时还没被我带回家的东西。",
         "time": "2026-02-02 08:16",
         "sender": "mood_for_tws",
         "kind": "post",
@@ -5916,8 +6010,8 @@
       },
       {
         "id": "threads-daily-06-03",
-        "title": "医院的时间像被调成了慢速。",
-        "body": "今天的时间像被调成了慢速，连刷手机都刷得很认真。",
+        "title": "冰美式哲学",
+        "body": "冰块融化之前的冰美式和融化之后的冰美式，感觉是两种饮料。",
         "time": "2026-02-05 08:08",
         "sender": "stage.archive",
         "kind": "post",
@@ -6496,8 +6590,8 @@
       },
       {
         "id": "threads-daily-08-09",
-        "title": "出院后的愿望清单还在增加。",
-        "body": "最近的愿望清单越写越长：看展、逛街、吃甜品、去海边。",
+        "title": "追星人的日常",
+        "body": "本来只是想确认一下行程，结果顺手把舞台又看了三遍。",
         "time": "2026-02-07 08:32",
         "sender": "slowly_fan",
         "kind": "post",
@@ -7652,8 +7746,8 @@
       },
       {
         "id": "threads-daily-13-06",
-        "title": "出院后想做的事情越来越多。",
-        "body": "最近想做的事情越来越多，感觉周末根本不够分。",
+        "title": "今日小小胜利",
+        "body": "出门前终于没有忘记带耳机，今天已经赢过很多个自己了。",
         "time": "2026-02-12 08:20",
         "sender": "soft_day_02",
         "kind": "post",
@@ -8900,6 +8994,11 @@
       "actions": [
         {
           "type": "variable",
+          "key": "d3VideoDay",
+          "value": true
+        },
+        {
+          "type": "variable",
           "key": "activeStoryDay",
           "value": 3
         },
@@ -9015,7 +9114,13 @@
       "type": "delay",
       "event": "",
       "target": "",
-      "conditions": [],
+      "conditions": [
+        {
+          "key": "ui:kakao:replyCount",
+          "op": "eq",
+          "value": 8
+        }
+      ],
       "logic": "and",
       "actions": [
         {
@@ -9222,176 +9327,122 @@
         },
         {
           "type": "unlock",
-          "key": "d4-shiyu-01",
-          "value": true
-        },
-        {
-          "type": "notification",
-          "key": "",
-          "value": "KakaoTalk:申惟发来了消息"
-        }
-      ],
-      "next": [
-        "d4-kkt-02"
-      ],
-      "once": true,
-      "x": 2500,
-      "y": 250
-    },
-    {
-      "id": "d4-kkt-02",
-      "label": "第四天 · 玩家回复还没睡",
-      "type": "delay",
-      "event": "",
-      "target": "",
-      "conditions": [],
-      "logic": "and",
-      "actions": [
-        {
-          "type": "unlock",
           "key": "d4-player-01",
           "value": true
-        }
-      ],
-      "next": [
-        "d4-kkt-03"
-      ],
-      "once": true,
-      "delayMs": 800,
-      "x": 2740,
-      "y": 300
-    },
-    {
-      "id": "d4-kkt-03",
-      "label": "第四天 · 申惟说明明天加班",
-      "type": "delay",
-      "event": "",
-      "target": "",
-      "conditions": [],
-      "logic": "and",
-      "actions": [
-        {
-          "type": "unlock",
-          "key": "d4-shiyu-02",
-          "value": true
-        }
-      ],
-      "next": [
-        "d4-kkt-04"
-      ],
-      "once": true,
-      "delayMs": 800,
-      "x": 2740,
-      "y": 350
-    },
-    {
-      "id": "d4-kkt-04",
-      "label": "第四天 · 玩家回复哦好",
-      "type": "delay",
-      "event": "",
-      "target": "",
-      "conditions": [],
-      "logic": "and",
-      "actions": [
+        },
         {
           "type": "unlock",
           "key": "d4-player-02",
           "value": true
-        }
-      ],
-      "next": [
-        "d4-kkt-05"
-      ],
-      "once": true,
-      "delayMs": 800,
-      "x": 2740,
-      "y": 400
-    },
-    {
-      "id": "d4-kkt-05",
-      "label": "第四天 · 申惟提前告知",
-      "type": "delay",
-      "event": "",
-      "target": "",
-      "conditions": [],
-      "logic": "and",
-      "actions": [
+        },
         {
           "type": "unlock",
-          "key": "d4-shiyu-03",
+          "key": "d4-shiyu-01",
           "value": true
-        }
-      ],
-      "next": [
-        "d4-kkt-06"
-      ],
-      "once": true,
-      "delayMs": 800,
-      "x": 2740,
-      "y": 450
-    },
-    {
-      "id": "d4-kkt-06",
-      "label": "第四天 · 玩家回应",
-      "type": "delay",
-      "event": "",
-      "target": "",
-      "conditions": [],
-      "logic": "and",
-      "actions": [
+        },
         {
           "type": "unlock",
           "key": "d4-player-03",
           "value": true
-        }
-      ],
-      "next": [
-        "d4-kkt-07"
-      ],
-      "once": true,
-      "delayMs": 800,
-      "x": 2740,
-      "y": 500
-    },
-    {
-      "id": "d4-kkt-07",
-      "label": "第四天 · 申惟道晚安",
-      "type": "delay",
-      "event": "",
-      "target": "",
-      "conditions": [],
-      "logic": "and",
-      "actions": [
+        },
+        {
+          "type": "unlock",
+          "key": "d4-shiyu-02",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d4-shiyu-photo",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d4-player-04",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d4-player-05",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d4-player-06",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d4-player-07",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d4-shiyu-03",
+          "value": true
+        },
         {
           "type": "unlock",
           "key": "d4-shiyu-04",
           "value": true
         },
         {
+          "type": "unlock",
+          "key": "d4-shiyu-05",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d4-shiyu-06",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d4-shiyu-07",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d4-player-08",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d4-player-09",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d4-shiyu-08",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d4-shiyu-09",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d4-shiyu-10",
+          "value": true
+        },
+        {
           "type": "notification",
           "key": "",
-          "value": "提示：打开 KakaoTalk，查看申惟发来的聊天记录。"
+          "value": "提示：打开 KakaoTalk，查看今天完整的聊天记录。"
         }
       ],
       "next": [],
       "once": true,
-      "delayMs": 800,
-      "x": 2740,
-      "y": 550
+      "x": 2500,
+      "y": 250
     },
     {
       "id": "d4-kakao-opened",
       "label": "第四天 · 打开KakaoTalk后提示写日记",
       "type": "event",
-      "event": "openApp",
-      "target": "kakao",
-      "conditions": [
-        {
-          "key": "unlocked:d4-shiyu-04",
-          "op": "eq",
-          "value": true
-        }
-      ],
+      "event": "read",
+      "target": "申惟",
+      "conditions": [],
       "logic": "and",
       "actions": [
         {
@@ -9400,9 +9451,9 @@
           "value": true
         },
         {
-          "type": "notification",
-          "key": "",
-          "value": "备忘录：请完成今天的日记。"
+          "type": "unlock",
+          "key": "d4-diary",
+          "value": true
         }
       ],
       "next": [],
