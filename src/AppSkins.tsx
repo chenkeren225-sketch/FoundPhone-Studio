@@ -936,7 +936,7 @@ export function InstagramSkin(p: SkinProps) {
             <div className="ig-profile">
               <Avatar name={p.owner || "我"} round />
               <div>
-                <strong>{posts.length}</strong>
+                <strong>{myPosts.length}</strong>
                 <small>帖子</small>
               </div>
               <div>
