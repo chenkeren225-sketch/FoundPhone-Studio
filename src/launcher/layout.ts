@@ -33,6 +33,8 @@ export const layoutSchema = z
 export type DeviceLayout = z.infer<typeof layoutSchema>;
 export type Widget = z.infer<typeof widgetSchema>;
 export type AppConfig = Work["apps"][number];
+const isShiyuStory = (id: string) =>
+  id === "shiyu-phone-story-v3" || id.startsWith("shiyu-phone-story-v3-");
 export function ensureAppStore(work: Work): Work {
   const apps = work.apps.some((a) => a.id === "appstore")
     ? work.apps
@@ -48,7 +50,7 @@ export function ensureAppStore(work: Work): Work {
           icon: "",
         },
       ];
-  if (work.id !== "shiyu-phone-story-v3") return { ...work, apps };
+  if (!isShiyuStory(work.id)) return { ...work, apps };
   return {
     ...work,
     apps: apps.map((a) =>
@@ -65,7 +67,7 @@ export function defaultLayout(input: Work): DeviceLayout {
     workId: w.id,
     previewLayoutRevision: w.id === "ui-test-phone-v2" ? 1 : 0,
     apps: structuredClone(w.apps).map((a) =>
-      w.id === "shiyu-phone-story-v3" && ["appstore", "xiaohongshu", "rednote", "red_note", "xhs"].includes(a.id)
+      isShiyuStory(w.id) && ["appstore", "xiaohongshu", "rednote", "red_note", "xhs"].includes(a.id)
         ? { ...a, installed: false, visible: false, folder: "", dock: false }
         : w.id === "shiyu-phone-story-v3" && ["twitter", "threads"].includes(a.id)
           ? { ...a, installed: true, visible: true, folder: "", dock: false }
@@ -163,7 +165,7 @@ export function useDeviceLayout(authored: Work, creator = false) {
   const key =
     "foundphone-layout-v1:" +
     base.id +
-    (base.id === "shiyu-phone-story-v3" ? ":strict-home-v5" : "");
+    (isShiyuStory(base.id) ? ":strict-home-v6" : "");
   const [stored, setStored] = useState(() => {
       try {
         const text = localStorage.getItem(key);
