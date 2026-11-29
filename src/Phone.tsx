@@ -64,6 +64,7 @@ import {
 } from "./schema";
 import { dispatch, choose, visible, advance } from "./engine";
 import { db } from "./persistence";
+import { availableTestDays, createDayTestRuntime } from "./devTestMode";
 export function AppIcon({
   id,
   name,
@@ -190,6 +191,21 @@ function PhoneRuntime({
   const [own, setOwn] = useState(() => initialRuntime(work));
   const [ready, setReady] = useState(creator || !!external);
   const [loadError, setLoadError] = useState("");
+  const devTestMode =
+    !creator &&
+    !external &&
+    typeof window !== "undefined" &&
+    new URLSearchParams(window.location.search).get("dev") === "1";
+  const initialTestDay = (() => {
+    if (typeof window === "undefined") return 1;
+    const value = Number(new URLSearchParams(window.location.search).get("day"));
+    return Number.isInteger(value) && value >= 1 && value <= 14 ? value : 1;
+  })();
+  const [testDay, setTestDay] = useState(initialTestDay);
+  const [selectedTestDay, setSelectedTestDay] = useState(initialTestDay);
+  const [testLoadRequest, setTestLoadRequest] = useState(0);
+  const testSaveKey = devTestMode ? `${work.id}::test-day-${testDay}` : work.id;
+  const availableDays = availableTestDays(work);
   useEffect(() => {
     const el = shell.current;
     if (!el) return;
@@ -233,32 +249,45 @@ function PhoneRuntime({
     let active = true;
     if (creator || external) return;
     void db.saves
-      .get(work.id)
+      .get(testSaveKey)
       .then((saved) => {
         if (!active) return;
         if (saved && saved.state.revision === work.updatedAt)
           setOwn(saved.state);
         else {
-          setOwn(dispatch(work, initialRuntime(work), "start"));
-          if (saved) setLoadError("作品已更新，已开始新的进度。");
+          setOwn(
+            devTestMode
+              ? createDayTestRuntime(work, testDay)
+              : dispatch(work, initialRuntime(work), "start"),
+          );
+          if (saved)
+            setLoadError(
+              devTestMode
+                ? "测试存档版本已更新，已重新建立当天测试起点。"
+                : "作品已更新，已开始新的进度。",
+            );
         }
         setReady(true);
       })
       .catch(() => {
-        setOwn(dispatch(work, initialRuntime(work), "start"));
+        setOwn(
+          devTestMode
+            ? createDayTestRuntime(work, testDay)
+            : dispatch(work, initialRuntime(work), "start"),
+        );
         setLoadError("无法读取本地存档。本次仍可游玩。");
         setReady(true);
       });
     return () => {
       active = false;
     };
-  }, [work.id, work.updatedAt, creator, external]);
+  }, [work.id, work.updatedAt, creator, external, devTestMode, testSaveKey, testDay, testLoadRequest]);
   useEffect(() => {
     if (!creator && !external && ready)
       void db.saves
-        .put({ id: work.id, state: own })
+        .put({ id: testSaveKey, state: own })
         .catch(() => setLoadError("存档失败，请检查浏览器存储权限。"));
-  }, [own, creator, work.id, external, ready]);
+  }, [own, creator, work.id, external, ready, testSaveKey]);
   useEffect(() => {
     if (creator || !ready) return;
     let lastTickAt = Date.now();
@@ -472,8 +501,56 @@ function PhoneRuntime({
     const timer = window.setTimeout(() => setExploreHint(false), 4500);
     return () => window.clearTimeout(timer);
   }, [exploreHint]);
+  const resetTransientTestState = () => {
+    if (dayOneExitTimer.current) window.clearTimeout(dayOneExitTimer.current);
+    dayOneNoteRead.current = false;
+    dayOneTransitionStarted.current = false;
+    dayTwoTransitionStarted.current = false;
+    dayTwoExploreHintShown.current = false;
+    dayThreeExploreHintShown.current = false;
+    dayThreeVideoHintShown.current = false;
+    dayThreeDiaryHintShown.current = false;
+    dayThreeVideoFinished.current = false;
+    dayFourKktHintShown.current = false;
+    dayFourDiaryHintShown.current = false;
+    dayThreeTransitionStarted.current = false;
+    exploreHintShown.current = false;
+    noticesSeen.current = 0;
+    setExploreHint(false);
+    setBanner("");
+    setApp("");
+    setPanel("");
+    setFolder("");
+    setKeyboard(false);
+    setLocked(true);
+  };
+  const enterSelectedTestDay = () => {
+    if (!availableDays.includes(selectedTestDay)) return;
+    resetTransientTestState();
+    setReady(false);
+    setTestDay(selectedTestDay);
+    setTestLoadRequest((value) => value + 1);
+    const url = new URL(window.location.href);
+    url.searchParams.set("dev", "1");
+    url.searchParams.set("day", String(selectedTestDay));
+    window.history.replaceState({}, "", url);
+  };
+  const resetSelectedTestDay = async () => {
+    if (!availableDays.includes(selectedTestDay)) return;
+    resetTransientTestState();
+    setReady(false);
+    const saveId = `${work.id}::test-day-${selectedTestDay}`;
+    await db.saves.delete(saveId);
+    setTestDay(selectedTestDay);
+    setTestLoadRequest((value) => value + 1);
+    const url = new URL(window.location.href);
+    url.searchParams.set("dev", "1");
+    url.searchParams.set("day", String(selectedTestDay));
+    window.history.replaceState({}, "", url);
+  };
   if (!ready) return <div className="phone-loading">正在恢复进度…</div>;
   return (
+    <>
     <div
       ref={shell}
       style={{ "--phone-scale": deviceScale } as CSSProperties}
@@ -1009,6 +1086,86 @@ function PhoneRuntime({
         </div>
       </KeyboardContext.Provider>
     </div>
+    {devTestMode && (
+      <details
+        open
+        style={{
+          position: "fixed",
+          right: 16,
+          bottom: 16,
+          zIndex: 1000,
+          width: 250,
+          maxWidth: "calc(100vw - 32px)",
+          padding: 12,
+          borderRadius: 14,
+          background: "rgba(25, 27, 32, .94)",
+          color: "#fff",
+          boxShadow: "0 8px 30px rgba(0,0,0,.24)",
+          fontSize: 13,
+        }}
+      >
+        <summary style={{ cursor: "pointer", fontWeight: 700 }}>
+          开发测试入口 · Day {testDay}
+        </summary>
+        <div style={{ display: "grid", gap: 9, paddingTop: 12 }}>
+          <label htmlFor="dev-test-day">选择要测试的剧情日</label>
+          <select
+            id="dev-test-day"
+            value={selectedTestDay}
+            onChange={(event) => setSelectedTestDay(Number(event.target.value))}
+            style={{
+              width: "100%",
+              padding: "9px 10px",
+              borderRadius: 8,
+              border: "1px solid rgba(255,255,255,.22)",
+              background: "#30333a",
+              color: "#fff",
+            }}
+          >
+            {Array.from({ length: 14 }, (_, index) => index + 1).map((day) => (
+              <option key={day} value={day} disabled={!availableDays.includes(day)}>
+                Day {day}{availableDays.includes(day) ? "" : "（剧情尚未配置）"}
+              </option>
+            ))}
+          </select>
+          <button
+            type="button"
+            onClick={enterSelectedTestDay}
+            disabled={!availableDays.includes(selectedTestDay)}
+            style={{
+              padding: "9px 10px",
+              border: 0,
+              borderRadius: 8,
+              background: availableDays.includes(selectedTestDay) ? "#e8e9ed" : "#777",
+              color: "#17191d",
+              fontWeight: 700,
+              cursor: availableDays.includes(selectedTestDay) ? "pointer" : "not-allowed",
+            }}
+          >
+            进入 / 继续当天测试
+          </button>
+          <button
+            type="button"
+            onClick={() => void resetSelectedTestDay()}
+            disabled={!availableDays.includes(selectedTestDay)}
+            style={{
+              padding: "8px 10px",
+              border: "1px solid rgba(255,255,255,.25)",
+              borderRadius: 8,
+              background: "transparent",
+              color: "#fff",
+              cursor: availableDays.includes(selectedTestDay) ? "pointer" : "not-allowed",
+            }}
+          >
+            重置当天测试存档
+          </button>
+          <small style={{ color: "rgba(255,255,255,.72)", lineHeight: 1.5 }}>
+            每一天使用独立的本地测试存档，不会覆盖正式游玩进度。未配置剧情的日期会自动禁用。
+          </small>
+        </div>
+      </details>
+    )}
+    </>
   );
 }
 function AppSearch({
