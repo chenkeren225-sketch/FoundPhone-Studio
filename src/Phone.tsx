@@ -239,7 +239,7 @@ function PhoneRuntime({
   const dayThreeDiaryReady = s.date === "2026-02-02" && s.unlocked.includes("d3-shiyu-evening-03");
   const dayFourKktReady = s.date === "2026-02-03" && s.unlocked.includes("d4-shiyu-04");
   const freeExploreMode =
-    !creator && app !== "kakao" && (Number(s.ui?.kakao?.replyCount ?? 0) >= 2 || dayThreeExploreReady || s.variables.d4ExploreStarted === true || s.variables.d5ExploreStarted === true);
+    !creator && (Number(s.ui?.kakao?.replyCount ?? 0) >= 2 || dayThreeExploreReady || s.variables.d4ExploreStarted === true || s.variables.d5ExploreStarted === true);
   const update = (next: Runtime) => {
     runtimeRef.current = next;
     setOwn(next);

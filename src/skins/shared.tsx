@@ -126,7 +126,8 @@ export function Media({
         controlsList={disableFullscreen ? "nofullscreen noremoteplayback" : undefined}
         disablePictureInPicture={disableFullscreen}
         src={src}
-        onClick={(e) => e.stopPropagation()}
+        preload={item.id === "ig-tws-video-01" ? "auto" : "metadata"}
+        onClick={(e) => { if (!disableFullscreen) e.stopPropagation(); }}
         onEnded={onEnded}
       />
     ) : (

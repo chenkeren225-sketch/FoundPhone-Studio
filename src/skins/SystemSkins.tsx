@@ -240,8 +240,6 @@ export function PhotosSkin(p: Props) {
           <video
             src={safeMedia(expandedVideo.media) || undefined}
             controls
-            controlsList="nofullscreen noremoteplayback"
-            disablePictureInPicture
             autoPlay
             playsInline
             onEnded={() => p.onVideoEnded?.(expandedVideo.id)}
