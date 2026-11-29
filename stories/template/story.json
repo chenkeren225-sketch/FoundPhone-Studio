@@ -1872,9 +1872,7 @@
           "value": "KakaoTalk:今天先自己玩"
         }
       ],
-      "next": [
-        "d2-reply-4"
-      ],
+      "next": [],
       "once": true,
       "delayMs": 2800,
       "x": 1040,
