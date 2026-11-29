@@ -352,6 +352,13 @@
           "hidden": true
         },
         {
+          "id": "d2-shiyu-reply-04",
+          "body": "晚上下班了哥哥去找你",
+          "hidden": true,
+          "time": "2026-02-01 11:10",
+          "senderId": "shiyu"
+        },
+        {
           "id": "d3-shiyu-01",
           "body": "{{playerName}}，昨晚睡得好吗？",
           "time": "2026-02-02 11:00",
@@ -391,7 +398,7 @@
         "id": "day1-photo-02",
         "title": "IMG_2116",
         "body": "相册里保存的一张照片。",
-        "time": "2025-12-14 20:25",
+        "time": "2025-12-22 20:25",
         "sender": "{{playerName}}",
         "kind": "image",
         "folder": "饭拍",
@@ -401,7 +408,7 @@
         "id": "day1-photo-03",
         "title": "IMG_2117",
         "body": "相册里保存的一张照片。",
-        "time": "2025-12-14 20:32",
+        "time": "2026-01-04 16:32",
         "sender": "{{playerName}}",
         "kind": "image",
         "folder": "饭拍",
@@ -411,7 +418,7 @@
         "id": "day1-photo-04",
         "title": "IMG_2118",
         "body": "相册里保存的一张照片。",
-        "time": "2025-12-14 20:39",
+        "time": "2026-01-12 22:36",
         "sender": "{{playerName}}",
         "kind": "image",
         "folder": "饭拍",
@@ -421,7 +428,7 @@
         "id": "day1-photo-05",
         "title": "IMG_2119",
         "body": "相册里保存的一张照片。",
-        "time": "2025-12-14 20:46",
+        "time": "2026-01-29 16:20",
         "sender": "{{playerName}}",
         "kind": "image",
         "folder": "饭拍",
@@ -431,7 +438,7 @@
         "id": "day1-photo-06",
         "title": "IMG_2120(1)",
         "body": "相册里保存的一张照片。",
-        "time": "2025-12-14 20:53",
+        "time": "2026-01-27 21:05",
         "sender": "{{playerName}}",
         "kind": "image",
         "folder": "饭拍",
@@ -441,7 +448,7 @@
         "id": "day1-photo-07",
         "title": "IMG_2121(1)",
         "body": "相册里保存的一张照片。",
-        "time": "2025-12-14 21:00",
+        "time": "2026-01-26 23:18",
         "sender": "{{playerName}}",
         "kind": "image",
         "folder": "饭拍",
@@ -451,7 +458,7 @@
         "id": "day1-photo-08",
         "title": "IMG_2124(1)",
         "body": "相册里保存的一张照片。",
-        "time": "2025-12-14 21:07",
+        "time": "2026-01-24 18:42",
         "sender": "{{playerName}}",
         "kind": "image",
         "folder": "饭拍",
@@ -461,7 +468,7 @@
         "id": "day1-photo-09",
         "title": "IMG_2128(1)",
         "body": "相册里保存的一张照片。",
-        "time": "2025-12-14 21:14",
+        "time": "2026-01-31 10:30",
         "sender": "{{playerName}}",
         "kind": "image",
         "folder": "饭拍",
@@ -471,7 +478,7 @@
         "id": "day1-photo-10",
         "title": "IMG_2129(1)",
         "body": "相册里保存的一张照片。",
-        "time": "2025-12-14 21:21",
+        "time": "2026-01-30 15:20",
         "sender": "{{playerName}}",
         "kind": "image",
         "folder": "饭拍",
@@ -1026,84 +1033,6 @@
     ],
     "instagram": [
       {
-        "id": "ig-post-01",
-        "title": "오늘의 기록",
-        "body": "오랜만에 사진 정리 ☁️\n好久没整理照片了。",
-        "time": "2026-01-29 21:14",
-        "sender": "{{playerName}}",
-        "kind": "image",
-        "media": "./photos/IMG_2115.jpeg",
-        "likes": 12842,
-        "comments": [
-          "daily_j: 오늘 분위기 너무 좋다!",
-          "soobin_02: 사진 더 올려줘요 ㅠㅠ",
-          "mood.zip: 🤍🤍"
-        ],
-        "meta": {
-          "location": "Seoul, Korea",
-          "owner": "true",
-          "unlockDay": "2"
-        }
-      },
-      {
-        "id": "ig-post-02",
-        "title": "무대 뒤에서",
-        "body": "오늘도 함께해 줘서 고마워요.\n谢谢今天也来陪我的大家。",
-        "time": "2026-01-25 19:42",
-        "sender": "{{playerName}}",
-        "kind": "image",
-        "media": "./photos/IMG_2116.jpeg",
-        "likes": 15603,
-        "comments": [
-          "bluehour: 오늘 무대 최고였어",
-          "yoon__: 고생했어!!",
-          "honeybee: 💙"
-        ],
-        "meta": {
-          "location": "Seoul",
-          "owner": "true",
-          "unlockDay": "2"
-        }
-      },
-      {
-        "id": "ig-post-03",
-        "title": "잠깐의 여유",
-        "body": "날씨가 좋아서 조금 걸었어.\n天气很好，所以出来走了一会儿。",
-        "time": "2026-01-21 16:08",
-        "sender": "{{playerName}}",
-        "kind": "image",
-        "media": "./photos/IMG_2117.jpeg",
-        "likes": 11908,
-        "comments": [
-          "minmin: 어디야 여기 예쁘다",
-          "daylight: 따뜻해 보여 ☀️"
-        ],
-        "meta": {
-          "location": "Seoul, Korea",
-          "owner": "true",
-          "unlockDay": "3"
-        }
-      },
-      {
-        "id": "ig-post-04",
-        "title": "고마워",
-        "body": "말하지 않아도 전해지는 마음들.\n那些不用说出口也能感受到的心意。",
-        "time": "2026-01-17 22:36",
-        "sender": "{{playerName}}",
-        "kind": "image",
-        "media": "./photos/IMG_2118.jpeg",
-        "likes": 14321,
-        "comments": [
-          "luv_u: 늘 응원해",
-          "s2s2: 오늘도 수고했어"
-        ],
-        "meta": {
-          "location": "Seoul",
-          "owner": "true",
-          "unlockDay": "4"
-        }
-      },
-      {
         "id": "ig-post-05",
         "title": "出门玩咯哦哦哦哦",
         "body": "出门玩咯哦哦哦哦",
@@ -1119,7 +1048,7 @@
         "meta": {
           "location": "Practice room",
           "owner": "true",
-          "unlockDay": "4"
+          "unlockDay": "2"
         }
       },
       {
@@ -1138,7 +1067,7 @@
         "meta": {
           "location": "Seoul",
           "owner": "true",
-          "unlockDay": "5"
+          "unlockDay": "4"
         }
       },
       {
@@ -1176,7 +1105,7 @@
         "meta": {
           "location": "Seoul",
           "owner": "true",
-          "unlockDay": "7"
+          "unlockDay": "8"
         }
       },
       {
@@ -1266,7 +1195,7 @@
         "comments": [],
         "meta": {
           "handle": "the_and.y",
-          "unlockDay": "6"
+          "unlockDay": "5"
         }
       },
       {
@@ -1281,7 +1210,7 @@
         "comments": [],
         "meta": {
           "handle": "heachan",
-          "unlockDay": "7"
+          "unlockDay": "6"
         }
       },
       {
@@ -1296,7 +1225,7 @@
         "comments": [],
         "meta": {
           "handle": "heachan",
-          "unlockDay": "8"
+          "unlockDay": "7"
         }
       },
       {
@@ -1311,7 +1240,7 @@
         "comments": [],
         "meta": {
           "handle": "shinyu1109",
-          "unlockDay": "9"
+          "unlockDay": "7"
         }
       },
       {
@@ -1326,7 +1255,7 @@
         "comments": [],
         "meta": {
           "handle": "jongsuk",
-          "unlockDay": "10"
+          "unlockDay": "8"
         }
       },
       {
@@ -1341,7 +1270,7 @@
         "comments": [],
         "meta": {
           "handle": "daily.afterwork",
-          "unlockDay": "10"
+          "unlockDay": "9"
         }
       },
       {
@@ -1356,7 +1285,7 @@
         "comments": [],
         "meta": {
           "handle": "pudding.zip",
-          "unlockDay": "11"
+          "unlockDay": "9"
         }
       },
       {
@@ -1371,7 +1300,7 @@
         "comments": [],
         "meta": {
           "handle": "snowyday.log",
-          "unlockDay": "11"
+          "unlockDay": "10"
         }
       },
       {
@@ -1386,7 +1315,7 @@
         "comments": [],
         "meta": {
           "handle": "catnap.diary",
-          "unlockDay": "12"
+          "unlockDay": "11"
         }
       },
       {
@@ -1401,7 +1330,7 @@
         "comments": [],
         "meta": {
           "handle": "na.jaemin",
-          "unlockDay": "12"
+          "unlockDay": "11"
         }
       },
       {
@@ -1416,7 +1345,7 @@
         "comments": [],
         "meta": {
           "handle": "dohoon",
-          "unlockDay": "13"
+          "unlockDay": "12"
         }
       },
       {
@@ -1446,7 +1375,7 @@
         "comments": [],
         "meta": {
           "handle": "hanzhen",
-          "unlockDay": "14"
+          "unlockDay": "13"
         }
       },
       {
@@ -1475,7 +1404,7 @@
         "media": "./photos/IMG_2128(1).jpeg",
         "meta": {
           "owner": "true",
-          "unlockDay": "8"
+          "unlockDay": "10"
         }
       },
       {
@@ -1488,7 +1417,7 @@
         "media": "./photos/IMG_2129(1).jpeg",
         "meta": {
           "owner": "true",
-          "unlockDay": "9"
+          "unlockDay": "12"
         }
       }
     ]
@@ -1872,7 +1801,9 @@
           "value": "KakaoTalk:今天先自己玩"
         }
       ],
-      "next": [],
+      "next": [
+        "d2-reply-4"
+      ],
       "once": true,
       "delayMs": 2800,
       "x": 1040,
@@ -1994,6 +1925,32 @@
       "delayMs": 2600,
       "x": 1780,
       "y": 360
+    },
+    {
+      "id": "d2-reply-4",
+      "label": "第二天 · 申惟的第4条消息",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d2-shiyu-reply-04",
+          "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:晚上下班了哥哥去找你"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "delayMs": 2800,
+      "x": 1780,
+      "y": 420
     }
   ],
   "tests": [
