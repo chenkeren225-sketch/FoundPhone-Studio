@@ -491,6 +491,13 @@ function PhoneRuntime({
     return () => window.clearTimeout(timer);
   }, [creator, dayFourKktReady]);
   useEffect(() => {
+    if (creator || s.date !== "2026-02-03" || s.variables.d4KakaoOpened !== true || dayFourDiaryHintShown.current) return;
+    dayFourDiaryHintShown.current = true;
+    setExploreHint(true);
+    const timer = window.setTimeout(() => setDayFourDiaryVisible(true), 900);
+    return () => window.clearTimeout(timer);
+  }, [creator, s.date, s.variables.d4KakaoOpened]);
+  useEffect(() => {
     if (!exploreHint) return;
     const timer = window.setTimeout(() => setExploreHint(false), 4500);
     return () => window.clearTimeout(timer);
@@ -670,8 +677,8 @@ function PhoneRuntime({
               }}
             >
               <strong style={{ fontSize: 13, fontWeight: 650 }}>提示</strong>
-              <span style={{ fontSize: 14 }}>{s.date === "2026-02-01" ? "请探索 Instagram 内容，并在探索完成后用备忘录添加今日日记。" : s.date === "2026-02-02" && dayThreeDiaryReady ? "请打开备忘录，写下今天的日记。" : s.date === "2026-02-02" && dayThreeVideoReady ? "请打开相册，查看新加入的视频。" : s.date === "2026-02-02" && dayThreeExploreReady ? "此段为自由时间，请自由探索手机。" : s.date === "2026-02-03" && dayFourDiaryReady ? "请打开备忘录，完成今天的日记。" : s.date === "2026-02-03" && dayFourKktReady ? "请打开 KakaoTalk，查看申惟发来的聊天记录。" : "请自由探索手机中的其他软件。"}</span>
-              <span style={{ fontSize: 11, color: "rgba(255,255,255,.68)" }}>{s.date === "2026-02-02" && dayThreeDiaryReady ? "今天的记录可以保存在备忘录里。" : s.date === "2026-02-02" && dayThreeVideoReady ? "视频播放结束后，时间会推进到晚上。" : s.date === "2026-02-02" ? "18:00 会有新的内容出现。" : s.date === "2026-02-03" && dayFourDiaryReady ? "把今天的想法记下来吧。" : s.date === "2026-02-03" && dayFourKktReady ? "聊天内容已经自动更新，不需要回复。" : "探索期间，时间将继续流逝。"}</span>
+              <span style={{ fontSize: 14 }}>{s.date === "2026-02-01" ? "请探索 Instagram 内容，并在探索完成后用备忘录添加今日日记。" : s.date === "2026-02-02" && dayThreeDiaryReady ? "请打开备忘录，写下今天的日记。" : s.date === "2026-02-02" && dayThreeVideoReady ? "请打开相册，查看新加入的视频。" : s.date === "2026-02-02" && dayThreeExploreReady ? "此段为自由时间，请自由探索手机。" : s.date === "2026-02-03" && s.variables.d4KakaoOpened === true ? "请查看今天的日记。" : s.date === "2026-02-03" && dayFourKktReady ? "请打开 KakaoTalk，查看申惟发来的聊天记录。" : "请自由探索手机中的其他软件。"}</span>
+              <span style={{ fontSize: 11, color: "rgba(255,255,255,.68)" }}>{s.date === "2026-02-02" && dayThreeDiaryReady ? "今天的记录可以保存在备忘录里。" : s.date === "2026-02-02" && dayThreeVideoReady ? "视频播放结束后，时间会推进到晚上。" : s.date === "2026-02-02" ? "18:00 会有新的内容出现。" : s.date === "2026-02-03" && s.variables.d4KakaoOpened === true ? "日记内容已经整理好了，不需要输入。" : s.date === "2026-02-03" && dayFourKktReady ? "聊天内容已经自动更新，不需要回复。" : "探索期间，时间将继续流逝。"}</span>
             </div>
           )}
           <AnimatePresence mode="wait">
@@ -718,9 +725,6 @@ function PhoneRuntime({
                     if (id === "d3-shiyu-evening-03" && !dayThreeDiaryHintShown.current) {
                       dayThreeDiaryHintShown.current = true;
                       setExploreHint(true);
-                    }
-                    if (id === "申惟" && runtimeRef.current.date === "2026-02-03" && runtimeRef.current.unlocked.includes("d4-shiyu-10")) {
-                      setDayFourDiaryVisible(true);
                     }
                     event("read", id);
                   }}
