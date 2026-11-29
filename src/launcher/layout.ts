@@ -59,7 +59,7 @@ export function defaultLayout(input: Work): DeviceLayout {
     workId: w.id,
     previewLayoutRevision: w.id === "ui-test-phone-v2" ? 1 : 0,
     apps: structuredClone(w.apps).map((a) =>
-      w.id === "shiyu-phone-story-v3" && a.id === "appstore"
+      w.id === "shiyu-phone-story-v3" && ["appstore", "xiaohongshu", "rednote", "red_note", "xhs"].includes(a.id)
         ? { ...a, installed: false, visible: false, folder: "", dock: false }
         : w.id === "shiyu-phone-story-v3" && ["twitter", "threads"].includes(a.id)
           ? { ...a, installed: true, visible: true, folder: "", dock: false }
@@ -89,12 +89,14 @@ export function validateLayout(raw: unknown, input: Work) {
     ...w.apps.filter((a) => !layout.apps.some((b) => b.id === a.id)),
   );
   if (w.id === "shiyu-phone-story-v3") {
-    const store = layout.apps.find((a) => a.id === "appstore");
-    if (store) {
-      store.installed = false;
-      store.visible = false;
-      store.folder = "";
-      store.dock = false;
+    for (const id of ["appstore", "xiaohongshu", "rednote", "red_note", "xhs"]) {
+      const unwanted = layout.apps.find((a) => a.id === id);
+      if (unwanted) {
+        unwanted.installed = false;
+        unwanted.visible = false;
+        unwanted.folder = "";
+        unwanted.dock = false;
+      }
     }
     for (const id of ["twitter", "threads"]) {
       const social = layout.apps.find((a) => a.id === id);
@@ -153,7 +155,7 @@ export function useDeviceLayout(authored: Work, creator = false) {
   const key =
     "foundphone-layout-v1:" +
     base.id +
-    (base.id === "shiyu-phone-story-v3" ? ":social-icons-fix" : "");
+    (base.id === "shiyu-phone-story-v3" ? ":strict-home-v2" : "");
   const [stored, setStored] = useState(() => {
       try {
         const text = localStorage.getItem(key);
