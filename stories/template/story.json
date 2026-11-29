@@ -3,7 +3,7 @@
   "id": "shiyu-phone-story-v3",
   "title": "捡到一部手机",
   "description": "失去部分记忆后，我从手机里重新认识自称是我哥哥的申惟。 X 与 Threads 的动态内容为中文，面向中文玩家。",
-  "revision": 7,
+  "revision": 8,
   "phone": {
     "owner": "{{playerName}}",
     "date": "2026-01-31",
@@ -352,9 +352,23 @@
           "hidden": true
         },
         {
-          "id": "d2-shiyu-reply-04",
-          "body": "晚上下班了哥哥去找你",
-          "time": "2026-02-01 11:10",
+          "id": "d3-shiyu-01",
+          "body": "{{playerName}}，昨晚睡得好吗？",
+          "time": "2026-02-02 11:00",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d3-shiyu-02",
+          "body": "我今天过去的时候给你带芒果蛋糕吧",
+          "time": "2026-02-02 11:02",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d3-shiyu-03",
+          "body": "你以前喜欢吃这个",
+          "time": "2026-02-02 11:04",
           "senderId": "shiyu",
           "hidden": true
         }
@@ -473,6 +487,16 @@
         "sender": "申惟",
         "kind": "note",
         "folder": "{{playerName}}的生活记录",
+        "hidden": true
+      },
+      {
+        "id": "d2-diary",
+        "title": "2月1日 日记",
+        "body": "今天是我醒过来的第二天。\n\n在医院待着真的好无聊，还好申惟下班以后就来看我了，还给我带了好多吃的。他说都是自己做的，怕我不肯吃医院的饭。\n\n他说得也没错，医院的饭哪里是人吃的。\n\n哦对了，我今天还看了自己的 IG。原来以前发过这么多东西，失忆以后真的好奇怪，明明都是自己的照片和生活记录，看起来却像是在看另一个人的人生一样。\n\n不过……我之前跟申惟的关系很不好吗？为什么 IG 上几乎找不到他的痕迹？\n\n还是说，兄妹之间本来就应该是这样的？",
+        "time": "2026-02-01 18:30",
+        "sender": "{{playerName}}",
+        "kind": "note",
+        "folder": "日记",
         "hidden": true
       }
     ],
@@ -1857,8 +1881,71 @@
       "y": 360
     },
     {
-      "id": "d2-reply-4",
-      "label": "第二天 · 申惟的回应第4条",
+      "id": "d2-unlock-diary-after-save",
+      "label": "第二天 · 保存日记后解锁",
+      "type": "event",
+      "event": "variable",
+      "target": "ui:notes:diarySaved",
+      "conditions": [
+        {
+          "key": "ui:notes:diarySaved",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d2-diary",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 1300,
+      "y": 360
+    },
+    {
+      "id": "d3-start-messages",
+      "label": "第三天 · 11:00 申惟发来消息",
+      "type": "event",
+      "event": "__day3__",
+      "target": "2026-02-02",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "date",
+          "key": "",
+          "value": "2026-02-02"
+        },
+        {
+          "type": "time",
+          "key": "",
+          "value": "11:00"
+        },
+        {
+          "type": "unlock",
+          "key": "d3-shiyu-01",
+          "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:{{playerName}}，昨晚睡得好吗？"
+        }
+      ],
+      "next": [
+        "d3-message-2"
+      ],
+      "once": true,
+      "x": 1540,
+      "y": 250
+    },
+    {
+      "id": "d3-message-2",
+      "label": "第三天 · 申惟的第2条消息",
       "type": "delay",
       "event": "",
       "target": "",
@@ -1867,20 +1954,48 @@
       "actions": [
         {
           "type": "unlock",
-          "key": "d2-shiyu-reply-04",
+          "key": "d3-shiyu-02",
           "value": true
         },
         {
           "type": "notification",
           "key": "",
-          "value": "KakaoTalk:晚上下班了哥哥去找你"
+          "value": "KakaoTalk:我今天过去的时候给你带芒果蛋糕吧"
+        }
+      ],
+      "next": [
+        "d3-message-3"
+      ],
+      "once": true,
+      "delayMs": 2200,
+      "x": 1780,
+      "y": 300
+    },
+    {
+      "id": "d3-message-3",
+      "label": "第三天 · 申惟的第3条消息",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d3-shiyu-03",
+          "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:你以前喜欢吃这个"
         }
       ],
       "next": [],
       "once": true,
-      "delayMs": 2800,
-      "x": 1040,
-      "y": 420
+      "delayMs": 2600,
+      "x": 1780,
+      "y": 360
     }
   ],
   "tests": [
@@ -1920,4 +2035,4 @@
       ]
     }
   ]
-}
+}\n
