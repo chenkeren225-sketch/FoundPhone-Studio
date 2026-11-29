@@ -134,10 +134,28 @@ try {
       "hz.jpg",
       "jh1.HEIC",
       "jh2.HEIC",
+      "hzx.JPG",
+      "sy4.HEIC",
+      "1jh.HEIC",
+      "2jh.HEIC",
+      "1yj.HEIC",
+      "2jy.HEIC",
     ]) {
       await copyFile(name, "public/photos/" + name);
     }
     await copyFile("芒果视频.mov", "public/photos/mango-day3.mov");
+    for (const name of [
+  "v1e00fgi0000d1lrukfog65l7g1s9a6g.mov",
+  "v1e00fgi0000d2cnnfnog65st7iof2ug.mov",
+  "v1e00fgi0000d7mt6i7og65vbt15q1b0.mov",
+  "v2700fgi0000d61bl1fog65lv5s8m4p0.mov",
+  "v2700fgi0000d792n6vog65gfv1abgp0.mov",
+  "v2700fgi0000d7i9ipfog65m77msj1h0.mov",
+  "v2700fgi0000db9oa37og65heuu2nhs0.mov",
+  "v2700fgi0000dbso6pnog65pa26tn1d0.mov"
+]) {
+      await copyFile(name, "public/photos/" + name);
+    }
     await writeFile("public/work.json", JSON.stringify(work, null, 2) + "\n");
     const blank = compileStory(
       JSON.parse(await readFile("stories/blank/story.json", "utf8")),
