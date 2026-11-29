@@ -10160,8 +10160,8 @@
       "logic": "and",
       "actions": [
         {
-          "type": "unlock",
-          "key": "d5-diary-addendum",
+          "type": "variable",
+          "key": "d5DiarySupplemented",
           "value": true
         },
         {
