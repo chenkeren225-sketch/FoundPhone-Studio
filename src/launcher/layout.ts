@@ -34,23 +34,29 @@ export type DeviceLayout = z.infer<typeof layoutSchema>;
 export type Widget = z.infer<typeof widgetSchema>;
 export type AppConfig = Work["apps"][number];
 export function ensureAppStore(work: Work): Work {
-  return work.apps.some((a) => a.id === "appstore")
-    ? work
-    : {
-        ...work,
-        apps: [
-          ...work.apps,
-          {
-            id: "appstore",
-            name: "App Store",
-            installed: true,
-            visible: true,
-            dock: false,
-            folder: "",
-            icon: "",
-          },
-        ],
-      };
+  const apps = work.apps.some((a) => a.id === "appstore")
+    ? work.apps
+    : [
+        ...work.apps,
+        {
+          id: "appstore",
+          name: "App Store",
+          installed: true,
+          visible: true,
+          dock: false,
+          folder: "",
+          icon: "",
+        },
+      ];
+  if (work.id !== "shiyu-phone-story-v3") return { ...work, apps };
+  return {
+    ...work,
+    apps: apps.map((a) =>
+      a.id === "appstore"
+        ? { ...a, installed: false, visible: false, dock: false, folder: "" }
+        : a,
+    ),
+  };
 }
 export function defaultLayout(input: Work): DeviceLayout {
   const w = ensureAppStore(input);
@@ -155,7 +161,7 @@ export function useDeviceLayout(authored: Work, creator = false) {
   const key =
     "foundphone-layout-v1:" +
     base.id +
-    (base.id === "shiyu-phone-story-v3" ? ":strict-home-v2" : "");
+    (base.id === "shiyu-phone-story-v3" ? ":strict-home-v3" : "");
   const [stored, setStored] = useState(() => {
       try {
         const text = localStorage.getItem(key);
