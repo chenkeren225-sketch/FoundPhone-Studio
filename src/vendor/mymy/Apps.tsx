@@ -92,8 +92,12 @@ export function MymyKakao(p: SkinProps) {
   const replyIndex = Number(p.ui?.replyCount ?? 0);
   const dayTwoReplyEnabled = p.items.some((item) => item.id === "d2-shiyu-01");
   const dayThreeReplyEnabled = p.items.some((item) => item.id === "d3-shiyu-01");
-  const maxReplies = dayThreeReplyEnabled ? 8 : dayTwoReplyEnabled ? 6 : 2;
-  const fixedReply = scriptedReplies[replyIndex] || "";
+  const dayFiveChatEnabled = p.virtualTime?.startsWith("2026-02-04") === true;
+  const dayFiveReplyIndex = Number(p.ui?.d5ReplyCount ?? 0);
+  const dayFiveReplies = ["我们之前有一起去过环球影城吗？", "那", "我们之前关系很好吗？", "？"];
+  const activeReplyIndex = dayFiveChatEnabled ? dayFiveReplyIndex : replyIndex;
+  const maxReplies = dayFiveChatEnabled ? 4 : dayThreeReplyEnabled ? 8 : dayTwoReplyEnabled ? 6 : 2;
+  const fixedReply = (dayFiveChatEnabled ? dayFiveReplies[dayFiveReplyIndex] : scriptedReplies[replyIndex]) || "";
   const submitReply = () => {
     if (p.creator) {
       if (!draft.trim()) return;
@@ -101,8 +105,18 @@ export function MymyKakao(p: SkinProps) {
       setDraft("");
       return;
     }
-    if (p.appId !== "kakao" || replyIndex >= maxReplies || draft !== fixedReply) return;
-    const activeDate = dayThreeReplyEnabled ? "2026-02-02" : dayTwoReplyEnabled ? "2026-02-01" : "2026-01-31";
+    if (p.appId !== "kakao" || activeReplyIndex >= maxReplies || draft !== fixedReply) return;
+    const activeDate = dayFiveChatEnabled ? "2026-02-04" : dayThreeReplyEnabled ? "2026-02-02" : dayTwoReplyEnabled ? "2026-02-01" : "2026-01-31";
+    if (dayFiveChatEnabled) {
+      const now = clockMinutes(p.virtualTime || "11:00");
+      const offsets = [10, 13, 14, 16];
+      const sentTime = clockStamp(activeDate + " 11:00", Math.max(now, 11 * 60 + offsets[dayFiveReplyIndex]));
+      setSent([...sent, JSON.stringify([p.thread, fixedReply, sentTime])]);
+      p.onUi?.("d5ReplyCount", Math.min(4, dayFiveReplyIndex + 1));
+      setDraft("");
+      openKeyboard(false);
+      return;
+    }
     const latestIncoming = p.items
       .filter((item) => item.title === p.thread && item.time.startsWith(activeDate) && !(dayThreeReplyEnabled && ["d3-shiyu-04", "d3-shiyu-05"].includes(item.id)))
       .reduce((latest, item) => Math.max(latest, clockMinutes(item.time.slice(-5))), 0);
@@ -128,7 +142,7 @@ export function MymyKakao(p: SkinProps) {
     openKeyboard(false);
   };
   const showReplyKeyboard = () => {
-    if (p.creator || p.appId !== "kakao" || replyIndex >= maxReplies || draft === fixedReply) return;
+    if (p.creator || p.appId !== "kakao" || activeReplyIndex >= maxReplies || draft === fixedReply) return;
     setDraft("");
     openKeyboard(true, fixedReply, setDraft);
   };
@@ -137,7 +151,7 @@ export function MymyKakao(p: SkinProps) {
   const replyOffsets = [1, 4, 7, 10];
   const list = grouped(p.items),
     messages = [
-      ...p.items.filter((i) => i.title === p.thread).map((item) => {
+      ...p.items.filter((i) => i.title === p.thread && i.meta.threadOnly !== "true").map((item) => {
         const match = /d1-shiyu-reply-0([1-4])$/.exec(item.id);
         if (match && replyTime)
           return { ...item, time: clockStamp(replyTime, clockMinutes(replyTime.slice(-5)) + replyOffsets[Number(match[1]) - 1]) };
@@ -263,21 +277,21 @@ export function MymyKakao(p: SkinProps) {
             </button>
             <input
               aria-label="KKT消息"
-              placeholder={p.creator ? "输入消息" : p.appId === "kakao" && replyIndex < maxReplies ? "请继续输入" : ""}
+              placeholder={p.creator ? "输入消息" : p.appId === "kakao" && activeReplyIndex < maxReplies ? "点击输入消息" : ""}
               value={draft}
               maxLength={2000}
               readOnly={!p.creator}
               inputMode={p.creator ? undefined : "none"}
-              disabled={!p.creator && (p.appId !== "kakao" || replyIndex >= maxReplies)}
+              disabled={!p.creator && (p.appId !== "kakao" || activeReplyIndex >= maxReplies)}
               onClick={showReplyKeyboard}
               onChange={(e) => p.creator && setDraft(e.target.value)}
             />
             <Smile size={22} />
             <button
               type="button"
-              className={(p.creator ? draft.trim() : draft === fixedReply) ? "go" : ""}
+              className={(p.creator ? draft.trim() : activeReplyIndex < maxReplies && draft === fixedReply) ? "go" : ""}
               aria-label="发送KKT消息"
-              disabled={p.creator ? !draft.trim() : replyIndex >= maxReplies || draft !== fixedReply}
+              disabled={p.creator ? !draft.trim() : activeReplyIndex >= maxReplies || draft !== fixedReply}
               onClick={submitReply}
             >
               ↑
@@ -431,7 +445,17 @@ export function MymyInstagram(p: SkinProps) {
   const homePosts = (p.creator
       ? unlockedPosts.filter((i) => i.meta.owner !== "true")
       : allPosts.filter((i) => i.meta.owner !== "true" && Number(i.meta.unlockDay || 1) === currentDay)
-    ).sort((a, b) => b.time.localeCompare(a.time)),
+    ).sort((a, b) => {
+      const av = /^ig-tws-video-(\d+)$/.exec(a.id);
+      const bv = /^ig-tws-video-(\d+)$/.exec(b.id);
+      if (av && bv) {
+        const shift = (currentDay - 1) % 8;
+        return ((Number(av[1]) - 1 - shift + 8) % 8) - ((Number(bv[1]) - 1 - shift + 8) % 8);
+      }
+      if (av) return -1;
+      if (bv) return 1;
+      return b.time.localeCompare(a.time);
+    }),
     profilePosts = (selectedProfile
       ? allPosts.filter((i) => (i.meta.profileKey || i.meta.handle || i.sender) === selectedProfile)
       : allPosts.filter((i) => i.meta.owner === "true")

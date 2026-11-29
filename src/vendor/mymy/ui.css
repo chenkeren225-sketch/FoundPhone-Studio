@@ -950,5 +950,6 @@
 /* Kakao unread marker sits in the right-side time/badge column, not beside the avatar. */
 .mymy-ui .kzkmt .kzk-unread-dot { display: inline-block; width: 8px; height: 8px; min-width: 8px; border-radius: 50%; background: #f6c343; margin-top: 2px; }
 
-/* Keep the Kakao unread dot visible in the right-side timestamp column. */
-.mymy-ui .kzkmt .kzk-unread-dot { flex: 0 0 8px; min-height: 8px; align-self: flex-end; visibility: visible; }
+
+/* Explicit, fixed-size unread dot in KakaoTalk's right-side metadata column. */
+.mymy-ui .kzkmt > .kzk-unread-dot { display:block !important; width:9px !important; min-width:9px !important; height:9px !important; min-height:9px !important; flex:0 0 9px !important; border-radius:50% !important; background:#f6c343 !important; opacity:1 !important; visibility:visible !important; margin:3px 0 0 auto !important; border:1px solid #fff; }

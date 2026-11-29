@@ -236,7 +236,7 @@ export function PhotosSkin(p: Props) {
       </div>
       {expandedVideo && (
         <div className="photos-video-viewer" role="dialog" aria-label="视频播放">
-          <button className="photos-video-close" onClick={() => setExpandedVideo(null)} aria-label="关闭视频">✕</button>
+          <button className="photos-video-close" onClick={() => setExpandedVideo(null)} aria-label="退出视频">退出视频 ✕</button>
           <video
             src={safeMedia(expandedVideo.media) || undefined}
             controls
@@ -416,7 +416,7 @@ export function NotesSkin(p: Props) {
               <FileText size={16} /> {typedText ? "继续输入日记" : "输入日记内容"}
             </button>
           )}
-          <button className="catalog-add" style={{ marginTop: 10, width: "100%", opacity: typedText.length === diaryBody.length ? 1 : .45 }} disabled={typedText.length !== diaryBody.length} onClick={() => { p.onUi?.(savedKey, true); setWriting(false); }}>
+          <button className="catalog-add" style={{ marginTop: 10, width: "100%", opacity: typedText.length === diaryBody.length ? 1 : .45 }} disabled={typedText.length !== diaryBody.length} onClick={() => { p.onUi?.(savedKey, true); openKeyboard(false); setWriting(false); }}>
             保存日记
           </button>
           <small style={{ display: "block", color: "#8e8e93", fontSize: 13, marginTop: 12 }}>使用备忘录自带键盘输入。日记内容会自动保留。</small>

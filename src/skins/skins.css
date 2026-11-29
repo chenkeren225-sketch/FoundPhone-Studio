@@ -4153,3 +4153,6 @@
 /* KKT unread indicator: visible in the chat list before opening a thread. */
 .mymy-kakao .kzk-avatar-wrap { position: relative; display: inline-flex; flex: 0 0 auto; }
 .mymy-kakao .kzk-unread-dot { position: absolute; top: -1px; right: -1px; width: 9px; height: 9px; border-radius: 50%; background: #f6c343; border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+
+/* Make the album video exit action unmistakable and easy to tap. */
+.photos-video-close { top:12px; right:12px; width:auto; min-width:104px; height:44px; padding:0 14px; border:1px solid rgba(255,255,255,.7); border-radius:24px; background:rgba(20,20,20,.82); color:#fff; font-size:15px; font-weight:700; box-shadow:0 2px 12px rgba(0,0,0,.35); }

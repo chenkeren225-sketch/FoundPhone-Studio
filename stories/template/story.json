@@ -612,6 +612,16 @@
           "time": "2026-02-04 11:14",
           "senderId": "owner",
           "hidden": true
+        },
+        {
+          "id": "d5-kakao-thread-seed",
+          "body": "点击下方输入框，给申惟发消息",
+          "time": "2026-02-04 11:09",
+          "senderId": "shiyu",
+          "hidden": true,
+          "meta": {
+            "threadOnly": "true"
+          }
         }
       ]
     }
@@ -854,24 +864,6 @@
         "meta": {
           "unlockDay": "4",
           "handle": "bluehour.zip"
-        }
-      },
-      {
-        "id": "d1-x-05",
-        "title": "求去首尔发朋友圈用什么文案，急。",
-        "body": "求去首尔发朋友圈用什么文案，急。",
-        "time": "2026-02-04 13:40",
-        "sender": "stage.archive",
-        "kind": "post",
-        "folder": "时间线",
-        "likes": 216,
-        "comments": [
-          "笑死到底怎么分级的",
-          "富婆看看我"
-        ],
-        "meta": {
-          "handle": "stage.archive",
-          "unlockDay": "5"
         }
       },
       {
@@ -1122,8 +1114,8 @@
       },
       {
         "id": "x-daily-01-01",
-        "title": "今天本来只想看五分钟，回过神来已经刷了半个小时。",
-        "body": "今天本来只想看五分钟，回过神来已经刷了半个小时。",
+        "title": "求推荐晚饭",
+        "body": "求推荐晚饭",
         "time": "2026-01-31 08:00",
         "sender": "bluehour.zip",
         "kind": "post",
@@ -1137,15 +1129,16 @@
         "meta": {
           "unlockDay": "1",
           "handle": "bluehour.zip",
-          "owner": "true"
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "x-daily-01-02",
-        "title": "耳机里的惊喜",
-        "body": "随机播放突然放到很久没听的歌，整个人都跟着哼起来。",
+        "title": "有什么追星脑残文案",
+        "body": "有什么追星脑残文案",
         "time": "2026-01-31 08:04",
-        "sender": "pocket_day",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 22,
@@ -1155,45 +1148,51 @@
         ],
         "meta": {
           "unlockDay": "1",
-          "handle": "pocket_day"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "x-daily-01-03",
-        "title": "手机电量和我的耐心一起告急。",
-        "body": "手机电量和我的耐心一起告急。",
+        "title": "我现在特别想我老公 我形容不出来我心里好刺挠",
+        "body": "我现在特别想我老公 我形容不出来我心里好刺挠",
         "time": "2026-01-31 08:08",
-        "sender": "filmroll_02",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 25,
         "comments": [],
         "meta": {
           "unlockDay": "1",
-          "handle": "filmroll_02"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "x-daily-01-04",
-        "title": "今天的任务：好好休息，不要胡思乱想。",
-        "body": "今天的任务：好好休息，不要胡思乱想。",
+        "title": "太过依赖你的话我一个人该怎么办",
+        "body": "太过依赖你的话我一个人该怎么办",
         "time": "2026-01-31 08:12",
-        "sender": "morning_42",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 14,
         "comments": [],
         "meta": {
           "unlockDay": "1",
-          "handle": "morning_42"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "x-daily-01-05",
-        "title": "突然发现窗外的天色很好看。",
-        "body": "突然发现窗外的天色很好看。",
+        "title": "如何区分老公和小猪？通常情况下人们很难区分老公和小猪，因为他们都具有柔软的脸颊和相似的手感，下面我将从四个方面分析一下二者。首先在名称上，老公叫做老公，而小猪叫做小猪，名字是不同的。其次是口感，小猪的口感是q弹绵软入口即化的，而老公则口感饱满有嚼劲。并且在营养价值上，小猪远远不如老公。最后是声音，通常情况下，小猪不会说话，但老公会。需要注意的是，不能吃掉老公来判断是不是小猪，因为老公可能本身真的就是小猪。",
+        "body": "如何区分老公和小猪？通常情况下人们很难区分老公和小猪，因为他们都具有柔软的脸颊和相似的手感，下面我将从四个方面分析一下二者。首先在名称上，老公叫做老公，而小猪叫做小猪，名字是不同的。其次是口感，小猪的口感是q弹绵软入口即化的，而老公则口感饱满有嚼劲。并且在营养价值上，小猪远远不如老公。最后是声音，通常情况下，小猪不会说话，但老公会。需要注意的是，不能吃掉老公来判断是不是小猪，因为老公可能本身真的就是小猪。",
         "time": "2026-01-31 08:16",
-        "sender": "concert_ready",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 17,
@@ -1204,13 +1203,15 @@
         ],
         "meta": {
           "unlockDay": "1",
-          "handle": "concert_ready"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "x-daily-01-06",
-        "title": "追星人的相册到底有没有尽头。",
-        "body": "追星人的相册到底有没有尽头。",
+        "title": "哥哥 刚才有人举起三根手指发誓我是他的天堂 什么哥哥你说你三根手指让我上天堂",
+        "body": "哥哥 刚才有人举起三根手指发誓我是他的天堂 什么哥哥你说你三根手指让我上天堂",
         "time": "2026-01-31 08:20",
         "sender": "bluehour.zip",
         "kind": "post",
@@ -1223,7 +1224,8 @@
         "meta": {
           "unlockDay": "1",
           "handle": "bluehour.zip",
-          "owner": "true"
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
@@ -1363,8 +1365,8 @@
       },
       {
         "id": "x-daily-02-01",
-        "title": "早上醒来第一件事还是摸手机，没救了。",
-        "body": "早上醒来第一件事还是摸手机，没救了。",
+        "title": "在明，蓝色护照一个给吧",
+        "body": "在明，蓝色护照一个给吧",
         "time": "2026-02-01 08:00",
         "sender": "bluehour.zip",
         "kind": "post",
@@ -1378,15 +1380,16 @@
         "meta": {
           "unlockDay": "2",
           "handle": "bluehour.zip",
-          "owner": "true"
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "x-daily-02-02",
-        "title": "今天的饭比昨天好一点点，算进步。",
-        "body": "今天的饭比昨天好一点点，算进步。",
+        "title": "抽一个人v3.2 没什么别的原因 想抽就抽了",
+        "body": "抽一个人v3.2 没什么别的原因 想抽就抽了",
         "time": "2026-02-01 08:04",
-        "sender": "concert_ready",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 15,
@@ -1396,45 +1399,51 @@
         ],
         "meta": {
           "unlockDay": "2",
-          "handle": "concert_ready"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "x-daily-02-03",
-        "title": "咖啡店踩点",
-        "body": "发现一家新开的咖啡店，窗边的位置看起来很适合发呆。",
+        "title": "我承认打扰你是我不对 但是退一万步来讲 你长得这么合我胃口就没错吗",
+        "body": "我承认打扰你是我不对 但是退一万步来讲 你长得这么合我胃口就没错吗",
         "time": "2026-02-01 08:08",
-        "sender": "bluepeach",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 18,
         "comments": [],
         "meta": {
           "unlockDay": "2",
-          "handle": "bluepeach"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "x-daily-02-04",
-        "title": "有人能理解明明很困却不想睡的感觉吗。",
-        "body": "有人能理解明明很困却不想睡的感觉吗。",
+        "title": "我离开一秒钟就开始世界大战了",
+        "body": "我离开一秒钟就开始世界大战了",
         "time": "2026-02-01 08:12",
-        "sender": "stage.archive",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 21,
         "comments": [],
         "meta": {
           "unlockDay": "2",
-          "handle": "stage.archive"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "x-daily-02-05",
-        "title": "今天适合发呆，别的事情明天再说。",
-        "body": "今天适合发呆，别的事情明天再说。",
+        "title": "世界欠我一个哥哥",
+        "body": "世界欠我一个哥哥",
         "time": "2026-02-01 08:16",
-        "sender": "slowly_fan",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 24,
@@ -1445,13 +1454,15 @@
         ],
         "meta": {
           "unlockDay": "2",
-          "handle": "slowly_fan"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "x-daily-02-06",
-        "title": "今天的晚霞",
-        "body": "下班路上抬头刚好看到粉橘色的天空，忍不住停下来拍了几张。",
+        "title": "我去 哥哥你怎么把我一个人丢家里了 你这么帅外面有人要你微信怎么办 你要逼死我吗",
+        "body": "我去 哥哥你怎么把我一个人丢家里了 你这么帅外面有人要你微信怎么办 你要逼死我吗",
         "time": "2026-02-01 08:20",
         "sender": "bluehour.zip",
         "kind": "post",
@@ -1464,7 +1475,8 @@
         "meta": {
           "unlockDay": "2",
           "handle": "bluehour.zip",
-          "owner": "true"
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
@@ -1604,8 +1616,8 @@
       },
       {
         "id": "x-daily-03-01",
-        "title": "天气不错，隔着窗户看也算出门了吧。",
-        "body": "天气不错，隔着窗户看也算出门了吧。",
+        "title": "顶着我担照片头像和名字 ID，最爱的却是队友",
+        "body": "顶着我担照片头像和名字 ID，最爱的却是队友",
         "time": "2026-02-02 08:00",
         "sender": "bluehour.zip",
         "kind": "post",
@@ -1619,15 +1631,16 @@
         "meta": {
           "unlockDay": "3",
           "handle": "bluehour.zip",
-          "owner": "true"
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "x-daily-03-02",
-        "title": "今天有一点点想出去走走。",
-        "body": "今天有一点点想出去走走。",
+        "title": "哥哥不发自拍、不爱粉、不营业、不好惹、不善良、不聪明、不良心、不心软、不焦虑、不自卑、不内耗、不卖腐、不是人",
+        "body": "哥哥不发自拍、不爱粉、不营业、不好惹、不善良、不聪明、不良心、不心软、不焦虑、不自卑、不内耗、不卖腐、不是人",
         "time": "2026-02-02 08:04",
-        "sender": "slowly_fan",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 22,
@@ -1637,45 +1650,51 @@
         ],
         "meta": {
           "unlockDay": "3",
-          "handle": "slowly_fan"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "x-daily-03-03",
-        "title": "有人发点好看的照片让我云旅游一下吗。",
-        "body": "有人发点好看的照片让我云旅游一下吗。",
+        "title": "盘点被zgk骂了的万能回复10条",
+        "body": "盘点被zgk骂了的万能回复10条",
         "time": "2026-02-02 08:08",
-        "sender": "daylight_woo",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 25,
         "comments": [],
         "meta": {
           "unlockDay": "3",
-          "handle": "daylight_woo"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "x-daily-03-04",
-        "title": "最近的时间感很奇怪，一会儿很快一会儿很慢。",
-        "body": "最近的时间感很奇怪，一会儿很快一会儿很慢。",
+        "title": "求去首尔发朋友圈文案",
+        "body": "求去首尔发朋友圈文案",
         "time": "2026-02-02 08:12",
-        "sender": "soft_day_02",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 14,
         "comments": [],
         "meta": {
           "unlockDay": "3",
-          "handle": "soft_day_02"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "x-daily-03-05",
-        "title": "舞台好会选歌",
-        "body": "这次的编曲真的很对胃口，副歌一出来就想跟着跳。",
+        "title": "有没有特别脑残娇妻文案？被老公帅哭",
+        "body": "有没有特别脑残娇妻文案？被老公帅哭",
         "time": "2026-02-02 08:16",
-        "sender": "mood_for_tws",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 17,
@@ -1686,13 +1705,15 @@
         ],
         "meta": {
           "unlockDay": "3",
-          "handle": "mood_for_tws"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "x-daily-03-06",
-        "title": "刚刚把歌单从头听了一遍，还是老几首最好听。",
-        "body": "刚刚把歌单从头听了一遍，还是老几首最好听。",
+        "title": "明星谢谢你的降临…感谢视频/坚持/幸福",
+        "body": "明星谢谢你的降临…感谢视频/坚持/幸福",
         "time": "2026-02-02 08:20",
         "sender": "bluehour.zip",
         "kind": "post",
@@ -1705,7 +1726,8 @@
         "meta": {
           "unlockDay": "3",
           "handle": "bluehour.zip",
-          "owner": "true"
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
@@ -1845,8 +1867,8 @@
       },
       {
         "id": "x-daily-04-01",
-        "title": "今天开始认真期待下一顿饭。",
-        "body": "今天开始认真期待下一顿饭。",
+        "title": "我可以骂我家明星但你不追凭啥骂",
+        "body": "我可以骂我家明星但你不追凭啥骂",
         "time": "2026-02-03 08:00",
         "sender": "bluehour.zip",
         "kind": "post",
@@ -1860,15 +1882,16 @@
         "meta": {
           "unlockDay": "4",
           "handle": "bluehour.zip",
-          "owner": "true"
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "x-daily-04-02",
-        "title": "我宣布今天的窗外风景获得满分。",
-        "body": "我宣布今天的窗外风景获得满分。",
+        "title": "我要退学",
+        "body": "我要退学",
         "time": "2026-02-03 08:04",
-        "sender": "mood_for_tws",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 15,
@@ -1878,45 +1901,51 @@
         ],
         "meta": {
           "unlockDay": "4",
-          "handle": "mood_for_tws"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "x-daily-04-03",
-        "title": "为什么一到晚上脑子就特别清醒。",
-        "body": "为什么一到晚上脑子就特别清醒。",
+        "title": "有没有能直接撞进HYBE的卡车",
+        "body": "有没有能直接撞进HYBE的卡车",
         "time": "2026-02-03 08:08",
-        "sender": "room_042",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 18,
         "comments": [],
         "meta": {
           "unlockDay": "4",
-          "handle": "room_042"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "x-daily-04-04",
-        "title": "存图的时候总觉得以后一定会用到。",
-        "body": "存图的时候总觉得以后一定会用到。",
+        "title": "你有几个妈敢欺负我家明星",
+        "body": "你有几个妈敢欺负我家明星",
         "time": "2026-02-03 08:12",
-        "sender": "pocket_day",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 21,
         "comments": [],
         "meta": {
           "unlockDay": "4",
-          "handle": "pocket_day"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "x-daily-04-05",
-        "title": "手机壳选择困难",
-        "body": "购物车里的三个手机壳已经纠结两天了，为什么每个都好看。",
+        "title": "微微一闹很妈妈",
+        "body": "微微一闹很妈妈",
         "time": "2026-02-03 08:16",
-        "sender": "filmroll_02",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 24,
@@ -1927,13 +1956,15 @@
         ],
         "meta": {
           "unlockDay": "4",
-          "handle": "filmroll_02"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "x-daily-04-06",
-        "title": "想把最近的好天气全部存起来。",
-        "body": "想把最近的好天气全部存起来。",
+        "title": "现在生活只能说纳尼",
+        "body": "现在生活只能说纳尼",
         "time": "2026-02-03 08:20",
         "sender": "bluehour.zip",
         "kind": "post",
@@ -1946,7 +1977,8 @@
         "meta": {
           "unlockDay": "4",
           "handle": "bluehour.zip",
-          "owner": "true"
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
@@ -2086,8 +2118,8 @@
       },
       {
         "id": "x-daily-05-01",
-        "title": "今天想吃的东西又增加了三样。",
-        "body": "今天想吃的东西又增加了三样。",
+        "title": "有恋哥癖的人这辈子完蛋了",
+        "body": "有恋哥癖的人这辈子完蛋了",
         "time": "2026-02-04 08:00",
         "sender": "bluehour.zip",
         "kind": "post",
@@ -2101,15 +2133,16 @@
         "meta": {
           "unlockDay": "5",
           "handle": "bluehour.zip",
-          "owner": "true"
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "x-daily-05-02",
-        "title": "今日穿搭记录",
-        "body": "今天刚好穿了喜欢的配色，出门的时候心情都变好了。",
+        "title": "恋爱只谈年上男",
+        "body": "恋爱只谈年上男",
         "time": "2026-02-04 08:04",
-        "sender": "filmroll_02",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 22,
@@ -2119,22 +2152,26 @@
         ],
         "meta": {
           "unlockDay": "5",
-          "handle": "filmroll_02"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "x-daily-05-03",
-        "title": "最近发现发呆也需要天赋。",
-        "body": "最近发现发呆也需要天赋。",
+        "title": "我就是哥哥控 离开哥哥活不了 哥哥贴贴 哥哥抱抱 每分每秒都想和哥哥粘在一起最爱最爱哥哥",
+        "body": "我就是哥哥控 离开哥哥活不了 哥哥贴贴 哥哥抱抱 每分每秒都想和哥哥粘在一起最爱最爱哥哥",
         "time": "2026-02-04 08:08",
-        "sender": "morning_42",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 25,
         "comments": [],
         "meta": {
           "unlockDay": "5",
-          "handle": "morning_42"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
@@ -4626,24 +4663,6 @@
         }
       },
       {
-        "id": "d1-threads-05",
-        "title": "微微一闹，很妈妈。",
-        "body": "微微一闹，很妈妈。",
-        "time": "2026-02-04 13:40",
-        "sender": "daylight_woo",
-        "kind": "post",
-        "folder": "时间线",
-        "likes": 96,
-        "comments": [
-          "哈哈哈哈怎么突然问这个",
-          "蹲一个真实测评"
-        ],
-        "meta": {
-          "handle": "daylight_woo",
-          "unlockDay": "5"
-        }
-      },
-      {
         "id": "d1-threads-06",
         "title": "对于我现在的生活，我只能说出一句：纳尼？",
         "body": "对于我现在的生活，我只能说出一句：纳尼？",
@@ -4891,10 +4910,10 @@
       },
       {
         "id": "threads-daily-01-01",
-        "title": "有人和我一样，打开手机本来想看时间，结果半小时过",
-        "body": "有人和我一样，打开手机本来想看时间，结果半小时过去了吗。",
+        "title": "nctd要开高尺还是kspo",
+        "body": "nctd要开高尺还是kspo",
         "time": "2026-01-31 08:00",
-        "sender": "soft_day_02",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 19,
@@ -4905,16 +4924,17 @@
         ],
         "meta": {
           "unlockDay": "1",
-          "handle": "soft_day_02",
-          "owner": "true"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "threads-daily-01-02",
-        "title": "今天的快乐是刷到一只小狗。",
-        "body": "今天的快乐是刷到一只小狗。",
+        "title": "我去天上下嫂子了",
+        "body": "我去天上下嫂子了",
         "time": "2026-01-31 08:04",
-        "sender": "pocket_day",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 22,
@@ -4924,45 +4944,51 @@
         ],
         "meta": {
           "unlockDay": "1",
-          "handle": "pocket_day"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "threads-daily-01-03",
-        "title": "想吃的东西已经排到下周了。",
-        "body": "想吃的东西已经排到下周了。",
+        "title": "闺蜜们不要去应募撕钱了",
+        "body": "闺蜜们不要去应募撕钱了",
         "time": "2026-01-31 08:08",
-        "sender": "filmroll_02",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 25,
         "comments": [],
         "meta": {
           "unlockDay": "1",
-          "handle": "filmroll_02"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "threads-daily-01-04",
-        "title": "有没有人推荐不费脑子的综艺。",
-        "body": "有没有人推荐不费脑子的综艺。",
+        "title": "有没有人跟我对一下这次tms的本数",
+        "body": "有没有人跟我对一下这次tms的本数",
         "time": "2026-01-31 08:12",
-        "sender": "morning_42",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 14,
         "comments": [],
         "meta": {
           "unlockDay": "1",
-          "handle": "morning_42"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "threads-daily-01-05",
-        "title": "我真的需要一个可以暂停时间的按钮。",
-        "body": "我真的需要一个可以暂停时间的按钮。",
+        "title": "tms你们这下真的飞升了后面的忘了",
+        "body": "tms你们这下真的飞升了后面的忘了",
         "time": "2026-01-31 08:16",
-        "sender": "concert_ready",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 17,
@@ -4973,15 +4999,17 @@
         ],
         "meta": {
           "unlockDay": "1",
-          "handle": "concert_ready"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "threads-daily-01-06",
-        "title": "今天的窗外像电影里的背景。",
-        "body": "今天的窗外像电影里的背景。",
+        "title": "我要放假我要回家",
+        "body": "我要放假我要回家",
         "time": "2026-01-31 08:20",
-        "sender": "soft_day_02",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 20,
@@ -4991,8 +5019,9 @@
         ],
         "meta": {
           "unlockDay": "1",
-          "handle": "soft_day_02",
-          "owner": "true"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
@@ -5132,10 +5161,10 @@
       },
       {
         "id": "threads-daily-02-01",
-        "title": "歌真的会记住时间",
-        "body": "某首歌一响起来，就会想起当时走过的路和那天的天气。",
+        "title": "首先 我不是恋哥癖 其次 不要和我哥哥说话",
+        "body": "首先 我不是恋哥癖 其次 不要和我哥哥说话",
         "time": "2026-02-01 08:00",
-        "sender": "soft_day_02",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 12,
@@ -5146,16 +5175,17 @@
         ],
         "meta": {
           "unlockDay": "2",
-          "handle": "soft_day_02",
-          "owner": "true"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "threads-daily-02-02",
-        "title": "为什么越困越舍不得放下手机。",
-        "body": "为什么越困越舍不得放下手机。",
+        "title": "我們只有彼此不要有别人好不好 你只有我 我也只有你好嗎 因为宇宙太大了 我的眼睛只能装下一颗星",
+        "body": "我們只有彼此不要有别人好不好 你只有我 我也只有你好嗎 因为宇宙太大了 我的眼睛只能装下一颗星",
         "time": "2026-02-01 08:04",
-        "sender": "concert_ready",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 15,
@@ -5165,45 +5195,51 @@
         ],
         "meta": {
           "unlockDay": "2",
-          "handle": "concert_ready"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "threads-daily-02-03",
-        "title": "今天的天空有点像奶油色。",
-        "body": "今天的天空有点像奶油色。",
+        "title": "我在你生命中扮演的角色太玉米糊了，有时候感觉我就像个可乐鸡翅，被你一步步看扁当做红烧排骨对待，你以为我拿糖醋鱼和溜肉段不能对付你这个北京烤鸭吗，我难道会原谅你的生煎包吗。",
+        "body": "我在你生命中扮演的角色太玉米糊了，有时候感觉我就像个可乐鸡翅，被你一步步看扁当做红烧排骨对待，你以为我拿糖醋鱼和溜肉段不能对付你这个北京烤鸭吗，我难道会原谅你的生煎包吗。",
         "time": "2026-02-01 08:08",
-        "sender": "bluepeach",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 18,
         "comments": [],
         "meta": {
           "unlockDay": "2",
-          "handle": "bluepeach"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "threads-daily-02-04",
-        "title": "刚刚听到一首歌，心情突然好起来。",
-        "body": "刚刚听到一首歌，心情突然好起来。",
+        "title": "如果我们的聊天突然停止更新你会想：A：无人发现 B：被打死了吧 C：下饭神器不见了好难受 D：世界的神怎么了 E：我的女孩去哪儿了 F：谁欺负了我的女孩",
+        "body": "如果我们的聊天突然停止更新你会想：A：无人发现 B：被打死了吧 C：下饭神器不见了好难受 D：世界的神怎么了 E：我的女孩去哪儿了 F：谁欺负了我的女孩",
         "time": "2026-02-01 08:12",
-        "sender": "stage.archive",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 21,
         "comments": [],
         "meta": {
           "unlockDay": "2",
-          "handle": "stage.archive"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "threads-daily-02-05",
-        "title": "有人懂收藏夹越满越不舍得清理吗。",
-        "body": "有人懂收藏夹越满越不舍得清理吗。",
+        "title": "有天晚上你突然一阵头痛，旁边的人问你怎么了，你说没事，但心里你知道，在遥远的中国农村有一头和你精神相连的猪，那晚它被炖了。",
+        "body": "有天晚上你突然一阵头痛，旁边的人问你怎么了，你说没事，但心里你知道，在遥远的中国农村有一头和你精神相连的猪，那晚它被炖了。",
         "time": "2026-02-01 08:16",
-        "sender": "slowly_fan",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 24,
@@ -5214,15 +5250,17 @@
         ],
         "meta": {
           "unlockDay": "2",
-          "handle": "slowly_fan"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "threads-daily-02-06",
-        "title": "今天的任务只有一个：不要忘记喝水。",
-        "body": "今天的任务只有一个：不要忘记喝水。",
+        "title": "大胆向宇宙要东西，你敢要，它就敢给",
+        "body": "大胆向宇宙要东西，你敢要，它就敢给",
         "time": "2026-02-01 08:20",
-        "sender": "soft_day_02",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 13,
@@ -5232,8 +5270,9 @@
         ],
         "meta": {
           "unlockDay": "2",
-          "handle": "soft_day_02",
-          "owner": "true"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
@@ -5373,10 +5412,10 @@
       },
       {
         "id": "threads-daily-03-01",
-        "title": "今天隔着窗户看天气，也算参与了春天。",
-        "body": "今天隔着窗户看天气，也算参与了春天。",
+        "title": "我的有罪之人好看吗",
+        "body": "我的有罪之人好看吗",
         "time": "2026-02-02 08:00",
-        "sender": "soft_day_02",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 19,
@@ -5387,16 +5426,17 @@
         ],
         "meta": {
           "unlockDay": "3",
-          "handle": "soft_day_02",
-          "owner": "true"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "threads-daily-03-02",
-        "title": "好想去街上随便走走。",
-        "body": "好想去街上随便走走。",
+        "title": "好想看梦女文",
+        "body": "好想看梦女文",
         "time": "2026-02-02 08:04",
-        "sender": "slowly_fan",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 22,
@@ -5406,45 +5446,51 @@
         ],
         "meta": {
           "unlockDay": "3",
-          "handle": "slowly_fan"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "threads-daily-03-03",
-        "title": "最近有点沉迷看别人家的猫。",
-        "body": "最近有点沉迷看别人家的猫。",
+        "title": "求飞机票省钱攻略",
+        "body": "求飞机票省钱攻略",
         "time": "2026-02-02 08:08",
-        "sender": "daylight_woo",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 25,
         "comments": [],
         "meta": {
           "unlockDay": "3",
-          "handle": "daylight_woo"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "threads-daily-03-04",
-        "title": "有人分享一下今天吃了什么吗。",
-        "body": "有人分享一下今天吃了什么吗。",
+        "title": "推荐好看的电影",
+        "body": "推荐好看的电影",
         "time": "2026-02-02 08:12",
-        "sender": "soft_day_02",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 14,
         "comments": [],
         "meta": {
           "unlockDay": "3",
-          "handle": "soft_day_02"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "threads-daily-03-05",
-        "title": "购物车观察日记",
-        "body": "购物车像一个平行宇宙，里面住着很多暂时还没被我带回家的东西。",
+        "title": "有没有追星追疯了的",
+        "body": "有没有追星追疯了的",
         "time": "2026-02-02 08:16",
-        "sender": "mood_for_tws",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 17,
@@ -5455,15 +5501,17 @@
         ],
         "meta": {
           "unlockDay": "3",
-          "handle": "mood_for_tws"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "threads-daily-03-06",
-        "title": "今天听歌的时候突然想起以前。",
-        "body": "今天听歌的时候突然想起以前。",
+        "title": "最喜欢的人是你，最讨厌的人是秘密",
+        "body": "最喜欢的人是你，最讨厌的人是秘密",
         "time": "2026-02-02 08:20",
-        "sender": "soft_day_02",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 20,
@@ -5473,8 +5521,9 @@
         ],
         "meta": {
           "unlockDay": "3",
-          "handle": "soft_day_02",
-          "owner": "true"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
@@ -5614,10 +5663,10 @@
       },
       {
         "id": "threads-daily-04-01",
-        "title": "突然觉得每天记录一点小事还挺好的。",
-        "body": "突然觉得每天记录一点小事还挺好的。",
+        "title": "韩志薰代餐求推",
+        "body": "韩志薰代餐求推",
         "time": "2026-02-03 08:00",
-        "sender": "soft_day_02",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 12,
@@ -5628,16 +5677,17 @@
         ],
         "meta": {
           "unlockDay": "4",
-          "handle": "soft_day_02",
-          "owner": "true"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "threads-daily-04-02",
-        "title": "今天的光线很温柔。",
-        "body": "今天的光线很温柔。",
+        "title": "等金道勋代餐",
+        "body": "等金道勋代餐",
         "time": "2026-02-03 08:04",
-        "sender": "mood_for_tws",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 15,
@@ -5647,45 +5697,51 @@
         ],
         "meta": {
           "unlockDay": "4",
-          "handle": "mood_for_tws"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "threads-daily-04-03",
-        "title": "有没有人和我一样喜欢看生活碎片。",
-        "body": "有没有人和我一样喜欢看生活碎片。",
+        "title": "李炅潣是全世界最萌婴儿",
+        "body": "李炅潣是全世界最萌婴儿",
         "time": "2026-02-03 08:08",
-        "sender": "room_042",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 18,
         "comments": [],
         "meta": {
           "unlockDay": "4",
-          "handle": "room_042"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "threads-daily-04-04",
-        "title": "想念可以自由安排时间的日子。",
-        "body": "想念可以自由安排时间的日子。",
+        "title": "女孩不能一睁眼就玩模拟器",
+        "body": "女孩不能一睁眼就玩模拟器",
         "time": "2026-02-03 08:12",
-        "sender": "pocket_day",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 21,
         "comments": [],
         "meta": {
           "unlockDay": "4",
-          "handle": "pocket_day"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "threads-daily-04-05",
-        "title": "最近想吃的东西真的太多了。",
-        "body": "最近想吃的东西真的太多了。",
+        "title": "人生四格拍灰底还是黑底",
+        "body": "人生四格拍灰底还是黑底",
         "time": "2026-02-03 08:16",
-        "sender": "filmroll_02",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 24,
@@ -5696,7 +5752,9 @@
         ],
         "meta": {
           "unlockDay": "4",
-          "handle": "filmroll_02"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
@@ -5855,10 +5913,10 @@
       },
       {
         "id": "threads-daily-05-01",
-        "title": "今天想把收藏夹里的东西慢慢看完。",
-        "body": "今天想把收藏夹里的东西慢慢看完。",
+        "title": "怎么会有要和哥哥分开这么吓人的话 我做噩梦都做不出来 不能和哥哥聊天 没有哥哥在身边 我就是离不开哥哥 离开了那我活着干啥",
+        "body": "怎么会有要和哥哥分开这么吓人的话 我做噩梦都做不出来 不能和哥哥聊天 没有哥哥在身边 我就是离不开哥哥 离开了那我活着干啥",
         "time": "2026-02-04 08:00",
-        "sender": "soft_day_02",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 19,
@@ -5869,16 +5927,17 @@
         ],
         "meta": {
           "unlockDay": "5",
-          "handle": "soft_day_02",
-          "owner": "true"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "threads-daily-05-02",
-        "title": "有没有人喜欢边吃饭边看视频。",
-        "body": "有没有人喜欢边吃饭边看视频。",
+        "title": "话说恋哥真是太可怕了 一想到哥哥摸摸我的脸叫我乖狗狗 正常人应该都能把持住的吧 应该没有难度吧 所以说恋哥这种东西啊 先说好我不是恋哥哦 只是我有一个朋友恋哥 人家问的这个问题 我并不是恋哥 只是想问一问有个哥哥为什么会这么幸福",
+        "body": "话说恋哥真是太可怕了 一想到哥哥摸摸我的脸叫我乖狗狗 正常人应该都能把持住的吧 应该没有难度吧 所以说恋哥这种东西啊 先说好我不是恋哥哦 只是我有一个朋友恋哥 人家问的这个问题 我并不是恋哥 只是想问一问有个哥哥为什么会这么幸福",
         "time": "2026-02-04 08:04",
-        "sender": "filmroll_02",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 22,
@@ -5888,22 +5947,26 @@
         ],
         "meta": {
           "unlockDay": "5",
-          "handle": "filmroll_02"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
         "id": "threads-daily-05-03",
-        "title": "突然想起以前很喜欢的一首歌。",
-        "body": "突然想起以前很喜欢的一首歌。",
+        "title": "喜欢哥哥就是很简单啊 爱哥就是一件很简单的事呀 爱哥就是天赋异禀呀 爱上哥哥就像呼吸一样简单呀 看到哥哥的第一眼就已经离不开了 没了哥哥就像没了氧气一样哥哥你是我的唯一呀",
+        "body": "喜欢哥哥就是很简单啊 爱哥就是一件很简单的事呀 爱哥就是天赋异禀呀 爱上哥哥就像呼吸一样简单呀 看到哥哥的第一眼就已经离不开了 没了哥哥就像没了氧气一样哥哥你是我的唯一呀",
         "time": "2026-02-04 08:08",
-        "sender": "morning_42",
+        "sender": "bluehour.zip",
         "kind": "post",
         "folder": "时间线",
         "likes": 25,
         "comments": [],
         "meta": {
           "unlockDay": "5",
-          "handle": "morning_42"
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "authoredByPlayer": "true"
         }
       },
       {
@@ -8920,61 +8983,6 @@
           "profileKey": "shinyu1107",
           "unlockDay": "1"
         }
-      },
-      {
-        "id": "ig-d5-01",
-        "title": "梦和现实真的不能混为一谈吧",
-        "body": "最近刷到好多关于恋哥癖的讨论。只是因为梦到亲近的人，就要给自己贴标签吗？醒来以后反而更纠结了。",
-        "time": "2026-02-04 11:32",
-        "sender": "slowly.archive",
-        "kind": "post",
-        "folder": "时间线",
-        "likes": 428,
-        "comments": [
-          "梦真的不代表现实",
-          "有时候只是情绪拼在一起了",
-          "别给自己太大压力"
-        ],
-        "meta": {
-          "handle": "slowly.archive",
-          "unlockDay": "5"
-        }
-      },
-      {
-        "id": "ig-d5-02",
-        "title": "关于依赖和喜欢",
-        "body": "看到一句话：依赖一个人、习惯一个人，不一定就等于喜欢。感觉这几个概念真的很容易被混淆。",
-        "time": "2026-02-04 11:46",
-        "sender": "moodlog.kr",
-        "kind": "post",
-        "folder": "时间线",
-        "likes": 316,
-        "comments": [
-          "同意，边界感很重要",
-          "有时候自己也分不清"
-        ],
-        "meta": {
-          "handle": "moodlog.kr",
-          "unlockDay": "5"
-        }
-      },
-      {
-        "id": "ig-d5-03",
-        "title": "做了奇怪的梦",
-        "body": "醒来以后一直在想昨晚的梦……明明知道只是梦，还是会觉得有点尴尬。",
-        "time": "2026-02-04 12:03",
-        "sender": "ordinary.days",
-        "kind": "post",
-        "folder": "时间线",
-        "likes": 205,
-        "comments": [
-          "我也经常这样",
-          "过一会儿就忘啦"
-        ],
-        "meta": {
-          "handle": "ordinary.days",
-          "unlockDay": "5"
-        }
       }
     ]
   },
@@ -9916,7 +9924,7 @@
         {
           "type": "notification",
           "key": "",
-          "value": "提示：打开备忘录，查看今日日记。"
+          "value": "请观看今日日记"
         }
       ],
       "next": [],
@@ -9999,148 +10007,18 @@
           "value": true
         },
         {
-          "type": "unlock",
-          "key": "d5-player-01",
-          "value": true
-        },
-        {
           "type": "notification",
           "key": "",
           "value": "请打开 KakaoTalk，给申惟发信息。"
-        }
-      ],
-      "next": [
-        "d5-reply-one"
-      ],
-      "once": true,
-      "x": 4080,
-      "y": 250
-    },
-    {
-      "id": "d5-reply-one",
-      "label": "第五天 · 申惟连续发送两条回复",
-      "type": "delay",
-      "event": "",
-      "target": "",
-      "conditions": [],
-      "logic": "and",
-      "actions": [
-        {
-          "type": "unlock",
-          "key": "d5-shiyu-01",
-          "value": true
         },
         {
           "type": "unlock",
-          "key": "d5-shiyu-02",
-          "value": true
-        }
-      ],
-      "next": [
-        "d5-player-followup"
-      ],
-      "once": true,
-      "delayMs": 800,
-      "x": 4080,
-      "y": 250
-    },
-    {
-      "id": "d5-player-followup",
-      "label": "第五天 · 玩家继续发送两条消息",
-      "type": "delay",
-      "event": "",
-      "target": "",
-      "conditions": [],
-      "logic": "and",
-      "actions": [
-        {
-          "type": "unlock",
-          "key": "d5-player-02",
-          "value": true
-        },
-        {
-          "type": "unlock",
-          "key": "d5-player-03",
-          "value": true
-        }
-      ],
-      "next": [
-        "d5-shiyu-um"
-      ],
-      "once": true,
-      "delayMs": 800,
-      "x": 4080,
-      "y": 250
-    },
-    {
-      "id": "d5-shiyu-um",
-      "label": "第五天 · 申惟回复嗯",
-      "type": "delay",
-      "event": "",
-      "target": "",
-      "conditions": [],
-      "logic": "and",
-      "actions": [
-        {
-          "type": "unlock",
-          "key": "d5-shiyu-03",
-          "value": true
-        }
-      ],
-      "next": [
-        "d5-shiyu-withdraw"
-      ],
-      "once": true,
-      "delayMs": 800,
-      "x": 4080,
-      "y": 250
-    },
-    {
-      "id": "d5-shiyu-withdraw",
-      "label": "第五天 · 五秒后撤回嗯并改口",
-      "type": "delay",
-      "event": "",
-      "target": "",
-      "conditions": [],
-      "logic": "and",
-      "actions": [
-        {
-          "type": "hide",
-          "key": "d5-shiyu-03",
-          "value": true
-        },
-        {
-          "type": "unlock",
-          "key": "d5-shiyu-04",
-          "value": true
-        }
-      ],
-      "next": [
-        "d5-player-question"
-      ],
-      "once": true,
-      "delayMs": 5000,
-      "x": 4080,
-      "y": 250
-    },
-    {
-      "id": "d5-player-question",
-      "label": "第五天 · 玩家发送问号",
-      "type": "delay",
-      "event": "",
-      "target": "",
-      "conditions": [],
-      "logic": "and",
-      "actions": [
-        {
-          "type": "unlock",
-          "key": "d5-player-04",
+          "key": "d5-kakao-thread-seed",
           "value": true
         }
       ],
       "next": [],
       "once": true,
-      "delayMs": 800,
       "x": 4080,
       "y": 250
     },
@@ -10168,6 +10046,79 @@
       "once": true,
       "x": 4080,
       "y": 250
+    },
+    {
+      "id": "d5-player-one-sent",
+      "label": "第五天·玩家发送第一条消息后申惟回复",
+      "type": "event",
+      "event": "d5-player-one-sent",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d5-shiyu-01",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d5-shiyu-02",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 4080,
+      "y": 500
+    },
+    {
+      "id": "d5-player-three-sent",
+      "label": "第五天·玩家问出关系问题后申惟回复",
+      "type": "event",
+      "event": "d5-player-three-sent",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d5-shiyu-03",
+          "value": true
+        }
+      ],
+      "next": [
+        "d5-shiyu-withdraw"
+      ],
+      "once": true,
+      "x": 4080,
+      "y": 600
+    },
+    {
+      "id": "d5-shiyu-withdraw",
+      "label": "第五天·申惟停顿后改口",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "hide",
+          "key": "d5-shiyu-03",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d5-shiyu-04",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "delayMs": 5000,
+      "x": 4080,
+      "y": 700
     }
   ],
   "tests": [

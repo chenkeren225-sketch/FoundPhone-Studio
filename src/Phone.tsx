@@ -307,7 +307,7 @@ function PhoneRuntime({
       const dayFourExploreFinished =
         dayFourExploreActive &&
         typeof exploreStart === "number" &&
-        (next.elapsedMs ?? 0) - exploreStart >= 90 * 200;
+        (next.elapsedMs ?? 0) - exploreStart >= 120 * 200;
       const dayFiveExploreStart = previous.variables.d5ExploreStartedAt;
       const dayFiveExploreFinished =
         dayFiveExploreActive &&
@@ -399,7 +399,7 @@ function PhoneRuntime({
     const finishedDayFiveKakao =
       app === "kakao" &&
       runtimeRef.current.date === "2026-02-04" &&
-      runtimeRef.current.unlocked.includes("d5-player-04") &&
+      Number(runtimeRef.current.ui?.kakao?.d5ReplyCount ?? 0) >= 4 &&
       runtimeRef.current.variables.d5ExploreStarted !== true &&
       runtimeRef.current.variables.d5ExploreCompleted !== true;
     setApp("");
@@ -906,21 +906,23 @@ function PhoneRuntime({
                   onSettings={onSettings}
                   onUi={(key, value) => {
                     const current = runtimeRef.current;
-                    update(
-                      dispatch(
-                        work,
-                        {
-                          ...current,
-                          ui: {
-                            ...current.ui,
-                            [app]: { ...current.ui?.[app], [key]: value },
-                          },
+                    const next = dispatch(
+                      work,
+                      {
+                        ...current,
+                        ui: {
+                          ...current.ui,
+                          [app]: { ...current.ui?.[app], [key]: value },
                         },
-                        "variable",
-                        `ui:${app}:${key}`,
-                      ),
+                      },
+                      "variable",
+                      `ui:${app}:${key}`,
                     );
-
+                    update(next);
+                    if (app === "kakao" && key === "d5ReplyCount") {
+                      if (Number(value) === 1) event("d5-player-one-sent", "");
+                      if (Number(value) === 3) event("d5-player-three-sent", "");
+                    }
                   }}
                   onVideoEnded={(id) => {
                     if (id === "d3-mango-video" && runtimeRef.current.date === "2026-02-02" && runtimeRef.current.variables.d3VideoWatched !== true) {
