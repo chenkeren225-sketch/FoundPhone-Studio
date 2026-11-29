@@ -1444,7 +1444,7 @@
     },
     {
       "id": "d2-unlock-reply-after-input",
-      "label": "第二天 · 玩家写完日记回复后，申惟回应",
+      "label": "第二天 · 玩家回复后，申惟先发送第一条",
       "type": "delay",
       "event": "variable",
       "target": "ui:kakao:replyCount",
@@ -1463,29 +1463,16 @@
           "value": true
         },
         {
-          "type": "unlock",
-          "key": "d2-shiyu-reply-02",
-          "value": true
-        },
-        {
-          "type": "unlock",
-          "key": "d2-shiyu-reply-03",
-          "value": true
-        },
-        {
-          "type": "unlock",
-          "key": "d2-shiyu-reply-04",
-          "value": true
-        },
-        {
           "type": "notification",
           "key": "",
-          "value": "KakaoTalk:申惟回复了4条消息"
+          "value": "KakaoTalk:好"
         }
       ],
-      "next": [],
+      "next": [
+        "d2-reply-2"
+      ],
       "once": true,
-      "delayMs": 1600,
+      "delayMs": 1100,
       "x": 1040,
       "y": 250
     },
@@ -1508,6 +1495,88 @@
       "once": true,
       "x": 1300,
       "y": 250
+    },
+    {
+      "id": "d2-reply-2",
+      "label": "第二天 · 申惟的回应第2条",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d2-shiyu-reply-02",
+          "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:那你就写在备忘录里吧"
+        }
+      ],
+      "next": [
+        "d2-reply-3"
+      ],
+      "once": true,
+      "delayMs": 2800,
+      "x": 1040,
+      "y": 300
+    },
+    {
+      "id": "d2-reply-3",
+      "label": "第二天 · 申惟的回应第3条",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d2-shiyu-reply-03",
+          "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:今天先自己玩"
+        }
+      ],
+      "next": [
+        "d2-reply-4"
+      ],
+      "once": true,
+      "delayMs": 2800,
+      "x": 1040,
+      "y": 360
+    },
+    {
+      "id": "d2-reply-4",
+      "label": "第二天 · 申惟的回应第4条",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d2-shiyu-reply-04",
+          "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:晚上下班了哥哥去找你"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "delayMs": 2800,
+      "x": 1040,
+      "y": 420
     }
   ],
   "tests": [
