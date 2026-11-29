@@ -144,10 +144,10 @@ export function MymyKakao(p: SkinProps) {
         const day2Match = /d2-shiyu-reply-0([1-4])$/.exec(item.id);
         if (day2Match && day2ReplyTime)
           return { ...item, time: clockStamp(day2ReplyTime, clockMinutes(day2ReplyTime.slice(-5)) + replyOffsets[Number(day2Match[1]) - 1]) };
-        if (item.id === "d3-shiyu-04" && typeof p.ui?.day3FirstReplyTime === "string")
-          return { ...item, time: clockStamp(p.ui.day3FirstReplyTime, clockMinutes(p.ui.day3FirstReplyTime.slice(-5)) + 1) };
-        if (item.id === "d3-shiyu-05" && typeof p.ui?.day3SecondReplyTime === "string")
+        if (item.id === "d3-shiyu-04" && typeof p.ui?.day3SecondReplyTime === "string")
           return { ...item, time: clockStamp(p.ui.day3SecondReplyTime, clockMinutes(p.ui.day3SecondReplyTime.slice(-5)) + 1) };
+        if (item.id === "d3-shiyu-05" && typeof p.ui?.day3SecondReplyTime === "string")
+          return { ...item, time: clockStamp(p.ui.day3SecondReplyTime, clockMinutes(p.ui.day3SecondReplyTime.slice(-5)) + 2) };
         return item;
       }),
       ...sent.flatMap((raw, index) => {
