@@ -418,13 +418,14 @@ export function DeviceKeyboard({
     [typedCount, setTypedCount] = useState(0);
   useEffect(() => setTypedCount(0), [value]);
   const characters = Array.from(value);
+  // Each tap advances two characters so long fixed story replies need fewer taps.
   const typeNext = () => {
-    const next = Math.min(characters.length, typedCount + 1);
+    const next = Math.min(characters.length, typedCount + 2);
     setTypedCount(next);
     onProgress?.(characters.slice(0, next).join(""));
   };
   const eraseOne = () => {
-    const next = Math.max(0, typedCount - 1);
+    const next = Math.max(0, typedCount - 2);
     setTypedCount(next);
     onProgress?.(characters.slice(0, next).join(""));
   };
