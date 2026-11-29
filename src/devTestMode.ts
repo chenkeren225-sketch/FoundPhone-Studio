@@ -87,6 +87,7 @@ export function createDayTestRuntime(work: Work, day: number): Runtime {
   }
 
   if (targetDay >= 5) {
+    state = dispatch(work, state, "openApp", "kakao");
     state = setUi(work, state, "notes", "day4DiarySaved", true);
   }
 
