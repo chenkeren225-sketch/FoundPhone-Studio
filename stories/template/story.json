@@ -3,7 +3,7 @@
   "id": "shiyu-phone-story-v3",
   "title": "捡到一部手机",
   "description": "失去部分记忆后，我从手机里重新认识自称是我哥哥的申惟。 X 与 Threads 的动态内容为中文，面向中文玩家。",
-  "revision": 8,
+  "revision": 9,
   "phone": {
     "owner": "{{playerName}}",
     "date": "2026-01-31",
@@ -1120,7 +1120,7 @@
         "comments": [],
         "meta": {
           "handle": "shinyu1107",
-          "unlockDay": "2"
+          "unlockDay": "1"
         }
       },
       {
@@ -1135,7 +1135,7 @@
         "comments": [],
         "meta": {
           "handle": "shinyu1107",
-          "unlockDay": "3"
+          "unlockDay": "2"
         }
       },
       {
@@ -1165,7 +1165,7 @@
         "comments": [],
         "meta": {
           "handle": "kyungmin",
-          "unlockDay": "4"
+          "unlockDay": "3"
         }
       },
       {
@@ -1180,7 +1180,7 @@
         "comments": [],
         "meta": {
           "handle": "the_and.y",
-          "unlockDay": "5"
+          "unlockDay": "4"
         }
       },
       {
@@ -1210,7 +1210,7 @@
         "comments": [],
         "meta": {
           "handle": "heachan",
-          "unlockDay": "6"
+          "unlockDay": "5"
         }
       },
       {
@@ -1225,7 +1225,7 @@
         "comments": [],
         "meta": {
           "handle": "heachan",
-          "unlockDay": "7"
+          "unlockDay": "6"
         }
       },
       {
@@ -1255,7 +1255,7 @@
         "comments": [],
         "meta": {
           "handle": "jongsuk",
-          "unlockDay": "8"
+          "unlockDay": "7"
         }
       },
       {
@@ -1270,7 +1270,7 @@
         "comments": [],
         "meta": {
           "handle": "daily.afterwork",
-          "unlockDay": "9"
+          "unlockDay": "8"
         }
       },
       {
@@ -1300,7 +1300,7 @@
         "comments": [],
         "meta": {
           "handle": "snowyday.log",
-          "unlockDay": "10"
+          "unlockDay": "9"
         }
       },
       {
@@ -1315,7 +1315,7 @@
         "comments": [],
         "meta": {
           "handle": "catnap.diary",
-          "unlockDay": "11"
+          "unlockDay": "10"
         }
       },
       {
@@ -1375,7 +1375,7 @@
         "comments": [],
         "meta": {
           "handle": "hanzhen",
-          "unlockDay": "13"
+          "unlockDay": "14"
         }
       },
       {
