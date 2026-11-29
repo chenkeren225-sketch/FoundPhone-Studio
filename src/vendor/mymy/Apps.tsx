@@ -458,7 +458,7 @@ export function MymyInstagram(p: SkinProps) {
       const date = item.time.slice(0, 10);
       const showDate = date !== previousDate;
       previousDate = date;
-      const match = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(date);
+      const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
       const label = match ? `${Number(match[2])}月${Number(match[3])}日` : date;
       return (
         <div className="ig-day-group" key={item.id}>
@@ -639,10 +639,9 @@ export function MymyInstagram(p: SkinProps) {
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
               />
-              {searchablePosts
+              {renderDatedPosts(searchablePosts
                 .filter((i) => (i.title + i.body + i.sender).includes(draft))
-                .sort((a, b) => b.time.localeCompare(a.time))
-                .map(post)}
+                .sort((a, b) => b.time.localeCompare(a.time)))}
             </>
           )}
         </div>
