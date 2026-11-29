@@ -4130,3 +4130,9 @@
 .catalog-slot[hidden] {
   display: none;
 }
+
+.native-notes .notes-add-guide { display: inline-flex; align-items: center; padding: 7px 10px; margin-right: 7px; border-radius: 9px; background: #fff7d8; color: #8c6b08; font-size: 12px; font-weight: 600; }
+.native-notes .notes-list strong { font-size: 15px; }
+.native-notes .notes-list p { font-size: 13px; }
+.native-notes .notes-list small { font-size: 11px; }
+.native-notes .notes-back { font-size: 13px; }
