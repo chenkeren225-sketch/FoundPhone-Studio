@@ -1013,6 +1013,7 @@ export function InstagramSkin(p: SkinProps) {
             className={tab === t.label ? "selected" : ""}
             aria-label={`Instagram ${t.label}`}
             onClick={() => {
+              if (t.label === "个人主页") setProfile(p.owner || "我");
               setTab(t.label);
               setDm(false);
             }}
