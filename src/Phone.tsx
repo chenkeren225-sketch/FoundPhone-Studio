@@ -362,19 +362,6 @@ function PhoneRuntime({
       update(next);
     }
   };
-  useEffect(() => {
-    if (creator || s.date !== "2026-02-04" || !s.unlocked.includes("d5-player-04") || s.variables.d5ExploreStarted === true || s.variables.d5ExploreCompleted === true) return;
-    const current = runtimeRef.current;
-    update({
-      ...current,
-      variables: {
-        ...current.variables,
-        d5ExploreStarted: true,
-        d5ExploreStartedAt: current.elapsedMs ?? 0,
-      },
-    });
-    setExploreHint(true);
-  }, [creator, s.date, s.unlocked, s.variables.d5ExploreStarted, s.variables.d5ExploreCompleted]);
   const closeCurrentApp = () => {
     const finishedDayOne =
       app === "notes" &&
@@ -405,6 +392,12 @@ function PhoneRuntime({
       runtimeRef.current.date === "2026-02-04" &&
       runtimeRef.current.ui?.notes?.day5DiarySaved === true &&
       runtimeRef.current.variables.d5NotesExited !== true;
+    const finishedDayFiveKakao =
+      app === "kakao" &&
+      runtimeRef.current.date === "2026-02-04" &&
+      runtimeRef.current.unlocked.includes("d5-player-04") &&
+      runtimeRef.current.variables.d5ExploreStarted !== true &&
+      runtimeRef.current.variables.d5ExploreCompleted !== true;
     setApp("");
     if (finishedDayFourKakao) {
       event("d4-kakao-exited", "");
@@ -424,6 +417,18 @@ function PhoneRuntime({
     }
     if (finishedDayFiveNotes) {
       event("d5-notes-exited", "");
+    }
+    if (finishedDayFiveKakao) {
+      const current = runtimeRef.current;
+      update({
+        ...current,
+        variables: {
+          ...current.variables,
+          d5ExploreStarted: true,
+          d5ExploreStartedAt: current.elapsedMs ?? 0,
+        },
+      });
+      setExploreHint(true);
     }
     if (finishedDayOne || finishedDayTwo || finishedDayThree) {
       if (finishedDayOne) dayOneTransitionStarted.current = true;
