@@ -8930,6 +8930,61 @@
           "profileKey": "shinyu1107",
           "unlockDay": "1"
         }
+      },
+      {
+        "id": "ig-d5-01",
+        "title": "梦和现实真的不能混为一谈吧",
+        "body": "最近刷到好多关于恋哥癖的讨论。只是因为梦到亲近的人，就要给自己贴标签吗？醒来以后反而更纠结了。",
+        "time": "2026-02-04 11:32",
+        "sender": "slowly.archive",
+        "kind": "post",
+        "folder": "时间线",
+        "likes": 428,
+        "comments": [
+          "梦真的不代表现实",
+          "有时候只是情绪拼在一起了",
+          "别给自己太大压力"
+        ],
+        "meta": {
+          "handle": "slowly.archive",
+          "unlockDay": "5"
+        }
+      },
+      {
+        "id": "ig-d5-02",
+        "title": "关于依赖和喜欢",
+        "body": "看到一句话：依赖一个人、习惯一个人，不一定就等于喜欢。感觉这几个概念真的很容易被混淆。",
+        "time": "2026-02-04 11:46",
+        "sender": "moodlog.kr",
+        "kind": "post",
+        "folder": "时间线",
+        "likes": 316,
+        "comments": [
+          "同意，边界感很重要",
+          "有时候自己也分不清"
+        ],
+        "meta": {
+          "handle": "moodlog.kr",
+          "unlockDay": "5"
+        }
+      },
+      {
+        "id": "ig-d5-03",
+        "title": "做了奇怪的梦",
+        "body": "醒来以后一直在想昨晚的梦……明明知道只是梦，还是会觉得有点尴尬。",
+        "time": "2026-02-04 12:03",
+        "sender": "ordinary.days",
+        "kind": "post",
+        "folder": "时间线",
+        "likes": 205,
+        "comments": [
+          "我也经常这样",
+          "过一会儿就忘啦"
+        ],
+        "meta": {
+          "handle": "ordinary.days",
+          "unlockDay": "5"
+        }
       }
     ]
   },
