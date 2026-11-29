@@ -69,12 +69,12 @@ export function defaultLayout(input: Work): DeviceLayout {
     apps: structuredClone(w.apps).map((a) =>
       isShiyuStory(w.id) && ["appstore", "xiaohongshu", "rednote", "red_note", "xhs"].includes(a.id)
         ? { ...a, installed: false, visible: false, folder: "", dock: false }
-        : w.id === "shiyu-phone-story-v3" && ["twitter", "threads"].includes(a.id)
+        : isShiyuStory(w.id) && ["twitter", "threads"].includes(a.id)
           ? { ...a, installed: true, visible: true, folder: "", dock: false }
           : a,
     ),
     widgets: [],
-    order: w.id === "shiyu-phone-story-v3" ? ["twitter", "threads"] : [],
+    order: isShiyuStory(w.id) ? ["twitter", "threads"] : [],
     cleared: [],
     positions: {},
   };
@@ -96,7 +96,7 @@ export function validateLayout(raw: unknown, input: Work) {
   layout.apps.push(
     ...w.apps.filter((a) => !layout.apps.some((b) => b.id === a.id)),
   );
-  if (w.id === "shiyu-phone-story-v3") {
+  if (isShiyuStory(w.id)) {
     for (const id of ["appstore", "xiaohongshu", "rednote", "red_note", "xhs"]) {
       const unwanted = layout.apps.find((a) => a.id === id);
       if (unwanted) {
