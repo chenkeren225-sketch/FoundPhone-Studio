@@ -722,6 +722,11 @@ export function WhatsAppSkin(p: SkinProps) {
     </div>
   );
 }
+function gameDayNumber(date: string) {
+  const start = Date.UTC(2026, 0, 31);
+  const parsed = /^\\d{4}-\\d{2}-\\d{2}$/.test(date) ? Date.parse(date + "T00:00:00Z") : start;
+  return Math.max(1, Math.floor((parsed - start) / 86400000) + 1);
+}
 function dailyInstagramFeed(items: Item[], date: string) {
   let seed = 2166136261;
   for (const char of date) seed = Math.imul(seed ^ char.charCodeAt(0), 16777619);
@@ -737,9 +742,7 @@ function dailyInstagramFeed(items: Item[], date: string) {
     const j = Math.floor(random() * (i + 1));
     [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
   }
-  if (!shuffled.length) return [];
-  const count = Math.min(shuffled.length, 2 + Math.floor(random() * 4));
-  return shuffled.slice(0, count);
+  return shuffled;
 }
 export function InstagramSkin(p: SkinProps) {
   const [tab, setTab] = useState("首页"),
@@ -749,17 +752,27 @@ export function InstagramSkin(p: SkinProps) {
     [saved, setSaved] = useSkinState<string[]>(p, "saved", []),
     [showSaved, setShowSaved] = useState(false),
     [profile, setProfile] = useState(p.owner || "我");
+  const currentDate = p.virtualTime?.slice(0, 10) || "2026-01-31";
+  const currentDay = gameDayNumber(currentDate);
   const posts = p.items.filter(
       (i) =>
-        i.kind === "post" ||
-        !["私信", "Story", "Reels", "个人主页"].includes(i.folder),
+        (i.kind === "post" ||
+          !["私信", "Story", "Reels", "个人主页"].includes(i.folder)) &&
+        Number(i.meta.unlockDay || 1) <= currentDay,
     ),
-    // The home feed may contain other accounts' posts; the profile grid must
-    // contain only posts authored by the phone owner.
+    // Profiles only reveal posts whose in-game release day has arrived.
     profilePosts = posts.filter((i) => profile === (p.owner || "我")
       ? i.sender === p.owner || i.sender === "我" || i.sender === "owner" || i.meta.owner === "true"
       : i.sender === profile),
-    dailyPosts = dailyInstagramFeed(posts, p.virtualTime?.slice(0, 10) || "2026-01-31"),
+    // The home feed shows only today's release batch; older posts remain on profiles.
+    dailyPosts = dailyInstagramFeed(
+      p.items.filter((i) =>
+        (i.kind === "post" ||
+          !["私信", "Story", "Reels", "个人主页"].includes(i.folder)) &&
+        Number(i.meta.unlockDay || 1) === currentDay
+      ),
+      currentDate,
+    ),
     stories = p.items.filter((i) => i.folder === "Story" || i.meta.story === "true"),
     reels = p.items.filter((i) => i.kind === "video" || i.folder === "Reels"),
     messages = p.items.filter((i) => i.folder === "私信");
