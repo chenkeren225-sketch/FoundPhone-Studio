@@ -9704,6 +9704,26 @@
       "once": true,
       "x": 2980,
       "y": 300
+    },
+    {
+      "id": "d4-test-only-ending",
+      "label": "DAY 04 校验专用终点",
+      "type": "ending",
+      "event": "__test_only__",
+      "target": "day04",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "ending",
+          "key": "",
+          "value": "DAY 04 校验完成"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 3220,
+      "y": 500
     }
   ],
   "tests": [
@@ -9782,11 +9802,16 @@
         {
           "event": "d4-kakao-exited",
           "target": ""
+        },
+        {
+          "event": "__test_only__",
+          "target": "day04"
         }
       ],
       "expectUnlocked": [
         "d4-diary"
-      ]
+      ],
+      "ending": "DAY 04 校验完成"
     }
   ]
 }
