@@ -3,7 +3,7 @@
   "id": "shiyu-phone-story-v3",
   "title": "捡到一部手机",
   "description": "失去部分记忆后，我从手机里重新认识自称是我哥哥的申惟。 X 与 Threads 的动态内容为中文，面向中文玩家。",
-  "revision": 16,
+  "revision": 17,
   "phone": {
     "owner": "{{playerName}}",
     "date": "2026-01-31",
@@ -4503,6 +4503,63 @@
           "unlockDay": "14",
           "handle": "daylight_woo"
         }
+      },
+      {
+        "id": "x-d5-1",
+        "title": "恋哥癖到底是什么心理啊？只是习惯依赖一个人，也会被过度解读吗？",
+        "body": "恋哥癖到底是什么心理啊？只是习惯依赖一个人，也会被过度解读吗？",
+        "time": "2026-02-04 12:10",
+        "sender": "sleepless_note",
+        "kind": "post",
+        "folder": "时间线",
+        "likes": 286,
+        "comments": [
+          "有时候梦真的会影响心情",
+          "我觉得不用过度解读",
+          "抱抱，别想太多了"
+        ],
+        "meta": {
+          "unlockDay": "5",
+          "handle": "sleepless_note"
+        }
+      },
+      {
+        "id": "x-d5-2",
+        "title": "梦到和家人以外的人亲密，醒来以后反而觉得尴尬……梦和现实里的想法真的不能混为一谈吧。",
+        "body": "梦到和家人以外的人亲密，醒来以后反而觉得尴尬……梦和现实里的想法真的不能混为一谈吧。",
+        "time": "2026-02-04 12:17",
+        "sender": "daily_mind",
+        "kind": "post",
+        "folder": "时间线",
+        "likes": 142,
+        "comments": [
+          "有时候梦真的会影响心情",
+          "我觉得不用过度解读",
+          "抱抱，别想太多了"
+        ],
+        "meta": {
+          "unlockDay": "5",
+          "handle": "daily_mind"
+        }
+      },
+      {
+        "id": "x-d5-3",
+        "title": "有人说梦只是把白天没注意到的情绪拼在一起。突然觉得这句话挺有道理的。",
+        "body": "有人说梦只是把白天没注意到的情绪拼在一起。突然觉得这句话挺有道理的。",
+        "time": "2026-02-04 12:24",
+        "sender": "late_nighttalk",
+        "kind": "post",
+        "folder": "时间线",
+        "likes": 93,
+        "comments": [
+          "有时候梦真的会影响心情",
+          "我觉得不用过度解读",
+          "抱抱，别想太多了"
+        ],
+        "meta": {
+          "unlockDay": "5",
+          "handle": "late_nighttalk"
+        }
       }
     ],
     "threads": [
@@ -8215,6 +8272,63 @@
           "unlockDay": "14",
           "handle": "daylight_woo"
         }
+      },
+      {
+        "id": "threads-d5-1",
+        "title": "大家会因为一个梦纠结一整天吗？明明知道是梦，醒来还是很不自在。",
+        "body": "大家会因为一个梦纠结一整天吗？明明知道是梦，醒来还是很不自在。",
+        "time": "2026-02-04 12:10",
+        "sender": "sleepless_note",
+        "kind": "post",
+        "folder": "时间线",
+        "likes": 286,
+        "comments": [
+          "有时候梦真的会影响心情",
+          "我觉得不用过度解读",
+          "抱抱，别想太多了"
+        ],
+        "meta": {
+          "unlockDay": "5",
+          "handle": "sleepless_note"
+        }
+      },
+      {
+        "id": "threads-d5-2",
+        "title": "关于恋哥癖的讨论怎么突然这么多……亲近、依赖和喜欢，真的不是同一件事吧。",
+        "body": "关于恋哥癖的讨论怎么突然这么多……亲近、依赖和喜欢，真的不是同一件事吧。",
+        "time": "2026-02-04 12:17",
+        "sender": "daily_mind",
+        "kind": "post",
+        "folder": "时间线",
+        "likes": 142,
+        "comments": [
+          "有时候梦真的会影响心情",
+          "我觉得不用过度解读",
+          "抱抱，别想太多了"
+        ],
+        "meta": {
+          "unlockDay": "5",
+          "handle": "daily_mind"
+        }
+      },
+      {
+        "id": "threads-d5-3",
+        "title": "梦境会不会只是把白天没注意到的情绪拼在一起？醒来后还是别太认真了。",
+        "body": "梦境会不会只是把白天没注意到的情绪拼在一起？醒来后还是别太认真了。",
+        "time": "2026-02-04 12:24",
+        "sender": "late_nighttalk",
+        "kind": "post",
+        "folder": "时间线",
+        "likes": 93,
+        "comments": [
+          "有时候梦真的会影响心情",
+          "我觉得不用过度解读",
+          "抱抱，别想太多了"
+        ],
+        "meta": {
+          "unlockDay": "5",
+          "handle": "late_nighttalk"
+        }
       }
     ],
     "instagram": [
@@ -8617,7 +8731,7 @@
         "sender": "tws_pledis",
         "kind": "video",
         "media": "./photos/v1e00fgi0000d1lrukfog65l7g1s9a6g.mov",
-        "likes": 0,
+        "likes": 200000,
         "comments": [],
         "meta": {
           "handle": "tws_pledis",
@@ -8633,7 +8747,7 @@
         "sender": "tws_pledis",
         "kind": "video",
         "media": "./photos/v1e00fgi0000d2cnnfnog65st7iof2ug.mov",
-        "likes": 0,
+        "likes": 200000,
         "comments": [],
         "meta": {
           "handle": "tws_pledis",
@@ -8649,7 +8763,7 @@
         "sender": "tws_pledis",
         "kind": "video",
         "media": "./photos/v1e00fgi0000d7mt6i7og65vbt15q1b0.mov",
-        "likes": 0,
+        "likes": 200000,
         "comments": [],
         "meta": {
           "handle": "tws_pledis",
@@ -8665,7 +8779,7 @@
         "sender": "tws_pledis",
         "kind": "video",
         "media": "./photos/v2700fgi0000d61bl1fog65lv5s8m4p0.mov",
-        "likes": 0,
+        "likes": 200000,
         "comments": [],
         "meta": {
           "handle": "tws_pledis",
@@ -8681,7 +8795,7 @@
         "sender": "tws_pledis",
         "kind": "video",
         "media": "./photos/v2700fgi0000d792n6vog65gfv1abgp0.mov",
-        "likes": 0,
+        "likes": 200000,
         "comments": [],
         "meta": {
           "handle": "tws_pledis",
@@ -8697,7 +8811,7 @@
         "sender": "tws_pledis",
         "kind": "video",
         "media": "./photos/v2700fgi0000d7i9ipfog65m77msj1h0.mov",
-        "likes": 0,
+        "likes": 200000,
         "comments": [],
         "meta": {
           "handle": "tws_pledis",
@@ -8713,7 +8827,7 @@
         "sender": "tws_pledis",
         "kind": "video",
         "media": "./photos/v2700fgi0000db9oa37og65heuu2nhs0.mov",
-        "likes": 0,
+        "likes": 200000,
         "comments": [],
         "meta": {
           "handle": "tws_pledis",
@@ -8729,7 +8843,7 @@
         "sender": "tws_pledis",
         "kind": "video",
         "media": "./photos/v2700fgi0000dbso6pnog65pa26tn1d0.mov",
-        "likes": 0,
+        "likes": 200000,
         "comments": [],
         "meta": {
           "handle": "tws_pledis",
@@ -9785,6 +9899,231 @@
       "once": true,
       "x": 3220,
       "y": 500
+    },
+    {
+      "id": "d5-start",
+      "label": "第五天 · 打开手机后要求先完成日记",
+      "type": "event",
+      "event": "__day5__",
+      "target": "2026-02-04",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "variable",
+          "key": "activeStoryDay",
+          "value": 5
+        },
+        {
+          "type": "date",
+          "key": "",
+          "value": "2026-02-04"
+        },
+        {
+          "type": "time",
+          "key": "",
+          "value": "11:00"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "请先完成日记"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 4080,
+      "y": 250
+    },
+    {
+      "id": "d5-notes-exited",
+      "label": "第五天 · 退出备忘录后打开KakaoTalk",
+      "type": "event",
+      "event": "d5-notes-exited",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "variable",
+          "key": "d5NotesExited",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d5-diary",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d5-player-01",
+          "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "请打开 KakaoTalk，给申惟发信息。"
+        }
+      ],
+      "next": [
+        "d5-reply-one"
+      ],
+      "once": true,
+      "x": 4080,
+      "y": 250
+    },
+    {
+      "id": "d5-reply-one",
+      "label": "第五天 · 申惟连续发送两条回复",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d5-shiyu-01",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d5-shiyu-02",
+          "value": true
+        }
+      ],
+      "next": [
+        "d5-player-followup"
+      ],
+      "once": true,
+      "delayMs": 800,
+      "x": 4080,
+      "y": 250
+    },
+    {
+      "id": "d5-player-followup",
+      "label": "第五天 · 玩家继续发送两条消息",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d5-player-02",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d5-player-03",
+          "value": true
+        }
+      ],
+      "next": [
+        "d5-shiyu-um"
+      ],
+      "once": true,
+      "delayMs": 800,
+      "x": 4080,
+      "y": 250
+    },
+    {
+      "id": "d5-shiyu-um",
+      "label": "第五天 · 申惟回复嗯",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d5-shiyu-03",
+          "value": true
+        }
+      ],
+      "next": [
+        "d5-shiyu-withdraw"
+      ],
+      "once": true,
+      "delayMs": 800,
+      "x": 4080,
+      "y": 250
+    },
+    {
+      "id": "d5-shiyu-withdraw",
+      "label": "第五天 · 五秒后撤回嗯并改口",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "hide",
+          "key": "d5-shiyu-03",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d5-shiyu-04",
+          "value": true
+        }
+      ],
+      "next": [
+        "d5-player-question"
+      ],
+      "once": true,
+      "delayMs": 5000,
+      "x": 4080,
+      "y": 250
+    },
+    {
+      "id": "d5-player-question",
+      "label": "第五天 · 玩家发送问号",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d5-player-04",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "delayMs": 800,
+      "x": 4080,
+      "y": 250
+    },
+    {
+      "id": "d5-explore-finished",
+      "label": "第五天 · 两小时自由探索结束后补充日记",
+      "type": "event",
+      "event": "d5-explore-finished",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d5-diary-addendum",
+          "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "请打开备忘录，补充今天的日记。"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 4080,
+      "y": 250
     }
   ],
   "tests": [
