@@ -205,6 +205,7 @@ export function PhotosSkin(p: Props) {
               <button key={g} onClick={() => setAlbum(g)}>
                 <Media
                   item={items.find((i) => (i.folder || "未分类") === g)!}
+                  disableFullscreen
                   onEnded={() => p.onVideoEnded?.(items.find((i) => (i.folder || "未分类") === g)!.id)}
                 />
                 <strong>{g}</strong>
@@ -224,7 +225,7 @@ export function PhotosSkin(p: Props) {
                   key={i.id}
                   onClick={() => i.kind === "video" ? setExpandedVideo(i) : p.onItem(i)}
                 >
-                  <Media item={i} onEnded={() => p.onVideoEnded?.(i.id)} />
+                  <Media item={i} disableFullscreen onEnded={() => p.onVideoEnded?.(i.id)} />
                   {i.favorite && <Heart size={12} fill="white" />}
                 </button>
               ))}
