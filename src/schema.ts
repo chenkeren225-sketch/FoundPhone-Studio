@@ -200,7 +200,7 @@ export function safeMedia(value: string) {
     /^data:(image\/(png|jpeg|webp|gif)|audio\/(mpeg|mp3|wav|ogg|webm|mp4)|video\/(mp4|webm));base64,[a-zA-Z0-9+/=\s]+$/.test(value)
   ) return value;
   // Story media may reference files copied from the repository into public/photos.
-  return /^\.\/photos\/[A-Za-z0-9_().-]+\.(png|jpe?g|webp|gif)$/i.test(value)
+  return /^\.\/photos\/[A-Za-z0-9_().-]+\.(png|jpe?g|webp|gif|heic)$/i.test(value)
     ? value
     : "";
 }
