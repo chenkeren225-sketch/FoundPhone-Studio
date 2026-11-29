@@ -78,7 +78,7 @@ function alignSocialAppsWithInstagram(layout: DeviceLayout) {
         ? { ...app, installed: false, visible: false, folder: "", dock: false }
         : app,
     ),
-    order: layout.order.filter((id) => id !== "twitter" && id !== "threads"),
+    order: layout.order.filter((id) => !socialIds.includes(id)),
     positions: { ...layout.positions },
   };
   delete baseline.positions.twitter;
