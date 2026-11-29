@@ -8571,6 +8571,11 @@
       "actions": [
         {
           "type": "variable",
+          "key": "d3VideoDay",
+          "value": false
+        },
+        {
+          "type": "variable",
           "key": "activeStoryDay",
           "value": 1
         },
@@ -9151,6 +9156,11 @@
           "key": "activeStoryDay",
           "op": "eq",
           "value": 3
+        },
+        {
+          "key": "d3VideoDay",
+          "op": "eq",
+          "value": true
         }
       ],
       "logic": "and",
