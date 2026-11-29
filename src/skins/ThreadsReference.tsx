@@ -55,9 +55,12 @@ export function ThreadsReference(p: SkinProps) {
       meta: { local: "true" },
     }),
   );
+  const currentDate = p.virtualTime?.slice(0, 10) || "2026-01-31";
+  const parsedDate = Date.parse(currentDate + "T00:00:00Z");
+  const currentDay = Number.isFinite(parsedDate) ? Math.max(1, Math.floor((parsedDate - Date.UTC(2026, 0, 31)) / 86400000) + 1) : 1;
   const feed = [
       ...local,
-      ...p.items.filter((i) => i.folder !== "私信" && !i.meta.activityType),
+      ...p.items.filter((i) => i.folder !== "私信" && !i.meta.activityType && Number(i.meta.unlockDay || 1) <= currentDay),
     ],
     messages = p.items.filter((i) => i.folder === "私信"),
     activities = p.items.filter((i) => i.meta.activityType);
