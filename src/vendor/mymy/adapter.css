@@ -187,11 +187,15 @@
   width: 100%;
   margin: 0;
 }
-.mymy-ui .carw img {
+.mymy-ui .carw img,
+.mymy-ui .carw video {
+  display: block;
   width: 100%;
   max-height: 490px;
   object-fit: cover;
-  display: block;
+}
+.mymy-ui .carw video {
+  height: auto;
 }
 .mymy-ui .carw .media-placeholder {
   min-height: 240px;
