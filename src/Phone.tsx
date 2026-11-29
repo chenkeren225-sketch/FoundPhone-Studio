@@ -149,7 +149,6 @@ function PhoneRuntime({
   const dayTwoTransitionStarted = useRef(false);
   const dayTwoExploreHintShown = useRef(false);
   const dayThreeExploreHintShown = useRef(false);
-  const dayThreeVideoHintShown = useRef(false);
   const dayThreeDiaryHintShown = useRef(false);
   const dayThreeVideoFinished = useRef(false);
   const dayFourKktHintShown = useRef(false);
@@ -442,12 +441,24 @@ function PhoneRuntime({
         setLocked(true);
         const nextDate = finishedDayOne ? "2026-02-01" : finishedDayTwo ? "2026-02-02" : "2026-02-03";
         const nextEvent = finishedDayOne ? "__day2__" : finishedDayTwo ? "__day3__" : "__day4__";
+        const previousDayState = runtimeRef.current;
         const nextDay = dispatch(
           work,
-          { ...runtimeRef.current, notifications: [] },
+          { ...previousDayState, notifications: [] },
           nextEvent,
           nextDate,
         );
+        // Preserve all existing chat history and per-app UI state across day transitions.
+        const preservedMessages = { ...nextDay.messages };
+        for (const [appId, history] of Object.entries(previousDayState.messages ?? {})) {
+          const additions = preservedMessages[appId] ?? [];
+          preservedMessages[appId] = [
+            ...history,
+            ...additions.filter((item) => !history.some((oldItem) => oldItem.id === item.id)),
+          ];
+        }
+        nextDay.messages = preservedMessages;
+        nextDay.ui = { ...previousDayState.ui, ...nextDay.ui };
         update(nextDay);
         window.setTimeout(() => {
           update({
@@ -566,12 +577,6 @@ function PhoneRuntime({
     return () => window.clearTimeout(timer);
   }, [creator, dayThreeExploreReady]);
   useEffect(() => {
-    if (creator || !dayThreeVideoReady || dayThreeVideoHintShown.current) return;
-    dayThreeVideoHintShown.current = true;
-    const timer = window.setTimeout(() => setExploreHint(true), 500);
-    return () => window.clearTimeout(timer);
-  }, [creator, dayThreeVideoReady]);
-  useEffect(() => {
     if (creator || !dayFourKktReady || dayFourKktHintShown.current) return;
     dayFourKktHintShown.current = true;
     const timer = window.setTimeout(() => setExploreHint(true), 700);
@@ -589,7 +594,6 @@ function PhoneRuntime({
     dayTwoTransitionStarted.current = false;
     dayTwoExploreHintShown.current = false;
     dayThreeExploreHintShown.current = false;
-    dayThreeVideoHintShown.current = false;
     dayThreeDiaryHintShown.current = false;
     dayThreeVideoFinished.current = false;
     dayFourKktHintShown.current = false;
