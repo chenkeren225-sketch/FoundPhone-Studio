@@ -1,0 +1,93 @@
+import { advance, dispatch } from "./engine";
+import { initialRuntime, type Runtime, type Work } from "./schema";
+
+export function availableTestDays(work: Work): number[] {
+  const hasStart = (day: number) =>
+    day === 1
+      ? work.nodes.some((node) => node.type === "start")
+      : work.nodes.some((node) => node.event === `__day${day}__`);
+  const days = [1];
+  for (let day = 2; day <= 14; day++) {
+    if (!hasStart(day)) break;
+    days.push(day);
+  }
+  return days;
+}
+
+function setUi(
+  work: Work,
+  state: Runtime,
+  app: string,
+  key: string,
+  value: string | number | boolean,
+) {
+  const next = {
+    ...state,
+    ui: {
+      ...state.ui,
+      [app]: { ...state.ui?.[app], [key]: value },
+    },
+  };
+  return dispatch(work, next, "variable", `ui:${app}:${key}`);
+}
+
+function startDay(work: Work, state: Runtime, day: number) {
+  const node = work.nodes.find((entry) => entry.event === `__day${day}__`);
+  if (!node) return state;
+  return dispatch(work, state, node.event, node.target);
+}
+
+function unlockSocialPostsThrough(work: Work, state: Runtime, day: number) {
+  const next = structuredClone(state);
+  for (const item of Object.values(work.data).flat()) {
+    const unlockDay = Number(item.meta.unlockDay);
+    if (unlockDay > 0 && unlockDay <= day && !next.unlocked.includes(item.id))
+      next.unlocked.push(item.id);
+  }
+  return next;
+}
+
+/**
+ * Builds a clean, day-specific checkpoint for developer testing.
+ * Earlier authored days are fast-forwarded through their known completion
+ * events so the selected day starts with the expected reply counters.
+ */
+export function createDayTestRuntime(work: Work, day: number): Runtime {
+  const targetDay = Math.max(1, Math.min(14, Math.floor(day)));
+  let state = dispatch(work, initialRuntime(work), "start");
+
+  if (targetDay >= 2) {
+    state = setUi(work, state, "kakao", "replyCount", 2);
+    state = advance(work, state, 1600);
+    state.time = "18:00";
+    state.clockRemainderMs = 0;
+    state = dispatch(work, state, "time", "18:00");
+    state = startDay(work, state, 2);
+  }
+
+  if (targetDay >= 3) {
+    state = setUi(work, state, "kakao", "replyCount", 6);
+    state = advance(work, state, 1600);
+    state = setUi(work, state, "notes", "diarySaved", true);
+    state = startDay(work, state, 3);
+  }
+
+  if (targetDay >= 4) {
+    state = setUi(work, state, "kakao", "replyCount", 8);
+    state = advance(work, state, 1600);
+    state.time = "18:00";
+    state.clockRemainderMs = 0;
+    state = dispatch(work, state, "time", "18:00");
+    state = dispatch(work, state, "__d3-video-ended__", "d3-mango-video");
+    state = advance(work, state, 1600);
+    state = setUi(work, state, "notes", "day3DiarySaved", true);
+    state = startDay(work, state, 4);
+  }
+
+  for (let current = 5; current <= targetDay; current++) {
+    state = startDay(work, state, current);
+  }
+
+  state = unlockSocialPostsThrough(work, state, targetDay);
+  return state;
+}
