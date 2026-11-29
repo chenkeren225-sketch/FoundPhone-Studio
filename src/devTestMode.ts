@@ -84,6 +84,10 @@ export function createDayTestRuntime(work: Work, day: number): Runtime {
     state = startDay(work, state, 4);
   }
 
+  if (targetDay >= 5) {
+    state = setUi(work, state, "notes", "day4DiarySaved", true);
+  }
+
   for (let current = 5; current <= targetDay; current++) {
     state = startDay(work, state, current);
   }
