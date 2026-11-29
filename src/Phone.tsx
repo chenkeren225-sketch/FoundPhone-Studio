@@ -1111,7 +1111,7 @@ function AppContent({
             <Skin
               appId={app.id}
               owner={work.phone.owner}
-              virtualTime={state.time}
+              virtualTime={`${state.date || work.phone.date} ${state.time}`}
               ui={state.ui?.[app.id]}
               onUi={creator ? undefined : onUi}
               name={name}
