@@ -112,6 +112,8 @@ export function validateLayout(raw: unknown, input: Work) {
         social.folder = "";
         social.dock = false;
       }
+      // Keep X and Threads on the first home screen, ignoring stale saved coordinates.
+      delete layout.positions[id];
     }
     layout.order = [
       "twitter",
@@ -161,7 +163,7 @@ export function useDeviceLayout(authored: Work, creator = false) {
   const key =
     "foundphone-layout-v1:" +
     base.id +
-    (base.id === "shiyu-phone-story-v3" ? ":strict-home-v4" : "");
+    (base.id === "shiyu-phone-story-v3" ? ":strict-home-v5" : "");
   const [stored, setStored] = useState(() => {
       try {
         const text = localStorage.getItem(key);
