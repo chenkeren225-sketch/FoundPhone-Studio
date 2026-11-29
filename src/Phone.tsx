@@ -261,10 +261,14 @@ function PhoneRuntime({
   }, [own, creator, work.id, external, ready]);
   useEffect(() => {
     if (creator || !ready) return;
+    let lastTickAt = Date.now();
     const interval = setInterval(() => {
+      const now = Date.now();
+      const elapsed = Math.max(0, Math.min(now - lastTickAt, 2000));
+      lastTickAt = now;
       if (locked) return;
       const previous = runtimeRef.current;
-      const next = advance(work, previous, 500, freeExploreMode ? 200 : 1000);
+      const next = advance(work, previous, elapsed, freeExploreMode ? 200 : 1000);
       if (app === "kakao") next.notifications = previous.notifications;
       runtimeRef.current = next;
       const changed =
@@ -287,7 +291,9 @@ function PhoneRuntime({
   };
   useEffect(() => {
     if (creator || s.date !== "2026-02-02" || s.time < "18:00" || s.unlocked.includes("d3-mango-video")) return;
-    update(dispatch(work, runtimeRef.current, "time", "18:00"));
+    const next = dispatch(work, runtimeRef.current, "time", "18:00");
+    update(next);
+    setBanner("相册：新增了一段视频，打开相册看看吧。");
   }, [creator, s.date, s.time, s.unlocked]);
 
   const closeCurrentApp = () => {

@@ -187,6 +187,7 @@ export function ContactsSkin(p: Props) {
 export function PhotosSkin(p: Props) {
   const { tab, setTab, q, setQ, items } = useContent(p, "图库");
   const [album, setAlbum] = useState("");
+  const [expandedVideo, setExpandedVideo] = useState<Item | null>(null);
   const list =
     tab === "收藏"
       ? items.filter((i) => i.favorite)
@@ -221,7 +222,7 @@ export function PhotosSkin(p: Props) {
                 <button
                   aria-label={`查看${i.title}`}
                   key={i.id}
-                  onClick={() => p.onItem(i)}
+                  onClick={() => i.kind === "video" ? setExpandedVideo(i) : p.onItem(i)}
                 >
                   <Media item={i} onEnded={() => p.onVideoEnded?.(i.id)} />
                   {i.favorite && <Heart size={12} fill="white" />}
@@ -233,6 +234,13 @@ export function PhotosSkin(p: Props) {
         )}
         <Empty items={list} />
       </div>
+      {expandedVideo && (
+        <div className="photos-video-viewer" role="dialog" aria-label="视频播放">
+          <button className="photos-video-close" onClick={() => setExpandedVideo(null)} aria-label="关闭视频">✕</button>
+          <video src={safeMedia(expandedVideo.media) || undefined} controls autoPlay playsInline onEnded={() => p.onVideoEnded?.(expandedVideo.id)} />
+          <div className="photos-video-caption">{expandedVideo.title}</div>
+        </div>
+      )}
       <Tabs
         tabs={["图库", "相簿", "收藏"]}
         value={tab}
@@ -393,8 +401,8 @@ export function NotesSkin(p: Props) {
       {writing ? (
         <div className="catalog-scroll" style={{ padding: 20 }}>
           <div style={{ color: "#8e8e93", fontSize: 14, marginBottom: 12 }}>新建备忘录 · {isDayFour ? "2026年2月3日" : isDayThree ? "2026年2月2日" : "2026年2月1日"}</div>
-          <h2 style={{ fontSize: 25, margin: "0 0 18px" }}>{isDayFour ? "2月3日 日记" : isDayThree ? "2月2日 日记" : "2月1日 日记"}</h2>
-          <div style={{ minHeight: 330, whiteSpace: "pre-wrap", lineHeight: 1.8, fontSize: 16, color: "#222" }}>
+          <h2 style={{ fontSize: 20, margin: "0 0 14px" }}>{isDayFour ? "2月3日 日记" : isDayThree ? "2月2日 日记" : "2月1日 日记"}</h2>
+          <div style={{ minHeight: 330, whiteSpace: "pre-wrap", lineHeight: 1.7, fontSize: 14, color: "#222" }}>
             {typedText || <span style={{ color: "#aaa" }}>点击下方输入，开始写今天的日记……</span>}
           </div>
           {typedText.length < diaryBody.length && (

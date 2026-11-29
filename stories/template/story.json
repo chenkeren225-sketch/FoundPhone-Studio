@@ -3,7 +3,7 @@
   "id": "shiyu-phone-story-v3",
   "title": "捡到一部手机",
   "description": "失去部分记忆后，我从手机里重新认识自称是我哥哥的申惟。 X 与 Threads 的动态内容为中文，面向中文玩家。",
-  "revision": 14,
+  "revision": 15,
   "phone": {
     "owner": "{{playerName}}",
     "date": "2026-01-31",
@@ -888,6 +888,90 @@
           "handle": "filmroll_02",
           "unlockDay": "14"
         }
+      },
+      {
+        "id": "x-extra-day1-a",
+        "title": "今天也没什么特别的事，先刷会儿时间线再说。",
+        "body": "今天也没什么特别的事，先刷会儿时间线再说。",
+        "time": "2026-01-31 10:05",
+        "sender": "bluehour.zip",
+        "kind": "post",
+        "folder": "时间线",
+        "likes": 128,
+        "comments": [
+          "哈哈哈哈你先冷静",
+          "冷静不了一点"
+        ],
+        "meta": {
+          "unlockDay": "1",
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "local": "true"
+        },
+        "hidden": false
+      },
+      {
+        "id": "x-extra-day1-b",
+        "title": "有人懂那种突然想起一个人，然后心情就变好一点的感觉吗。",
+        "body": "有人懂那种突然想起一个人，然后心情就变好一点的感觉吗。",
+        "time": "2026-01-31 18:26",
+        "sender": "bluehour.zip",
+        "kind": "post",
+        "folder": "时间线",
+        "likes": 128,
+        "comments": [
+          "哈哈哈哈你先冷静",
+          "冷静不了一点"
+        ],
+        "meta": {
+          "unlockDay": "1",
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "local": "true"
+        },
+        "hidden": false
+      },
+      {
+        "id": "x-extra-day2",
+        "title": "医院的饭真的需要一点勇气才能吃下去。",
+        "body": "医院的饭真的需要一点勇气才能吃下去。",
+        "time": "2026-02-01 15:42",
+        "sender": "bluehour.zip",
+        "kind": "post",
+        "folder": "时间线",
+        "likes": 128,
+        "comments": [
+          "哈哈哈哈你先冷静",
+          "冷静不了一点"
+        ],
+        "meta": {
+          "unlockDay": "2",
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "local": "true"
+        },
+        "hidden": false
+      },
+      {
+        "id": "x-extra-day3",
+        "title": "今天的天气看起来很适合出去走走，可惜还得待在医院。",
+        "body": "今天的天气看起来很适合出去走走，可惜还得待在医院。",
+        "time": "2026-02-02 16:18",
+        "sender": "bluehour.zip",
+        "kind": "post",
+        "folder": "时间线",
+        "likes": 128,
+        "comments": [
+          "哈哈哈哈你先冷静",
+          "冷静不了一点"
+        ],
+        "meta": {
+          "unlockDay": "3",
+          "handle": "bluehour.zip",
+          "owner": "true",
+          "local": "true"
+        },
+        "hidden": false
       }
     ],
     "threads": [
@@ -1142,6 +1226,90 @@
           "handle": "concert_ready",
           "unlockDay": "14"
         }
+      },
+      {
+        "id": "threads-extra-day1-a",
+        "title": "今天先随便发点东西，反正也没人认识我。",
+        "body": "今天先随便发点东西，反正也没人认识我。",
+        "time": "2026-01-31 10:28",
+        "sender": "soft_day_02",
+        "kind": "post",
+        "folder": "时间线",
+        "likes": 83,
+        "comments": [
+          "追星人的数学都是这个时候学会的",
+          "先把购物车关了哈哈"
+        ],
+        "meta": {
+          "unlockDay": "1",
+          "handle": "soft_day_02",
+          "owner": "true",
+          "local": "true"
+        },
+        "hidden": false
+      },
+      {
+        "id": "threads-extra-day1-b",
+        "title": "有时候真的很想把手机扔远一点，但手又会自己拿回来。",
+        "body": "有时候真的很想把手机扔远一点，但手又会自己拿回来。",
+        "time": "2026-01-31 19:03",
+        "sender": "soft_day_02",
+        "kind": "post",
+        "folder": "时间线",
+        "likes": 83,
+        "comments": [
+          "追星人的数学都是这个时候学会的",
+          "先把购物车关了哈哈"
+        ],
+        "meta": {
+          "unlockDay": "1",
+          "handle": "soft_day_02",
+          "owner": "true",
+          "local": "true"
+        },
+        "hidden": false
+      },
+      {
+        "id": "threads-extra-day2",
+        "title": "今天也在认真思考出院以后第一顿要吃什么。",
+        "body": "今天也在认真思考出院以后第一顿要吃什么。",
+        "time": "2026-02-01 16:12",
+        "sender": "soft_day_02",
+        "kind": "post",
+        "folder": "时间线",
+        "likes": 83,
+        "comments": [
+          "追星人的数学都是这个时候学会的",
+          "先把购物车关了哈哈"
+        ],
+        "meta": {
+          "unlockDay": "2",
+          "handle": "soft_day_02",
+          "owner": "true",
+          "local": "true"
+        },
+        "hidden": false
+      },
+      {
+        "id": "threads-extra-day3",
+        "title": "感觉在医院待久了，连窗外的云都变得很好看。",
+        "body": "感觉在医院待久了，连窗外的云都变得很好看。",
+        "time": "2026-02-02 17:02",
+        "sender": "soft_day_02",
+        "kind": "post",
+        "folder": "时间线",
+        "likes": 83,
+        "comments": [
+          "追星人的数学都是这个时候学会的",
+          "先把购物车关了哈哈"
+        ],
+        "meta": {
+          "unlockDay": "3",
+          "handle": "soft_day_02",
+          "owner": "true",
+          "local": "true"
+        },
+        "hidden": false
       }
     ],
     "instagram": [
@@ -1149,7 +1317,7 @@
         "id": "ig-post-05",
         "title": "出门玩咯哦哦哦哦",
         "body": "出门玩咯哦哦哦哦",
-        "time": "2026-01-29 16:20",
+        "time": "2025-12-18 20:16",
         "sender": "{{playerName}}",
         "kind": "image",
         "media": "./photos/IMG_2119.jpeg",
@@ -1168,7 +1336,7 @@
         "id": "ig-post-06",
         "title": "喜欢🐱",
         "body": "喜欢🐱",
-        "time": "2026-01-27 21:05",
+        "time": "2025-10-09 18:42",
         "sender": "{{playerName}}",
         "kind": "image",
         "media": "./photos/IMG_2120(1).jpeg",
@@ -1187,7 +1355,7 @@
         "id": "ig-post-07",
         "title": "🍓睡着了…",
         "body": "🍓睡着了…",
-        "time": "2026-01-26 23:18",
+        "time": "2025-08-23 22:10",
         "sender": "{{playerName}}",
         "kind": "image",
         "media": "./photos/IMG_2121(1).jpeg",
@@ -1206,7 +1374,7 @@
         "id": "ig-post-08",
         "title": "要和我一起吃饭吗？",
         "body": "要和我一起吃饭吗？",
-        "time": "2026-01-24 18:42",
+        "time": "2025-07-05 13:24",
         "sender": "{{playerName}}",
         "kind": "image",
         "media": "./photos/IMG_2124(1).jpeg",
@@ -1225,7 +1393,7 @@
         "id": "ig-pool-01",
         "title": "Paris💙",
         "body": "Paris💙",
-        "time": "2026-01-30 19:20",
+        "time": "2025-11-07 21:18",
         "sender": "shinyu1107",
         "kind": "image",
         "media": "./photos/sy1.jpg",
@@ -1241,7 +1409,7 @@
         "id": "ig-pool-02",
         "title": "초대",
         "body": "초대",
-        "time": "2026-01-27 18:10",
+        "time": "2025-08-19 18:26",
         "sender": "shinyu1107",
         "kind": "image",
         "media": "./photos/sy2.HEIC",
@@ -1257,7 +1425,7 @@
         "id": "ig-pool-03",
         "title": "투어 끝!",
         "body": "투어 끝!",
-        "time": "2026-01-29 22:10",
+        "time": "2026-01-30 22:10",
         "sender": "tws_pledis",
         "kind": "image",
         "media": "./photos/tws1.HEIC",
@@ -1272,7 +1440,7 @@
         "id": "ig-pool-04",
         "title": "이거 먹자",
         "body": "이거 먹자",
-        "time": "2026-01-28 13:22",
+        "time": "2026-01-30 13:22",
         "sender": "kyungmin",
         "kind": "image",
         "media": "./photos/km1.HEIC",
@@ -1287,7 +1455,7 @@
         "id": "ig-pool-05",
         "title": "지성입니다",
         "body": "지성입니다",
-        "time": "2026-01-26 20:15",
+        "time": "2026-01-30 20:15",
         "sender": "the_and.y",
         "kind": "image",
         "media": "./photos/js1.HEIC",
@@ -1302,7 +1470,7 @@
         "id": "ig-pool-06",
         "title": "야구 사랑게 됐다",
         "body": "야구 사랑게 됐다",
-        "time": "2026-01-22 17:40",
+        "time": "2026-01-30 17:40",
         "sender": "the_and.y",
         "kind": "image",
         "media": "./photos/js2.HEIC",
@@ -1317,7 +1485,7 @@
         "id": "ig-pool-07",
         "title": "Lest‘s BGWG",
         "body": "Lest‘s BGWG",
-        "time": "2026-01-25 21:12",
+        "time": "2026-01-30 21:12",
         "sender": "heachan",
         "kind": "image",
         "media": "./photos/hc1.jpg",
@@ -1332,7 +1500,7 @@
         "id": "ig-pool-08",
         "title": "white",
         "body": "white",
-        "time": "2026-01-19 16:05",
+        "time": "2026-01-30 16:05",
         "sender": "heachan",
         "kind": "image",
         "media": "./photos/hc2.jpg",
@@ -1347,7 +1515,7 @@
         "id": "ig-pool-09",
         "title": "🐱",
         "body": "🐱",
-        "time": "2026-01-24 20:30",
+        "time": "2025-04-11 20:42",
         "sender": "shinyu1109",
         "kind": "image",
         "media": "./photos/sy3.JPG",
@@ -1363,7 +1531,7 @@
         "id": "ig-pool-10",
         "title": "왕자",
         "body": "왕자",
-        "time": "2026-01-23 14:18",
+        "time": "2026-01-31 14:18",
         "sender": "jongsuk",
         "kind": "image",
         "media": "./photos/zs.jpg",
@@ -1378,7 +1546,7 @@
         "id": "ig-pool-11",
         "title": "不想上班…",
         "body": "不想上班…",
-        "time": "2026-01-30 08:42",
+        "time": "2026-01-31 08:42",
         "sender": "daily.afterwork",
         "kind": "image",
         "media": "./photos/life1.HEIC",
@@ -1393,7 +1561,7 @@
         "id": "ig-pool-12",
         "title": "🍮",
         "body": "🍮",
-        "time": "2026-01-28 15:03",
+        "time": "2026-01-31 15:03",
         "sender": "pudding.zip",
         "kind": "image",
         "media": "./photos/life2.HEIC",
@@ -1408,7 +1576,7 @@
         "id": "ig-pool-13",
         "title": "눈이 왔어",
         "body": "눈이 왔어",
-        "time": "2026-01-26 09:16",
+        "time": "2026-01-31 09:16",
         "sender": "snowyday.log",
         "kind": "image",
         "media": "./photos/life3.HEIC",
@@ -1423,7 +1591,7 @@
         "id": "ig-pool-14",
         "title": "🐱",
         "body": "🐱",
-        "time": "2026-01-21 23:11",
+        "time": "2026-01-31 23:11",
         "sender": "catnap.diary",
         "kind": "image",
         "media": "./photos/life4.HEIC",
@@ -1438,7 +1606,7 @@
         "id": "ig-pool-15",
         "title": "얼…뽝",
         "body": "얼…뽝",
-        "time": "2026-01-20 19:22",
+        "time": "2026-01-31 19:22",
         "sender": "na.jaemin",
         "kind": "image",
         "media": "./photos/jm.jpg",
@@ -1453,7 +1621,7 @@
         "id": "ig-pool-16",
         "title": "😿",
         "body": "😿",
-        "time": "2026-01-18 22:06",
+        "time": "2026-01-31 22:06",
         "sender": "dohoon",
         "kind": "image",
         "media": "./photos/dh.jpg",
@@ -1468,7 +1636,7 @@
         "id": "ig-pool-17",
         "title": "😁😄😊",
         "body": "😁😄😊",
-        "time": "2026-01-16 12:32",
+        "time": "2026-01-31 12:32",
         "sender": "youngjae",
         "kind": "image",
         "media": "./photos/yj.jpg",
@@ -1483,7 +1651,7 @@
         "id": "ig-pool-18",
         "title": "날씨 좋다",
         "body": "날씨 좋다",
-        "time": "2026-01-14 16:42",
+        "time": "2026-01-31 16:42",
         "sender": "hanzhen",
         "kind": "image",
         "media": "./photos/hz.jpg",
@@ -1498,7 +1666,7 @@
         "id": "ig-pool-19",
         "title": "재미똬",
         "body": "재미똬",
-        "time": "2026-01-12 20:17",
+        "time": "2026-01-31 20:17",
         "sender": "jihoooon",
         "kind": "image",
         "media": "./photos/jh1.HEIC",
@@ -1514,7 +1682,7 @@
         "id": "ig-post-13",
         "title": "摸摸小马头",
         "body": "摸摸小马头",
-        "time": "2026-01-31 10:30",
+        "time": "2025-05-16 19:08",
         "sender": "{{playerName}}",
         "kind": "image",
         "media": "./photos/IMG_2128(1).jpeg",
@@ -1527,7 +1695,7 @@
         "id": "ig-post-14",
         "title": "HumAn MaDe",
         "body": "HumAn MaDe",
-        "time": "2026-01-30 15:20",
+        "time": "2025-03-02 16:35",
         "sender": "{{playerName}}",
         "kind": "image",
         "media": "./photos/IMG_2129(1).jpeg",
@@ -2052,9 +2220,7 @@
           "value": true
         }
       ],
-      "next": [
-        "d3-kkt-04"
-      ],
+      "next": [],
       "once": true,
       "delayMs": 800,
       "x": 1780,
@@ -2064,15 +2230,26 @@
       "id": "d3-kkt-04",
       "label": "第三天 · 玩家回复真的吗",
       "type": "delay",
-      "event": "",
-      "target": "",
-      "conditions": [],
+      "event": "variable",
+      "target": "ui:kakao:replyCount",
+      "conditions": [
+        {
+          "key": "ui:kakao:replyCount",
+          "op": "eq",
+          "value": 7
+        }
+      ],
       "logic": "and",
       "actions": [
         {
           "type": "unlock",
-          "key": "d3-player-01",
+          "key": "d3-shiyu-04",
           "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:嗯。你不是喜欢吃吗？"
         }
       ],
       "next": [
@@ -2087,55 +2264,15 @@
       "id": "d3-kkt-05",
       "label": "第三天 · 玩家问申惟是否太忙",
       "type": "delay",
-      "event": "",
-      "target": "",
-      "conditions": [],
-      "logic": "and",
-      "actions": [
+      "event": "variable",
+      "target": "ui:kakao:replyCount",
+      "conditions": [
         {
-          "type": "unlock",
-          "key": "d3-player-02",
-          "value": true
+          "key": "ui:kakao:replyCount",
+          "op": "eq",
+          "value": 8
         }
       ],
-      "next": [
-        "d3-kkt-06"
-      ],
-      "once": true,
-      "delayMs": 800,
-      "x": 1780,
-      "y": 450
-    },
-    {
-      "id": "d3-kkt-06",
-      "label": "第三天 · 申惟回应",
-      "type": "delay",
-      "event": "",
-      "target": "",
-      "conditions": [],
-      "logic": "and",
-      "actions": [
-        {
-          "type": "unlock",
-          "key": "d3-shiyu-04",
-          "value": true
-        }
-      ],
-      "next": [
-        "d3-kkt-07"
-      ],
-      "once": true,
-      "delayMs": 800,
-      "x": 1780,
-      "y": 500
-    },
-    {
-      "id": "d3-kkt-07",
-      "label": "第三天 · 申惟最后一句",
-      "type": "delay",
-      "event": "",
-      "target": "",
-      "conditions": [],
       "logic": "and",
       "actions": [
         {
@@ -2149,6 +2286,35 @@
           "value": "此段为自由时间。你可以自由探索手机中的其他软件。"
         }
       ],
+      "next": [],
+      "once": true,
+      "x": 1780,
+      "y": 450
+    },
+    {
+      "id": "d3-kkt-06",
+      "label": "第三天 · 申惟回应",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [],
+      "next": [],
+      "once": true,
+      "delayMs": 800,
+      "x": 1780,
+      "y": 500
+    },
+    {
+      "id": "d3-kkt-07",
+      "label": "第三天 · 申惟最后一句",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [],
       "next": [],
       "once": true,
       "delayMs": 800,

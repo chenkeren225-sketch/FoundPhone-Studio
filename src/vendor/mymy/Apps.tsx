@@ -86,10 +86,13 @@ export function MymyKakao(p: SkinProps) {
     "刚刚医生来看过了说没有什么问题",
     "就是医生叫我要写日记",
     "有助于我恢复记忆",
+    "真的吗？",
+    "你每天都这么忙，还要过来吗？",
   ];
   const replyIndex = Number(p.ui?.replyCount ?? 0);
   const dayTwoReplyEnabled = p.items.some((item) => item.id === "d2-shiyu-01");
-  const maxReplies = dayTwoReplyEnabled ? 6 : 2;
+  const dayThreeReplyEnabled = p.items.some((item) => item.id === "d3-shiyu-01");
+  const maxReplies = dayThreeReplyEnabled ? 8 : dayTwoReplyEnabled ? 6 : 2;
   const fixedReply = scriptedReplies[replyIndex] || "";
   const submitReply = () => {
     if (p.creator) {
@@ -99,7 +102,7 @@ export function MymyKakao(p: SkinProps) {
       return;
     }
     if (p.appId !== "kakao" || replyIndex >= maxReplies || draft !== fixedReply) return;
-    const activeDate = dayTwoReplyEnabled ? "2026-02-01" : "2026-01-31";
+    const activeDate = dayThreeReplyEnabled ? "2026-02-02" : dayTwoReplyEnabled ? "2026-02-01" : "2026-01-31";
     const latestIncoming = p.items
       .filter((item) => item.title === p.thread && item.time.startsWith(activeDate))
       .reduce((latest, item) => Math.max(latest, clockMinutes(item.time.slice(-5))), 0);
@@ -194,9 +197,10 @@ export function MymyKakao(p: SkinProps) {
               const run = messageRun(messages, i);
               return (
                 <div key={m.id} style={{ display: "contents" }}>
-                  {(i === 0 || messages[i - 1].time.slice(0, 10) !== m.time.slice(0, 10)) && (
-                    <div style={{ textAlign: "center", color: "#999", fontSize: 11, margin: "12px 0" }}>
-                      {m.time.slice(0, 10)}
+                  {(i === 0 || messages[i - 1].time.slice(0, 10) !== m.time.slice(0, 10) ||
+                    clockMinutes(m.time.slice(-5)) - clockMinutes(messages[i - 1].time.slice(-5)) >= 60) && (
+                    <div style={{ textAlign: "center", color: "#999", fontSize: 11, margin: "14px 0", padding: "5px 12px", borderRadius: 14, background: "rgba(0,0,0,.045)", width: "fit-content", marginLeft: "auto", marginRight: "auto" }}>
+                      {i === 0 || messages[i - 1].time.slice(0, 10) !== m.time.slice(0, 10) ? m.time.slice(0, 10) : "— " + m.time.slice(-5) + " —"}
                     </div>
                   )}
                   <div
@@ -620,7 +624,13 @@ export function MymyInstagram(p: SkinProps) {
                   <Grid />
                 </div>
               </div>
-              {renderDatedPosts(profilePosts)}
+              <div className="ig-profile-grid">
+                {profilePosts.map((item) => (
+                  <button className="ig-profile-tile" key={item.id} aria-label={"打开帖子：" + item.title} onClick={() => openPost(item)}>
+                    <Media item={item} />
+                  </button>
+                ))}
+              </div>
             </>
           )}
           {!selected && tab === "私信" && (
