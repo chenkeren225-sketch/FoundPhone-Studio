@@ -4136,3 +4136,5 @@
 .native-notes .notes-list p { font-size: 13px; }
 .native-notes .notes-list small { font-size: 11px; }
 .native-notes .notes-back { font-size: 13px; }
+
+.native-notes .notes-add-toast { position: absolute; z-index: 12; top: 66px; left: 50%; transform: translateX(-50%); white-space: nowrap; box-shadow: 0 4px 16px #0002; }
