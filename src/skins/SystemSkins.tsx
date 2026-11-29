@@ -364,19 +364,23 @@ export function NotesSkin(p: Props) {
   const [folder, setFolder] = useState<string | null>(null);
   const [writing, setWriting] = useState(false);
   const isDayThree = p.virtualTime?.startsWith("2026-02-02") === true;
-  const dayTwoDiaryBody = "今天是我醒过来的第二天，在医院好无聊，还好申惟下班以后就来找我了，还给我带了好多吃的，他说是他自己做的，怕医院的饭我不肯吃。他说的对，医院的饭哪里是人能吃的。哦对，我今天还看了我的ig，原来我以前发过这些，失忆以后真的好神奇，看自己的东西也像在看另一个人的一样，不过....我之前跟申惟关系很不好吗？怎么ig里一点他的痕迹也没有。还是兄妹之间就应该是这样的？？";
-  const dayThreeDiaryBody = "今天申惟下班以后又过来了，还给我带了芒果蛋糕。\n我们一起吃了蛋糕，味道真的很好。他说我以前也很喜欢吃这个，心情不好的时候吃一点就会开心起来。\n感觉申惟好像记得很多我自己都不知道的事情。明明我已经完全不记得他了，但他跟我说话的时候又很自然，好像我们一直都是这样相处的。\n还有一件很好笑的事情，申惟说我一直叫他申惟，没大没小的，要叫哥哥才行。好吧，看在每天都有好吃的份上，就勉强叫你哥哥吧 (ง˙∇˙)ว";
-  const diaryBody = isDayThree ? dayThreeDiaryBody : dayTwoDiaryBody;
-  const draftKey = isDayThree ? "day3DiaryDraft" : "diaryDraft";
-  const savedKey = isDayThree ? "day3DiarySaved" : "diarySaved";
+  const dayTwoDiaryBody = "今天是我醒过来的第二天。\n\n在医院待着真的好无聊，还好申惟下班以后就来看我了，还给我带了好多吃的。他说都是自己做的，怕我不肯吃医院的饭。\n\n他说得也没错，医院的饭哪里是人吃的。\n\n哦对了，我今天还看了自己的 IG。原来以前发过这么多东西，失忆以后真的好奇怪，明明都是自己的照片和生活记录，看起来却像是在看另一个人的人生一样。\n\n不过……我之前跟申惟的关系很不好吗？为什么 IG 上几乎找不到他的痕迹？\n\n还是说，兄妹之间本来就应该是这样的？";
+  const dayThreeDiaryBody = "今天申惟下班以后又过来了，还给我带了芒果蛋糕。\n\n我们一起吃了蛋糕，味道真的很好。他说我以前也很喜欢吃这个，心情不好的时候吃一点就会开心起来。\n\n感觉申惟好像记得很多我自己都不知道的事情。明明我已经完全不记得他了，但他跟我说话的时候又很自然，好像我们一直都是这样相处的。\n\n还有一件很好笑的事情，申惟说我一直叫他申惟，没大没小的，要叫哥哥才行。好吧，看在每天都有好吃的份上，就勉强叫你哥哥吧 (ง˙∇˙)ว";
+  const isDayFour = p.virtualTime?.startsWith("2026-02-03") === true;
+  const dayFourDiaryBody = "虽然没有记忆，但好像比想象中的更加熟悉和依赖申惟…还是因为在医院太无聊了？也有可能…好想出院呀…不过明天申惟说他要加班不能来找我了，好吧";
+  const diaryBody = isDayFour ? dayFourDiaryBody : isDayThree ? dayThreeDiaryBody : dayTwoDiaryBody;
+  const draftKey = isDayFour ? "day4DiaryDraft" : isDayThree ? "day3DiaryDraft" : "diaryDraft";
+  const savedKey = isDayFour ? "day4DiarySaved" : isDayThree ? "day3DiarySaved" : "diarySaved";
   const initialDraft = p.ui?.[draftKey];
   const [typedText, setTypedText] = useState(typeof initialDraft === "string" ? initialDraft : "");
   const openKeyboard = useContext(KeyboardContext);
   const saved = p.ui?.[savedKey] === true;
   const instagramExplored = p.ui?.instagramExplored === true;
-  const canWrite = isDayThree
-    ? (p.virtualTime ?? "") >= "2026-02-02 20:03"
-    : instagramExplored && p.virtualTime?.startsWith("2026-02-01") === true;
+  const canWrite = isDayFour
+    ? (p.virtualTime ?? "") >= "2026-02-03 22:05"
+    : isDayThree
+      ? (p.virtualTime ?? "") >= "2026-02-02 20:03"
+      : instagramExplored && p.virtualTime?.startsWith("2026-02-01") === true;
   const updateDiaryDraft = (value: string) => { setTypedText(value); p.onUi?.(draftKey, value); };
   const list = folder
     ? items.filter((i) => (i.folder || "备忘录") === folder)
@@ -388,9 +392,9 @@ export function NotesSkin(p: Props) {
       </Header>
       {writing ? (
         <div className="catalog-scroll" style={{ padding: 20 }}>
-          <div style={{ color: "#8e8e93", fontSize: 14, marginBottom: 12 }}>新建备忘录 · {isDayThree ? "2026年2月2日" : "2026年2月1日"}</div>
-          <h2 style={{ fontSize: 25, margin: "0 0 18px" }}>{isDayThree ? "2月2日 日记" : "2月1日 日记"}</h2>
-          <div style={{ minHeight: 330, whiteSpace: "pre-wrap", lineHeight: 1.9, fontSize: 22, color: "#222" }}>
+          <div style={{ color: "#8e8e93", fontSize: 14, marginBottom: 12 }}>新建备忘录 · {isDayFour ? "2026年2月3日" : isDayThree ? "2026年2月2日" : "2026年2月1日"}</div>
+          <h2 style={{ fontSize: 25, margin: "0 0 18px" }}>{isDayFour ? "2月3日 日记" : isDayThree ? "2月2日 日记" : "2月1日 日记"}</h2>
+          <div style={{ minHeight: 330, whiteSpace: "pre-wrap", lineHeight: 1.8, fontSize: 16, color: "#222" }}>
             {typedText || <span style={{ color: "#aaa" }}>点击下方输入，开始写今天的日记……</span>}
           </div>
           {typedText.length < diaryBody.length && (

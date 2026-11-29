@@ -151,6 +151,9 @@ function PhoneRuntime({
   const dayThreeVideoHintShown = useRef(false);
   const dayThreeDiaryHintShown = useRef(false);
   const dayThreeVideoFinished = useRef(false);
+  const dayFourKktHintShown = useRef(false);
+  const dayFourDiaryHintShown = useRef(false);
+  const dayThreeTransitionStarted = useRef(false);
   const keyboardControl = (open: boolean, value = "", onProgress?: (text: string) => void) => {
     if (open) {
       setKeyboardValue(value);
@@ -217,6 +220,8 @@ function PhoneRuntime({
   const dayThreeExploreReady = s.date === "2026-02-02" && s.unlocked.includes("d3-shiyu-05");
   const dayThreeVideoReady = s.date === "2026-02-02" && s.unlocked.includes("d3-mango-video");
   const dayThreeDiaryReady = s.date === "2026-02-02" && s.unlocked.includes("d3-shiyu-evening-03");
+  const dayFourKktReady = s.date === "2026-02-03" && s.unlocked.includes("d4-shiyu-04");
+  const dayFourDiaryReady = s.date === "2026-02-03" && s.variables.d4KakaoOpened === true;
   const freeExploreMode =
     !creator && app !== "kakao" && (Number(s.ui?.kakao?.replyCount ?? 0) >= 2 || dayThreeExploreReady);
   const update = (next: Runtime) => {
@@ -280,6 +285,11 @@ function PhoneRuntime({
       update(next);
     }
   };
+  useEffect(() => {
+    if (creator || s.date !== "2026-02-02" || s.time < "18:00" || s.unlocked.includes("d3-mango-video")) return;
+    update(dispatch(work, runtimeRef.current, "time", "18:00"));
+  }, [creator, s.date, s.time, s.unlocked]);
+
   const closeCurrentApp = () => {
     const finishedDayOne =
       app === "notes" &&
@@ -290,18 +300,23 @@ function PhoneRuntime({
       app === "notes" &&
       runtimeRef.current.ui?.notes?.diarySaved === true &&
       !dayTwoTransitionStarted.current;
+    const finishedDayThree =
+      app === "notes" &&
+      runtimeRef.current.ui?.notes?.day3DiarySaved === true &&
+      !dayThreeTransitionStarted.current;
     setApp("");
-    if (finishedDayOne || finishedDayTwo) {
+    if (finishedDayOne || finishedDayTwo || finishedDayThree) {
       if (finishedDayOne) dayOneTransitionStarted.current = true;
       if (finishedDayTwo) dayTwoTransitionStarted.current = true;
+      if (finishedDayThree) dayThreeTransitionStarted.current = true;
       if (dayOneExitTimer.current) window.clearTimeout(dayOneExitTimer.current);
       dayOneExitTimer.current = window.setTimeout(() => {
         setScreenOff(true);
         setKeyboard(false);
         setPanel("");
         setLocked(true);
-        const nextDate = finishedDayOne ? "2026-02-01" : "2026-02-02";
-        const nextEvent = finishedDayOne ? "__day2__" : "__day3__";
+        const nextDate = finishedDayOne ? "2026-02-01" : finishedDayTwo ? "2026-02-02" : "2026-02-03";
+        const nextEvent = finishedDayOne ? "__day2__" : finishedDayTwo ? "__day3__" : "__day4__";
         const nextDay = dispatch(
           work,
           { ...runtimeRef.current, notifications: [] },
@@ -313,7 +328,7 @@ function PhoneRuntime({
           update({
             ...runtimeRef.current,
             date: nextDate,
-            time: finishedDayOne ? "11:00" : "13:00",
+            time: finishedDayOne ? "11:00" : finishedDayTwo ? "13:00" : "22:00",
             clockRemainderMs: 0,
           });
           setScreenOff(false);
@@ -437,6 +452,18 @@ function PhoneRuntime({
     const timer = window.setTimeout(() => setExploreHint(true), 900);
     return () => window.clearTimeout(timer);
   }, [creator, dayThreeDiaryReady]);
+  useEffect(() => {
+    if (creator || !dayFourKktReady || dayFourKktHintShown.current) return;
+    dayFourKktHintShown.current = true;
+    const timer = window.setTimeout(() => setExploreHint(true), 700);
+    return () => window.clearTimeout(timer);
+  }, [creator, dayFourKktReady]);
+  useEffect(() => {
+    if (creator || !dayFourDiaryReady || dayFourDiaryHintShown.current) return;
+    dayFourDiaryHintShown.current = true;
+    const timer = window.setTimeout(() => setExploreHint(true), 700);
+    return () => window.clearTimeout(timer);
+  }, [creator, dayFourDiaryReady]);
   useEffect(() => {
     if (!exploreHint) return;
     const timer = window.setTimeout(() => setExploreHint(false), 4500);
@@ -568,10 +595,8 @@ function PhoneRuntime({
               }}
             >
               <strong style={{ fontSize: 13, fontWeight: 650 }}>提示</strong>
-              <span style={{ fontSize: 14 }}>{s.date === "2026-02-01" ? "请探索 Instagram 内容，并在探索完成后用备忘录添加今日日记。" : s.date === "2026-02-02" && dayThreeDiaryReady ? "请打开备忘录，写下今天的日记。" : s.date === "2026-02-02" && dayThreeVideoReady ? "请打开相册，查看新加入的视频。" : s.date === "2026-02-02" && dayThreeExploreReady ? "此段为自由时间，请自由探索手机。" : "请自由探索手机中的其他软件。"}</span>
-              <span style={{ fontSize: 11, color: "rgba(255,255,255,.68)" }}>
-                {s.date === "2026-02-02" && dayThreeDiaryReady ? "今天的记录可以保存在备忘录里。" : s.date === "2026-02-02" && dayThreeVideoReady ? "视频播放结束后，时间会推进到晚上。" : s.date === "2026-02-02" ? "18:00 会有新的内容出现。" : "探索期间，时间将继续流逝。"}
-              </span>
+              <span style={{ fontSize: 14 }}>{s.date === "2026-02-01" ? "请探索 Instagram 内容，并在探索完成后用备忘录添加今日日记。" : s.date === "2026-02-02" && dayThreeDiaryReady ? "请打开备忘录，写下今天的日记。" : s.date === "2026-02-02" && dayThreeVideoReady ? "请打开相册，查看新加入的视频。" : s.date === "2026-02-02" && dayThreeExploreReady ? "此段为自由时间，请自由探索手机。" : s.date === "2026-02-03" && dayFourDiaryReady ? "请打开备忘录，完成今天的日记。" : s.date === "2026-02-03" && dayFourKktReady ? "请打开 KakaoTalk，查看申惟发来的聊天记录。" : "请自由探索手机中的其他软件。"}</span>
+              <span style={{ fontSize: 11, color: "rgba(255,255,255,.68)" }}>{s.date === "2026-02-02" && dayThreeDiaryReady ? "今天的记录可以保存在备忘录里。" : s.date === "2026-02-02" && dayThreeVideoReady ? "视频播放结束后，时间会推进到晚上。" : s.date === "2026-02-02" ? "18:00 会有新的内容出现。" : s.date === "2026-02-03" && dayFourDiaryReady ? "把今天的想法记下来吧。" : s.date === "2026-02-03" && dayFourKktReady ? "聊天内容已经自动更新，不需要回复。" : "探索期间，时间将继续流逝。"}</span>
             </div>
           )}
           <AnimatePresence mode="wait">

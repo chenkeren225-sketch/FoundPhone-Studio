@@ -62,7 +62,7 @@ export function RichText({
   fallback: string;
 }) {
   const n = parseRichText(value);
-  if (!n) return <p className="detail-body">{fallback}</p>;
+  if (!n) return <p className="detail-body" style={{ fontSize: 16, lineHeight: 1.8, whiteSpace: "pre-wrap" }}>{fallback}</p>;
   const render = (n: RichNode, depth: number, key: number): ReactNode => {
     if (depth > 12) return null;
     if (n.type === "text") {
@@ -101,5 +101,5 @@ export function RichText({
         return <span key={key}>{children}</span>;
     }
   };
-  return <div className="detail-body rich-body">{render(n, 0, 0)}</div>;
+  return <div className="detail-body rich-body" style={{ fontSize: 16, lineHeight: 1.8, whiteSpace: "pre-wrap" }}>{render(n, 0, 0)}</div>;
 }

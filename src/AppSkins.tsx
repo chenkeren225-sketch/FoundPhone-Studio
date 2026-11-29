@@ -105,35 +105,23 @@ function MessageList({
 }) {
   return (
     <div className={`skin-messages ${whatsapp ? "wa-wallpaper" : ""}`}>
-      <div className="skin-date">{items[0]?.time.slice(0, 10)}</div>
-      {items.map((i) => (
-        <div
-          key={i.id}
-          className={`skin-message ${i.outgoing ? "outgoing" : ""}`}
-        >
-          {!whatsapp && !i.outgoing && (
-            <Avatar name={i.sender} src={i.avatar} />
+      {items.map((i, index) => (
+        <div key={i.id} style={{ display: "contents" }}>
+          {(index === 0 || items[index - 1].time.slice(0, 10) !== i.time.slice(0, 10)) && (
+            <div className="skin-date">{i.time.slice(0, 10)}</div>
           )}
-          <button
-            className="skin-bubble"
-            onClick={() => (creator ? onItem(i) : onRead(i.id))}
-          >
-            {["image", "audio", "video"].includes(i.kind) ? (
-              <ItemMedia item={i} />
-            ) : i.kind === "transfer" ? (
-              <div className="skin-transfer">
-                ¥ {i.body}
-                <small>转账记录 · 虚构</small>
-              </div>
-            ) : (
-              i.body
-            )}
-            <small className={whatsapp ? undefined : "wx-message-time"}>
-              {i.time.slice(-5)}{" "}
-              {whatsapp && i.outgoing && <CheckCheck size={11} />}
-            </small>
-          </button>
-          {!whatsapp && i.outgoing && <Avatar name={i.sender} src={i.avatar} />}
+          <div className={`skin-message ${i.outgoing ? "outgoing" : ""}`}>
+            {!whatsapp && !i.outgoing && <Avatar name={i.sender} src={i.avatar} />}
+            <button className="skin-bubble" onClick={() => (creator ? onItem(i) : onRead(i.id))}>
+              {["image", "audio", "video"].includes(i.kind) ? <ItemMedia item={i} /> : i.kind === "transfer" ? (
+                <div className="skin-transfer">¥ {i.body}<small>转账记录 · 虚构</small></div>
+              ) : i.body}
+              <small className={whatsapp ? undefined : "wx-message-time"}>
+                {i.time.slice(-5)}{" "}{whatsapp && i.outgoing && <CheckCheck size={11} />}
+              </small>
+            </button>
+            {!whatsapp && i.outgoing && <Avatar name={i.sender} src={i.avatar} />}
+          </div>
         </div>
       ))}
     </div>
@@ -725,7 +713,7 @@ export function WhatsAppSkin(p: SkinProps) {
 }
 function gameDayNumber(date: string) {
   const start = Date.UTC(2026, 0, 31);
-  const parsed = /^\\d{4}-\\d{2}-\\d{2}$/.test(date) ? Date.parse(date + "T00:00:00Z") : start;
+  const parsed = /^\d{4}-\d{2}-\d{2}$/.test(date) ? Date.parse(date + "T00:00:00Z") : start;
   return Math.max(1, Math.floor((parsed - start) / 86400000) + 1);
 }
 function dailyInstagramFeed(items: Item[], date: string) {
@@ -763,7 +751,7 @@ export function InstagramSkin(p: SkinProps) {
     ),
     // Profiles only reveal posts whose in-game release day has arrived.
     profilePosts = posts.filter((i) => profile === (p.owner || "我")
-      ? i.meta.owner === "true"
+      ? i.meta.owner === "true" && (!i.meta.unlockDay || Number(i.meta.unlockDay) === currentDay)
       : i.sender === profile),
     // The home feed shows only today's release batch; older posts remain on profiles.
     dailyPosts = dailyInstagramFeed(
