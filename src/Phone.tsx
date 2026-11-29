@@ -397,7 +397,7 @@ function PhoneRuntime({
     return () => window.clearTimeout(timer);
   }, [banner]);
   const restMessageSent = s.unlocked.includes("d1-shiyu-reply-04");
-  const dayTwoExploreReady = s.date === "2026-02-01" && s.unlocked.includes("d2-shiyu-reply-03");
+  const dayTwoExploreReady = s.date === "2026-02-01" && s.unlocked.includes("d2-shiyu-reply-04");
   useEffect(() => {
     if (creator || !restMessageSent || exploreHintShown.current) return;
     exploreHintShown.current = true;
