@@ -77,7 +77,8 @@ export function MymyKakao(p: SkinProps) {
     [sent, setSent] = useSkinState<string[]>(p, "mymyKktSent", []),
     [draft, setDraft] = useState(""),
     [query, setQuery] = useState(""),
-    [menu, setMenu] = useState(false);
+    [menu, setMenu] = useState(false),
+    [openedThreads, setOpenedThreads] = useSkinState<string[]>(p, "kktOpenedThreads", []);
   const openKeyboard = useContext(KeyboardContext);
   const scriptedReplies = [
     "对不起…我好像不记得你了",
@@ -355,9 +356,18 @@ export function MymyKakao(p: SkinProps) {
                   <button
                     className="kzkr kzkcr"
                     key={g.title}
-                    onClick={() => p.onThread(g.title)}
+                    onClick={() => {
+                      setOpenedThreads((current) => current.includes(g.title) ? current : [...current, g.title]);
+                      p.onThread(g.title);
+                    }}
                   >
-                    <Avatar name={last.sender || g.title} src={last.avatar} />
+                    <span className="kzk-avatar-wrap">
+                      <Avatar name={last.sender || g.title} src={last.avatar} />
+                      {!openedThreads.includes(g.title) && g.items.some((message) =>
+                        !message.outgoing &&
+                        message.time.slice(0, 10) === (p.virtualTime?.slice(0, 10) || "")
+                      ) && <i className="kzk-unread-dot" aria-label="未读消息" />}
+                    </span>
                     <span className="kzkn">
                       <b>{g.title}</b>
                       <small>{tab === "好友" ? last.sender : last.body}</small>
