@@ -3,7 +3,7 @@
   "id": "shiyu-phone-story-v3",
   "title": "捡到一部手机",
   "description": "失去部分记忆后，我从手机里重新认识自称是我哥哥的申惟。 X 与 Threads 的动态内容为中文，面向中文玩家。",
-  "revision": 6,
+  "revision": 7,
   "phone": {
     "owner": "{{playerName}}",
     "date": "2026-01-31",
@@ -1077,9 +1077,9 @@
       },
       {
         "id": "ig-post-05",
-        "title": "연습 끝!",
-        "body": "오늘 연습도 끝. 이제 집에 가자.\n今天的练习也结束了，回家吧。",
-        "time": "2026-01-13 23:11",
+        "title": "出门玩咯哦哦哦哦",
+        "body": "出门玩咯哦哦哦哦",
+        "time": "2026-01-29 16:20",
         "sender": "{{playerName}}",
         "kind": "image",
         "media": "./photos/IMG_2119.jpeg",
@@ -1095,9 +1095,9 @@
       },
       {
         "id": "ig-post-06",
-        "title": "지난 사진",
-        "body": "앨범 보다가 발견한 사진.\n整理相册时翻到的一张旧照片。",
-        "time": "2026-01-08 18:27",
+        "title": "喜欢🐱",
+        "body": "喜欢🐱",
+        "time": "2026-01-27 21:05",
         "sender": "{{playerName}}",
         "kind": "image",
         "media": "./photos/IMG_2120(1).jpeg",
@@ -1113,9 +1113,9 @@
       },
       {
         "id": "ig-post-07",
-        "title": "오늘도",
-        "body": "잘 지내고 있지?\n今天也要好好生活。",
-        "time": "2026-01-04 20:05",
+        "title": "🍓睡着了…",
+        "body": "🍓睡着了…",
+        "time": "2026-01-26 23:18",
         "sender": "{{playerName}}",
         "kind": "image",
         "media": "./photos/IMG_2121(1).jpeg",
@@ -1131,9 +1131,9 @@
       },
       {
         "id": "ig-post-08",
-        "title": "마지막 사진",
-        "body": "다음에 또 만나요.\n下次再见。",
-        "time": "2025-12-30 21:53",
+        "title": "要和我一起吃饭吗？",
+        "body": "要和我一起吃饭吗？",
+        "time": "2026-01-24 18:42",
         "sender": "{{playerName}}",
         "kind": "image",
         "media": "./photos/IMG_2124(1).jpeg",
@@ -1415,30 +1415,28 @@
         }
       },
       {
-        "id": "ig-story-01",
-        "title": "오늘",
-        "body": "오늘도 좋은 하루",
+        "id": "ig-post-13",
+        "title": "摸摸小马头",
+        "body": "摸摸小马头",
         "time": "2026-01-31 10:30",
-        "sender": "shiyu",
+        "sender": "{{playerName}}",
         "kind": "image",
         "media": "./photos/IMG_2128(1).jpeg",
         "meta": {
-          "story": "true"
-        },
-        "folder": "Story"
+          "owner": "true"
+        }
       },
       {
-        "id": "ig-story-02",
-        "title": "잠깐",
-        "body": "잠깐 쉬는 중",
+        "id": "ig-post-14",
+        "title": "HumAn MaDe",
+        "body": "HumAn MaDe",
         "time": "2026-01-30 15:20",
-        "sender": "shiyu",
+        "sender": "{{playerName}}",
         "kind": "image",
         "media": "./photos/IMG_2129(1).jpeg",
         "meta": {
-          "story": "true"
-        },
-        "folder": "Story"
+          "owner": "true"
+        }
       }
     ]
   },
