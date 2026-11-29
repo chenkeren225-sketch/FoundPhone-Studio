@@ -350,7 +350,7 @@ function PhoneRuntime({
       if (dayFiveExploreFinished) {
         setScreenOff(false);
         setExploreHint(true);
-        dispatch(work, runtimeRef.current, "d5-explore-finished", "");
+        update(dispatch(work, runtimeRef.current, "d5-explore-finished", ""));
       }
     }, 500);
     return () => clearInterval(interval);
