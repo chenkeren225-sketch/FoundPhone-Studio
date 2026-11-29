@@ -82,11 +82,14 @@ export function MymyKakao(p: SkinProps) {
   const scriptedReplies = [
     "对不起…我好像不记得你了",
     "车祸？我出车祸了？",
-    "已经起来了，刚刚医生来看过了说没有什么问题。就是医生叫我要写日记，有助于我恢复记忆。",
+    "已经起来了",
+    "刚刚医生来看过了说没有什么问题",
+    "就是医生叫我要写日记",
+    "有助于我恢复记忆",
   ];
   const replyIndex = Number(p.ui?.replyCount ?? 0);
   const dayTwoReplyEnabled = p.items.some((item) => item.id === "d2-shiyu-01");
-  const maxReplies = dayTwoReplyEnabled ? 3 : 2;
+  const maxReplies = dayTwoReplyEnabled ? 6 : 2;
   const fixedReply = scriptedReplies[replyIndex] || "";
   const submitReply = () => {
     if (p.creator) {
@@ -114,7 +117,7 @@ export function MymyKakao(p: SkinProps) {
     );
     setSent([...sent, JSON.stringify([p.thread, fixedReply, sentTime])]);
     if (replyIndex === 1) p.onUi?.("replyTime", sentTime);
-    if (replyIndex === 2) p.onUi?.("day2ReplyTime", sentTime);
+    if (replyIndex === 5) p.onUi?.("day2ReplyTime", sentTime);
     p.onUi?.("replyCount", Math.min(maxReplies, replyIndex + 1));
     setDraft("");
     openKeyboard(false);
@@ -133,8 +136,9 @@ export function MymyKakao(p: SkinProps) {
         const match = /d1-shiyu-reply-0([1-4])$/.exec(item.id);
         if (match && replyTime)
           return { ...item, time: clockStamp(replyTime, clockMinutes(replyTime.slice(-5)) + replyOffsets[Number(match[1]) - 1]) };
-        if (item.id === "d2-shiyu-reply-01" && day2ReplyTime)
-          return { ...item, time: clockStamp(day2ReplyTime, clockMinutes(day2ReplyTime.slice(-5)) + 2) };
+        const day2Match = /d2-shiyu-reply-0([1-4])$/.exec(item.id);
+        if (day2Match && day2ReplyTime)
+          return { ...item, time: clockStamp(day2ReplyTime, clockMinutes(day2ReplyTime.slice(-5)) + replyOffsets[Number(day2Match[1]) - 1]) };
         return item;
       }),
       ...sent.flatMap((raw, index) => {
