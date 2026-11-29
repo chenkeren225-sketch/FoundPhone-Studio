@@ -1520,14 +1520,15 @@
         "sender": "{{playerName}}",
         "kind": "image",
         "media": "./photos/IMG_2119.jpeg",
-        "likes": 17102,
+        "likes": 2,
         "comments": [
           "dance_with_me: 수고했어!!",
           "momo: 셀카 더 주세요 🥺"
         ],
         "meta": {
           "location": "Practice room",
-          "owner": "true"
+          "owner": "true",
+          "likedBy": "dance_with_me|momo"
         }
       },
       {
@@ -1538,14 +1539,15 @@
         "sender": "{{playerName}}",
         "kind": "image",
         "media": "./photos/IMG_2120(1).jpeg",
-        "likes": 10987,
+        "likes": 2,
         "comments": [
           "archive_01: 이때도 좋았지",
           "little_star: 추억이다 🤍"
         ],
         "meta": {
           "location": "Seoul",
-          "owner": "true"
+          "owner": "true",
+          "likedBy": "archive_01|little_star"
         }
       },
       {
@@ -1556,14 +1558,15 @@
         "sender": "{{playerName}}",
         "kind": "image",
         "media": "./photos/IMG_2121(1).jpeg",
-        "likes": 13209,
+        "likes": 2,
         "comments": [
           "u_make_me: 덕분에 오늘도 힘내",
           "sunday: 보고 싶다"
         ],
         "meta": {
           "location": "Seoul, Korea",
-          "owner": "true"
+          "owner": "true",
+          "likedBy": "u_make_me|sunday"
         }
       },
       {
@@ -1574,14 +1577,15 @@
         "sender": "{{playerName}}",
         "kind": "image",
         "media": "./photos/IMG_2124(1).jpeg",
-        "likes": 16440,
+        "likes": 2,
         "comments": [
           "always: 꼭 다시 만나",
           "haeun: 기다릴게요 💙"
         ],
         "meta": {
           "location": "Seoul",
-          "owner": "true"
+          "owner": "true",
+          "likedBy": "always|haeun"
         }
       },
       {
@@ -1883,7 +1887,8 @@
         "media": "./photos/IMG_2128(1).jpeg",
         "meta": {
           "owner": "true"
-        }
+        },
+        "likes": 0
       },
       {
         "id": "ig-post-14",
@@ -1895,7 +1900,8 @@
         "media": "./photos/IMG_2129(1).jpeg",
         "meta": {
           "owner": "true"
-        }
+        },
+        "likes": 0
       }
     ]
   },
