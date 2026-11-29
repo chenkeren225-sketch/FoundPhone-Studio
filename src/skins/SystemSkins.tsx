@@ -363,8 +363,9 @@ export function NotesSkin(p: Props) {
   const [writing, setWriting] = useState(false);
   const [typedText, setTypedText] = useState("");
   const openKeyboard = useContext(KeyboardContext);
-  const diaryBody = "今天是我醒过来的第二天。\\n\\n在医院待着真的好无聊，还好申惟下班以后就来看我了，还给我带了好多吃的。他说都是自己做的，怕我不肯吃医院的饭。\\n\\n他说得也没错，医院的饭哪里是人吃的。\\n\\n哦对了，我今天还看了自己的 IG。原来以前发过这么多东西，失忆以后真的好奇怪，明明都是自己的照片和生活记录，看起来却像是在看另一个人的人生一样。\\n\\n不过……我之前跟申惟的关系很不好吗？为什么 IG 上几乎找不到他的痕迹？\\n\\n还是说，兄妹之间本来就应该是这样的？";
-  const saved = p.ui?.diarySaved === true;\n  const instagramExplored = p.ui?.instagramExplored === true;
+  const diaryBody = "今天是我醒过来的第二天。\n\n在医院待着真的好无聊，还好申惟下班以后就来看我了，还给我带了好多吃的。他说都是自己做的，怕我不肯吃医院的饭。\n\n他说得也没错，医院的饭哪里是人吃的。\n\n哦对了，我今天还看了自己的 IG。原来以前发过这么多东西，失忆以后真的好奇怪，明明都是自己的照片和生活记录，看起来却像是在看另一个人的人生一样。\n\n不过……我之前跟申惟的关系很不好吗？为什么 IG 上几乎找不到他的痕迹？\n\n还是说，兄妹之间本来就应该是这样的？";
+  const saved = p.ui?.diarySaved === true;
+  const instagramExplored = p.ui?.instagramExplored === true;
   const list = folder
     ? items.filter((i) => (i.folder || "备忘录") === folder)
     : items;
@@ -426,7 +427,8 @@ export function NotesSkin(p: Props) {
                 <Plus size={15} /> 新建备忘录
               </button>
             )}
-            {!instagramExplored && p.virtualTime?.startsWith("2026-02-01") && <span>请先探索 Instagram</span>}\n            {saved && <span>今日日记已保存</span>}
+            {!instagramExplored && p.virtualTime?.startsWith("2026-02-01") && <span>请先探索 Instagram</span>}
+            {saved && <span>今日日记已保存</span>}
             <Add p={p} label="新建备忘录" />
           </div>
         </>
