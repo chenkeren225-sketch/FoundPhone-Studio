@@ -3,7 +3,7 @@
   "id": "shiyu-phone-story-v3",
   "title": "捡到一部手机",
   "description": "失去部分记忆后，我从手机里重新认识自称是我哥哥的申惟。 X 与 Threads 的动态内容为中文，面向中文玩家。",
-  "revision": 5,
+  "revision": 6,
   "phone": {
     "owner": "{{playerName}}",
     "date": "2026-01-31",
@@ -1006,7 +1006,7 @@
         "title": "오늘의 기록",
         "body": "오랜만에 사진 정리 ☁️\n好久没整理照片了。",
         "time": "2026-01-29 21:14",
-        "sender": "shiyu",
+        "sender": "{{playerName}}",
         "kind": "image",
         "media": "./photos/IMG_2115.jpeg",
         "likes": 12842,
@@ -1016,7 +1016,8 @@
           "mood.zip: 🤍🤍"
         ],
         "meta": {
-          "location": "Seoul, Korea"
+          "location": "Seoul, Korea",
+          "owner": "true"
         }
       },
       {
@@ -1024,7 +1025,7 @@
         "title": "무대 뒤에서",
         "body": "오늘도 함께해 줘서 고마워요.\n谢谢今天也来陪我的大家。",
         "time": "2026-01-25 19:42",
-        "sender": "shiyu",
+        "sender": "{{playerName}}",
         "kind": "image",
         "media": "./photos/IMG_2116.jpeg",
         "likes": 15603,
@@ -1034,7 +1035,8 @@
           "honeybee: 💙"
         ],
         "meta": {
-          "location": "Seoul"
+          "location": "Seoul",
+          "owner": "true"
         }
       },
       {
@@ -1042,7 +1044,7 @@
         "title": "잠깐의 여유",
         "body": "날씨가 좋아서 조금 걸었어.\n天气很好，所以出来走了一会儿。",
         "time": "2026-01-21 16:08",
-        "sender": "shiyu",
+        "sender": "{{playerName}}",
         "kind": "image",
         "media": "./photos/IMG_2117.jpeg",
         "likes": 11908,
@@ -1051,7 +1053,8 @@
           "daylight: 따뜻해 보여 ☀️"
         ],
         "meta": {
-          "location": "Seoul, Korea"
+          "location": "Seoul, Korea",
+          "owner": "true"
         }
       },
       {
@@ -1059,7 +1062,7 @@
         "title": "고마워",
         "body": "말하지 않아도 전해지는 마음들.\n那些不用说出口也能感受到的心意。",
         "time": "2026-01-17 22:36",
-        "sender": "shiyu",
+        "sender": "{{playerName}}",
         "kind": "image",
         "media": "./photos/IMG_2118.jpeg",
         "likes": 14321,
@@ -1068,7 +1071,8 @@
           "s2s2: 오늘도 수고했어"
         ],
         "meta": {
-          "location": "Seoul"
+          "location": "Seoul",
+          "owner": "true"
         }
       },
       {
@@ -1076,7 +1080,7 @@
         "title": "연습 끝!",
         "body": "오늘 연습도 끝. 이제 집에 가자.\n今天的练习也结束了，回家吧。",
         "time": "2026-01-13 23:11",
-        "sender": "shiyu",
+        "sender": "{{playerName}}",
         "kind": "image",
         "media": "./photos/IMG_2119.jpeg",
         "likes": 17102,
@@ -1085,7 +1089,8 @@
           "momo: 셀카 더 주세요 🥺"
         ],
         "meta": {
-          "location": "Practice room"
+          "location": "Practice room",
+          "owner": "true"
         }
       },
       {
@@ -1093,7 +1098,7 @@
         "title": "지난 사진",
         "body": "앨범 보다가 발견한 사진.\n整理相册时翻到的一张旧照片。",
         "time": "2026-01-08 18:27",
-        "sender": "shiyu",
+        "sender": "{{playerName}}",
         "kind": "image",
         "media": "./photos/IMG_2120(1).jpeg",
         "likes": 10987,
@@ -1102,7 +1107,8 @@
           "little_star: 추억이다 🤍"
         ],
         "meta": {
-          "location": "Seoul"
+          "location": "Seoul",
+          "owner": "true"
         }
       },
       {
@@ -1110,7 +1116,7 @@
         "title": "오늘도",
         "body": "잘 지내고 있지?\n今天也要好好生活。",
         "time": "2026-01-04 20:05",
-        "sender": "shiyu",
+        "sender": "{{playerName}}",
         "kind": "image",
         "media": "./photos/IMG_2121(1).jpeg",
         "likes": 13209,
@@ -1119,7 +1125,8 @@
           "sunday: 보고 싶다"
         ],
         "meta": {
-          "location": "Seoul, Korea"
+          "location": "Seoul, Korea",
+          "owner": "true"
         }
       },
       {
@@ -1127,7 +1134,7 @@
         "title": "마지막 사진",
         "body": "다음에 또 만나요.\n下次再见。",
         "time": "2025-12-30 21:53",
-        "sender": "shiyu",
+        "sender": "{{playerName}}",
         "kind": "image",
         "media": "./photos/IMG_2124(1).jpeg",
         "likes": 16440,
@@ -1136,7 +1143,275 @@
           "haeun: 기다릴게요 💙"
         ],
         "meta": {
-          "location": "Seoul"
+          "location": "Seoul",
+          "owner": "true"
+        }
+      },
+      {
+        "id": "ig-pool-01",
+        "title": "Paris💙",
+        "body": "Paris💙",
+        "time": "2026-01-30 19:20",
+        "sender": "shinyu1107",
+        "kind": "image",
+        "media": "./photos/sy1.jpg",
+        "likes": 18342,
+        "comments": [],
+        "meta": {
+          "handle": "shinyu1107"
+        }
+      },
+      {
+        "id": "ig-pool-02",
+        "title": "초대",
+        "body": "초대",
+        "time": "2026-01-27 18:10",
+        "sender": "shinyu1107",
+        "kind": "image",
+        "media": "./photos/sy2.HEIC",
+        "likes": 16520,
+        "comments": [],
+        "meta": {
+          "handle": "shinyu1107"
+        }
+      },
+      {
+        "id": "ig-pool-03",
+        "title": "투어 끝!",
+        "body": "투어 끝!",
+        "time": "2026-01-29 22:10",
+        "sender": "tws_pledis",
+        "kind": "image",
+        "media": "./photos/tws1.HEIC",
+        "likes": 88420,
+        "comments": [],
+        "meta": {
+          "handle": "tws_pledis"
+        }
+      },
+      {
+        "id": "ig-pool-04",
+        "title": "이거 먹자",
+        "body": "이거 먹자",
+        "time": "2026-01-28 13:22",
+        "sender": "kyungmin",
+        "kind": "image",
+        "media": "./photos/km1.HEIC",
+        "likes": 24680,
+        "comments": [],
+        "meta": {
+          "handle": "kyungmin"
+        }
+      },
+      {
+        "id": "ig-pool-05",
+        "title": "지성입니다",
+        "body": "지성입니다",
+        "time": "2026-01-26 20:15",
+        "sender": "the_and.y",
+        "kind": "image",
+        "media": "./photos/js1.HEIC",
+        "likes": 19840,
+        "comments": [],
+        "meta": {
+          "handle": "the_and.y"
+        }
+      },
+      {
+        "id": "ig-pool-06",
+        "title": "야구 사랑게 됐다",
+        "body": "야구 사랑게 됐다",
+        "time": "2026-01-22 17:40",
+        "sender": "the_and.y",
+        "kind": "image",
+        "media": "./photos/js2.HEIC",
+        "likes": 17420,
+        "comments": [],
+        "meta": {
+          "handle": "the_and.y"
+        }
+      },
+      {
+        "id": "ig-pool-07",
+        "title": "Lest‘s BGWG",
+        "body": "Lest‘s BGWG",
+        "time": "2026-01-25 21:12",
+        "sender": "heachan",
+        "kind": "image",
+        "media": "./photos/hc1.jpg",
+        "likes": 28510,
+        "comments": [],
+        "meta": {
+          "handle": "heachan"
+        }
+      },
+      {
+        "id": "ig-pool-08",
+        "title": "white",
+        "body": "white",
+        "time": "2026-01-19 16:05",
+        "sender": "heachan",
+        "kind": "image",
+        "media": "./photos/hc2.jpg",
+        "likes": 26310,
+        "comments": [],
+        "meta": {
+          "handle": "heachan"
+        }
+      },
+      {
+        "id": "ig-pool-09",
+        "title": "🐱",
+        "body": "🐱",
+        "time": "2026-01-24 20:30",
+        "sender": "shinyu1109",
+        "kind": "image",
+        "media": "./photos/sy3.JPG",
+        "likes": 21430,
+        "comments": [],
+        "meta": {
+          "handle": "shinyu1109"
+        }
+      },
+      {
+        "id": "ig-pool-10",
+        "title": "왕자",
+        "body": "왕자",
+        "time": "2026-01-23 14:18",
+        "sender": "jongsuk",
+        "kind": "image",
+        "media": "./photos/zs.jpg",
+        "likes": 12780,
+        "comments": [],
+        "meta": {
+          "handle": "jongsuk"
+        }
+      },
+      {
+        "id": "ig-pool-11",
+        "title": "不想上班…",
+        "body": "不想上班…",
+        "time": "2026-01-30 08:42",
+        "sender": "daily.afterwork",
+        "kind": "image",
+        "media": "./photos/life1.HEIC",
+        "likes": 83,
+        "comments": [],
+        "meta": {
+          "handle": "daily.afterwork"
+        }
+      },
+      {
+        "id": "ig-pool-12",
+        "title": "🍮",
+        "body": "🍮",
+        "time": "2026-01-28 15:03",
+        "sender": "pudding.zip",
+        "kind": "image",
+        "media": "./photos/life2.HEIC",
+        "likes": 126,
+        "comments": [],
+        "meta": {
+          "handle": "pudding.zip"
+        }
+      },
+      {
+        "id": "ig-pool-13",
+        "title": "눈이 왔어",
+        "body": "눈이 왔어",
+        "time": "2026-01-26 09:16",
+        "sender": "snowyday.log",
+        "kind": "image",
+        "media": "./photos/life3.HEIC",
+        "likes": 207,
+        "comments": [],
+        "meta": {
+          "handle": "snowyday.log"
+        }
+      },
+      {
+        "id": "ig-pool-14",
+        "title": "🐱",
+        "body": "🐱",
+        "time": "2026-01-21 23:11",
+        "sender": "catnap.diary",
+        "kind": "image",
+        "media": "./photos/life4.HEIC",
+        "likes": 312,
+        "comments": [],
+        "meta": {
+          "handle": "catnap.diary"
+        }
+      },
+      {
+        "id": "ig-pool-15",
+        "title": "얼…뽝",
+        "body": "얼…뽝",
+        "time": "2026-01-20 19:22",
+        "sender": "na.jaemin",
+        "kind": "image",
+        "media": "./photos/jm.jpg",
+        "likes": 32840,
+        "comments": [],
+        "meta": {
+          "handle": "na.jaemin"
+        }
+      },
+      {
+        "id": "ig-pool-16",
+        "title": "😿",
+        "body": "😿",
+        "time": "2026-01-18 22:06",
+        "sender": "dohoon",
+        "kind": "image",
+        "media": "./photos/dh.jpg",
+        "likes": 19430,
+        "comments": [],
+        "meta": {
+          "handle": "dohoon"
+        }
+      },
+      {
+        "id": "ig-pool-17",
+        "title": "😁😄😊",
+        "body": "😁😄😊",
+        "time": "2026-01-16 12:32",
+        "sender": "youngjae",
+        "kind": "image",
+        "media": "./photos/yj.jpg",
+        "likes": 15620,
+        "comments": [],
+        "meta": {
+          "handle": "youngjae"
+        }
+      },
+      {
+        "id": "ig-pool-18",
+        "title": "날씨 좋다",
+        "body": "날씨 좋다",
+        "time": "2026-01-14 16:42",
+        "sender": "hanzhen",
+        "kind": "image",
+        "media": "./photos/hz.jpg",
+        "likes": 963,
+        "comments": [],
+        "meta": {
+          "handle": "hanzhen"
+        }
+      },
+      {
+        "id": "ig-pool-19",
+        "title": "재미똬",
+        "body": "재미똬",
+        "time": "2026-01-12 20:17",
+        "sender": "jihoooon",
+        "kind": "image",
+        "media": "./photos/jh1.HEIC",
+        "likes": 22450,
+        "comments": [],
+        "meta": {
+          "media2": "./photos/jh2.HEIC",
+          "handle": "jihoooon"
         }
       },
       {
@@ -1149,7 +1424,8 @@
         "media": "./photos/IMG_2128(1).jpeg",
         "meta": {
           "story": "true"
-        }
+        },
+        "folder": "Story"
       },
       {
         "id": "ig-story-02",
@@ -1161,7 +1437,8 @@
         "media": "./photos/IMG_2129(1).jpeg",
         "meta": {
           "story": "true"
-        }
+        },
+        "folder": "Story"
       }
     ]
   },
