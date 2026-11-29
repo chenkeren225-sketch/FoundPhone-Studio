@@ -73,6 +73,8 @@ export function createDayTestRuntime(work: Work, day: number): Runtime {
   }
 
   if (targetDay >= 4) {
+    state = setUi(work, state, "kakao", "replyCount", 7);
+    state = advance(work, state, 1600);
     state = setUi(work, state, "kakao", "replyCount", 8);
     state = advance(work, state, 1600);
     state.time = "18:00";
