@@ -190,6 +190,8 @@ function PhoneRuntime({
   const [panel, setPanel] = useState("");
   const [own, setOwn] = useState(() => initialRuntime(work));
   const [ready, setReady] = useState(creator || !!external);
+  const [saveMenu, setSaveMenu] = useState(false);
+  const [confirmRestart, setConfirmRestart] = useState(false);
   const [loadError, setLoadError] = useState("");
   const devTestMode =
     !creator &&
@@ -251,8 +253,10 @@ function PhoneRuntime({
       .get(testSaveKey)
       .then((saved) => {
         if (!active) return;
-        if (saved && saved.state.revision === work.updatedAt)
+        if (saved && saved.state.revision === work.updatedAt) {
           setOwn(saved.state);
+          if (!devTestMode) setSaveMenu(true);
+        }
         else {
           setOwn(
             devTestMode
@@ -282,11 +286,11 @@ function PhoneRuntime({
     };
   }, [work.id, work.updatedAt, creator, external, devTestMode, testSaveKey, testDay, testLoadRequest]);
   useEffect(() => {
-    if (!creator && !external && ready)
+    if (!creator && !external && ready && !saveMenu)
       void db.saves
         .put({ id: testSaveKey, state: own })
         .catch(() => setLoadError("存档失败，请检查浏览器存储权限。"));
-  }, [own, creator, work.id, external, ready, testSaveKey]);
+  }, [own, creator, work.id, external, ready, testSaveKey, saveMenu]);
   useEffect(() => {
     if (creator || !ready) return;
     let lastTickAt = Date.now();
@@ -585,7 +589,76 @@ function PhoneRuntime({
     url.searchParams.set("day", String(selectedTestDay));
     window.history.replaceState({}, "", url);
   };
+  const restartStory = async () => {
+    await db.saves.delete(testSaveKey);
+    resetTransientTestState();
+    setScreenOff(false);
+    setPinOpen(false);
+    setQuickCamera(false);
+    setConfirmRestart(false);
+    update(dispatch(work, initialRuntime(work), "start"));
+    setSaveMenu(false);
+  };
   if (!ready) return <div className="phone-loading">正在恢复进度…</div>;
+  if (!creator && !external && saveMenu)
+    return (
+      <div
+        style={{
+          minHeight: "100vh",
+          width: "100%",
+          display: "grid",
+          placeItems: "center",
+          boxSizing: "border-box",
+          padding: 24,
+          background: "radial-gradient(circle at 50% 20%, #f6e9e4 0%, #e9e5e1 42%, #d9d8d6 100%)",
+          color: "#292725",
+          fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+        }}
+      >
+        <section
+          style={{
+            width: "min(100%, 360px)",
+            boxSizing: "border-box",
+            padding: "38px 28px 30px",
+            borderRadius: 28,
+            background: "rgba(255,255,255,.88)",
+            boxShadow: "0 22px 70px rgba(55,45,38,.13)",
+            textAlign: "center",
+            border: "1px solid rgba(255,255,255,.8)",
+          }}
+        >
+          <div style={{ fontSize: 34, marginBottom: 16 }}>📱</div>
+          <p style={{ margin: "0 0 8px", fontSize: 11, letterSpacing: 3, color: "#9a8176" }}>FOUND PHONE</p>
+          <h2 style={{ margin: "0 0 10px", fontSize: 24, fontWeight: 650 }}>欢迎回来</h2>
+          <p style={{ margin: "0 0 28px", color: "#817a75", fontSize: 13, lineHeight: 1.7 }}>检测到这部手机里有一份未完成的故事记录。</p>
+          <button
+            type="button"
+            onClick={() => setSaveMenu(false)}
+            style={{ width: "100%", padding: "15px 18px", border: 0, borderRadius: 14, background: "#292725", color: "#fff", fontSize: 15, fontWeight: 650, cursor: "pointer" }}
+          >
+            继续剧情
+          </button>
+          {!confirmRestart ? (
+            <button
+              type="button"
+              onClick={() => setConfirmRestart(true)}
+              style={{ width: "100%", marginTop: 12, padding: "14px 18px", border: "1px solid #ddd6d0", borderRadius: 14, background: "transparent", color: "#5d5651", fontSize: 14, cursor: "pointer" }}
+            >
+              重新开始
+            </button>
+          ) : (
+            <div style={{ marginTop: 16, padding: 14, borderRadius: 14, background: "#f7f1ed", textAlign: "left" }}>
+              <p style={{ margin: "0 0 12px", color: "#655b55", fontSize: 13, lineHeight: 1.6 }}>重新开始会覆盖这份旧进度，从第一天重新体验。确定吗？</p>
+              <div style={{ display: "flex", gap: 8 }}>
+                <button type="button" onClick={() => setConfirmRestart(false)} style={{ flex: 1, padding: 11, border: "1px solid #ddd6d0", borderRadius: 10, background: "#fff", color: "#5d5651", cursor: "pointer" }}>取消</button>
+                <button type="button" onClick={() => void restartStory()} style={{ flex: 1, padding: 11, border: 0, borderRadius: 10, background: "#9c554d", color: "#fff", fontWeight: 650, cursor: "pointer" }}>确定重开</button>
+              </div>
+            </div>
+          )}
+          <p style={{ margin: "22px 0 0", color: "#aaa19b", fontSize: 11 }}>你的剧情进度保存在当前浏览器中</p>
+        </section>
+      </div>
+    );
   return (
     <>
     <div
