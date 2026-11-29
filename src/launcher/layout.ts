@@ -161,7 +161,7 @@ export function useDeviceLayout(authored: Work, creator = false) {
   const key =
     "foundphone-layout-v1:" +
     base.id +
-    (base.id === "shiyu-phone-story-v3" ? ":strict-home-v3" : "");
+    (base.id === "shiyu-phone-story-v3" ? ":strict-home-v4" : "");
   const [stored, setStored] = useState(() => {
       try {
         const text = localStorage.getItem(key);
