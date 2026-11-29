@@ -364,7 +364,7 @@ export function NotesSkin(p: Props) {
   const [writing, setWriting] = useState(false);
   const [typedText, setTypedText] = useState(typeof p.ui?.diaryDraft === "string" ? p.ui.diaryDraft : "");
   const openKeyboard = useContext(KeyboardContext);
-  const diaryBody = "今天是我醒过来的第二天。\n\n在医院待着真的好无聊，还好申惟下班以后就来看我了，还给我带了好多吃的。他说都是自己做的，怕我不肯吃医院的饭。\n\n他说得也没错，医院的饭哪里是人吃的。\n\n哦对了，我今天还看了自己的 IG。原来以前发过这么多东西，失忆以后真的好奇怪，明明都是自己的照片和生活记录，看起来却像是在看另一个人的人生一样。\n\n不过……我之前跟申惟的关系很不好吗？为什么 IG 上几乎找不到他的痕迹？\n\n还是说，兄妹之间本来就应该是这样的？";
+  const diaryBody = "今天是我醒过来的第二天，在医院好无聊，还好申惟下班以后就来找我了，还给我带了好多吃的，他说是他自己做的，怕医院的饭我不肯吃。他说的对，医院的饭哪里是人能吃的。哦对，我今天还看了我的ig，原来我以前发过这些，失忆以后真的好神奇，看自己的东西也像在看另一个人的一样，不过....我之前跟申惟关系很不好吗？怎么ig里一点他的痕迹也没有。还是兄妹之间就应该是这样的？？";
   const saved = p.ui?.diarySaved === true;
   const instagramExplored = p.ui?.instagramExplored === true;
   const updateDiaryDraft = (value: string) => { setTypedText(value); p.onUi?.("diaryDraft", value); };
@@ -380,7 +380,7 @@ export function NotesSkin(p: Props) {
         <div className="catalog-scroll" style={{ padding: 20 }}>
           <div style={{ color: "#8e8e93", fontSize: 14, marginBottom: 12 }}>新建备忘录 · 2026年2月1日</div>
           <h2 style={{ fontSize: 25, margin: "0 0 18px" }}>2月1日 日记</h2>
-          <div style={{ minHeight: 330, whiteSpace: "pre-wrap", lineHeight: 1.9, fontSize: 18, color: "#222" }}>
+          <div style={{ minHeight: 330, whiteSpace: "pre-wrap", lineHeight: 1.9, fontSize: 22, color: "#222" }}>
             {typedText || <span style={{ color: "#aaa" }}>点击下方输入，开始写今天的日记……</span>}
           </div>
           {typedText.length < diaryBody.length && (
