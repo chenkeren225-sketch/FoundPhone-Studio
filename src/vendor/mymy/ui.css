@@ -32,7 +32,29 @@
 }
 .mymy-ui .igb {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+}
+.mymy-ui .ig-day-group { display: block; }
+.mymy-ui .ig-date-divider {
+  padding: 12px 14px 7px;
+  color: #8b8b91;
+  background: #fafafa;
+  border-top: 1px solid #eee;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.mymy-ui .lk2 {
+  border: 0;
+  background: transparent;
+  display: block;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
 }
 .mymy-ui .sts {
   display: flex;
