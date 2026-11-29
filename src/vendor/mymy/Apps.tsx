@@ -247,7 +247,7 @@ export function MymyKakao(p: SkinProps) {
             </button>
             <input
               aria-label="KKT消息"
-              placeholder="输入消息"
+              placeholder={!p.creator && p.appId === "kakao" && replyIndex < maxReplies ? "请继续输入" : "输入消息"}
               value={draft}
               maxLength={2000}
               readOnly={!p.creator}
