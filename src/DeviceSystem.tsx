@@ -408,24 +408,26 @@ export function DeviceKeyboard({
   close,
   value,
   onProgress,
+  step = 2,
 }: {
   close: () => void;
   value: string;
   onProgress?: (text: string) => void;
+  step?: number;
 }) {
   const [shift, setShift] = useState(false),
     [numbers, setNumbers] = useState(false),
     [typedCount, setTypedCount] = useState(0);
   useEffect(() => setTypedCount(0), [value]);
   const characters = Array.from(value);
-  // Each tap advances five characters; the final tap clamps to the remaining length.
+  // Short messages advance two characters; longer messages and diary text can opt into five.
   const typeNext = () => {
-    const next = Math.min(characters.length, typedCount + 5);
+    const next = Math.min(characters.length, typedCount + step);
     setTypedCount(next);
     onProgress?.(characters.slice(0, next).join(""));
   };
   const eraseOne = () => {
-    const next = Math.max(0, typedCount - 5);
+    const next = Math.max(0, typedCount - step);
     setTypedCount(next);
     onProgress?.(characters.slice(0, next).join(""));
   };
