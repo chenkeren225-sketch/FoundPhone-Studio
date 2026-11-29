@@ -716,13 +716,33 @@ export function WhatsAppSkin(p: SkinProps) {
     </div>
   );
 }
+function dailyInstagramFeed(items: Item[], date: string) {
+  let seed = 2166136261;
+  for (const char of date) seed = Math.imul(seed ^ char.charCodeAt(0), 16777619);
+  const random = () => {
+    seed += 0x6d2b79f5;
+    let t = seed;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const shuffled = [...items];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  if (!shuffled.length) return [];
+  const count = Math.min(shuffled.length, 2 + Math.floor(random() * 4));
+  return shuffled.slice(0, count);
+}
 export function InstagramSkin(p: SkinProps) {
   const [tab, setTab] = useState("首页"),
     [dm, setDm] = useState(false),
     [query, setQuery] = useState(""),
     [likes, setLikes] = useSkinState<string[]>(p, "likes", []),
     [saved, setSaved] = useSkinState<string[]>(p, "saved", []),
-    [showSaved, setShowSaved] = useState(false);
+    [showSaved, setShowSaved] = useState(false),
+    [profile, setProfile] = useState(p.owner || "我");
   const posts = p.items.filter(
       (i) =>
         i.kind === "post" ||
@@ -737,7 +757,11 @@ export function InstagramSkin(p: SkinProps) {
         i.sender === "owner" ||
         i.meta.owner === "true",
     ),
-    stories = p.items.filter((i) => i.folder === "Story"),
+    profilePosts = posts.filter((i) => profile === (p.owner || "我")
+      ? i.sender === p.owner || i.sender === "我" || i.sender === "owner" || i.meta.owner === "true"
+      : i.sender === profile),
+    dailyPosts = dailyInstagramFeed(posts, p.virtualTime?.slice(0, 10) || "2026-01-31"),
+    stories = p.items.filter((i) => i.folder === "Story" || i.meta.story === "true"),
     reels = p.items.filter((i) => i.kind === "video" || i.folder === "Reels"),
     messages = p.items.filter((i) => i.folder === "私信");
   const tabs = [
@@ -781,7 +805,7 @@ export function InstagramSkin(p: SkinProps) {
               >
                 <Avatar name={i.sender} round />
                 <div>
-                  <strong>{i.sender}</strong>
+                  <button className="ig-author-link" onClick={() => { setProfile(i.sender); setTab("个人主页"); }}>{i.sender}</button>
                   <p>{i.body}</p>
                 </div>
               </button>
@@ -825,7 +849,7 @@ export function InstagramSkin(p: SkinProps) {
                 </button>
               ))}
             </div>
-            {posts.map((i) => (
+            {dailyPosts.map((i) => (
               <article className="ig-post" key={i.id}>
                 <div className="ig-post-author">
                   <Avatar name={i.sender} round />
@@ -934,9 +958,9 @@ export function InstagramSkin(p: SkinProps) {
         ) : (
           <>
             <div className="ig-profile">
-              <Avatar name={p.owner || "我"} round />
+              <Avatar name={profile} round />
               <div>
-                <strong>{myPosts.length}</strong>
+                <strong>{profilePosts.length}</strong>
                 <small>帖子</small>
               </div>
               <div>
@@ -948,7 +972,7 @@ export function InstagramSkin(p: SkinProps) {
                 <small>正在关注</small>
               </div>
             </div>
-            <h3 className="ig-profile-name">{p.owner || "我"}</h3>
+            <h3 className="ig-profile-name">{profile}</h3>
             <div className="ig-profile-tabs">
               <button aria-label="帖子网格" onClick={() => setShowSaved(false)}>
                 <Grid size={21} />
@@ -971,12 +995,12 @@ export function InstagramSkin(p: SkinProps) {
               </button>
             </div>
             <div className="ig-explore">
-              {(showSaved ? posts.filter((i) => saved.includes(i.id)) : myPosts).map((i) => (
+              {(showSaved ? posts.filter((i) => saved.includes(i.id)) : profilePosts).map((i) => (
                 <button key={i.id} onClick={() => p.onItem(i)}>
                   <ItemMedia item={i} />
                 </button>
               ))}
-              {!showSaved && !myPosts.length && (
+              {!showSaved && !profilePosts.length && (
                 <p className="skin-empty">还没有发布过帖子</p>
               )}
             </div>
