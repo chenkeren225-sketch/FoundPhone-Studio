@@ -762,7 +762,7 @@ export function InstagramSkin(p: SkinProps) {
     ),
     // Profiles only reveal posts whose in-game release day has arrived.
     profilePosts = posts.filter((i) => profile === (p.owner || "我")
-      ? i.sender === p.owner || i.sender === "我" || i.sender === "owner" || i.meta.owner === "true"
+      ? i.meta.owner === "true"
       : i.sender === profile),
     // The home feed shows only today's release batch; older posts remain on profiles.
     dailyPosts = dailyInstagramFeed(
