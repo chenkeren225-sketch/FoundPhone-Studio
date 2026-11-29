@@ -9721,17 +9721,11 @@
     },
     {
       "id": "d3-diary-save",
-      "label": "第三天 · 保存日记后加入备忘录",
+      "label": "第三天 · 阅读申惟晚安消息后解锁成品日记",
       "type": "event",
-      "event": "variable",
-      "target": "ui:notes:day3DiarySaved",
-      "conditions": [
-        {
-          "key": "ui:notes:day3DiarySaved",
-          "op": "eq",
-          "value": true
-        }
-      ],
+      "event": "read",
+      "target": "d3-shiyu-evening-03",
+      "conditions": [],
       "logic": "and",
       "actions": [
         {
