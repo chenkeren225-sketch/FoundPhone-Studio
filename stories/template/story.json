@@ -556,6 +556,62 @@
           "time": "2026-02-03 22:07",
           "senderId": "shiyu",
           "hidden": true
+        },
+        {
+          "id": "d5-player-01",
+          "body": "我们之前有一起去过环球影城吗？",
+          "time": "2026-02-04 11:10",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d5-shiyu-01",
+          "body": "没有，我工作一直很忙",
+          "time": "2026-02-04 11:11",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d5-shiyu-02",
+          "body": "你有提过，但没时间去",
+          "time": "2026-02-04 11:12",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d5-player-02",
+          "body": "那",
+          "time": "2026-02-04 11:13",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d5-player-03",
+          "body": "我们之前关系很好吗？",
+          "time": "2026-02-04 11:13",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d5-shiyu-03",
+          "body": "嗯",
+          "time": "2026-02-04 11:14",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d5-shiyu-04",
+          "body": "一般吧",
+          "time": "2026-02-04 11:14",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d5-player-04",
+          "body": "？",
+          "time": "2026-02-04 11:14",
+          "senderId": "owner",
+          "hidden": true
         }
       ]
     }
@@ -711,6 +767,26 @@
         "title": "2月3日 日记",
         "body": "虽然没有记忆，但好像比想象中的更加熟悉和依赖申惟…还是因为在医院太无聊了？也有可能…好想出院呀…不过明天申惟说他要加班不能来找我了，好吧",
         "time": "2026-02-03 22:10",
+        "sender": "{{playerName}}",
+        "kind": "note",
+        "folder": "日记",
+        "hidden": true
+      },
+      {
+        "id": "d5-diary",
+        "title": "2月4日 日记",
+        "body": "昨晚做了一个很恐怖的梦…\n\n梦里和申惟一起去了环球影城，好像还是夏天去的，他穿的是一件衬衣，我穿的什么记不清了。\n\n只记得我们一直牵着手，玩了好几个项目。最后我走累了，我们就坐在了路边的长椅上。我居然还主动抱住他，一直往他怀里钻…\n\n更恐怖的是，申惟低头亲了我…\n\n我对哥哥怎么会有这样的想法呢，那可是亲生哥哥啊…这也太奇怪了",
+        "time": "2026-02-04 11:00",
+        "sender": "{{playerName}}",
+        "kind": "note",
+        "folder": "日记",
+        "hidden": true
+      },
+      {
+        "id": "d5-diary-addendum",
+        "title": "",
+        "body": "脑残手机，我怎么会喜欢我的哥哥呢",
+        "time": "2026-02-04 13:00",
         "sender": "{{playerName}}",
         "kind": "note",
         "folder": "日记",
@@ -9341,11 +9417,6 @@
           "type": "unlock",
           "key": "d3-shiyu-05",
           "value": true
-        },
-        {
-          "type": "notification",
-          "key": "",
-          "value": "此段为自由时间。你可以自由探索手机中的其他软件。"
         }
       ],
       "next": [],
@@ -9378,11 +9449,6 @@
           "type": "unlock",
           "key": "d3-mango-video",
           "value": true
-        },
-        {
-          "type": "notification",
-          "key": "",
-          "value": "相册：新增了一段视频，打开相册看看吧。"
         }
       ],
       "next": [],
@@ -9399,11 +9465,6 @@
       "conditions": [],
       "logic": "and",
       "actions": [
-        {
-          "type": "time",
-          "key": "",
-          "value": "20:00"
-        },
         {
           "type": "variable",
           "key": "d3VideoFinished",
@@ -9697,7 +9758,7 @@
         {
           "type": "notification",
           "key": "",
-          "value": "提示：打开备忘录，查看今天已经写好的日记。"
+          "value": "提示：打开备忘录，查看今日日记。"
         }
       ],
       "next": [],
