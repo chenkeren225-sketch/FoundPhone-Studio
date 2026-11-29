@@ -76,9 +76,9 @@ function ItemMedia({ item }: { item: Item }) {
     ) : item.kind === "video" ? (
       <video controls playsInline src={src} />
     ) : second ? (
-      <div className="ig-media-pair">
-        <img loading="lazy" alt={item.title} src={src} />
-        <img loading="lazy" alt={item.title} src={second} />
+      <div className="ig-media-pair" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 2, width: "100%" }}>
+        <img loading="lazy" alt={item.title} src={src} style={{ width: "100%", aspectRatio: "1 / 1", objectFit: "cover" }} />
+        <img loading="lazy" alt={item.title} src={second} style={{ width: "100%", aspectRatio: "1 / 1", objectFit: "cover" }} />
       </div>
     ) : (
       <img loading="lazy" alt={item.title} src={src} />
@@ -804,7 +804,7 @@ export function InstagramSkin(p: SkinProps) {
               >
                 <Avatar name={i.sender} round />
                 <div>
-                  <button className="ig-author-link" onClick={() => { setProfile(i.sender); setTab("个人主页"); }}>{i.sender}</button>
+                  <strong>{i.sender}</strong>
                   <p>{i.body}</p>
                 </div>
               </button>
@@ -852,7 +852,7 @@ export function InstagramSkin(p: SkinProps) {
               <article className="ig-post" key={i.id}>
                 <div className="ig-post-author">
                   <Avatar name={i.sender} round />
-                  <strong>{i.sender}</strong>
+                  <button className="ig-author-link" onClick={() => { setProfile(i.sender); setTab("个人主页"); }}>{i.sender}</button>
                   <button
                     aria-label={`帖子详情${i.title}`}
                     onClick={() => p.onItem(i)}
