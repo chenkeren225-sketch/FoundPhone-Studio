@@ -410,7 +410,7 @@ export function MymyInstagram(p: SkinProps) {
       (i) => i.meta.owner !== "true" && Number(i.meta.unlockDay || 1) === currentDay,
     ),
     profilePosts = selectedProfile
-      ? unlockedPosts.filter((i) => (i.meta.profileKey || i.meta.handle || i.sender) === selectedProfile)
+      ? allPosts.filter((i) => (i.meta.profileKey || i.meta.handle || i.sender) === selectedProfile)
       : allPosts.filter((i) => i.meta.owner === "true"),
     searchablePosts = unlockedPosts.filter((i) => i.meta.owner !== "true"),
     stories = p.items.filter((i) => i.meta.story === "true"),
