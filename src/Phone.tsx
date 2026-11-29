@@ -140,6 +140,7 @@ function PhoneRuntime({
   const [keyboard, setKeyboard] = useState(false);
   const [keyboardValue, setKeyboardValue] = useState("");
   const [keyboardProgress, setKeyboardProgress] = useState<((text: string) => void) | undefined>();
+  const [keyboardStep, setKeyboardStep] = useState(2);
   const [screenOff, setScreenOff] = useState(false);
   const dayOneExitTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const dayOneNoteRead = useRef(false);
@@ -150,6 +151,7 @@ function PhoneRuntime({
     if (open) {
       setKeyboardValue(value);
       setKeyboardProgress(() => onProgress);
+      setKeyboardStep(Array.from(value).length > 15 || app === "notes" ? 5 : 2);
     }
     setKeyboard(open);
   };
@@ -250,7 +252,7 @@ function PhoneRuntime({
     const interval = setInterval(() => {
       if (locked) return;
       const previous = runtimeRef.current;
-      const next = advance(work, previous, 1000, freeExploreMode ? 200 : 1000);
+      const next = advance(work, previous, 500, freeExploreMode ? 200 : 1000);
       if (app === "kakao") next.notifications = previous.notifications;
       runtimeRef.current = next;
       const changed =
@@ -261,7 +263,7 @@ function PhoneRuntime({
         Math.floor((next.elapsedMs ?? 0) / 5000) !==
           Math.floor((previous.elapsedMs ?? 0) / 5000);
       if (changed) update(next);
-    }, 1000);
+    }, 500);
     return () => clearInterval(interval);
   }, [creator, ready, app, locked, freeExploreMode, work.id, work.updatedAt]);
   const event = (event: string, target: string) => {
@@ -911,6 +913,7 @@ function PhoneRuntime({
               close={() => setKeyboard(false)}
               value={keyboardValue}
               onProgress={keyboardProgress}
+              step={keyboardStep}
             />
           )}
           {loadError && (
