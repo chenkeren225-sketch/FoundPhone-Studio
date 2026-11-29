@@ -60,6 +60,70 @@ export function ensureAppStore(work: Work): Work {
     ),
   };
 }
+function alignSocialAppsWithInstagram(layout: DeviceLayout) {
+  const socialIds = ["instagram", "twitter", "threads"];
+  for (const id of socialIds) {
+    const social = layout.apps.find((a) => a.id === id);
+    if (social) {
+      social.installed = true;
+      social.visible = true;
+      social.folder = "";
+      social.dock = false;
+    }
+  }
+  const baseline: DeviceLayout = {
+    ...layout,
+    apps: layout.apps.map((app) =>
+      app.id === "twitter" || app.id === "threads"
+        ? { ...app, installed: false, visible: false, folder: "", dock: false }
+        : app,
+    ),
+    order: layout.order.filter((id) => id !== "twitter" && id !== "threads"),
+    positions: { ...layout.positions },
+  };
+  delete baseline.positions.twitter;
+  delete baseline.positions.threads;
+  const instagramCell = packHome(homeEntries(baseline), baseline.positions)
+    .flat()
+    .find((cell) => cell.entry.key === "instagram");
+  const anchor = instagramCell ?? { page: 0, x: 0, y: 0 };
+  const adjacent = [0, 1, 2, 3]
+    .filter((x) => x !== anchor.x)
+    .sort((a, b) => Math.abs(a - anchor.x) - Math.abs(b - anchor.x))
+    .slice(0, 2);
+  const targetXs = new Set(adjacent);
+  for (const [key, position] of Object.entries(layout.positions)) {
+    if (
+      !socialIds.includes(key) &&
+      position.page === anchor.page &&
+      position.y === anchor.y &&
+      targetXs.has(position.x)
+    ) {
+      delete layout.positions[key];
+    }
+  }
+  layout.positions.instagram = {
+    page: anchor.page,
+    x: anchor.x,
+    y: anchor.y,
+  };
+  layout.positions.twitter = {
+    page: anchor.page,
+    x: adjacent[0],
+    y: anchor.y,
+  };
+  layout.positions.threads = {
+    page: anchor.page,
+    x: adjacent[1],
+    y: anchor.y,
+  };
+  layout.order = [
+    "instagram",
+    "twitter",
+    "threads",
+    ...layout.order.filter((id) => !socialIds.includes(id)),
+  ];
+}
 export function defaultLayout(input: Work): DeviceLayout {
   const w = ensureAppStore(input);
   return {
@@ -74,10 +138,12 @@ export function defaultLayout(input: Work): DeviceLayout {
           : a,
     ),
     widgets: [],
-    order: isShiyuStory(w.id) ? ["instagram", "twitter", "threads"] : [],
+    order: [],
     cleared: [],
     positions: {},
   };
+  if (isShiyuStory(w.id)) alignSocialAppsWithInstagram(layout);
+  return layout;
 }
 export function validateLayout(raw: unknown, input: Work) {
   const w = ensureAppStore(input);
@@ -106,29 +172,7 @@ export function validateLayout(raw: unknown, input: Work) {
         unwanted.dock = false;
       }
     }
-    const socialRow = ["instagram", "twitter", "threads"];
-    for (const id of socialRow) {
-      const social = layout.apps.find((a) => a.id === id);
-      if (social) {
-        social.installed = true;
-        social.visible = true;
-        social.folder = "";
-        social.dock = false;
-      }
-    }
-    // Reserve the first three cells for Instagram, X and Threads in one row.
-    for (const [key, position] of Object.entries(layout.positions)) {
-      if (position.page === 0 && position.y === 0 && position.x < 3 && !socialRow.includes(key)) {
-        delete layout.positions[key];
-      }
-    }
-    socialRow.forEach((id, x) => {
-      layout.positions[id] = { page: 0, x, y: 0 };
-    });
-    layout.order = [
-      ...socialRow,
-      ...layout.order.filter((id) => !socialRow.includes(id)),
-    ];
+    alignSocialAppsWithInstagram(layout);
   }
   if (w.id === "ui-test-phone-v2" && layout.previewLayoutRevision < 1) {
     const visibleApps = ["wechat", "douyin"];
