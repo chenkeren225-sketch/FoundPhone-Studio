@@ -9622,9 +9622,9 @@
     },
     {
       "id": "d3-video-finished",
-      "label": "第三天 · 退出相册后触发后续剧情",
+      "label": "第三天 · 看完芒果视频并退出相册后触发后续剧情",
       "type": "event",
-      "event": "__d3-video-ended__",
+      "event": "__d3-album-exited__",
       "target": "d3-mango-video",
       "conditions": [],
       "logic": "and",
@@ -10207,7 +10207,7 @@
       ]
     },
     {
-      "name": "DAY 03 · 18:00解锁视频并触发晚间消息",
+      "name": "DAY 03 · 退出相册后触发晚间消息并解锁日记",
       "steps": [
         {
           "event": "__day3__",
@@ -10217,11 +10217,15 @@
           "advanceMs": 300000
         },
         {
-          "event": "__d3-video-ended__",
+          "event": "__d3-album-exited__",
           "target": "d3-mango-video"
         },
         {
           "advanceMs": 3000
+        },
+        {
+          "event": "read",
+          "target": "d3-shiyu-evening-03"
         },
         {
           "event": "__test_only__",
@@ -10233,7 +10237,8 @@
         "d3-mango-video",
         "d3-shiyu-evening-01",
         "d3-shiyu-evening-02",
-        "d3-shiyu-evening-03"
+        "d3-shiyu-evening-03",
+        "d3-diary"
       ]
     },
     {

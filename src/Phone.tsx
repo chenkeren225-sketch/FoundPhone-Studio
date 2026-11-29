@@ -404,7 +404,7 @@ function PhoneRuntime({
       runtimeRef.current.variables.d5ExploreCompleted !== true;
     setApp("");
     if (finishedDayThreePhotos) {
-      event("__d3-video-ended__", "d3-mango-video");
+      event("__d3-album-exited__", "d3-mango-video");
     }
     if (finishedDayFourKakao) {
       event("d4-kakao-exited", "");
