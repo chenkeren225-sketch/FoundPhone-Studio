@@ -395,6 +395,9 @@ export function NotesSkin(p: Props) {
         </div>
       ) : (
         <>
+          {!saved && instagramExplored && p.virtualTime?.startsWith("2026-02-01") && (
+            <div className="notes-add-guide notes-add-toast" role="status">请点击添加备忘录</div>
+          )}
           <div className="catalog-scroll">
             <button className="notes-back" onClick={() => setFolder(null)}>
               <Folder size={17} />
@@ -428,7 +431,6 @@ export function NotesSkin(p: Props) {
             <span>{list.length} 则备忘录</span>
             {!saved && instagramExplored && p.virtualTime?.startsWith("2026-02-01") && (
               <>
-                <span className="notes-add-guide" role="status">请点击添加备忘录</span>
                 <button className="catalog-add" onClick={() => setWriting(true)}>
                   <Plus size={15} /> 添加备忘录
                 </button>
