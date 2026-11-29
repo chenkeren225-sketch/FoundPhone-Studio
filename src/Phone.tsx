@@ -143,7 +143,7 @@ function PhoneRuntime({
   const [screenOff, setScreenOff] = useState(false);
   const dayOneExitTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const dayOneNoteRead = useRef(false);
-  const dayOneTransitionStarted = useRef(false);
+  const dayOneTransitionStarted = useRef(false);\n  const dayTwoTransitionStarted = useRef(false);\n  const dayTwoExploreHintShown = useRef(false);
   const keyboardControl = (open: boolean, value = "", onProgress?: (text: string) => void) => {
     if (open) {
       setKeyboardValue(value);
@@ -275,26 +275,33 @@ function PhoneRuntime({
       (dayOneNoteRead.current ||
         runtimeRef.current.read.includes("d1-shared-note")) &&
       !dayOneTransitionStarted.current;
+    const finishedDayTwo =
+      app === "notes" &&
+      runtimeRef.current.ui?.notes?.diarySaved === true &&
+      !dayTwoTransitionStarted.current;
     setApp("");
-    if (finishedDayOne) {
-      dayOneTransitionStarted.current = true;
+    if (finishedDayOne || finishedDayTwo) {
+      if (finishedDayOne) dayOneTransitionStarted.current = true;
+      if (finishedDayTwo) dayTwoTransitionStarted.current = true;
       if (dayOneExitTimer.current) window.clearTimeout(dayOneExitTimer.current);
       dayOneExitTimer.current = window.setTimeout(() => {
         setScreenOff(true);
         setKeyboard(false);
         setPanel("");
         setLocked(true);
+        const nextDate = finishedDayOne ? "2026-02-01" : "2026-02-02";
+        const nextEvent = finishedDayOne ? "__day2__" : "__day3__";
         const nextDay = dispatch(
           work,
           { ...runtimeRef.current, notifications: [] },
-          "__day2__",
-          "2026-02-01",
+          nextEvent,
+          nextDate,
         );
         update(nextDay);
         window.setTimeout(() => {
           update({
             ...runtimeRef.current,
-            date: "2026-02-01",
+            date: nextDate,
             time: "11:00",
             clockRemainderMs: 0,
           });
@@ -382,12 +389,19 @@ function PhoneRuntime({
     return () => window.clearTimeout(timer);
   }, [banner]);
   const restMessageSent = s.unlocked.includes("d1-shiyu-reply-04");
+  const dayTwoExploreReady = s.date === "2026-02-01" && s.unlocked.includes("d2-shiyu-reply-03");
   useEffect(() => {
     if (creator || !restMessageSent || exploreHintShown.current) return;
     exploreHintShown.current = true;
     const timer = window.setTimeout(() => setExploreHint(true), 2000);
     return () => window.clearTimeout(timer);
   }, [creator, restMessageSent]);
+  useEffect(() => {
+    if (creator || !dayTwoExploreReady || dayTwoExploreHintShown.current) return;
+    dayTwoExploreHintShown.current = true;
+    const timer = window.setTimeout(() => setExploreHint(true), 900);
+    return () => window.clearTimeout(timer);
+  }, [creator, dayTwoExploreReady]);
   useEffect(() => {
     if (!exploreHint) return;
     const timer = window.setTimeout(() => setExploreHint(false), 4500);
@@ -519,7 +533,7 @@ function PhoneRuntime({
               }}
             >
               <strong style={{ fontSize: 13, fontWeight: 650 }}>提示</strong>
-              <span style={{ fontSize: 14 }}>请自由探索手机中的其他软件。</span>
+              <span style={{ fontSize: 14 }}>{s.date === "2026-02-01" ? "请探索 Instagram 内容，并在探索完成后用备忘录添加今日日记。" : "请自由探索手机中的其他软件。"}</span>
               <span style={{ fontSize: 11, color: "rgba(255,255,255,.68)" }}>
                 探索期间，时间将继续流逝。
               </span>
