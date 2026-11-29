@@ -223,7 +223,7 @@ export function useDeviceLayout(authored: Work, creator = false) {
   const key =
     "foundphone-layout-v1:" +
     base.id +
-    (isShiyuStory(base.id) ? ":strict-home-v6" : "");
+    (isShiyuStory(base.id) ? ":strict-home-v7" : "");
   const [stored, setStored] = useState(() => {
       try {
         const text = localStorage.getItem(key);
