@@ -781,16 +781,6 @@
         "kind": "note",
         "folder": "日记",
         "hidden": true
-      },
-      {
-        "id": "d5-diary-addendum",
-        "title": "",
-        "body": "脑残手机，我怎么会喜欢我的哥哥呢",
-        "time": "2026-02-04 13:14",
-        "sender": "{{playerName}}",
-        "kind": "note",
-        "folder": "日记",
-        "hidden": true
       }
     ],
     "twitter": [
