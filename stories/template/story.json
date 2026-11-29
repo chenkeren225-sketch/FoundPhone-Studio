@@ -9656,57 +9656,6 @@
       "y": 250
     },
     {
-      "id": "d4-kakao-opened",
-      "label": "第四天 · 打开KakaoTalk后提示写日记",
-      "type": "event",
-      "event": "read",
-      "target": "d4-shiyu-01",
-      "conditions": [],
-      "logic": "and",
-      "actions": [
-        {
-          "type": "variable",
-          "key": "d4KakaoOpened",
-          "value": true
-        },
-        {
-          "type": "unlock",
-          "key": "d4-diary",
-          "value": true
-        }
-      ],
-      "next": [],
-      "once": true,
-      "x": 2980,
-      "y": 300
-    },
-    {
-      "id": "d4-diary-save",
-      "label": "第四天 · 保存日记后加入备忘录",
-      "type": "event",
-      "event": "variable",
-      "target": "ui:notes:day4DiarySaved",
-      "conditions": [
-        {
-          "key": "ui:notes:day4DiarySaved",
-          "op": "eq",
-          "value": true
-        }
-      ],
-      "logic": "and",
-      "actions": [
-        {
-          "type": "unlock",
-          "key": "d4-diary",
-          "value": true
-        }
-      ],
-      "next": [],
-      "once": true,
-      "x": 2980,
-      "y": 400
-    },
-    {
       "id": "d3-test-only-ending",
       "label": "DAY 03 校验专用终点",
       "type": "ending",
@@ -9725,6 +9674,36 @@
       "once": true,
       "x": 2360,
       "y": 600
+    },
+    {
+      "id": "d4-kakao-exited",
+      "label": "第四天 · 玩家退出KakaoTalk后解锁成品日记",
+      "type": "event",
+      "event": "d4-kakao-exited",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "variable",
+          "key": "d4KakaoExited",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d4-diary",
+          "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "提示：打开备忘录，查看今天已经写好的日记。"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 2980,
+      "y": 300
     }
   ],
   "tests": [
@@ -9791,6 +9770,22 @@
         "d3-shiyu-evening-01",
         "d3-shiyu-evening-02",
         "d3-shiyu-evening-03"
+      ]
+    },
+    {
+      "name": "DAY 04 · 退出KakaoTalk后解锁成品日记",
+      "steps": [
+        {
+          "event": "__day4__",
+          "target": "2026-02-03"
+        },
+        {
+          "event": "d4-kakao-exited",
+          "target": ""
+        }
+      ],
+      "expectUnlocked": [
+        "d4-diary"
       ]
     }
   ]

@@ -384,11 +384,9 @@ export function NotesSkin(p: Props) {
   const openKeyboard = useContext(KeyboardContext);
   const saved = p.ui?.[savedKey] === true;
   const instagramExplored = p.ui?.instagramExplored === true;
-  const canWrite = isDayFour
-    ? (p.virtualTime ?? "") >= "2026-02-03 22:05"
-    : isDayThree
-      ? (p.virtualTime ?? "") >= "2026-02-02 20:03"
-      : instagramExplored && p.virtualTime?.startsWith("2026-02-01") === true;
+  const canWrite = !isDayFour && (isDayThree
+    ? (p.virtualTime ?? "") >= "2026-02-02 20:03"
+    : instagramExplored && p.virtualTime?.startsWith("2026-02-01") === true);
   const updateDiaryDraft = (value: string) => { setTypedText(value); p.onUi?.(draftKey, value); };
   const list = folder
     ? items.filter((i) => (i.folder || "备忘录") === folder)

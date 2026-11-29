@@ -153,7 +153,7 @@ function PhoneRuntime({
   const dayThreeDiaryHintShown = useRef(false);
   const dayThreeVideoFinished = useRef(false);
   const dayFourKktHintShown = useRef(false);
-  const dayFourDiaryHintShown = useRef(false);
+  const dayFourDiaryRead = useRef(false);
   const dayThreeTransitionStarted = useRef(false);
   const keyboardControl = (open: boolean, value = "", onProgress?: (text: string) => void) => {
     if (open) {
@@ -167,7 +167,6 @@ function PhoneRuntime({
   const appSnapshots = useRef(new Map<string, HTMLElement>());
   const [banner, setBanner] = useState("");
   const [exploreHint, setExploreHint] = useState(false);
-  const [dayFourDiaryVisible, setDayFourDiaryVisible] = useState(false);
   const exploreHintShown = useRef(false);
   const noticesSeen = useRef(0);
   const [contextApp, setContextApp] = useState("");
@@ -239,7 +238,7 @@ function PhoneRuntime({
   const dayThreeDiaryReady = s.date === "2026-02-02" && s.unlocked.includes("d3-shiyu-evening-03");
   const dayFourKktReady = s.date === "2026-02-03" && s.unlocked.includes("d4-shiyu-04");
   const freeExploreMode =
-    !creator && app !== "kakao" && (Number(s.ui?.kakao?.replyCount ?? 0) >= 2 || dayThreeExploreReady);
+    !creator && app !== "kakao" && (Number(s.ui?.kakao?.replyCount ?? 0) >= 2 || dayThreeExploreReady || s.variables.d4ExploreStarted === true);
   const update = (next: Runtime) => {
     runtimeRef.current = next;
     setOwn(next);
@@ -295,10 +294,23 @@ function PhoneRuntime({
       const now = Date.now();
       const elapsed = Math.max(0, Math.min(now - lastTickAt, 60000));
       lastTickAt = now;
-      if (locked) return;
       const previous = runtimeRef.current;
+      const dayFourExploreActive = previous.variables.d4ExploreStarted === true;
+      if (locked && !dayFourExploreActive) return;
       const next = advance(work, previous, elapsed, freeExploreMode ? 200 : 1000);
       if (app === "kakao") next.notifications = previous.notifications;
+      const exploreStart = previous.variables.d4ExploreStartedAt;
+      const dayFourExploreFinished =
+        dayFourExploreActive &&
+        typeof exploreStart === "number" &&
+        (next.elapsedMs ?? 0) - exploreStart >= 90 * 200;
+      if (dayFourExploreFinished) {
+        next.variables = {
+          ...next.variables,
+          d4ExploreStarted: false,
+          d4ExploreCompleted: true,
+        };
+      }
       runtimeRef.current = next;
       const changed =
         next.time !== previous.time ||
@@ -307,7 +319,11 @@ function PhoneRuntime({
         (next.scheduled?.length ?? 0) > 0 ||
         Math.floor((next.elapsedMs ?? 0) / 5000) !==
           Math.floor((previous.elapsedMs ?? 0) / 5000);
-      if (changed) update(next);
+      if (changed || dayFourExploreFinished) update(next);
+      if (dayFourExploreFinished) {
+        setScreenOff(true);
+        setLocked(true);
+      }
     }, 500);
     return () => clearInterval(interval);
   }, [creator, ready, app, locked, freeExploreMode, work.id, work.updatedAt]);
@@ -342,7 +358,34 @@ function PhoneRuntime({
       app === "notes" &&
       runtimeRef.current.ui?.notes?.day3DiarySaved === true &&
       !dayThreeTransitionStarted.current;
+    const finishedDayFourKakao =
+      app === "kakao" &&
+      runtimeRef.current.date === "2026-02-03" &&
+      runtimeRef.current.variables.d4KakaoExited !== true;
+    const finishedDayFourNotes =
+      app === "notes" &&
+      runtimeRef.current.date === "2026-02-03" &&
+      runtimeRef.current.variables.d4KakaoExited === true &&
+      runtimeRef.current.read.includes("d4-diary") &&
+      runtimeRef.current.variables.d4ExploreStarted !== true &&
+      runtimeRef.current.variables.d4ExploreCompleted !== true;
     setApp("");
+    if (finishedDayFourKakao) {
+      event("d4-kakao-exited", "");
+      window.setTimeout(() => setExploreHint(true), 500);
+    }
+    if (finishedDayFourNotes) {
+      const current = runtimeRef.current;
+      update({
+        ...current,
+        variables: {
+          ...current.variables,
+          d4ExploreStarted: true,
+          d4ExploreStartedAt: current.elapsedMs ?? 0,
+        },
+      });
+      setExploreHint(true);
+    }
     if (finishedDayOne || finishedDayTwo || finishedDayThree) {
       if (finishedDayOne) dayOneTransitionStarted.current = true;
       if (finishedDayTwo) dayTwoTransitionStarted.current = true;
@@ -491,13 +534,6 @@ function PhoneRuntime({
     return () => window.clearTimeout(timer);
   }, [creator, dayFourKktReady]);
   useEffect(() => {
-    if (creator || s.date !== "2026-02-03" || s.variables.d4KakaoOpened !== true || dayFourDiaryHintShown.current) return;
-    dayFourDiaryHintShown.current = true;
-    setExploreHint(true);
-    const timer = window.setTimeout(() => setDayFourDiaryVisible(true), 900);
-    return () => window.clearTimeout(timer);
-  }, [creator, s.date, s.variables.d4KakaoOpened]);
-  useEffect(() => {
     if (!exploreHint) return;
     const timer = window.setTimeout(() => setExploreHint(false), 4500);
     return () => window.clearTimeout(timer);
@@ -513,8 +549,7 @@ function PhoneRuntime({
     dayThreeDiaryHintShown.current = false;
     dayThreeVideoFinished.current = false;
     dayFourKktHintShown.current = false;
-    dayFourDiaryHintShown.current = false;
-    setDayFourDiaryVisible(false);
+    dayFourDiaryRead.current = false;
     dayThreeTransitionStarted.current = false;
     exploreHintShown.current = false;
     noticesSeen.current = 0;
@@ -677,8 +712,8 @@ function PhoneRuntime({
               }}
             >
               <strong style={{ fontSize: 13, fontWeight: 650 }}>提示</strong>
-              <span style={{ fontSize: 14 }}>{s.date === "2026-02-01" ? "请探索 Instagram 内容，并在探索完成后用备忘录添加今日日记。" : s.date === "2026-02-02" && dayThreeDiaryReady ? "请打开备忘录，写下今天的日记。" : s.date === "2026-02-02" && dayThreeVideoReady ? "请打开相册，查看新加入的视频。" : s.date === "2026-02-02" && dayThreeExploreReady ? "此段为自由时间，请自由探索手机。" : s.date === "2026-02-03" && s.variables.d4KakaoOpened === true ? "请查看今天的日记。" : s.date === "2026-02-03" && dayFourKktReady ? "请打开 KakaoTalk，查看申惟发来的聊天记录。" : "请自由探索手机中的其他软件。"}</span>
-              <span style={{ fontSize: 11, color: "rgba(255,255,255,.68)" }}>{s.date === "2026-02-02" && dayThreeDiaryReady ? "今天的记录可以保存在备忘录里。" : s.date === "2026-02-02" && dayThreeVideoReady ? "视频播放结束后，时间会推进到晚上。" : s.date === "2026-02-02" ? "18:00 会有新的内容出现。" : s.date === "2026-02-03" && s.variables.d4KakaoOpened === true ? "日记内容已经整理好了，不需要输入。" : s.date === "2026-02-03" && dayFourKktReady ? "聊天内容已经自动更新，不需要回复。" : "探索期间，时间将继续流逝。"}</span>
+              <span style={{ fontSize: 14 }}>{s.date === "2026-02-01" ? "请探索 Instagram 内容，并在探索完成后用备忘录添加今日日记。" : s.date === "2026-02-02" && dayThreeDiaryReady ? "请打开备忘录，写下今天的日记。" : s.date === "2026-02-02" && dayThreeVideoReady ? "请打开相册，查看新加入的视频。" : s.date === "2026-02-02" && dayThreeExploreReady ? "此段为自由时间，请自由探索手机。" : s.date === "2026-02-03" && s.variables.d4ExploreStarted === true ? "此段为自由时间，请自由探索手机中的其他软件。" : s.date === "2026-02-03" && s.variables.d4KakaoExited === true ? "请打开备忘录，查看今天已经写好的日记。" : s.date === "2026-02-03" && dayFourKktReady ? "请打开 KakaoTalk，查看申惟发来的聊天记录。" : "请自由探索手机中的其他软件。"}</span>
+              <span style={{ fontSize: 11, color: "rgba(255,255,255,.68)" }}>{s.date === "2026-02-02" && dayThreeDiaryReady ? "今天的记录可以保存在备忘录里。" : s.date === "2026-02-02" && dayThreeVideoReady ? "视频播放结束后，时间会推进到晚上。" : s.date === "2026-02-02" ? "18:00 会有新的内容出现。" : s.date === "2026-02-03" && s.variables.d4ExploreStarted === true ? "90 分钟后手机将自动息屏。" : s.date === "2026-02-03" && s.variables.d4KakaoExited === true ? "日记已经写好，不需要输入或保存。" : s.date === "2026-02-03" && dayFourKktReady ? "聊天内容已经自动更新，不需要回复。" : "探索期间，时间将继续流逝。"}</span>
             </div>
           )}
           <AnimatePresence mode="wait">
@@ -722,6 +757,7 @@ function PhoneRuntime({
                   state={s}
                   onRead={(id) => {
                     if (id === "d1-shared-note") dayOneNoteRead.current = true;
+                    if (id === "d4-diary") dayFourDiaryRead.current = true;
                     if (id === "d3-shiyu-evening-03" && !dayThreeDiaryHintShown.current) {
                       dayThreeDiaryHintShown.current = true;
                       setExploreHint(true);
@@ -981,59 +1017,6 @@ function PhoneRuntime({
                 <span>{notificationContent(banner, work.apps).body}</span>
               </span>
             </button>
-          )}
-          {dayFourDiaryVisible && !locked && (
-            <div
-              role="dialog"
-              aria-modal="true"
-              aria-label="2月3日日记"
-              style={{
-                position: "absolute",
-                inset: 0,
-                zIndex: 120,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                padding: 22,
-                background: "rgba(10, 12, 16, .48)",
-              }}
-            >
-              <div
-                style={{
-                  width: "100%",
-                  maxHeight: "78%",
-                  overflowY: "auto",
-                  padding: "22px 20px",
-                  borderRadius: 20,
-                  background: "#fffdf8",
-                  color: "#292722",
-                  boxShadow: "0 16px 48px rgba(0,0,0,.24)",
-                }}
-              >
-                <div style={{ fontSize: 12, color: "#8c8578", marginBottom: 10 }}>备忘录 · 日记</div>
-                <h2 style={{ fontSize: 19, margin: "0 0 16px" }}>2月3日 日记</h2>
-                <p style={{ fontSize: 15, lineHeight: 1.9, whiteSpace: "pre-wrap", margin: 0 }}>
-                  虽然没有记忆，但好像比想象中的更加熟悉和依赖申惟…还是因为在医院太无聊了？也有可能…好想出院呀…不过明天申惟说他要加班不能来找我了，好吧
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setDayFourDiaryVisible(false)}
-                  style={{
-                    display: "block",
-                    width: "100%",
-                    marginTop: 20,
-                    padding: "11px 12px",
-                    border: 0,
-                    borderRadius: 12,
-                    background: "#292722",
-                    color: "#fff",
-                    fontWeight: 650,
-                  }}
-                >
-                  看完了
-                </button>
-              </div>
-            </div>
           )}
           {panel === "switcher" && (
             <div className="device-switcher">
