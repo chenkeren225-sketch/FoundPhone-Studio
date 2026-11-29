@@ -289,10 +289,13 @@ function PhoneRuntime({
       update(next);
     }
   };
+  const dayThreeVideoNoticeShown = useRef(false);
   useEffect(() => {
-    if (creator || s.date !== "2026-02-02" || s.time < "18:00" || s.unlocked.includes("d3-mango-video")) return;
-    const next = dispatch(work, runtimeRef.current, "time", "18:00");
-    update(next);
+    if (creator || s.date !== "2026-02-02" || s.time < "18:00" || dayThreeVideoNoticeShown.current) return;
+    dayThreeVideoNoticeShown.current = true;
+    if (!runtimeRef.current.unlocked.includes("d3-mango-video")) {
+      update(dispatch(work, runtimeRef.current, "time", "18:00"));
+    }
     setBanner("相册：新增了一段视频，打开相册看看吧。");
   }, [creator, s.date, s.time, s.unlocked]);
 
@@ -668,6 +671,9 @@ function PhoneRuntime({
                         `ui:${app}:${key}`,
                       ),
                     );
+                    if (app === "kakao" && key === "replyCount" && value === 8) {
+                      setBanner("此段为自由时间。你可以自由探索手机中的其他软件。");
+                    }
                   }}
                   onVideoEnded={(id) => {
                     if (id === "d3-mango-video" && runtimeRef.current.date === "2026-02-02" && !dayThreeVideoFinished.current) {

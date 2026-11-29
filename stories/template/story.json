@@ -3,7 +3,7 @@
   "id": "shiyu-phone-story-v3",
   "title": "捡到一部手机",
   "description": "失去部分记忆后，我从手机里重新认识自称是我哥哥的申惟。 X 与 Threads 的动态内容为中文，面向中文玩家。",
-  "revision": 15,
+  "revision": 16,
   "phone": {
     "owner": "{{playerName}}",
     "date": "2026-01-31",
@@ -2289,37 +2289,8 @@
       "next": [],
       "once": true,
       "x": 1780,
-      "y": 450
-    },
-    {
-      "id": "d3-kkt-06",
-      "label": "第三天 · 申惟回应",
-      "type": "delay",
-      "event": "",
-      "target": "",
-      "conditions": [],
-      "logic": "and",
-      "actions": [],
-      "next": [],
-      "once": true,
-      "delayMs": 800,
-      "x": 1780,
-      "y": 500
-    },
-    {
-      "id": "d3-kkt-07",
-      "label": "第三天 · 申惟最后一句",
-      "type": "delay",
-      "event": "",
-      "target": "",
-      "conditions": [],
-      "logic": "and",
-      "actions": [],
-      "next": [],
-      "once": true,
-      "delayMs": 800,
-      "x": 1780,
-      "y": 550
+      "y": 450,
+      "delayMs": 800
     },
     {
       "id": "d3-18-unlock-video",
