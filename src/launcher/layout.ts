@@ -74,7 +74,7 @@ export function defaultLayout(input: Work): DeviceLayout {
           : a,
     ),
     widgets: [],
-    order: isShiyuStory(w.id) ? ["twitter", "threads"] : [],
+    order: isShiyuStory(w.id) ? ["instagram", "twitter", "threads"] : [],
     cleared: [],
     positions: {},
   };
@@ -106,7 +106,8 @@ export function validateLayout(raw: unknown, input: Work) {
         unwanted.dock = false;
       }
     }
-    for (const id of ["twitter", "threads"]) {
+    const socialRow = ["instagram", "twitter", "threads"];
+    for (const id of socialRow) {
       const social = layout.apps.find((a) => a.id === id);
       if (social) {
         social.installed = true;
@@ -114,13 +115,19 @@ export function validateLayout(raw: unknown, input: Work) {
         social.folder = "";
         social.dock = false;
       }
-      // Keep X and Threads on the first home screen, ignoring stale saved coordinates.
-      delete layout.positions[id];
     }
+    // Reserve the first three cells for Instagram, X and Threads in one row.
+    for (const [key, position] of Object.entries(layout.positions)) {
+      if (position.page === 0 && position.y === 0 && position.x < 3 && !socialRow.includes(key)) {
+        delete layout.positions[key];
+      }
+    }
+    socialRow.forEach((id, x) => {
+      layout.positions[id] = { page: 0, x, y: 0 };
+    });
     layout.order = [
-      "twitter",
-      "threads",
-      ...layout.order.filter((id) => id !== "twitter" && id !== "threads"),
+      ...socialRow,
+      ...layout.order.filter((id) => !socialRow.includes(id)),
     ];
   }
   if (w.id === "ui-test-phone-v2" && layout.previewLayoutRevision < 1) {
