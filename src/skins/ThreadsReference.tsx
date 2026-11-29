@@ -60,7 +60,7 @@ export function ThreadsReference(p: SkinProps) {
   const currentDay = Number.isFinite(parsedDate) ? Math.max(1, Math.floor((parsedDate - Date.UTC(2026, 0, 31)) / 86400000) + 1) : 1;
   const feed = [
       ...local,
-      ...p.items.filter((i) => i.folder !== "私信" && !i.meta.activityType && Number(i.meta.unlockDay || 1) <= currentDay),
+      ...p.items.filter((i) => i.folder !== "私信" && !i.meta.activityType && Number(i.meta.unlockDay || 1) <= currentDay).sort((a, b) => Number(b.meta.unlockDay || 1) - Number(a.meta.unlockDay || 1)),
     ],
     messages = p.items.filter((i) => i.folder === "私信"),
     activities = p.items.filter((i) => i.meta.activityType);
