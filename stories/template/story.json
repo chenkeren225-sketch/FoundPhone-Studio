@@ -332,8 +332,29 @@
         },
         {
           "id": "d2-shiyu-reply-01",
-          "body": "好，那你就写在备忘录里吧。今天先自己玩，晚上下班了哥哥去找你。",
+          "body": "好",
           "time": "2026-02-01 11:04",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d2-shiyu-reply-02",
+          "body": "那你就写在备忘录里吧",
+          "time": "2026-02-01 11:06",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d2-shiyu-reply-03",
+          "body": "今天先自己玩",
+          "time": "2026-02-01 11:08",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d2-shiyu-reply-04",
+          "body": "晚上下班了哥哥去找你",
+          "time": "2026-02-01 11:10",
           "senderId": "shiyu",
           "hidden": true
         }
@@ -1267,7 +1288,7 @@
         {
           "key": "ui:kakao:replyCount",
           "op": "eq",
-          "value": 3
+          "value": 6
         }
       ],
       "logic": "and",
@@ -1276,6 +1297,26 @@
           "type": "unlock",
           "key": "d2-shiyu-reply-01",
           "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d2-shiyu-reply-02",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d2-shiyu-reply-03",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d2-shiyu-reply-04",
+          "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:申惟回复了4条消息"
         }
       ],
       "next": [],
