@@ -264,7 +264,7 @@ function PhoneRuntime({
     let lastTickAt = Date.now();
     const interval = setInterval(() => {
       const now = Date.now();
-      const elapsed = Math.max(0, Math.min(now - lastTickAt, 2000));
+      const elapsed = Math.max(0, Math.min(now - lastTickAt, 60000));
       lastTickAt = now;
       if (locked) return;
       const previous = runtimeRef.current;
