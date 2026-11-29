@@ -137,6 +137,7 @@ try {
     ]) {
       await copyFile(name, "public/photos/" + name);
     }
+    await copyFile("芒果视频.mov", "public/photos/mango-day3.mov");
     await writeFile("public/work.json", JSON.stringify(work, null, 2) + "\n");
     const blank = compileStory(
       JSON.parse(await readFile("stories/blank/story.json", "utf8")),

@@ -204,6 +204,7 @@ export function PhotosSkin(p: Props) {
               <button key={g} onClick={() => setAlbum(g)}>
                 <Media
                   item={items.find((i) => (i.folder || "未分类") === g)!}
+                  onEnded={() => p.onVideoEnded?.(items.find((i) => (i.folder || "未分类") === g)!.id)}
                 />
                 <strong>{g}</strong>
                 <small>
@@ -222,7 +223,7 @@ export function PhotosSkin(p: Props) {
                   key={i.id}
                   onClick={() => p.onItem(i)}
                 >
-                  <Media item={i} />
+                  <Media item={i} onEnded={() => p.onVideoEnded?.(i.id)} />
                   {i.favorite && <Heart size={12} fill="white" />}
                 </button>
               ))}
@@ -362,12 +363,21 @@ export function NotesSkin(p: Props) {
   const { q, setQ, items } = useContent(p, "备忘录");
   const [folder, setFolder] = useState<string | null>(null);
   const [writing, setWriting] = useState(false);
-  const [typedText, setTypedText] = useState(typeof p.ui?.diaryDraft === "string" ? p.ui.diaryDraft : "");
+  const isDayThree = p.virtualTime?.startsWith("2026-02-02") === true;
+  const dayTwoDiaryBody = "今天是我醒过来的第二天，在医院好无聊，还好申惟下班以后就来找我了，还给我带了好多吃的，他说是他自己做的，怕医院的饭我不肯吃。他说的对，医院的饭哪里是人能吃的。哦对，我今天还看了我的ig，原来我以前发过这些，失忆以后真的好神奇，看自己的东西也像在看另一个人的一样，不过....我之前跟申惟关系很不好吗？怎么ig里一点他的痕迹也没有。还是兄妹之间就应该是这样的？？";
+  const dayThreeDiaryBody = "今天申惟下班以后又过来了，还给我带了芒果蛋糕。\n我们一起吃了蛋糕，味道真的很好。他说我以前也很喜欢吃这个，心情不好的时候吃一点就会开心起来。\n感觉申惟好像记得很多我自己都不知道的事情。明明我已经完全不记得他了，但他跟我说话的时候又很自然，好像我们一直都是这样相处的。\n还有一件很好笑的事情，申惟说我一直叫他申惟，没大没小的，要叫哥哥才行。好吧，看在每天都有好吃的份上，就勉强叫你哥哥吧 (ง˙∇˙)ว";
+  const diaryBody = isDayThree ? dayThreeDiaryBody : dayTwoDiaryBody;
+  const draftKey = isDayThree ? "day3DiaryDraft" : "diaryDraft";
+  const savedKey = isDayThree ? "day3DiarySaved" : "diarySaved";
+  const initialDraft = p.ui?.[draftKey];
+  const [typedText, setTypedText] = useState(typeof initialDraft === "string" ? initialDraft : "");
   const openKeyboard = useContext(KeyboardContext);
-  const diaryBody = "今天是我醒过来的第二天，在医院好无聊，还好申惟下班以后就来找我了，还给我带了好多吃的，他说是他自己做的，怕医院的饭我不肯吃。他说的对，医院的饭哪里是人能吃的。哦对，我今天还看了我的ig，原来我以前发过这些，失忆以后真的好神奇，看自己的东西也像在看另一个人的一样，不过....我之前跟申惟关系很不好吗？怎么ig里一点他的痕迹也没有。还是兄妹之间就应该是这样的？？";
-  const saved = p.ui?.diarySaved === true;
+  const saved = p.ui?.[savedKey] === true;
   const instagramExplored = p.ui?.instagramExplored === true;
-  const updateDiaryDraft = (value: string) => { setTypedText(value); p.onUi?.("diaryDraft", value); };
+  const canWrite = isDayThree
+    ? (p.virtualTime ?? "") >= "2026-02-02 20:03"
+    : instagramExplored && p.virtualTime?.startsWith("2026-02-01") === true;
+  const updateDiaryDraft = (value: string) => { setTypedText(value); p.onUi?.(draftKey, value); };
   const list = folder
     ? items.filter((i) => (i.folder || "备忘录") === folder)
     : items;
@@ -378,8 +388,8 @@ export function NotesSkin(p: Props) {
       </Header>
       {writing ? (
         <div className="catalog-scroll" style={{ padding: 20 }}>
-          <div style={{ color: "#8e8e93", fontSize: 14, marginBottom: 12 }}>新建备忘录 · 2026年2月1日</div>
-          <h2 style={{ fontSize: 25, margin: "0 0 18px" }}>2月1日 日记</h2>
+          <div style={{ color: "#8e8e93", fontSize: 14, marginBottom: 12 }}>新建备忘录 · {isDayThree ? "2026年2月2日" : "2026年2月1日"}</div>
+          <h2 style={{ fontSize: 25, margin: "0 0 18px" }}>{isDayThree ? "2月2日 日记" : "2月1日 日记"}</h2>
           <div style={{ minHeight: 330, whiteSpace: "pre-wrap", lineHeight: 1.9, fontSize: 22, color: "#222" }}>
             {typedText || <span style={{ color: "#aaa" }}>点击下方输入，开始写今天的日记……</span>}
           </div>
@@ -388,14 +398,14 @@ export function NotesSkin(p: Props) {
               <FileText size={16} /> {typedText ? "继续输入日记" : "输入日记内容"}
             </button>
           )}
-          <button className="catalog-add" style={{ marginTop: 10, width: "100%", opacity: typedText.length === diaryBody.length ? 1 : .45 }} disabled={typedText.length !== diaryBody.length} onClick={() => { p.onUi?.("diarySaved", true); setWriting(false); }}>
+          <button className="catalog-add" style={{ marginTop: 10, width: "100%", opacity: typedText.length === diaryBody.length ? 1 : .45 }} disabled={typedText.length !== diaryBody.length} onClick={() => { p.onUi?.(savedKey, true); setWriting(false); }}>
             保存日记
           </button>
           <small style={{ display: "block", color: "#8e8e93", fontSize: 13, marginTop: 12 }}>使用备忘录自带键盘输入。日记内容会自动保留。</small>
         </div>
       ) : (
         <>
-          {!saved && instagramExplored && p.virtualTime?.startsWith("2026-02-01") && (
+          {!saved && canWrite && (
             <div className="notes-add-guide notes-add-toast" role="status">请点击添加备忘录</div>
           )}
           <div className="catalog-scroll">
@@ -429,14 +439,12 @@ export function NotesSkin(p: Props) {
           </div>
           <div className="notes-footer">
             <span>{list.length} 则备忘录</span>
-            {!saved && instagramExplored && p.virtualTime?.startsWith("2026-02-01") && (
-              <>
-                <button className="catalog-add" onClick={() => setWriting(true)}>
-                  <Plus size={15} /> 添加备忘录
-                </button>
-              </>
+            {!saved && canWrite && (
+              <button className="catalog-add" onClick={() => setWriting(true)}>
+                <Plus size={15} /> 添加备忘录
+              </button>
             )}
-            {!instagramExplored && p.virtualTime?.startsWith("2026-02-01") && <span>请先探索 Instagram</span>}
+            {!isDayThree && !instagramExplored && p.virtualTime?.startsWith("2026-02-01") && <span>请先探索 Instagram</span>}
             {saved && <span>今日日记已保存</span>}
             {p.creator && <Add p={p} label="新建备忘录" />}
           </div>
@@ -445,6 +453,7 @@ export function NotesSkin(p: Props) {
     </div>
   );
 }
+
 export function CalendarSkin(p: Props) {
   const [month, setMonth] = useState(8),
     [year, setYear] = useState(2026),

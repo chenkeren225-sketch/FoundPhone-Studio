@@ -147,6 +147,10 @@ function PhoneRuntime({
   const dayOneTransitionStarted = useRef(false);
   const dayTwoTransitionStarted = useRef(false);
   const dayTwoExploreHintShown = useRef(false);
+  const dayThreeExploreHintShown = useRef(false);
+  const dayThreeVideoHintShown = useRef(false);
+  const dayThreeDiaryHintShown = useRef(false);
+  const dayThreeVideoFinished = useRef(false);
   const keyboardControl = (open: boolean, value = "", onProgress?: (text: string) => void) => {
     if (open) {
       setKeyboardValue(value);
@@ -210,8 +214,11 @@ function PhoneRuntime({
   const s = external ?? own;
   const runtimeRef = useRef(s);
   runtimeRef.current = s;
+  const dayThreeExploreReady = s.date === "2026-02-02" && s.unlocked.includes("d3-shiyu-05");
+  const dayThreeVideoReady = s.date === "2026-02-02" && s.unlocked.includes("d3-mango-video");
+  const dayThreeDiaryReady = s.date === "2026-02-02" && s.unlocked.includes("d3-shiyu-evening-03");
   const freeExploreMode =
-    !creator && app !== "kakao" && Number(s.ui?.kakao?.replyCount ?? 0) >= 2;
+    !creator && app !== "kakao" && (Number(s.ui?.kakao?.replyCount ?? 0) >= 2 || dayThreeExploreReady);
   const update = (next: Runtime) => {
     runtimeRef.current = next;
     setOwn(next);
@@ -306,7 +313,7 @@ function PhoneRuntime({
           update({
             ...runtimeRef.current,
             date: nextDate,
-            time: "11:00",
+            time: finishedDayOne ? "11:00" : "13:00",
             clockRemainderMs: 0,
           });
           setScreenOff(false);
@@ -412,6 +419,24 @@ function PhoneRuntime({
     const timer = window.setTimeout(() => setExploreHint(true), 900);
     return () => window.clearTimeout(timer);
   }, [creator, dayTwoExploreReady]);
+  useEffect(() => {
+    if (creator || !dayThreeExploreReady || dayThreeExploreHintShown.current) return;
+    dayThreeExploreHintShown.current = true;
+    const timer = window.setTimeout(() => setExploreHint(true), 900);
+    return () => window.clearTimeout(timer);
+  }, [creator, dayThreeExploreReady]);
+  useEffect(() => {
+    if (creator || !dayThreeVideoReady || dayThreeVideoHintShown.current) return;
+    dayThreeVideoHintShown.current = true;
+    const timer = window.setTimeout(() => setExploreHint(true), 500);
+    return () => window.clearTimeout(timer);
+  }, [creator, dayThreeVideoReady]);
+  useEffect(() => {
+    if (creator || !dayThreeDiaryReady || dayThreeDiaryHintShown.current) return;
+    dayThreeDiaryHintShown.current = true;
+    const timer = window.setTimeout(() => setExploreHint(true), 900);
+    return () => window.clearTimeout(timer);
+  }, [creator, dayThreeDiaryReady]);
   useEffect(() => {
     if (!exploreHint) return;
     const timer = window.setTimeout(() => setExploreHint(false), 4500);
@@ -543,9 +568,9 @@ function PhoneRuntime({
               }}
             >
               <strong style={{ fontSize: 13, fontWeight: 650 }}>提示</strong>
-              <span style={{ fontSize: 14 }}>{s.date === "2026-02-01" ? "请探索 Instagram 内容，并在探索完成后用备忘录添加今日日记。" : "请自由探索手机中的其他软件。"}</span>
+              <span style={{ fontSize: 14 }}>{s.date === "2026-02-01" ? "请探索 Instagram 内容，并在探索完成后用备忘录添加今日日记。" : s.date === "2026-02-02" && dayThreeDiaryReady ? "请打开备忘录，写下今天的日记。" : s.date === "2026-02-02" && dayThreeVideoReady ? "请打开相册，查看新加入的视频。" : s.date === "2026-02-02" && dayThreeExploreReady ? "此段为自由时间，请自由探索手机。" : "请自由探索手机中的其他软件。"}</span>
               <span style={{ fontSize: 11, color: "rgba(255,255,255,.68)" }}>
-                探索期间，时间将继续流逝。
+                {s.date === "2026-02-02" && dayThreeDiaryReady ? "今天的记录可以保存在备忘录里。" : s.date === "2026-02-02" && dayThreeVideoReady ? "视频播放结束后，时间会推进到晚上。" : s.date === "2026-02-02" ? "18:00 会有新的内容出现。" : "探索期间，时间将继续流逝。"}
               </span>
             </div>
           )}
@@ -612,6 +637,12 @@ function PhoneRuntime({
                         `ui:${app}:${key}`,
                       ),
                     );
+                  }}
+                  onVideoEnded={(id) => {
+                    if (id === "d3-mango-video" && runtimeRef.current.date === "2026-02-02" && !dayThreeVideoFinished.current) {
+                      dayThreeVideoFinished.current = true;
+                      event("__d3-video-ended__", id);
+                    }
                   }}
                   work={work}
                 />
@@ -976,13 +1007,13 @@ function AppSearch({
     </>
   );
 }
-function Media({ item }: { item: Item }) {
+function Media({ item, onEnded }: { item: Item; onEnded?: () => void }) {
   const src = safeMedia(item.media);
   return src ? (
     item.kind === "audio" ? (
       <audio controls src={src} />
     ) : item.kind === "video" ? (
-      <video controls playsInline src={src} />
+      <video controls playsInline src={src} onEnded={onEnded} />
     ) : (
       <img loading="lazy" src={src} alt={item.title} />
     )
@@ -1014,6 +1045,7 @@ function AppContent({
   onBack,
   onSettings,
   onUi,
+  onVideoEnded,
   work,
 }: {
   app: AppPlugin;
@@ -1027,6 +1059,7 @@ function AppContent({
   onBack: () => void;
   onSettings?: () => void;
   onUi?: (key: string, value: UiValue) => void;
+  onVideoEnded?: (id: string) => void;
   work: Work;
 }) {
   const [detail, setDetail] = useState<Item | null>(null);
@@ -1100,7 +1133,7 @@ function AppContent({
           </small>
           <h2>{detail.title}</h2>
           {(detail.media || ["media", "social"].includes(app.engine)) && (
-            <Media item={detail} />
+            <Media item={detail} onEnded={() => onVideoEnded?.(detail.id)} />
           )}
           <RichText value={detail.richText} fallback={detail.body} />
           <dl className="item-metadata">
@@ -1148,6 +1181,7 @@ function AppContent({
               onBack={onBack}
               thread={thread}
               onThread={setThread}
+              onVideoEnded={onVideoEnded}
             />
           </Suspense>
         </div>

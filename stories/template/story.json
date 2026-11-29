@@ -3,7 +3,7 @@
   "id": "shiyu-phone-story-v3",
   "title": "捡到一部手机",
   "description": "失去部分记忆后，我从手机里重新认识自称是我哥哥的申惟。 X 与 Threads 的动态内容为中文，面向中文玩家。",
-  "revision": 11,
+  "revision": 12,
   "phone": {
     "owner": "{{playerName}}",
     "date": "2026-01-31",
@@ -360,22 +360,71 @@
         },
         {
           "id": "d3-shiyu-01",
-          "body": "{{playerName}}，昨晚睡得好吗？",
-          "time": "2026-02-02 11:00",
+          "body": "醒了吗？",
+          "time": "2026-02-02 13:00",
           "senderId": "shiyu",
           "hidden": true
         },
         {
           "id": "d3-shiyu-02",
-          "body": "我今天过去的时候给你带芒果蛋糕吧",
-          "time": "2026-02-02 11:02",
+          "body": "还记得昨天说的芒果蛋糕吧？",
+          "time": "2026-02-02 13:01",
           "senderId": "shiyu",
           "hidden": true
         },
         {
           "id": "d3-shiyu-03",
-          "body": "你以前喜欢吃这个",
-          "time": "2026-02-02 11:04",
+          "body": "我今天下班以后过去。",
+          "time": "2026-02-02 13:02",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d3-player-01",
+          "body": "真的吗？",
+          "time": "2026-02-02 13:03",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d3-player-02",
+          "body": "你每天都这么忙，还要过来吗？",
+          "time": "2026-02-02 13:04",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d3-shiyu-04",
+          "body": "嗯。你不是喜欢吃吗？",
+          "time": "2026-02-02 13:05",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d3-shiyu-05",
+          "body": "而且我本来就不是会因为忙就不去看你的人。",
+          "time": "2026-02-02 13:06",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d3-shiyu-evening-01",
+          "body": "你以前也很喜欢吃芒果蛋糕。心情不好的时候，吃一点就会开心起来。",
+          "time": "2026-02-02 20:00",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d3-shiyu-evening-02",
+          "body": "今天看你吃得开心，我也挺高兴的ㅋㅋ",
+          "time": "2026-02-02 20:01",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d3-shiyu-evening-03",
+          "body": "乖乖睡觉，明天见。",
+          "time": "2026-02-02 20:02",
           "senderId": "shiyu",
           "hidden": true
         }
@@ -483,6 +532,17 @@
         "kind": "image",
         "folder": "饭拍",
         "media": "./photos/IMG_2129(1).jpeg"
+      },
+      {
+        "id": "d3-mango-video",
+        "title": "IMG_20260202_1800",
+        "body": "今天一起吃蛋糕时拍下的视频。",
+        "time": "2026-02-02 18:00",
+        "sender": "{{playerName}}",
+        "kind": "video",
+        "folder": "视频",
+        "media": "./photos/mango-day3.mov",
+        "hidden": true
       }
     ],
     "notes": [
@@ -501,6 +561,16 @@
         "title": "2月1日 日记",
         "body": "今天是我醒过来的第二天。\n\n在医院待着真的好无聊，还好申惟下班以后就来看我了，还给我带了好多吃的。他说都是自己做的，怕我不肯吃医院的饭。\n\n他说得也没错，医院的饭哪里是人吃的。\n\n哦对了，我今天还看了自己的 IG。原来以前发过这么多东西，失忆以后真的好奇怪，明明都是自己的照片和生活记录，看起来却像是在看另一个人的人生一样。\n\n不过……我之前跟申惟的关系很不好吗？为什么 IG 上几乎找不到他的痕迹？\n\n还是说，兄妹之间本来就应该是这样的？",
         "time": "2026-02-01 18:30",
+        "sender": "{{playerName}}",
+        "kind": "note",
+        "folder": "日记",
+        "hidden": true
+      },
+      {
+        "id": "d3-diary",
+        "title": "2月2日 日记",
+        "body": "今天申惟下班以后又过来了，还给我带了芒果蛋糕。\n我们一起吃了蛋糕，味道真的很好。他说我以前也很喜欢吃这个，心情不好的时候吃一点就会开心起来。\n感觉申惟好像记得很多我自己都不知道的事情。明明我已经完全不记得他了，但他跟我说话的时候又很自然，好像我们一直都是这样相处的。\n还有一件很好笑的事情，申惟说我一直叫他申惟，没大没小的，要叫哥哥才行。好吧，看在每天都有好吃的份上，就勉强叫你哥哥吧 (ง˙∇˙)ว",
+        "time": "2026-02-02 20:15",
         "sender": "{{playerName}}",
         "kind": "note",
         "folder": "日记",
@@ -2319,97 +2389,6 @@
       "y": 360
     },
     {
-      "id": "d3-start-messages",
-      "label": "第三天 · 11:00 申惟发来消息",
-      "type": "event",
-      "event": "__day3__",
-      "target": "2026-02-02",
-      "conditions": [],
-      "logic": "and",
-      "actions": [
-        {
-          "type": "date",
-          "key": "",
-          "value": "2026-02-02"
-        },
-        {
-          "type": "time",
-          "key": "",
-          "value": "11:00"
-        },
-        {
-          "type": "unlock",
-          "key": "d3-shiyu-01",
-          "value": true
-        },
-        {
-          "type": "notification",
-          "key": "",
-          "value": "KakaoTalk:{{playerName}}，昨晚睡得好吗？"
-        }
-      ],
-      "next": [
-        "d3-message-2"
-      ],
-      "once": true,
-      "x": 1540,
-      "y": 250
-    },
-    {
-      "id": "d3-message-2",
-      "label": "第三天 · 申惟的第2条消息",
-      "type": "delay",
-      "event": "",
-      "target": "",
-      "conditions": [],
-      "logic": "and",
-      "actions": [
-        {
-          "type": "unlock",
-          "key": "d3-shiyu-02",
-          "value": true
-        },
-        {
-          "type": "notification",
-          "key": "",
-          "value": "KakaoTalk:我今天过去的时候给你带芒果蛋糕吧"
-        }
-      ],
-      "next": [
-        "d3-message-3"
-      ],
-      "once": true,
-      "delayMs": 500,
-      "x": 1780,
-      "y": 300
-    },
-    {
-      "id": "d3-message-3",
-      "label": "第三天 · 申惟的第3条消息",
-      "type": "delay",
-      "event": "",
-      "target": "",
-      "conditions": [],
-      "logic": "and",
-      "actions": [
-        {
-          "type": "unlock",
-          "key": "d3-shiyu-03",
-          "value": true
-        },
-        {
-          "type": "notification",
-          "key": "",
-          "value": "KakaoTalk:你以前喜欢吃这个"
-        }
-      ],
-      "next": [],
-      "once": true,
-      "delayMs": 500,
-      "x": 1780,
-      "y": 360
-    },
-    {
       "id": "d2-reply-4",
       "label": "第二天 · 申惟的第4条消息",
       "type": "delay",
@@ -2434,6 +2413,339 @@
       "delayMs": 500,
       "x": 1780,
       "y": 420
+    },
+    {
+      "id": "d3-start-messages",
+      "label": "第三天 · 13:00 申惟发来消息",
+      "type": "event",
+      "event": "__day3__",
+      "target": "2026-02-02",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "date",
+          "key": "",
+          "value": "2026-02-02"
+        },
+        {
+          "type": "time",
+          "key": "",
+          "value": "13:00"
+        },
+        {
+          "type": "unlock",
+          "key": "d3-shiyu-01",
+          "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:申惟发来了消息"
+        }
+      ],
+      "next": [
+        "d3-kkt-02"
+      ],
+      "once": true,
+      "x": 1540,
+      "y": 250
+    },
+    {
+      "id": "d3-kkt-02",
+      "label": "第三天 · 申惟提醒芒果蛋糕",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d3-shiyu-02",
+          "value": true
+        }
+      ],
+      "next": [
+        "d3-kkt-03"
+      ],
+      "once": true,
+      "delayMs": 500,
+      "x": 1780,
+      "y": 300
+    },
+    {
+      "id": "d3-kkt-03",
+      "label": "第三天 · 申惟说下班后过去",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d3-shiyu-03",
+          "value": true
+        }
+      ],
+      "next": [
+        "d3-kkt-04"
+      ],
+      "once": true,
+      "delayMs": 500,
+      "x": 1780,
+      "y": 350
+    },
+    {
+      "id": "d3-kkt-04",
+      "label": "第三天 · 玩家回复真的吗",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d3-player-01",
+          "value": true
+        }
+      ],
+      "next": [
+        "d3-kkt-05"
+      ],
+      "once": true,
+      "delayMs": 500,
+      "x": 1780,
+      "y": 400
+    },
+    {
+      "id": "d3-kkt-05",
+      "label": "第三天 · 玩家问申惟是否太忙",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d3-player-02",
+          "value": true
+        }
+      ],
+      "next": [
+        "d3-kkt-06"
+      ],
+      "once": true,
+      "delayMs": 500,
+      "x": 1780,
+      "y": 450
+    },
+    {
+      "id": "d3-kkt-06",
+      "label": "第三天 · 申惟回应",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d3-shiyu-04",
+          "value": true
+        }
+      ],
+      "next": [
+        "d3-kkt-07"
+      ],
+      "once": true,
+      "delayMs": 500,
+      "x": 1780,
+      "y": 500
+    },
+    {
+      "id": "d3-kkt-07",
+      "label": "第三天 · 申惟最后一句",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d3-shiyu-05",
+          "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "此段为自由时间。你可以自由探索手机中的其他软件。"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "delayMs": 500,
+      "x": 1780,
+      "y": 550
+    },
+    {
+      "id": "d3-18-unlock-video",
+      "label": "第三天 · 18:00 相册新增视频",
+      "type": "event",
+      "event": "time",
+      "target": "18:00",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d3-mango-video",
+          "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "相册：新增了一段视频，打开相册看看吧。"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 2020,
+      "y": 250
+    },
+    {
+      "id": "d3-video-finished",
+      "label": "第三天 · 视频播放结束，时间推进到20:00",
+      "type": "event",
+      "event": "__d3-video-ended__",
+      "target": "d3-mango-video",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "time",
+          "key": "",
+          "value": "20:00"
+        },
+        {
+          "type": "variable",
+          "key": "d3VideoFinished",
+          "value": true
+        }
+      ],
+      "next": [
+        "d3-evening-01"
+      ],
+      "once": true,
+      "x": 2020,
+      "y": 350
+    },
+    {
+      "id": "d3-evening-01",
+      "label": "第三天 · 申惟回忆她喜欢芒果蛋糕",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d3-shiyu-evening-01",
+          "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:你以前也很喜欢吃芒果蛋糕。"
+        }
+      ],
+      "next": [
+        "d3-evening-02"
+      ],
+      "once": true,
+      "delayMs": 500,
+      "x": 2260,
+      "y": 350
+    },
+    {
+      "id": "d3-evening-02",
+      "label": "第三天 · 申惟说她今天心情不错",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d3-shiyu-evening-02",
+          "value": true
+        }
+      ],
+      "next": [
+        "d3-evening-03"
+      ],
+      "once": true,
+      "delayMs": 500,
+      "x": 2260,
+      "y": 400
+    },
+    {
+      "id": "d3-evening-03",
+      "label": "第三天 · 申惟道晚安",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d3-shiyu-evening-03",
+          "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:乖乖睡觉，明天见。"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "delayMs": 500,
+      "x": 2260,
+      "y": 450
+    },
+    {
+      "id": "d3-diary-save",
+      "label": "第三天 · 保存日记后加入备忘录",
+      "type": "event",
+      "event": "variable",
+      "target": "ui:notes:day3DiarySaved",
+      "conditions": [
+        {
+          "key": "ui:notes:day3DiarySaved",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d3-diary",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 2020,
+      "y": 500
     }
   ],
   "tests": [
