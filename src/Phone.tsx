@@ -866,7 +866,7 @@ function PhoneRuntime({
                     ...(work.data[app] ?? []).map((item) =>
                       app === "notes" &&
                       item.id === "d5-diary" &&
-                      s.unlocked.includes("d5-diary-addendum")
+                      s.variables.d5DiarySupplemented === true
                         ? { ...item, body: item.body + "\n\n脑残手机，我怎么会喜欢我的哥哥呢" }
                         : item
                     ),
