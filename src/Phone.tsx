@@ -167,6 +167,7 @@ function PhoneRuntime({
   const appSnapshots = useRef(new Map<string, HTMLElement>());
   const [banner, setBanner] = useState("");
   const [exploreHint, setExploreHint] = useState(false);
+  const [dayFourDiaryVisible, setDayFourDiaryVisible] = useState(false);
   const exploreHintShown = useRef(false);
   const noticesSeen = useRef(0);
   const [contextApp, setContextApp] = useState("");
@@ -234,10 +235,9 @@ function PhoneRuntime({
   const runtimeRef = useRef(s);
   runtimeRef.current = s;
   const dayThreeExploreReady = s.date === "2026-02-02" && s.unlocked.includes("d3-shiyu-05");
-  const dayThreeVideoReady = s.date === "2026-02-02" && s.unlocked.includes("d3-mango-video");
+  const dayThreeVideoReady = s.date === "2026-02-02" && s.variables.d3VideoDay === true && s.unlocked.includes("d3-mango-video");
   const dayThreeDiaryReady = s.date === "2026-02-02" && s.unlocked.includes("d3-shiyu-evening-03");
   const dayFourKktReady = s.date === "2026-02-03" && s.unlocked.includes("d4-shiyu-04");
-  const dayFourDiaryReady = s.date === "2026-02-03" && s.variables.d4KakaoOpened === true;
   const freeExploreMode =
     !creator && app !== "kakao" && (Number(s.ui?.kakao?.replyCount ?? 0) >= 2 || dayThreeExploreReady);
   const update = (next: Runtime) => {
@@ -320,7 +320,7 @@ function PhoneRuntime({
   };
   const dayThreeVideoNoticeShown = useRef(false);
   useEffect(() => {
-    if (creator || s.date !== "2026-02-02" || s.time < "18:00" || dayThreeVideoNoticeShown.current) return;
+    if (creator || s.date !== "2026-02-02" || s.variables.d3VideoDay !== true || s.time < "18:00" || dayThreeVideoNoticeShown.current) return;
     dayThreeVideoNoticeShown.current = true;
     if (!runtimeRef.current.unlocked.includes("d3-mango-video")) {
       update(dispatch(work, runtimeRef.current, "time", "18:00"));
@@ -491,12 +491,6 @@ function PhoneRuntime({
     return () => window.clearTimeout(timer);
   }, [creator, dayFourKktReady]);
   useEffect(() => {
-    if (creator || !dayFourDiaryReady || dayFourDiaryHintShown.current) return;
-    dayFourDiaryHintShown.current = true;
-    const timer = window.setTimeout(() => setExploreHint(true), 700);
-    return () => window.clearTimeout(timer);
-  }, [creator, dayFourDiaryReady]);
-  useEffect(() => {
     if (!exploreHint) return;
     const timer = window.setTimeout(() => setExploreHint(false), 4500);
     return () => window.clearTimeout(timer);
@@ -513,6 +507,7 @@ function PhoneRuntime({
     dayThreeVideoFinished.current = false;
     dayFourKktHintShown.current = false;
     dayFourDiaryHintShown.current = false;
+    setDayFourDiaryVisible(false);
     dayThreeTransitionStarted.current = false;
     exploreHintShown.current = false;
     noticesSeen.current = 0;
@@ -723,6 +718,9 @@ function PhoneRuntime({
                     if (id === "d3-shiyu-evening-03" && !dayThreeDiaryHintShown.current) {
                       dayThreeDiaryHintShown.current = true;
                       setExploreHint(true);
+                    }
+                    if (id === "申惟" && runtimeRef.current.date === "2026-02-03" && runtimeRef.current.unlocked.includes("d4-shiyu-10")) {
+                      setDayFourDiaryVisible(true);
                     }
                     event("read", id);
                   }}
@@ -979,6 +977,59 @@ function PhoneRuntime({
                 <span>{notificationContent(banner, work.apps).body}</span>
               </span>
             </button>
+          )}
+          {dayFourDiaryVisible && !locked && (
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label="2月3日日记"
+              style={{
+                position: "absolute",
+                inset: 0,
+                zIndex: 120,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                padding: 22,
+                background: "rgba(10, 12, 16, .48)",
+              }}
+            >
+              <div
+                style={{
+                  width: "100%",
+                  maxHeight: "78%",
+                  overflowY: "auto",
+                  padding: "22px 20px",
+                  borderRadius: 20,
+                  background: "#fffdf8",
+                  color: "#292722",
+                  boxShadow: "0 16px 48px rgba(0,0,0,.24)",
+                }}
+              >
+                <div style={{ fontSize: 12, color: "#8c8578", marginBottom: 10 }}>备忘录 · 日记</div>
+                <h2 style={{ fontSize: 19, margin: "0 0 16px" }}>2月3日 日记</h2>
+                <p style={{ fontSize: 15, lineHeight: 1.9, whiteSpace: "pre-wrap", margin: 0 }}>
+                  虽然没有记忆，但好像比想象中的更加熟悉和依赖申惟…还是因为在医院太无聊了？也有可能…好想出院呀…不过明天申惟说他要加班不能来找我了，好吧
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setDayFourDiaryVisible(false)}
+                  style={{
+                    display: "block",
+                    width: "100%",
+                    marginTop: 20,
+                    padding: "11px 12px",
+                    border: 0,
+                    borderRadius: 12,
+                    background: "#292722",
+                    color: "#fff",
+                    fontWeight: 650,
+                  }}
+                >
+                  看完了
+                </button>
+              </div>
+            </div>
           )}
           {panel === "switcher" && (
             <div className="device-switcher">
