@@ -107,10 +107,12 @@ export function Media({
   item,
   className = "",
   onEnded,
+  disableFullscreen = false,
 }: {
   item: Item;
   className?: string;
   onEnded?: () => void;
+  disableFullscreen?: boolean;
 }) {
   const src = safeMedia(item.media);
   return src ? (
@@ -121,6 +123,8 @@ export function Media({
         className={className}
         controls
         playsInline
+        controlsList={disableFullscreen ? "nofullscreen noremoteplayback" : undefined}
+        disablePictureInPicture={disableFullscreen}
         src={src}
         onClick={(e) => e.stopPropagation()}
         onEnded={onEnded}
