@@ -598,11 +598,11 @@
   display: flex;
   align-items: center;
   gap: 3px;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
 }
 .notes-list p {
-  font-size: 10px;
+  font-size: 13px;
   color: #999;
   margin-top: 7px;
   white-space: nowrap;
@@ -4138,3 +4138,6 @@
 .native-notes .notes-back { font-size: 13px; }
 
 .native-notes .notes-add-toast { position: absolute; z-index: 12; top: 66px; left: 50%; transform: translateX(-50%); white-space: nowrap; box-shadow: 0 4px 16px #0002; }
+
+.native-notes .catalog-scroll { -webkit-overflow-scrolling: touch; }
+.native-notes .catalog-scroll > div[style*="min-height: 330px"] { font-size: 22px !important; line-height: 1.9 !important; }
