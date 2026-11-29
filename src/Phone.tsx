@@ -143,7 +143,9 @@ function PhoneRuntime({
   const [screenOff, setScreenOff] = useState(false);
   const dayOneExitTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const dayOneNoteRead = useRef(false);
-  const dayOneTransitionStarted = useRef(false);\n  const dayTwoTransitionStarted = useRef(false);\n  const dayTwoExploreHintShown = useRef(false);
+  const dayOneTransitionStarted = useRef(false);
+  const dayTwoTransitionStarted = useRef(false);
+  const dayTwoExploreHintShown = useRef(false);
   const keyboardControl = (open: boolean, value = "", onProgress?: (text: string) => void) => {
     if (open) {
       setKeyboardValue(value);
