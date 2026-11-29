@@ -728,6 +728,15 @@ export function InstagramSkin(p: SkinProps) {
         i.kind === "post" ||
         !["私信", "Story", "Reels", "个人主页"].includes(i.folder),
     ),
+    // The home feed may contain other accounts' posts; the profile grid must
+    // contain only posts authored by the phone owner.
+    myPosts = posts.filter(
+      (i) =>
+        i.sender === p.owner ||
+        i.sender === "我" ||
+        i.sender === "owner" ||
+        i.meta.owner === "true",
+    ),
     stories = p.items.filter((i) => i.folder === "Story"),
     reels = p.items.filter((i) => i.kind === "video" || i.folder === "Reels"),
     messages = p.items.filter((i) => i.folder === "私信");
@@ -925,7 +934,7 @@ export function InstagramSkin(p: SkinProps) {
         ) : (
           <>
             <div className="ig-profile">
-              <Avatar name={posts[0]?.sender ?? "我"} round />
+              <Avatar name={p.owner || "我"} round />
               <div>
                 <strong>{posts.length}</strong>
                 <small>帖子</small>
@@ -939,7 +948,7 @@ export function InstagramSkin(p: SkinProps) {
                 <small>正在关注</small>
               </div>
             </div>
-            <h3 className="ig-profile-name">{posts[0]?.sender ?? "我"}</h3>
+            <h3 className="ig-profile-name">{p.owner || "我"}</h3>
             <div className="ig-profile-tabs">
               <button aria-label="帖子网格" onClick={() => setShowSaved(false)}>
                 <Grid size={21} />
@@ -962,11 +971,14 @@ export function InstagramSkin(p: SkinProps) {
               </button>
             </div>
             <div className="ig-explore">
-              {shown.map((i) => (
+              {(showSaved ? posts.filter((i) => saved.includes(i.id)) : myPosts).map((i) => (
                 <button key={i.id} onClick={() => p.onItem(i)}>
                   <ItemMedia item={i} />
                 </button>
               ))}
+              {!showSaved && !myPosts.length && (
+                <p className="skin-empty">还没有发布过帖子</p>
+              )}
             </div>
           </>
         )}
