@@ -196,16 +196,16 @@ function PhoneRuntime({
     !external &&
     typeof window !== "undefined" &&
     new URLSearchParams(window.location.search).get("dev") === "1";
+  const availableDays = availableTestDays(work);
   const initialTestDay = (() => {
     if (typeof window === "undefined") return 1;
     const value = Number(new URLSearchParams(window.location.search).get("day"));
-    return Number.isInteger(value) && value >= 1 && value <= 14 ? value : 1;
+    return availableDays.includes(value) ? value : availableDays[0] ?? 1;
   })();
   const [testDay, setTestDay] = useState(initialTestDay);
   const [selectedTestDay, setSelectedTestDay] = useState(initialTestDay);
   const [testLoadRequest, setTestLoadRequest] = useState(0);
   const testSaveKey = devTestMode ? `${work.id}::test-day-${testDay}` : work.id;
-  const availableDays = availableTestDays(work);
   useEffect(() => {
     const el = shell.current;
     if (!el) return;
