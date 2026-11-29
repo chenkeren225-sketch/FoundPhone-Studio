@@ -360,17 +360,15 @@ export function MymyKakao(p: SkinProps) {
                       p.onThread(g.title);
                     }}
                   >
-                    <span className="kzk-avatar-wrap">
-                      <Avatar name={last.sender || g.title} src={last.avatar} />
-                      {g.items.some((message) => !message.outgoing && !message.read) &&
-                        <i className="kzk-unread-dot" aria-label="未读消息" />}
-                    </span>
+                    <Avatar name={last.sender || g.title} src={last.avatar} />
                     <span className="kzkn">
                       <b>{g.title}</b>
                       <small>{tab === "好友" ? last.sender : last.body}</small>
                     </span>
                     <span className="kzkmt">
                       {last.time.slice(-5)}
+                      {g.items.some((message) => !message.outgoing && !message.read) &&
+                        <i className="kzk-unread-dot" aria-label="未读消息" />}
                       {last.meta.unread && (
                         <i className="kzkbd">{last.meta.unread}</i>
                       )}
@@ -441,7 +439,6 @@ export function MymyInstagram(p: SkinProps) {
     selectedPosts = selected
       ? allPosts
           .filter((i) => (i.meta.profileKey || i.meta.handle || i.sender) === (selected.meta.profileKey || selected.meta.handle || selected.sender))
-          .filter((i) => Number(i.meta.unlockDay || 1) <= currentDay)
           .sort((a, b) => b.time.localeCompare(a.time))
       : [],
     searchablePosts = unlockedPosts.filter((i) => i.meta.owner !== "true"),
