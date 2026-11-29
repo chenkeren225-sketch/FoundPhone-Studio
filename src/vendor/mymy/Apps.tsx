@@ -247,7 +247,7 @@ export function MymyKakao(p: SkinProps) {
             </button>
             <input
               aria-label="KKT消息"
-              placeholder={!p.creator && p.appId === "kakao" && replyIndex < maxReplies ? "请继续输入" : "输入消息"}
+              placeholder={p.creator ? "输入消息" : p.appId === "kakao" && replyIndex < maxReplies ? "请继续输入" : ""}
               value={draft}
               maxLength={2000}
               readOnly={!p.creator}
@@ -396,21 +396,22 @@ export function MymyInstagram(p: SkinProps) {
     [story, setStory] = useState(0),
     [draft, setDraft] = useState(""),
     [pop, setPop] = useState("");
+  const [selectedProfile, setSelectedProfile] = useState("");
   const currentDate = p.virtualTime?.slice(0, 10) || "2026-01-31";
   const parsedDate = Date.parse(currentDate + "T00:00:00Z");
   const startDate = Date.UTC(2026, 0, 31);
   const currentDay = Number.isFinite(parsedDate)
     ? Math.max(1, Math.floor((parsedDate - startDate) / 86400000) + 1)
     : 1;
-  const unlockedPosts = p.items
-    .filter((i) => i.folder !== "私信" && i.meta.story !== "true")
-    .filter((i) => Number(i.meta.unlockDay || 1) <= currentDay);
-  // The home/recommendation feed only shows external accounts' posts released today.
-  // The player's own posts are visible only on her personal profile.
+  const allPosts = p.items.filter((i) => i.folder !== "私信" && i.meta.story !== "true");
+  const unlockedPosts = allPosts.filter((i) => Number(i.meta.unlockDay || 1) <= currentDay);
+  // The player's complete posting history is always visible; only external accounts unlock by day.
   const homePosts = unlockedPosts.filter(
       (i) => i.meta.owner !== "true" && Number(i.meta.unlockDay || 1) === currentDay,
     ),
-    profilePosts = unlockedPosts.filter((i) => i.meta.owner === "true"),
+    profilePosts = selectedProfile
+      ? unlockedPosts.filter((i) => (i.meta.profileKey || i.meta.handle || i.sender) === selectedProfile)
+      : allPosts.filter((i) => i.meta.owner === "true"),
     searchablePosts = unlockedPosts.filter((i) => i.meta.owner !== "true"),
     stories = p.items.filter((i) => i.meta.story === "true"),
     dms = p.items.filter((i) => i.folder === "私信"),
@@ -438,12 +439,17 @@ export function MymyInstagram(p: SkinProps) {
       setSelected(i);
     }
   };
+  const openProfile = (i: Item) => {
+    setSelectedProfile(i.meta.profileKey || i.meta.handle || i.sender);
+    setSelected(null);
+    setTab("个人主页");
+  };
   const post = (i: Item) => (
     <article className="igp" key={i.id}>
       <header className="igph">
-        <Avatar name={i.sender} src={i.avatar} />
+        <button className="ig-profile-avatar" aria-label={"打开" + i.sender + "的主页"} onClick={() => openProfile(i)}><Avatar name={i.sender} src={i.avatar} /></button>
         <div className="igpn">
-          <button onClick={() => setTab("个人主页")}>
+          <button onClick={() => openProfile(i)}>
             <b>{i.sender}</b>
           </button>
           <small>{i.meta.location || i.time}</small>
@@ -561,7 +567,7 @@ export function MymyInstagram(p: SkinProps) {
           {!selected && tab === "个人主页" && (
             <>
               <div className="pf">
-                <Avatar name={p.owner || "机主"} />
+                <Avatar name={selectedProfile || p.owner || "机主"} />
                 <div className="ps">
                   <div>
                     <b>{profilePosts.length}</b>
@@ -577,7 +583,7 @@ export function MymyInstagram(p: SkinProps) {
                   </div>
                 </div>
               </div>
-              <p className="pn">{p.owner}</p>
+              <p className="pn">{selectedProfile || p.owner}</p>
               <div className="ptab">
                 <div className="on">
                   <Grid />
@@ -631,6 +637,7 @@ export function MymyInstagram(p: SkinProps) {
               }
               onClick={() => {
                 setSelected(null);
+                if (n === 3) setSelectedProfile("");
                 setTab(["主页", "搜索", "私信", "个人主页"][n]);
               }}
             >
@@ -729,6 +736,10 @@ export function MymyX(p: SkinProps) {
     [reposts, setReposts] = useSkinState<string[]>(p, "mymyXReposts", []),
     [marks, setMarks] = useSkinState<string[]>(p, "mymyXMarks", []),
     [query, setQuery] = useState("");
+  const currentDate = p.virtualTime?.slice(0, 10) || "2026-01-31";
+  const parsedDate = Date.parse(currentDate + "T00:00:00Z");
+  const currentDay = Number.isFinite(parsedDate) ? Math.max(1, Math.floor((parsedDate - Date.UTC(2026, 0, 31)) / 86400000) + 1) : 1;
+  const visibleItems = p.items.filter((i) => Number(i.meta.unlockDay || 1) <= currentDay);
   const isLiked = (id: string) =>
     typeof p.ui?.["liked-" + id] === "boolean"
       ? Boolean(p.ui["liked-" + id])
@@ -775,7 +786,7 @@ export function MymyX(p: SkinProps) {
           />
         )}
         <div className="kzxfd">
-          {p.items
+          {visibleItems
             .filter((i) => (i.title + i.body).includes(query))
             .map((i) => (
               <article className="kzxt" key={i.id}>
