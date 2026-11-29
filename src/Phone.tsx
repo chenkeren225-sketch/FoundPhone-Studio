@@ -299,8 +299,8 @@ function PhoneRuntime({
             clockRemainderMs: 0,
           });
           setScreenOff(false);
-        }, 1200);
-      }, 450);
+        }, 5000);
+      }, 5000);
     }
   };
   const captureApp = () => {
