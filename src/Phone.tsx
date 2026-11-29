@@ -151,7 +151,7 @@ function PhoneRuntime({
     if (open) {
       setKeyboardValue(value);
       setKeyboardProgress(() => onProgress);
-      setKeyboardStep(Array.from(value).length > 15 || app === "notes" ? 5 : 2);
+      setKeyboardStep((app === "kakao" && Array.from(value).length > 15) || app === "notes" ? 5 : 2);
     }
     setKeyboard(open);
   };
