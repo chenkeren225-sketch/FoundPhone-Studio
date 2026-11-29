@@ -237,7 +237,15 @@ export function PhotosSkin(p: Props) {
       {expandedVideo && (
         <div className="photos-video-viewer" role="dialog" aria-label="视频播放">
           <button className="photos-video-close" onClick={() => setExpandedVideo(null)} aria-label="关闭视频">✕</button>
-          <video src={safeMedia(expandedVideo.media) || undefined} controls autoPlay playsInline onEnded={() => p.onVideoEnded?.(expandedVideo.id)} />
+          <video
+            src={safeMedia(expandedVideo.media) || undefined}
+            controls
+            controlsList="nofullscreen noremoteplayback"
+            disablePictureInPicture
+            autoPlay
+            playsInline
+            onEnded={() => p.onVideoEnded?.(expandedVideo.id)}
+          />
           <div className="photos-video-caption">{expandedVideo.title}</div>
         </div>
       )}
