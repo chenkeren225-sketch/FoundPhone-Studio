@@ -261,7 +261,7 @@ export function MymyKakao(p: SkinProps) {
               type="button"
               className={(p.creator ? draft.trim() : draft === fixedReply) ? "go" : ""}
               aria-label="发送KKT消息"
-              disabled={p.creator ? !draft.trim() : replyIndex >= 2 || draft !== fixedReply}
+              disabled={p.creator ? !draft.trim() : replyIndex >= maxReplies || draft !== fixedReply}
               onClick={submitReply}
             >
               ↑
