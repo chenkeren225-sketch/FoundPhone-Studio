@@ -55,9 +55,16 @@ export function ThreadsReference(p: SkinProps) {
       meta: { local: "true" },
     }),
   );
+  const gameDate = p.virtualTime?.slice(0, 10) || "2026-01-31";
+  const gameStart = Date.UTC(2026, 0, 31);
+  const gameStamp = Date.parse(gameDate + "T00:00:00Z");
+  const currentDay = Number.isFinite(gameStamp) ? Math.max(1, Math.floor((gameStamp - gameStart) / 86400000) + 1) : 1;
+  const dailyItems = p.creator
+    ? p.items
+    : p.items.filter((i) => !i.meta.unlockDay || Number(i.meta.unlockDay) === currentDay);
   const feed = [
       ...local,
-      ...p.items.filter((i) => i.folder !== "私信" && !i.meta.activityType).sort((a, b) => Number(b.meta.unlockDay || 1) - Number(a.meta.unlockDay || 1)),
+      ...dailyItems.filter((i) => i.folder !== "私信" && !i.meta.activityType).sort((a, b) => Number(b.meta.unlockDay || 1) - Number(a.meta.unlockDay || 1)),
     ],
     messages = p.items.filter((i) => i.folder === "私信"),
     activities = p.items.filter((i) => i.meta.activityType);

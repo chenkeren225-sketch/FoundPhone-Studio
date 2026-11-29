@@ -2544,6 +2544,26 @@
       "once": true,
       "x": 2980,
       "y": 400
+    },
+    {
+      "id": "d3-test-only-ending",
+      "label": "DAY 03 校验专用终点",
+      "type": "ending",
+      "event": "__test_only__",
+      "target": "day03",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "ending",
+          "key": "",
+          "value": "DAY 03 视频剧情解锁"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 2360,
+      "y": 600
     }
   ],
   "tests": [
@@ -2598,6 +2618,10 @@
         },
         {
           "advanceMs": 3000
+        },
+        {
+          "event": "__test_only__",
+          "target": "day03"
         }
       ],
       "ending": "DAY 03 视频剧情解锁",

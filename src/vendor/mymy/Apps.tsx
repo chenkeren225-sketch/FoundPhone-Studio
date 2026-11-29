@@ -193,14 +193,19 @@ export function MymyKakao(p: SkinProps) {
             {messages.map((m, i) => {
               const run = messageRun(messages, i);
               return (
-                <div
-                  key={m.id}
-                  className={
-                    "kzm " +
-                    (m.outgoing ? "kzmy" : "kzot") +
-                    (run.first ? " first" : "")
-                  }
-                >
+                <div key={m.id} style={{ display: "contents" }}>
+                  {(i === 0 || messages[i - 1].time.slice(0, 10) !== m.time.slice(0, 10)) && (
+                    <div style={{ textAlign: "center", color: "#999", fontSize: 11, margin: "12px 0" }}>
+                      {m.time.slice(0, 10)}
+                    </div>
+                  )}
+                  <div
+                    className={
+                      "kzm " +
+                      (m.outgoing ? "kzmy" : "kzot") +
+                      (run.first ? " first" : "")
+                    }
+                  >
                   {!m.outgoing && run.first && (
                     <>
                       <div className="kzmav">
@@ -225,6 +230,7 @@ export function MymyKakao(p: SkinProps) {
                   {!m.outgoing && run.last && (
                     <span className="kzt">{m.time.slice(-5)}</span>
                   )}
+                  </div>
                 </div>
               );
             })}
@@ -407,9 +413,10 @@ export function MymyInstagram(p: SkinProps) {
   const allPosts = p.items.filter((i) => i.folder !== "私信" && i.meta.story !== "true");
   const unlockedPosts = allPosts.filter((i) => Number(i.meta.unlockDay || 1) <= currentDay);
   // The player's complete posting history is always visible; only external accounts unlock by day.
-  const homePosts = unlockedPosts
-      .filter((i) => i.meta.owner !== "true")
-      .sort((a, b) => b.time.localeCompare(a.time)),
+  const homePosts = (p.creator
+      ? unlockedPosts.filter((i) => i.meta.owner !== "true")
+      : allPosts.filter((i) => i.meta.owner !== "true" && Number(i.meta.unlockDay || 1) === currentDay)
+    ).sort((a, b) => b.time.localeCompare(a.time)),
     profilePosts = (selectedProfile
       ? allPosts.filter((i) => (i.meta.profileKey || i.meta.handle || i.sender) === selectedProfile)
       : allPosts.filter((i) => i.meta.owner === "true")
@@ -770,7 +777,13 @@ export function MymyX(p: SkinProps) {
     [reposts, setReposts] = useSkinState<string[]>(p, "mymyXReposts", []),
     [marks, setMarks] = useSkinState<string[]>(p, "mymyXMarks", []),
     [query, setQuery] = useState("");
-  const visibleItems = [...p.items].sort((a, b) => Number(b.meta.unlockDay || 1) - Number(a.meta.unlockDay || 1));
+  const gameDate = p.virtualTime?.slice(0, 10) || "2026-01-31";
+  const gameStart = Date.UTC(2026, 0, 31);
+  const gameStamp = Date.parse(gameDate + "T00:00:00Z");
+  const currentDay = Number.isFinite(gameStamp) ? Math.max(1, Math.floor((gameStamp - gameStart) / 86400000) + 1) : 1;
+  const visibleItems = [...p.items]
+    .filter((i) => p.creator || !i.meta.unlockDay || Number(i.meta.unlockDay) === currentDay)
+    .sort((a, b) => Number(b.meta.unlockDay || 1) - Number(a.meta.unlockDay || 1));
   const isLiked = (id: string) =>
     typeof p.ui?.["liked-" + id] === "boolean"
       ? Boolean(p.ui["liked-" + id])
