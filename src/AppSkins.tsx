@@ -69,11 +69,17 @@ function Avatar({
 }
 function ItemMedia({ item }: { item: Item }) {
   const src = safeMedia(item.media);
+  const second = safeMedia(item.meta.media2);
   return src ? (
     item.kind === "audio" ? (
       <audio controls src={src} />
     ) : item.kind === "video" ? (
       <video controls playsInline src={src} />
+    ) : second ? (
+      <div className="ig-media-pair">
+        <img loading="lazy" alt={item.title} src={src} />
+        <img loading="lazy" alt={item.title} src={second} />
+      </div>
     ) : (
       <img loading="lazy" alt={item.title} src={src} />
     )
@@ -750,13 +756,6 @@ export function InstagramSkin(p: SkinProps) {
     ),
     // The home feed may contain other accounts' posts; the profile grid must
     // contain only posts authored by the phone owner.
-    myPosts = posts.filter(
-      (i) =>
-        i.sender === p.owner ||
-        i.sender === "我" ||
-        i.sender === "owner" ||
-        i.meta.owner === "true",
-    ),
     profilePosts = posts.filter((i) => profile === (p.owner || "我")
       ? i.sender === p.owner || i.sender === "我" || i.sender === "owner" || i.meta.owner === "true"
       : i.sender === profile),
