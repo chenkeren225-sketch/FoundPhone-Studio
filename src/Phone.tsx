@@ -338,16 +338,6 @@ function PhoneRuntime({
       update(next);
     }
   };
-  const dayThreeVideoNoticeShown = useRef(false);
-  useEffect(() => {
-    if (creator || s.date !== "2026-02-02" || s.variables.d3VideoDay !== true || s.time < "18:00" || dayThreeVideoNoticeShown.current) return;
-    dayThreeVideoNoticeShown.current = true;
-    if (!runtimeRef.current.unlocked.includes("d3-mango-video")) {
-      update(dispatch(work, runtimeRef.current, "time", "18:00"));
-    }
-    setBanner("相册：新增了一段视频，打开相册看看吧。");
-  }, [creator, s.date, s.time, s.unlocked]);
-
   const closeCurrentApp = () => {
     const finishedDayOne =
       app === "notes" &&
