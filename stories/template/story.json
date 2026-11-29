@@ -1017,7 +1017,8 @@
         ],
         "meta": {
           "location": "Seoul, Korea",
-          "owner": "true"
+          "owner": "true",
+          "unlockDay": "2"
         }
       },
       {
@@ -1036,7 +1037,8 @@
         ],
         "meta": {
           "location": "Seoul",
-          "owner": "true"
+          "owner": "true",
+          "unlockDay": "2"
         }
       },
       {
@@ -1054,7 +1056,8 @@
         ],
         "meta": {
           "location": "Seoul, Korea",
-          "owner": "true"
+          "owner": "true",
+          "unlockDay": "2"
         }
       },
       {
@@ -1072,7 +1075,8 @@
         ],
         "meta": {
           "location": "Seoul",
-          "owner": "true"
+          "owner": "true",
+          "unlockDay": "3"
         }
       },
       {
@@ -1090,7 +1094,8 @@
         ],
         "meta": {
           "location": "Practice room",
-          "owner": "true"
+          "owner": "true",
+          "unlockDay": "3"
         }
       },
       {
@@ -1108,7 +1113,8 @@
         ],
         "meta": {
           "location": "Seoul",
-          "owner": "true"
+          "owner": "true",
+          "unlockDay": "3"
         }
       },
       {
@@ -1126,7 +1132,8 @@
         ],
         "meta": {
           "location": "Seoul, Korea",
-          "owner": "true"
+          "owner": "true",
+          "unlockDay": "4"
         }
       },
       {
@@ -1144,7 +1151,8 @@
         ],
         "meta": {
           "location": "Seoul",
-          "owner": "true"
+          "owner": "true",
+          "unlockDay": "4"
         }
       },
       {
@@ -1158,7 +1166,8 @@
         "likes": 18342,
         "comments": [],
         "meta": {
-          "handle": "shinyu1107"
+          "handle": "shinyu1107",
+          "unlockDay": "4"
         }
       },
       {
@@ -1172,7 +1181,8 @@
         "likes": 16520,
         "comments": [],
         "meta": {
-          "handle": "shinyu1107"
+          "handle": "shinyu1107",
+          "unlockDay": "5"
         }
       },
       {
@@ -1186,7 +1196,8 @@
         "likes": 88420,
         "comments": [],
         "meta": {
-          "handle": "tws_pledis"
+          "handle": "tws_pledis",
+          "unlockDay": "5"
         }
       },
       {
@@ -1200,7 +1211,8 @@
         "likes": 24680,
         "comments": [],
         "meta": {
-          "handle": "kyungmin"
+          "handle": "kyungmin",
+          "unlockDay": "6"
         }
       },
       {
@@ -1214,7 +1226,8 @@
         "likes": 19840,
         "comments": [],
         "meta": {
-          "handle": "the_and.y"
+          "handle": "the_and.y",
+          "unlockDay": "6"
         }
       },
       {
@@ -1228,7 +1241,8 @@
         "likes": 17420,
         "comments": [],
         "meta": {
-          "handle": "the_and.y"
+          "handle": "the_and.y",
+          "unlockDay": "7"
         }
       },
       {
@@ -1242,7 +1256,8 @@
         "likes": 28510,
         "comments": [],
         "meta": {
-          "handle": "heachan"
+          "handle": "heachan",
+          "unlockDay": "7"
         }
       },
       {
@@ -1256,7 +1271,8 @@
         "likes": 26310,
         "comments": [],
         "meta": {
-          "handle": "heachan"
+          "handle": "heachan",
+          "unlockDay": "8"
         }
       },
       {
@@ -1270,7 +1286,8 @@
         "likes": 21430,
         "comments": [],
         "meta": {
-          "handle": "shinyu1109"
+          "handle": "shinyu1109",
+          "unlockDay": "8"
         }
       },
       {
@@ -1284,7 +1301,8 @@
         "likes": 12780,
         "comments": [],
         "meta": {
-          "handle": "jongsuk"
+          "handle": "jongsuk",
+          "unlockDay": "9"
         }
       },
       {
@@ -1298,7 +1316,8 @@
         "likes": 83,
         "comments": [],
         "meta": {
-          "handle": "daily.afterwork"
+          "handle": "daily.afterwork",
+          "unlockDay": "9"
         }
       },
       {
@@ -1312,7 +1331,8 @@
         "likes": 126,
         "comments": [],
         "meta": {
-          "handle": "pudding.zip"
+          "handle": "pudding.zip",
+          "unlockDay": "10"
         }
       },
       {
@@ -1326,7 +1346,8 @@
         "likes": 207,
         "comments": [],
         "meta": {
-          "handle": "snowyday.log"
+          "handle": "snowyday.log",
+          "unlockDay": "10"
         }
       },
       {
@@ -1340,7 +1361,8 @@
         "likes": 312,
         "comments": [],
         "meta": {
-          "handle": "catnap.diary"
+          "handle": "catnap.diary",
+          "unlockDay": "11"
         }
       },
       {
@@ -1354,7 +1376,8 @@
         "likes": 32840,
         "comments": [],
         "meta": {
-          "handle": "na.jaemin"
+          "handle": "na.jaemin",
+          "unlockDay": "11"
         }
       },
       {
@@ -1368,7 +1391,8 @@
         "likes": 19430,
         "comments": [],
         "meta": {
-          "handle": "dohoon"
+          "handle": "dohoon",
+          "unlockDay": "12"
         }
       },
       {
@@ -1382,7 +1406,8 @@
         "likes": 15620,
         "comments": [],
         "meta": {
-          "handle": "youngjae"
+          "handle": "youngjae",
+          "unlockDay": "12"
         }
       },
       {
@@ -1396,7 +1421,8 @@
         "likes": 963,
         "comments": [],
         "meta": {
-          "handle": "hanzhen"
+          "handle": "hanzhen",
+          "unlockDay": "13"
         }
       },
       {
@@ -1411,7 +1437,8 @@
         "comments": [],
         "meta": {
           "media2": "./photos/jh2.HEIC",
-          "handle": "jihoooon"
+          "handle": "jihoooon",
+          "unlockDay": "13"
         }
       },
       {
@@ -1423,7 +1450,8 @@
         "kind": "image",
         "media": "./photos/IMG_2128(1).jpeg",
         "meta": {
-          "owner": "true"
+          "owner": "true",
+          "unlockDay": "14"
         }
       },
       {
@@ -1435,7 +1463,8 @@
         "kind": "image",
         "media": "./photos/IMG_2129(1).jpeg",
         "meta": {
-          "owner": "true"
+          "owner": "true",
+          "unlockDay": "14"
         }
       }
     ]
