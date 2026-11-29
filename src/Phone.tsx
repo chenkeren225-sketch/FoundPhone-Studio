@@ -373,8 +373,13 @@ function PhoneRuntime({
       !dayTwoTransitionStarted.current;
     const finishedDayThree =
       app === "notes" &&
-      runtimeRef.current.ui?.notes?.day3DiarySaved === true &&
+      runtimeRef.current.date === "2026-02-02" &&
+      runtimeRef.current.read.includes("d3-diary") &&
       !dayThreeTransitionStarted.current;
+    const finishedDayThreePhotos =
+      app === "photos" &&
+      runtimeRef.current.date === "2026-02-02" &&
+      runtimeRef.current.variables.d3VideoWatched === true;
     const finishedDayFourKakao =
       app === "kakao" &&
       runtimeRef.current.date === "2026-02-03" &&
@@ -398,6 +403,9 @@ function PhoneRuntime({
       runtimeRef.current.variables.d5ExploreStarted !== true &&
       runtimeRef.current.variables.d5ExploreCompleted !== true;
     setApp("");
+    if (finishedDayThreePhotos) {
+      event("__d3-video-ended__", "d3-mango-video");
+    }
     if (finishedDayFourKakao) {
       event("d4-kakao-exited", "");
       window.setTimeout(() => setExploreHint(true), 500);
@@ -867,14 +875,19 @@ function PhoneRuntime({
                     work.apps.find((a) => a.id === app)?.name ?? plugin.name
                   }
                   items={[
-                    ...(work.data[app] ?? []).map((item) =>
-                      app === "notes" &&
+                    ...(work.data[app] ?? []).map((item) => ({
+                      ...item,
+                      read: s.read.includes(item.id),
+                      ...(app === "notes" &&
                       item.id === "d5-diary" &&
                       s.variables.d5DiarySupplemented === true
-                        ? { ...item, body: item.body + "\n\n脑残手机，我怎么会喜欢我的哥哥呢" }
-                        : item
-                    ),
-                    ...(s.messages[app] ?? []),
+                        ? { body: item.body + "\n\n脑残手机，我怎么会喜欢我的哥哥呢" }
+                        : {}),
+                    })),
+                    ...(s.messages[app] ?? []).map((item) => ({
+                      ...item,
+                      read: s.read.includes(item.id),
+                    })),
                   ]}
                   creator={creator}
                   state={s}
@@ -907,14 +920,16 @@ function PhoneRuntime({
                         `ui:${app}:${key}`,
                       ),
                     );
-                    if (app === "kakao" && key === "replyCount" && value === 8) {
-                      setBanner("此段为自由时间。你可以自由探索手机中的其他软件。");
-                    }
+
                   }}
                   onVideoEnded={(id) => {
-                    if (id === "d3-mango-video" && runtimeRef.current.date === "2026-02-02" && !dayThreeVideoFinished.current) {
+                    if (id === "d3-mango-video" && runtimeRef.current.date === "2026-02-02" && runtimeRef.current.variables.d3VideoWatched !== true) {
                       dayThreeVideoFinished.current = true;
-                      event("__d3-video-ended__", id);
+                      const current = runtimeRef.current;
+                      update({
+                        ...current,
+                        variables: { ...current.variables, d3VideoWatched: true },
+                      });
                     }
                   }}
                   work={work}
