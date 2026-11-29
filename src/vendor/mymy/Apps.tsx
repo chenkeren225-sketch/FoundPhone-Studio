@@ -397,6 +397,7 @@ export function MymyInstagram(p: SkinProps) {
     [draft, setDraft] = useState(""),
     [pop, setPop] = useState("");
   const [selectedProfile, setSelectedProfile] = useState("");
+  const [likesSheet, setLikesSheet] = useState<Item | null>(null);
   const currentDate = p.virtualTime?.slice(0, 10) || "2026-01-31";
   const parsedDate = Date.parse(currentDate + "T00:00:00Z");
   const startDate = Date.UTC(2026, 0, 31);
@@ -406,12 +407,19 @@ export function MymyInstagram(p: SkinProps) {
   const allPosts = p.items.filter((i) => i.folder !== "私信" && i.meta.story !== "true");
   const unlockedPosts = allPosts.filter((i) => Number(i.meta.unlockDay || 1) <= currentDay);
   // The player's complete posting history is always visible; only external accounts unlock by day.
-  const homePosts = unlockedPosts.filter(
-      (i) => i.meta.owner !== "true" && Number(i.meta.unlockDay || 1) === currentDay,
-    ),
-    profilePosts = selectedProfile
+  const homePosts = unlockedPosts
+      .filter((i) => i.meta.owner !== "true")
+      .sort((a, b) => b.time.localeCompare(a.time)),
+    profilePosts = (selectedProfile
       ? allPosts.filter((i) => (i.meta.profileKey || i.meta.handle || i.sender) === selectedProfile)
-      : allPosts.filter((i) => i.meta.owner === "true"),
+      : allPosts.filter((i) => i.meta.owner === "true")
+    ).sort((a, b) => b.time.localeCompare(a.time)),
+    selectedPosts = selected
+      ? allPosts
+          .filter((i) => (i.meta.profileKey || i.meta.handle || i.sender) === (selected.meta.profileKey || selected.meta.handle || selected.sender))
+          .filter((i) => Number(i.meta.unlockDay || 1) <= currentDay)
+          .sort((a, b) => b.time.localeCompare(a.time))
+      : [],
     searchablePosts = unlockedPosts.filter((i) => i.meta.owner !== "true"),
     stories = p.items.filter((i) => i.meta.story === "true"),
     dms = p.items.filter((i) => i.folder === "私信"),
@@ -443,6 +451,22 @@ export function MymyInstagram(p: SkinProps) {
     setSelectedProfile(i.meta.profileKey || i.meta.handle || i.sender);
     setSelected(null);
     setTab("个人主页");
+  };
+  const renderDatedPosts = (items: Item[]) => {
+    let previousDate = "";
+    return items.map((item) => {
+      const date = item.time.slice(0, 10);
+      const showDate = date !== previousDate;
+      previousDate = date;
+      const match = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(date);
+      const label = match ? `${Number(match[2])}月${Number(match[3])}日` : date;
+      return (
+        <div className="ig-day-group" key={item.id}>
+          {showDate && <div className="ig-date-divider">{label}</div>}
+          {post(item)}
+        </div>
+      );
+    });
   };
   const post = (i: Item) => (
     <article className="igp" key={i.id}>
@@ -506,7 +530,7 @@ export function MymyInstagram(p: SkinProps) {
           <Bookmark fill={saved.includes(i.id) ? "currentColor" : "none"} />
         </button>
       </div>
-      <p className="lk2">{i.likes + (liked.includes(i.id) ? 1 : 0)} 次赞</p>
+      {i.meta.owner === "true" ? <button className="lk2" onClick={() => setLikesSheet(i)}>{i.likes + (liked.includes(i.id) ? 1 : 0)} 次赞</button> : <p className="lk2">{i.likes + (liked.includes(i.id) ? 1 : 0)} 次赞</p>}
       <button
         className="igc"
         onClick={() => {
@@ -541,7 +565,7 @@ export function MymyInstagram(p: SkinProps) {
           </button>
         </header>
         <div className="igb">
-          {selected && post(selected)}
+          {selected && renderDatedPosts(selectedPosts)}
           {!selected && tab === "主页" && (
             <>
               <div className="sts">
@@ -560,7 +584,7 @@ export function MymyInstagram(p: SkinProps) {
                   </button>
                 ))}
               </div>
-              {homePosts.map(post)}
+              {renderDatedPosts(homePosts)}
               {!homePosts.length && <Blank />}
             </>
           )}
@@ -589,13 +613,7 @@ export function MymyInstagram(p: SkinProps) {
                   <Grid />
                 </div>
               </div>
-              <div className="pg2">
-                {profilePosts.map((i) => (
-                  <button key={i.id} onClick={() => openPost(i)}>
-                    <Media item={i} />
-                  </button>
-                ))}
-              </div>
+              {renderDatedPosts(profilePosts)}
             </>
           )}
           {!selected && tab === "私信" && (
@@ -646,6 +664,22 @@ export function MymyInstagram(p: SkinProps) {
           ))}
         </nav>
       </div>
+      {likesSheet && (
+        <div className="kzcs">
+          <button className="kzbk" aria-label="关闭点赞列表" onClick={() => setLikesSheet(null)} />
+          <section className="kzsh" role="dialog" aria-label="Instagram点赞列表">
+            <div className="mymy-sheet-handle" />
+            <header><b>赞</b><button aria-label="关闭点赞列表" onClick={() => setLikesSheet(null)}><X /></button></header>
+            <div className="mymy-comments">
+              {(likesSheet.meta.likedBy || likesSheet.comments.map((comment) => comment.split(":")[0]).join("|"))
+                .split("|").map((name) => name.trim()).filter(Boolean).map((name) => (
+                  <p key={name}><Avatar name={name} /><b>{name}</b></p>
+                ))}
+              {!likesSheet.meta.likedBy && !likesSheet.comments.length && <p>暂时没有点赞记录</p>}
+            </div>
+          </section>
+        </div>
+      )}
       {sheet && (
         <div className="kzcs">
           <button
@@ -739,7 +773,7 @@ export function MymyX(p: SkinProps) {
   const currentDate = p.virtualTime?.slice(0, 10) || "2026-01-31";
   const parsedDate = Date.parse(currentDate + "T00:00:00Z");
   const currentDay = Number.isFinite(parsedDate) ? Math.max(1, Math.floor((parsedDate - Date.UTC(2026, 0, 31)) / 86400000) + 1) : 1;
-  const visibleItems = p.items.filter((i) => Number(i.meta.unlockDay || 1) <= currentDay).sort((a, b) => Number(b.meta.unlockDay || 1) - Number(a.meta.unlockDay || 1));
+  const visibleItems = [...p.items].sort((a, b) => Number(b.meta.unlockDay || 1) - Number(a.meta.unlockDay || 1));
   const isLiked = (id: string) =>
     typeof p.ui?.["liked-" + id] === "boolean"
       ? Boolean(p.ui["liked-" + id])
