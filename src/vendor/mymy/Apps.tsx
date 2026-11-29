@@ -104,7 +104,7 @@ export function MymyKakao(p: SkinProps) {
     if (p.appId !== "kakao" || replyIndex >= maxReplies || draft !== fixedReply) return;
     const activeDate = dayThreeReplyEnabled ? "2026-02-02" : dayTwoReplyEnabled ? "2026-02-01" : "2026-01-31";
     const latestIncoming = p.items
-      .filter((item) => item.title === p.thread && item.time.startsWith(activeDate))
+      .filter((item) => item.title === p.thread && item.time.startsWith(activeDate) && !(dayThreeReplyEnabled && ["d3-shiyu-04", "d3-shiyu-05"].includes(item.id)))
       .reduce((latest, item) => Math.max(latest, clockMinutes(item.time.slice(-5))), 0);
     const latestSent = sent.reduce((latest, raw) => {
       try {
@@ -121,6 +121,8 @@ export function MymyKakao(p: SkinProps) {
     setSent([...sent, JSON.stringify([p.thread, fixedReply, sentTime])]);
     if (replyIndex === 1) p.onUi?.("replyTime", sentTime);
     if (replyIndex === 5) p.onUi?.("day2ReplyTime", sentTime);
+    if (replyIndex === 6) p.onUi?.("day3FirstReplyTime", sentTime);
+    if (replyIndex === 7) p.onUi?.("day3SecondReplyTime", sentTime);
     p.onUi?.("replyCount", Math.min(maxReplies, replyIndex + 1));
     setDraft("");
     openKeyboard(false);
@@ -142,6 +144,10 @@ export function MymyKakao(p: SkinProps) {
         const day2Match = /d2-shiyu-reply-0([1-4])$/.exec(item.id);
         if (day2Match && day2ReplyTime)
           return { ...item, time: clockStamp(day2ReplyTime, clockMinutes(day2ReplyTime.slice(-5)) + replyOffsets[Number(day2Match[1]) - 1]) };
+        if (item.id === "d3-shiyu-04" && typeof p.ui?.day3FirstReplyTime === "string")
+          return { ...item, time: clockStamp(p.ui.day3FirstReplyTime, clockMinutes(p.ui.day3FirstReplyTime.slice(-5)) + 1) };
+        if (item.id === "d3-shiyu-05" && typeof p.ui?.day3SecondReplyTime === "string")
+          return { ...item, time: clockStamp(p.ui.day3SecondReplyTime, clockMinutes(p.ui.day3SecondReplyTime.slice(-5)) + 1) };
         return item;
       }),
       ...sent.flatMap((raw, index) => {
@@ -569,7 +575,7 @@ export function MymyInstagram(p: SkinProps) {
             <ArrowLeft />
           </button>
           <span className="igl2">
-            {selected ? "帖子" : tab === "主页" ? "Instagram" : tab}
+            {selected ? "帖子" : tab === "主页" || tab === "个人主页" ? "Instagram" : tab}
           </span>
           <button aria-label="打开私信" onClick={() => setTab("私信")}>
             <Send />

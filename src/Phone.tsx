@@ -456,12 +456,6 @@ function PhoneRuntime({
     return () => window.clearTimeout(timer);
   }, [creator, dayThreeVideoReady]);
   useEffect(() => {
-    if (creator || !dayThreeDiaryReady || dayThreeDiaryHintShown.current) return;
-    dayThreeDiaryHintShown.current = true;
-    const timer = window.setTimeout(() => setExploreHint(true), 900);
-    return () => window.clearTimeout(timer);
-  }, [creator, dayThreeDiaryReady]);
-  useEffect(() => {
     if (creator || !dayFourKktReady || dayFourKktHintShown.current) return;
     dayFourKktHintShown.current = true;
     const timer = window.setTimeout(() => setExploreHint(true), 700);
@@ -649,6 +643,10 @@ function PhoneRuntime({
                   state={s}
                   onRead={(id) => {
                     if (id === "d1-shared-note") dayOneNoteRead.current = true;
+                    if (id === "d3-shiyu-evening-03" && !dayThreeDiaryHintShown.current) {
+                      dayThreeDiaryHintShown.current = true;
+                      setExploreHint(true);
+                    }
                     event("read", id);
                   }}
                   onEdit={(item) => onEdit?.(app, item)}
