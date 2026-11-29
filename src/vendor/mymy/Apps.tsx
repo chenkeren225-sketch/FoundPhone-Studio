@@ -641,6 +641,7 @@ export function MymyInstagram(p: SkinProps) {
               />
               {searchablePosts
                 .filter((i) => (i.title + i.body + i.sender).includes(draft))
+                .sort((a, b) => b.time.localeCompare(a.time))
                 .map(post)}
             </>
           )}
@@ -770,9 +771,6 @@ export function MymyX(p: SkinProps) {
     [reposts, setReposts] = useSkinState<string[]>(p, "mymyXReposts", []),
     [marks, setMarks] = useSkinState<string[]>(p, "mymyXMarks", []),
     [query, setQuery] = useState("");
-  const currentDate = p.virtualTime?.slice(0, 10) || "2026-01-31";
-  const parsedDate = Date.parse(currentDate + "T00:00:00Z");
-  const currentDay = Number.isFinite(parsedDate) ? Math.max(1, Math.floor((parsedDate - Date.UTC(2026, 0, 31)) / 86400000) + 1) : 1;
   const visibleItems = [...p.items].sort((a, b) => Number(b.meta.unlockDay || 1) - Number(a.meta.unlockDay || 1));
   const isLiked = (id: string) =>
     typeof p.ui?.["liked-" + id] === "boolean"
