@@ -331,6 +331,12 @@ function PhoneRuntime({
   };
   const open = (id: string) => {
     if (!work.apps.some((a) => a.id === id && a.installed)) return;
+    if (!creator && id === "instagram" && runtimeRef.current.date === "2026-02-01") {
+      update({ ...runtimeRef.current, variables: { ...runtimeRef.current.variables, d2InstagramExplored: true } });
+    }
+    if (!creator && id === "notes" && runtimeRef.current.variables.d2InstagramExplored === true) {
+      update({ ...runtimeRef.current, ui: { ...runtimeRef.current.ui, notes: { ...runtimeRef.current.ui?.notes, instagramExplored: true } } });
+    }
     if (!creator && id === "instagram" && (s.date || work.phone.date) === "2026-01-31") {
       setBanner("目前还无法使用这个 App");
       return;
