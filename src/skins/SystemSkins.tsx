@@ -362,11 +362,12 @@ export function NotesSkin(p: Props) {
   const { q, setQ, items } = useContent(p, "备忘录");
   const [folder, setFolder] = useState<string | null>(null);
   const [writing, setWriting] = useState(false);
-  const [typedText, setTypedText] = useState("");
+  const [typedText, setTypedText] = useState(typeof p.ui?.diaryDraft === "string" ? p.ui.diaryDraft : "");
   const openKeyboard = useContext(KeyboardContext);
   const diaryBody = "今天是我醒过来的第二天。\n\n在医院待着真的好无聊，还好申惟下班以后就来看我了，还给我带了好多吃的。他说都是自己做的，怕我不肯吃医院的饭。\n\n他说得也没错，医院的饭哪里是人吃的。\n\n哦对了，我今天还看了自己的 IG。原来以前发过这么多东西，失忆以后真的好奇怪，明明都是自己的照片和生活记录，看起来却像是在看另一个人的人生一样。\n\n不过……我之前跟申惟的关系很不好吗？为什么 IG 上几乎找不到他的痕迹？\n\n还是说，兄妹之间本来就应该是这样的？";
   const saved = p.ui?.diarySaved === true;
   const instagramExplored = p.ui?.instagramExplored === true;
+  const updateDiaryDraft = (value: string) => { setTypedText(value); p.onUi?.("diaryDraft", value); };
   const list = folder
     ? items.filter((i) => (i.folder || "备忘录") === folder)
     : items;
@@ -377,18 +378,20 @@ export function NotesSkin(p: Props) {
       </Header>
       {writing ? (
         <div className="catalog-scroll" style={{ padding: 20 }}>
-          <div style={{ color: "#8e8e93", fontSize: 13, marginBottom: 12 }}>新建备忘录 · 2026年2月1日</div>
-          <h2 style={{ fontSize: 22, margin: "0 0 16px" }}>2月1日 日记</h2>
-          <div style={{ minHeight: 330, whiteSpace: "pre-wrap", lineHeight: 1.8, fontSize: 15, color: "#222" }}>
+          <div style={{ color: "#8e8e93", fontSize: 14, marginBottom: 12 }}>新建备忘录 · 2026年2月1日</div>
+          <h2 style={{ fontSize: 25, margin: "0 0 18px" }}>2月1日 日记</h2>
+          <div style={{ minHeight: 330, whiteSpace: "pre-wrap", lineHeight: 1.9, fontSize: 18, color: "#222" }}>
             {typedText || <span style={{ color: "#aaa" }}>点击下方输入，开始写今天的日记……</span>}
           </div>
-          <button className="catalog-add" style={{ marginTop: 18, width: "100%" }} onClick={() => openKeyboard(true, diaryBody, setTypedText)}>
-            <FileText size={16} /> {typedText ? "继续输入日记" : "输入日记内容"}
-          </button>
+          {typedText.length < diaryBody.length && (
+            <button className="catalog-add" style={{ marginTop: 18, width: "100%" }} onClick={() => openKeyboard(true, diaryBody, updateDiaryDraft)}>
+              <FileText size={16} /> {typedText ? "继续输入日记" : "输入日记内容"}
+            </button>
+          )}
           <button className="catalog-add" style={{ marginTop: 10, width: "100%", opacity: typedText.length === diaryBody.length ? 1 : .45 }} disabled={typedText.length !== diaryBody.length} onClick={() => { p.onUi?.("diarySaved", true); setWriting(false); }}>
-            保存
+            保存日记
           </button>
-          <small style={{ display: "block", color: "#8e8e93", marginTop: 10 }}>使用备忘录自带键盘输入。输入内容由日记记录固定呈现。</small>
+          <small style={{ display: "block", color: "#8e8e93", fontSize: 13, marginTop: 12 }}>使用备忘录自带键盘输入。日记内容会自动保留。</small>
         </div>
       ) : (
         <>
@@ -424,13 +427,16 @@ export function NotesSkin(p: Props) {
           <div className="notes-footer">
             <span>{list.length} 则备忘录</span>
             {!saved && instagramExplored && p.virtualTime?.startsWith("2026-02-01") && (
-              <button className="catalog-add" onClick={() => { setTypedText(""); setWriting(true); }}>
-                <Plus size={15} /> 新建备忘录
-              </button>
+              <>
+                <span className="notes-add-guide" role="status">请点击添加备忘录</span>
+                <button className="catalog-add" onClick={() => setWriting(true)}>
+                  <Plus size={15} /> 添加备忘录
+                </button>
+              </>
             )}
             {!instagramExplored && p.virtualTime?.startsWith("2026-02-01") && <span>请先探索 Instagram</span>}
             {saved && <span>今日日记已保存</span>}
-            <Add p={p} label="新建备忘录" />
+            {p.creator && <Add p={p} label="新建备忘录" />}
           </div>
         </>
       )}
