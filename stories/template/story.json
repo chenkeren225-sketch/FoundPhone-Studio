@@ -3,7 +3,7 @@
   "id": "shiyu-phone-story-v3",
   "title": "捡到一部手机",
   "description": "失去部分记忆后，我从手机里重新认识自称是我哥哥的申惟。 X 与 Threads 的动态内容为中文，面向中文玩家。",
-  "revision": 9,
+  "revision": 10,
   "phone": {
     "owner": "{{playerName}}",
     "date": "2026-01-31",
@@ -520,7 +520,10 @@
         "comments": [
           "哈哈哈哈你先冷静",
           "冷静不了一点"
-        ]
+        ],
+        "meta": {
+          "unlockDay": "1"
+        }
       },
       {
         "id": "d1-x-02",
@@ -534,7 +537,10 @@
         "comments": [
           "一分钟是追星人的计量单位吗",
           "是的，而且还得乘以十"
-        ]
+        ],
+        "meta": {
+          "unlockDay": "1"
+        }
       },
       {
         "id": "d1-x-03",
@@ -548,7 +554,10 @@
         "comments": [
           "报名链接呢我也要去",
           "冠军请发表获奖感言"
-        ]
+        ],
+        "meta": {
+          "unlockDay": "2"
+        }
       },
       {
         "id": "d1-x-04",
@@ -562,7 +571,10 @@
         "comments": [
           "熟悉的场面",
           "找卡像考古"
-        ]
+        ],
+        "meta": {
+          "unlockDay": "2"
+        }
       },
       {
         "id": "d1-x-05",
@@ -578,7 +590,8 @@
           "富婆看看我"
         ],
         "meta": {
-          "handle": "stage.archive"
+          "handle": "stage.archive",
+          "unlockDay": "3"
         }
       },
       {
@@ -595,7 +608,8 @@
           "每次看都想再看一遍"
         ],
         "meta": {
-          "handle": "morning_42"
+          "handle": "morning_42",
+          "unlockDay": "3"
         }
       },
       {
@@ -612,7 +626,8 @@
           "先睡醒再决定哈哈"
         ],
         "meta": {
-          "handle": "pocket_tws"
+          "handle": "pocket_tws",
+          "unlockDay": "4"
         }
       },
       {
@@ -629,7 +644,8 @@
           "钱包：我做错了什么"
         ],
         "meta": {
-          "handle": "bluehour.zip"
+          "handle": "bluehour.zip",
+          "unlockDay": "4"
         }
       },
       {
@@ -646,7 +662,8 @@
           "已经是固定节目了"
         ],
         "meta": {
-          "handle": "orbitcam"
+          "handle": "orbitcam",
+          "unlockDay": "5"
         }
       },
       {
@@ -663,7 +680,8 @@
           "抱抱你哈哈哈哈"
         ],
         "meta": {
-          "handle": "mood_for_tws"
+          "handle": "mood_for_tws",
+          "unlockDay": "5"
         }
       },
       {
@@ -680,7 +698,8 @@
           "脑内自动播放高清直拍"
         ],
         "meta": {
-          "handle": "slowly_fan"
+          "handle": "slowly_fan",
+          "unlockDay": "6"
         }
       },
       {
@@ -697,7 +716,8 @@
           "祝你换到想要的卡"
         ],
         "meta": {
-          "handle": "bluepeach"
+          "handle": "bluepeach",
+          "unlockDay": "6"
         }
       },
       {
@@ -714,7 +734,8 @@
           "前奏一响鸡皮疙瘩"
         ],
         "meta": {
-          "handle": "tws_note"
+          "handle": "tws_note",
+          "unlockDay": "7"
         }
       },
       {
@@ -731,7 +752,8 @@
           "工作日也可以这样吗"
         ],
         "meta": {
-          "handle": "filmroll_02"
+          "handle": "filmroll_02",
+          "unlockDay": "7"
         }
       },
       {
@@ -748,7 +770,8 @@
           "医生：你这是老毛病了"
         ],
         "meta": {
-          "handle": "concert_ready"
+          "handle": "concert_ready",
+          "unlockDay": "8"
         }
       },
       {
@@ -765,7 +788,224 @@
           "现生：你倒是来啊"
         ],
         "meta": {
-          "handle": "soft_day_02"
+          "handle": "soft_day_02",
+          "unlockDay": "8"
+        }
+      },
+      {
+        "id": "d1-x-17",
+        "title": "求推荐晚饭",
+        "body": "求推荐晚饭！！今天脑子已经下班了，最好是不用思考就能吃到的那种。",
+        "time": "2026-01-29 10:18",
+        "sender": "饭饭研究所",
+        "kind": "post",
+        "folder": "时间线",
+        "likes": 37,
+        "comments": [
+          "哈哈哈哈我懂",
+          "怎么又被你说中了"
+        ],
+        "meta": {
+          "handle": "饭饭研究所",
+          "unlockDay": "9"
+        }
+      },
+      {
+        "id": "d1-x-18",
+        "title": "追星脑残文案",
+        "body": "有没有什么追星脑残文案，急用，最好是看起来已经完全失去理智的程度。",
+        "time": "2026-01-29 11:18",
+        "sender": "mood_for_tws",
+        "kind": "post",
+        "folder": "时间线",
+        "likes": 50,
+        "comments": [
+          "哈哈哈哈我懂",
+          "怎么又被你说中了"
+        ],
+        "meta": {
+          "handle": "mood_for_tws",
+          "unlockDay": "9"
+        }
+      },
+      {
+        "id": "d1-x-19",
+        "title": "我现在特别想我老公",
+        "body": "我现在特别想我老公，谁懂啊，想得我坐立难安。",
+        "time": "2026-01-30 12:18",
+        "sender": "bluehour.zip",
+        "kind": "post",
+        "folder": "时间线",
+        "likes": 63,
+        "comments": [
+          "哈哈哈哈我懂",
+          "怎么又被你说中了"
+        ],
+        "meta": {
+          "handle": "bluehour.zip",
+          "unlockDay": "10"
+        }
+      },
+      {
+        "id": "d1-x-20",
+        "title": "心里刺挠",
+        "body": "我形容不出来我心里那种刺挠感，反正就是很想很想，干什么都不对劲。",
+        "time": "2026-01-30 13:18",
+        "sender": "mood_for_tws",
+        "kind": "post",
+        "folder": "时间线",
+        "likes": 76,
+        "comments": [
+          "哈哈哈哈我懂",
+          "怎么又被你说中了"
+        ],
+        "meta": {
+          "handle": "mood_for_tws",
+          "unlockDay": "10"
+        }
+      },
+      {
+        "id": "d1-x-21",
+        "title": "依赖怎么办",
+        "body": "太过依赖你的话，我一个人该怎么办。",
+        "time": "2026-01-31 14:18",
+        "sender": "soft_day_02",
+        "kind": "post",
+        "folder": "时间线",
+        "likes": 89,
+        "comments": [
+          "哈哈哈哈我懂",
+          "怎么又被你说中了"
+        ],
+        "meta": {
+          "handle": "soft_day_02",
+          "unlockDay": "11"
+        }
+      },
+      {
+        "id": "d1-x-22",
+        "title": "恋哥癖完蛋了",
+        "body": "有恋哥癖的人这辈子完蛋了。本人先不发表意见。",
+        "time": "2026-01-31 15:18",
+        "sender": "room_042",
+        "kind": "post",
+        "folder": "时间线",
+        "likes": 102,
+        "comments": [
+          "哈哈哈哈我懂",
+          "怎么又被你说中了"
+        ],
+        "meta": {
+          "handle": "room_042",
+          "unlockDay": "11"
+        }
+      },
+      {
+        "id": "d1-x-23",
+        "title": "老公和小猪",
+        "body": "如何区分老公和小猪？通常情况下人们很难区分老公和小猪，因为他们都具有柔软的脸颊和相似的手感，下面我将从四个方面分析一下二者。首先在名称上，老公叫做老公，而小猪叫做小猪，名字是不同的。其次是口感，小猪的口感是q弹绵软入口即化的，而老公则口感饱满有嚼劲。并且在营养价值上，小猪远远不如老公。最后是声音，通常情况下，小猪不会说话，但老公会。需要注意的是，不能吃掉老公来判断是不是小猪，因为老公可能本身真的就是小猪。",
+        "time": "2026-01-32 16:18",
+        "sender": "mood_for_tws",
+        "kind": "post",
+        "folder": "时间线",
+        "likes": 115,
+        "comments": [
+          "哈哈哈哈我懂",
+          "怎么又被你说中了"
+        ],
+        "meta": {
+          "handle": "mood_for_tws",
+          "unlockDay": "12"
+        }
+      },
+      {
+        "id": "d1-x-24",
+        "title": "三根手指",
+        "body": "哥哥，刚才有人举起三根手指发誓我是他的天堂。什么哥哥？你说你三根手指让我上天堂？",
+        "time": "2026-01-32 17:18",
+        "sender": "bluepeach",
+        "kind": "post",
+        "folder": "时间线",
+        "likes": 128,
+        "comments": [
+          "哈哈哈哈我懂",
+          "怎么又被你说中了"
+        ],
+        "meta": {
+          "handle": "bluepeach",
+          "unlockDay": "12"
+        }
+      },
+      {
+        "id": "d1-x-25",
+        "title": "演出场馆",
+        "body": "nctd要开高尺还是KSPO啊？先问问，方便我提前开始做梦。",
+        "time": "2026-01-33 18:18",
+        "sender": "concert_ready",
+        "kind": "post",
+        "folder": "时间线",
+        "likes": 141,
+        "comments": [
+          "哈哈哈哈我懂",
+          "怎么又被你说中了"
+        ],
+        "meta": {
+          "handle": "concert_ready",
+          "unlockDay": "13"
+        }
+      },
+      {
+        "id": "d1-x-26",
+        "title": "天上下嫂子了",
+        "body": "我去天上下嫂子了。闺蜜们不要去应募撕钱了，有没有人跟我对一下这次TMS的本数？",
+        "time": "2026-01-33 19:18",
+        "sender": "stage.archive",
+        "kind": "post",
+        "folder": "时间线",
+        "likes": 154,
+        "comments": [
+          "哈哈哈哈我懂",
+          "怎么又被你说中了"
+        ],
+        "meta": {
+          "handle": "stage.archive",
+          "unlockDay": "13"
+        }
+      },
+      {
+        "id": "d1-x-27",
+        "title": "我要放假",
+        "body": "我要放假我要回家。人在工位，心已经坐上回家的车了。",
+        "time": "2026-01-34 20:18",
+        "sender": "오늘도42",
+        "kind": "post",
+        "folder": "时间线",
+        "likes": 167,
+        "comments": [
+          "哈哈哈哈我懂",
+          "怎么又被你说中了"
+        ],
+        "meta": {
+          "handle": "오늘도42",
+          "unlockDay": "14"
+        }
+      },
+      {
+        "id": "d1-x-28",
+        "title": "抽一个人",
+        "body": "在明，蓝色护照一个给吧。抽一个人v3.2。没什么别的原因，想抽就抽了。",
+        "time": "2026-01-34 21:18",
+        "sender": "bluehour.zip",
+        "kind": "post",
+        "folder": "时间线",
+        "likes": 180,
+        "comments": [
+          "哈哈哈哈我懂",
+          "怎么又被你说中了"
+        ],
+        "meta": {
+          "handle": "bluehour.zip",
+          "unlockDay": "14"
         }
       }
     ],
@@ -782,7 +1022,10 @@
         "comments": [
           "追星人的数学都是这个时候学会的",
           "先把购物车关了哈哈"
-        ]
+        ],
+        "meta": {
+          "unlockDay": "1"
+        }
       },
       {
         "id": "d1-threads-02",
@@ -796,7 +1039,10 @@
         "comments": [
           "仪式感有了",
           "现生：我谢谢你"
-        ]
+        ],
+        "meta": {
+          "unlockDay": "1"
+        }
       },
       {
         "id": "d1-threads-03",
@@ -810,7 +1056,10 @@
         "comments": [
           "五分钟变半小时",
           "太真实了"
-        ]
+        ],
+        "meta": {
+          "unlockDay": "2"
+        }
       },
       {
         "id": "d1-threads-04",
@@ -824,7 +1073,10 @@
         "comments": [
           "可以先挂个号吗",
           "医生：又是你啊"
-        ]
+        ],
+        "meta": {
+          "unlockDay": "2"
+        }
       },
       {
         "id": "d1-threads-05",
@@ -840,7 +1092,8 @@
           "蹲一个真实测评"
         ],
         "meta": {
-          "handle": "daylight_woo"
+          "handle": "daylight_woo",
+          "unlockDay": "3"
         }
       },
       {
@@ -857,7 +1110,8 @@
           "耳机摘了脑子里还在响"
         ],
         "meta": {
-          "handle": "room_042"
+          "handle": "room_042",
+          "unlockDay": "3"
         }
       },
       {
@@ -874,7 +1128,8 @@
           "别说了"
         ],
         "meta": {
-          "handle": "bluepeach"
+          "handle": "bluepeach",
+          "unlockDay": "4"
         }
       },
       {
@@ -891,7 +1146,8 @@
           "懂！"
         ],
         "meta": {
-          "handle": "pocket_day"
+          "handle": "pocket_day",
+          "unlockDay": "4"
         }
       },
       {
@@ -908,7 +1164,8 @@
           "卡套分装很方便"
         ],
         "meta": {
-          "handle": "slowly_fan"
+          "handle": "slowly_fan",
+          "unlockDay": "5"
         }
       },
       {
@@ -925,7 +1182,8 @@
           "这也算进度"
         ],
         "meta": {
-          "handle": "soft_day_02"
+          "handle": "soft_day_02",
+          "unlockDay": "5"
         }
       },
       {
@@ -942,7 +1200,8 @@
           "先看看钱包"
         ],
         "meta": {
-          "handle": "mood_for_tws"
+          "handle": "mood_for_tws",
+          "unlockDay": "6"
         }
       },
       {
@@ -959,7 +1218,8 @@
           "希望下次能去"
         ],
         "meta": {
-          "handle": "filmroll_02"
+          "handle": "filmroll_02",
+          "unlockDay": "6"
         }
       },
       {
@@ -976,7 +1236,8 @@
           "吃完再睡哈哈"
         ],
         "meta": {
-          "handle": "morning_42"
+          "handle": "morning_42",
+          "unlockDay": "7"
         }
       },
       {
@@ -993,7 +1254,8 @@
           "我也是固定开场"
         ],
         "meta": {
-          "handle": "concert_ready"
+          "handle": "concert_ready",
+          "unlockDay": "7"
         }
       },
       {
@@ -1010,7 +1272,8 @@
           "太懂了"
         ],
         "meta": {
-          "handle": "tws_note"
+          "handle": "tws_note",
+          "unlockDay": "8"
         }
       },
       {
@@ -1027,7 +1290,224 @@
           "根本停不下来"
         ],
         "meta": {
-          "handle": "daylight_woo"
+          "handle": "daylight_woo",
+          "unlockDay": "8"
+        }
+      },
+      {
+        "id": "d1-threads-17",
+        "title": "打扰你是我不对",
+        "body": "我承认打扰你是我不对，但是退一万步来讲，你长得这么合我胃口就没错吗。",
+        "time": "2026-01-29 10:18",
+        "sender": "soft_day_02",
+        "kind": "post",
+        "folder": "动态",
+        "likes": 37,
+        "comments": [
+          "哈哈哈哈我懂",
+          "怎么又被你说中了"
+        ],
+        "meta": {
+          "handle": "soft_day_02",
+          "unlockDay": "9"
+        }
+      },
+      {
+        "id": "d1-threads-18",
+        "title": "世界大战",
+        "body": "我离开一秒钟就开始世界大战了？我到底错过了什么。",
+        "time": "2026-01-29 11:18",
+        "sender": "room_042",
+        "kind": "post",
+        "folder": "动态",
+        "likes": 50,
+        "comments": [
+          "哈哈哈哈我懂",
+          "怎么又被你说中了"
+        ],
+        "meta": {
+          "handle": "room_042",
+          "unlockDay": "9"
+        }
+      },
+      {
+        "id": "d1-threads-19",
+        "title": "世界欠我一个哥哥",
+        "body": "世界欠我一个哥哥。不是，我的意思是，世界欠我一个能随时贴贴的哥哥。",
+        "time": "2026-01-30 12:18",
+        "sender": "mood_for_tws",
+        "kind": "post",
+        "folder": "动态",
+        "likes": 63,
+        "comments": [
+          "哈哈哈哈我懂",
+          "怎么又被你说中了"
+        ],
+        "meta": {
+          "handle": "mood_for_tws",
+          "unlockDay": "10"
+        }
+      },
+      {
+        "id": "d1-threads-20",
+        "title": "哥哥贴贴",
+        "body": "哥哥贴贴，哥哥抱抱，每分每秒都想和哥哥粘在一起。今天的愿望也很朴素。",
+        "time": "2026-01-30 13:18",
+        "sender": "bluepeach",
+        "kind": "post",
+        "folder": "动态",
+        "likes": 76,
+        "comments": [
+          "哈哈哈哈我懂",
+          "怎么又被你说中了"
+        ],
+        "meta": {
+          "handle": "bluepeach",
+          "unlockDay": "10"
+        }
+      },
+      {
+        "id": "d1-threads-21",
+        "title": "分开好吓人",
+        "body": "怎么会有要和哥哥分开这么吓人的话，我做噩梦都做不出来。",
+        "time": "2026-01-31 14:18",
+        "sender": "room_042",
+        "kind": "post",
+        "folder": "动态",
+        "likes": 89,
+        "comments": [
+          "哈哈哈哈我懂",
+          "怎么又被你说中了"
+        ],
+        "meta": {
+          "handle": "room_042",
+          "unlockDay": "11"
+        }
+      },
+      {
+        "id": "d1-threads-22",
+        "title": "离不开哥哥",
+        "body": "我就是离不开哥哥。离开了那我活着干啥。",
+        "time": "2026-01-31 15:18",
+        "sender": "soft_day_02",
+        "kind": "post",
+        "folder": "动态",
+        "likes": 102,
+        "comments": [
+          "哈哈哈哈我懂",
+          "怎么又被你说中了"
+        ],
+        "meta": {
+          "handle": "soft_day_02",
+          "unlockDay": "11"
+        }
+      },
+      {
+        "id": "d1-threads-23",
+        "title": "恋哥免责声明",
+        "body": "话说恋哥真是太可怕了。一想到哥哥摸摸我的脸叫我乖狗狗，正常人应该都能把持住的吧？应该没有难度吧？先说好我不是恋哥哦。",
+        "time": "2026-01-32 16:18",
+        "sender": "mood_for_tws",
+        "kind": "post",
+        "folder": "动态",
+        "likes": 115,
+        "comments": [
+          "哈哈哈哈我懂",
+          "怎么又被你说中了"
+        ],
+        "meta": {
+          "handle": "mood_for_tws",
+          "unlockDay": "12"
+        }
+      },
+      {
+        "id": "d1-threads-24",
+        "title": "我有个朋友",
+        "body": "我并不是恋哥，只是有个朋友想问一问：有个哥哥为什么会这么幸福？爱哥就是一件很简单的事呀，爱上哥哥就像呼吸一样简单呀。",
+        "time": "2026-01-32 17:18",
+        "sender": "bluepeach",
+        "kind": "post",
+        "folder": "动态",
+        "likes": 128,
+        "comments": [
+          "哈哈哈哈我懂",
+          "怎么又被你说中了"
+        ],
+        "meta": {
+          "handle": "bluepeach",
+          "unlockDay": "12"
+        }
+      },
+      {
+        "id": "d1-threads-25",
+        "title": "只有彼此",
+        "body": "我们只有彼此，不要有别人好不好？你只有我，我也只有你好嘛。",
+        "time": "2026-01-33 18:18",
+        "sender": "room_042",
+        "kind": "post",
+        "folder": "动态",
+        "likes": 141,
+        "comments": [
+          "哈哈哈哈我懂",
+          "怎么又被你说中了"
+        ],
+        "meta": {
+          "handle": "room_042",
+          "unlockDay": "13"
+        }
+      },
+      {
+        "id": "d1-threads-26",
+        "title": "玉米糊文学",
+        "body": "我在你生命中扮演的角色太玉米糊了，有时候感觉我就像个可乐鸡翅，被你一步步看扁当做红烧排骨对待。你以为我拿糖醋鱼和溜肉段不能对付你这个北京烤鸭吗？我难道会原谅你的生煎包吗？",
+        "time": "2026-01-33 19:18",
+        "sender": "mood_for_tws",
+        "kind": "post",
+        "folder": "动态",
+        "likes": 154,
+        "comments": [
+          "哈哈哈哈我懂",
+          "怎么又被你说中了"
+        ],
+        "meta": {
+          "handle": "mood_for_tws",
+          "unlockDay": "13"
+        }
+      },
+      {
+        "id": "d1-threads-27",
+        "title": "聊天停止更新",
+        "body": "如果我们的聊天突然停止更新你会：A无人发现 B被打死了吧 C下饭神器不见了好难受 D世界的神怎么了 E我的女孩去哪儿了 F谁欺负了我的女孩。",
+        "time": "2026-01-34 20:18",
+        "sender": "soft_day_02",
+        "kind": "post",
+        "folder": "动态",
+        "likes": 167,
+        "comments": [
+          "哈哈哈哈我懂",
+          "怎么又被你说中了"
+        ],
+        "meta": {
+          "handle": "soft_day_02",
+          "unlockDay": "14"
+        }
+      },
+      {
+        "id": "d1-threads-28",
+        "title": "精神相连的猪",
+        "body": "有天晚上你突然一阵头痛，旁边的人问你怎么了，你说没事，但心里你知道，在遥远的中国农村有一头和你精神相连的猪，那晚它被炖了。",
+        "time": "2026-01-34 21:18",
+        "sender": "room_042",
+        "kind": "post",
+        "folder": "动态",
+        "likes": 180,
+        "comments": [
+          "哈哈哈哈我懂",
+          "怎么又被你说中了"
+        ],
+        "meta": {
+          "handle": "room_042",
+          "unlockDay": "14"
         }
       }
     ],
@@ -1047,8 +1527,7 @@
         ],
         "meta": {
           "location": "Practice room",
-          "owner": "true",
-          "unlockDay": "2"
+          "owner": "true"
         }
       },
       {
@@ -1066,8 +1545,7 @@
         ],
         "meta": {
           "location": "Seoul",
-          "owner": "true",
-          "unlockDay": "4"
+          "owner": "true"
         }
       },
       {
@@ -1085,8 +1563,7 @@
         ],
         "meta": {
           "location": "Seoul, Korea",
-          "owner": "true",
-          "unlockDay": "6"
+          "owner": "true"
         }
       },
       {
@@ -1104,8 +1581,7 @@
         ],
         "meta": {
           "location": "Seoul",
-          "owner": "true",
-          "unlockDay": "8"
+          "owner": "true"
         }
       },
       {
@@ -1120,7 +1596,8 @@
         "comments": [],
         "meta": {
           "handle": "shinyu1107",
-          "unlockDay": "1"
+          "unlockDay": "1",
+          "profileKey": "shinyu1107"
         }
       },
       {
@@ -1135,7 +1612,8 @@
         "comments": [],
         "meta": {
           "handle": "shinyu1107",
-          "unlockDay": "2"
+          "unlockDay": "2",
+          "profileKey": "shinyu1107"
         }
       },
       {
@@ -1240,7 +1718,8 @@
         "comments": [],
         "meta": {
           "handle": "shinyu1109",
-          "unlockDay": "7"
+          "unlockDay": "7",
+          "profileKey": "shinyu1107"
         }
       },
       {
@@ -1403,8 +1882,7 @@
         "kind": "image",
         "media": "./photos/IMG_2128(1).jpeg",
         "meta": {
-          "owner": "true",
-          "unlockDay": "10"
+          "owner": "true"
         }
       },
       {
@@ -1416,8 +1894,7 @@
         "kind": "image",
         "media": "./photos/IMG_2129(1).jpeg",
         "meta": {
-          "owner": "true",
-          "unlockDay": "12"
+          "owner": "true"
         }
       }
     ]
