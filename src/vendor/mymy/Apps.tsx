@@ -396,9 +396,22 @@ export function MymyInstagram(p: SkinProps) {
     [story, setStory] = useState(0),
     [draft, setDraft] = useState(""),
     [pop, setPop] = useState("");
-  const posts = p.items.filter(
-      (i) => i.folder !== "私信" && i.meta.story !== "true",
+  const currentDate = p.virtualTime?.slice(0, 10) || "2026-01-31";
+  const parsedDate = Date.parse(currentDate + "T00:00:00Z");
+  const startDate = Date.UTC(2026, 0, 31);
+  const currentDay = Number.isFinite(parsedDate)
+    ? Math.max(1, Math.floor((parsedDate - startDate) / 86400000) + 1)
+    : 1;
+  const unlockedPosts = p.items
+    .filter((i) => i.folder !== "私信" && i.meta.story !== "true")
+    .filter((i) => Number(i.meta.unlockDay || 1) <= currentDay);
+  // The home/recommendation feed only shows external accounts' posts released today.
+  // The player's own posts are visible only on her personal profile.
+  const homePosts = unlockedPosts.filter(
+      (i) => i.meta.owner !== "true" && Number(i.meta.unlockDay || 1) === currentDay,
     ),
+    profilePosts = unlockedPosts.filter((i) => i.meta.owner === "true"),
+    searchablePosts = unlockedPosts.filter((i) => i.meta.owner !== "true"),
     stories = p.items.filter((i) => i.meta.story === "true"),
     dms = p.items.filter((i) => i.folder === "私信"),
     active = stories[story - 1];
@@ -541,8 +554,8 @@ export function MymyInstagram(p: SkinProps) {
                   </button>
                 ))}
               </div>
-              {posts.map(post)}
-              {!posts.length && <Blank />}
+              {homePosts.map(post)}
+              {!homePosts.length && <Blank />}
             </>
           )}
           {!selected && tab === "个人主页" && (
@@ -551,7 +564,7 @@ export function MymyInstagram(p: SkinProps) {
                 <Avatar name={p.owner || "机主"} />
                 <div className="ps">
                   <div>
-                    <b>{posts.length}</b>
+                    <b>{profilePosts.length}</b>
                     <small>帖子</small>
                   </div>
                   <div>
@@ -571,7 +584,7 @@ export function MymyInstagram(p: SkinProps) {
                 </div>
               </div>
               <div className="pg2">
-                {posts.map((i) => (
+                {profilePosts.map((i) => (
                   <button key={i.id} onClick={() => openPost(i)}>
                     <Media item={i} />
                   </button>
@@ -602,7 +615,7 @@ export function MymyInstagram(p: SkinProps) {
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
               />
-              {posts
+              {searchablePosts
                 .filter((i) => (i.title + i.body + i.sender).includes(draft))
                 .map(post)}
             </>
