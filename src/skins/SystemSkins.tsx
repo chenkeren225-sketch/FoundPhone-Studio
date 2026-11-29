@@ -19,6 +19,7 @@ import {
   MapPin,
   Music,
   Phone,
+  Plus,
   Search,
   SkipForward,
   Star,
