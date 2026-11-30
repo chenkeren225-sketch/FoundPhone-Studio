@@ -358,7 +358,7 @@ function PhoneRuntime({
         setExploreHint(true);
         update(dispatch(work, runtimeRef.current, "d5-explore-finished", ""));
       }
-    }, 500);
+    }, 200);
     return () => clearInterval(interval);
   }, [creator, ready, app, locked, realMsPerGameMinute, work.id, work.updatedAt]);
   const event = (event: string, target: string) => {
@@ -386,8 +386,7 @@ function PhoneRuntime({
       !dayThreeTransitionStarted.current;
     const finishedDayThreePhotos =
       app === "photos" &&
-      runtimeRef.current.date === "2026-02-02" &&
-      runtimeRef.current.variables.d3VideoWatched === true;
+      runtimeRef.current.date === "2026-02-02";
     const finishedDayFourKakao =
       app === "kakao" &&
       runtimeRef.current.date === "2026-02-03" &&
@@ -930,7 +929,7 @@ function PhoneRuntime({
                     update(next);
                     if (app === "kakao" && key === "d5ReplyCount") {
                       if (Number(value) === 1) event("d5-player-one-sent", "");
-                      if (Number(value) === 2) event("d5-player-three-sent", "");
+                      if (Number(value) === 2) event("d5-player-two-sent", "");
                     }
                   }}
                   onVideoEnded={(id) => {

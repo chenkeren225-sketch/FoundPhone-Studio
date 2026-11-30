@@ -109,9 +109,19 @@ export function MymyKakao(p: SkinProps) {
     const activeDate = dayFiveChatEnabled ? "2026-02-04" : dayThreeReplyEnabled ? "2026-02-02" : dayTwoReplyEnabled ? "2026-02-01" : "2026-01-31";
     if (dayFiveChatEnabled) {
       const now = clockMinutes(p.virtualTime || "11:00");
+      const previousDayFiveSent = sent.reduce((latest, raw) => {
+        try {
+          const entry = JSON.parse(raw) as unknown[];
+          return typeof entry[2] === "string" && entry[2].startsWith(activeDate)
+            ? Math.max(latest, clockMinutes(entry[2].slice(-5)))
+            : latest;
+        } catch { return latest; }
+      }, 0);
       const offsets = [10, 13];
-      const sentTime = clockStamp(activeDate + " 11:00", Math.max(now, 11 * 60 + offsets[dayFiveReplyIndex]));
+      const sentMinute = Math.max(now, 11 * 60 + offsets[dayFiveReplyIndex], previousDayFiveSent + 1);
+      const sentTime = clockStamp(activeDate + " 11:00", sentMinute);
       setSent([...sent, JSON.stringify([p.thread, fixedReply, sentTime])]);
+      p.onUi?.(dayFiveReplyIndex === 0 ? "d5FirstSentTime" : "d5SecondSentTime", sentTime);
       p.onUi?.("d5ReplyCount", Math.min(2, dayFiveReplyIndex + 1));
       setDraft("");
       openKeyboard(false);
@@ -152,6 +162,12 @@ export function MymyKakao(p: SkinProps) {
   const list = grouped(p.items),
     messages = [
       ...p.items.filter((i) => i.title === p.thread && i.meta.threadOnly !== "true").map((item) => {
+        if (item.id === "d5-shiyu-01" && typeof p.ui?.d5FirstSentTime === "string")
+          return { ...item, time: clockStamp(p.ui.d5FirstSentTime, clockMinutes(p.ui.d5FirstSentTime.slice(-5)) + 1) };
+        if (item.id === "d5-shiyu-03" && typeof p.ui?.d5SecondSentTime === "string")
+          return { ...item, time: clockStamp(p.ui.d5SecondSentTime, clockMinutes(p.ui.d5SecondSentTime.slice(-5)) + 1) };
+        if (item.id === "d5-shiyu-04" && typeof p.ui?.d5SecondSentTime === "string")
+          return { ...item, time: clockStamp(p.ui.d5SecondSentTime, clockMinutes(p.ui.d5SecondSentTime.slice(-5)) + 2) };
         const match = /d1-shiyu-reply-0([1-4])$/.exec(item.id);
         if (match && replyTime)
           return { ...item, time: clockStamp(replyTime, clockMinutes(replyTime.slice(-5)) + replyOffsets[Number(match[1]) - 1]) };
@@ -444,7 +460,7 @@ export function MymyInstagram(p: SkinProps) {
   // The player's complete posting history is always visible; only external accounts unlock by day.
   const homePosts = (p.creator
       ? unlockedPosts.filter((i) => i.meta.owner !== "true")
-      : allPosts.filter((i) => i.meta.owner !== "true" && (/^ig-tws-video-\d+$/.test(i.id) || Number(i.meta.unlockDay || 1) === currentDay))
+      : allPosts.filter((i) => i.meta.owner !== "true" && !/^ig-tws-video-\d+$/.test(i.id) && Number(i.meta.unlockDay || 1) === currentDay)
     ).sort((a, b) => {
       const av = /^ig-tws-video-(\d+)$/.exec(a.id);
       const bv = /^ig-tws-video-(\d+)$/.exec(b.id);
