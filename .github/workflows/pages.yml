@@ -39,3 +39,4 @@ jobs:
         uses: actions/deploy-pages@v4
 
 # Trigger Pages build after repository Pages activation.
+# Keep this workflow file tracked so a contents-API push can trigger a Pages build.
