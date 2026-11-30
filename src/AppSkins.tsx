@@ -764,7 +764,7 @@ export function InstagramSkin(p: SkinProps) {
       currentDate,
     ),
     stories = p.items.filter((i) => i.folder === "Story" || i.meta.story === "true"),
-    reels = p.items.filter((i) => (i.kind === "video" || i.folder === "Reels") && Number(i.meta.unlockDay || 1) <= currentDay),
+    reels = dailyInstagramFeed(p.items.filter((i) => (i.kind === "video" || i.folder === "Reels") && Number(i.meta.unlockDay || 1) <= currentDay), currentDate + "-reels"),
     messages = p.items.filter((i) => i.folder === "私信");
   const tabs = [
     { label: "首页", icon: Home },
