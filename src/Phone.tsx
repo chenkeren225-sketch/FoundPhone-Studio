@@ -215,10 +215,10 @@ function PhoneRuntime({
         Math.max(
           0.4,
           Math.min(
-            window.innerWidth <= 420 ? 0.7 : window.innerWidth <= 760 ? 0.76 : 1,
+            1,
             (el.parentElement!.clientWidth - 24) / 407,
-            (window.innerHeight - (creator ? 170 : external ? 150 : 40)) / 866,
-          ) * 0.9,
+            (el.parentElement!.clientHeight - 24) / 866,
+          ),
         ),
       );
     };
