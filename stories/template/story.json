@@ -9606,10 +9606,10 @@
     },
     {
       "id": "d3-diary-save",
-      "label": "第三天 · 阅读申惟晚安消息后解锁成品日记",
+      "label": "第三天 · 玩家保存日记后解锁备忘录条目",
       "type": "event",
-      "event": "read",
-      "target": "d3-shiyu-evening-03",
+      "event": "d3-diary-saved",
+      "target": "",
       "conditions": [],
       "logic": "and",
       "actions": [
@@ -9901,7 +9901,7 @@
     },
     {
       "id": "d5-explore-finished",
-      "label": "第五天 · 两小时自由探索结束后补充日记",
+      "label": "第五天 · 三小时自由探索结束后补充日记",
       "type": "event",
       "event": "d5-explore-finished",
       "target": "",
@@ -10092,6 +10092,10 @@
         {
           "event": "read",
           "target": "d3-shiyu-evening-03"
+        },
+        {
+          "event": "d3-diary-saved",
+          "target": ""
         },
         {
           "event": "__test_only__",
