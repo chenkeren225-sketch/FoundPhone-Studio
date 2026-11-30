@@ -209,36 +209,26 @@ function PhoneRuntime({
   const testSaveKey = devTestMode ? `${work.id}::test-day-${testDay}` : work.id;
   useEffect(() => {
     const el = shell.current;
-    const stage = el?.parentElement;
-    if (!el || !stage) return;
+    if (!el) return;
     const fit = () => {
-      // Fit the complete 407x866 device inside the *visible* player stage.
-      // Safari's layout viewport can include the area behind its browser bars,
-      // so use the smaller of the stage and visual viewport dimensions.
-      const visual = window.visualViewport;
-      const availableWidth = Math.min(stage.clientWidth, visual?.width ?? stage.clientWidth);
-      const availableHeight = Math.min(stage.clientHeight, visual?.height ?? stage.clientHeight);
-      const horizontalGutter = creator ? 24 : 32;
-      const verticalGutter = creator ? 24 : 36;
-      const widthScale = (availableWidth - horizontalGutter) / 407;
-      const heightScale = (availableHeight - verticalGutter) / 866;
-      // Keep the original iPhone reference size from ios18.css (0.7 at <=420px).
-      // The runtime fit may shrink further when needed, but must not enlarge it.
-      const maxScale = window.matchMedia("(max-width: 420px)").matches ? 0.7 : 1;
-      const nextScale = Math.max(0.4, Math.min(maxScale, widthScale, heightScale));
-      setDeviceScale(nextScale);
+      setDeviceScale(
+        Math.max(
+          0.4,
+          Math.min(
+            1,
+            (el.parentElement!.clientWidth - 24) / 407,
+            (window.innerHeight - (creator ? 170 : external ? 150 : 40)) / 866,
+          ),
+        ),
+      );
     };
     const observer = new ResizeObserver(fit);
-    observer.observe(stage);
+    observer.observe(el.parentElement!);
     window.addEventListener("resize", fit);
-    window.visualViewport?.addEventListener("resize", fit);
-    window.visualViewport?.addEventListener("scroll", fit);
     fit();
     return () => {
       observer.disconnect();
       window.removeEventListener("resize", fit);
-      window.visualViewport?.removeEventListener("resize", fit);
-      window.visualViewport?.removeEventListener("scroll", fit);
     };
   }, [creator, ready]);
   const s = external ?? own;
