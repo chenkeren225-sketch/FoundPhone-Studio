@@ -38,6 +38,21 @@ function grouped(items: Item[]) {
     items: items.filter((i) => i.title === title),
   }));
 }
+function shuffleDailyVideos(items: Item[], day: number) {
+  const isVideo = (item: Item) => /^ig-tws-video-\d+$/.test(item.id);
+  const videos = items.filter(isVideo);
+  if (videos.length < 2) return items;
+  const hash = (value: string) =>
+    Array.from(value).reduce((result, char) => Math.imul(result ^ char.charCodeAt(0), 16777619) >>> 0, 2166136261);
+  const orderForDay = (date: number) =>
+    [...videos].sort((a, b) => hash(date + ":" + a.id) - hash(date + ":" + b.id) || a.id.localeCompare(b.id));
+  let shuffled = orderForDay(day);
+  const previous = orderForDay(day - 1);
+  if (shuffled.every((item, index) => item.id === previous[index]?.id))
+    shuffled = [...shuffled.slice(1), shuffled[0]];
+  let videoIndex = 0;
+  return items.map((item) => isVideo(item) ? shuffled[videoIndex++] : item);
+}
 export function messageRun(items: Item[], index: number) {
   const m = items[index],
     previous = items[index - 1],
@@ -94,9 +109,13 @@ export function MymyKakao(p: SkinProps) {
   const dayThreeReplyEnabled = p.items.some((item) => item.id === "d3-shiyu-01");
   const dayFiveChatEnabled = p.virtualTime?.startsWith("2026-02-04") === true;
   const dayFiveReplyIndex = Number(p.ui?.d5ReplyCount ?? 0);
-  const dayFiveReplies = ["我们之前有一起去过环球影城吗？", "我们之前关系很好吗？"];
+  const dayFiveReplies = ["我们之前有一起去过环球影城吗？", "我们之前关系很好吗？", "？"];
+  const dayFiveFirstReplyReady = p.items.some((item) => item.id === "d5-shiyu-01");
+  const dayFiveFinalReplyReady = p.items.some((item) => item.id === "d5-shiyu-04");
   const activeReplyIndex = dayFiveChatEnabled ? dayFiveReplyIndex : replyIndex;
-  const maxReplies = dayFiveChatEnabled ? 2 : dayThreeReplyEnabled ? 8 : dayTwoReplyEnabled ? 6 : 2;
+  const maxReplies = dayFiveChatEnabled
+    ? dayFiveReplyIndex === 0 ? 1 : dayFiveReplyIndex === 1 ? (dayFiveFirstReplyReady ? 2 : 1) : dayFiveReplyIndex === 2 ? (dayFiveFinalReplyReady ? 3 : 2) : 3
+    : dayThreeReplyEnabled ? 8 : dayTwoReplyEnabled ? 6 : 2;
   const fixedReply = (dayFiveChatEnabled ? dayFiveReplies[dayFiveReplyIndex] : scriptedReplies[replyIndex]) || "";
   const submitReply = () => {
     if (p.creator) {
@@ -117,12 +136,16 @@ export function MymyKakao(p: SkinProps) {
             : latest;
         } catch { return latest; }
       }, 0);
-      const offsets = [10, 13];
+      const offsets = [10, 13, 17];
       const sentMinute = Math.max(now, 11 * 60 + offsets[dayFiveReplyIndex], previousDayFiveSent + 1);
       const sentTime = clockStamp(activeDate + " 11:00", sentMinute);
-      setSent([...sent, JSON.stringify([p.thread, fixedReply, sentTime])]);
-      p.onUi?.(dayFiveReplyIndex === 0 ? "d5FirstSentTime" : "d5SecondSentTime", sentTime);
-      p.onUi?.("d5ReplyCount", Math.min(2, dayFiveReplyIndex + 1));
+      if (dayFiveReplyIndex === 2) {
+        p.onUi?.("d5ThirdSentTime", sentTime);
+      } else {
+        setSent([...sent, JSON.stringify([p.thread, fixedReply, sentTime])]);
+        p.onUi?.(dayFiveReplyIndex === 0 ? "d5FirstSentTime" : "d5SecondSentTime", sentTime);
+      }
+      p.onUi?.("d5ReplyCount", Math.min(3, dayFiveReplyIndex + 1));
       setDraft("");
       openKeyboard(false);
       return;
@@ -170,6 +193,8 @@ export function MymyKakao(p: SkinProps) {
           return { ...item, time: clockStamp(p.ui.d5SecondSentTime, clockMinutes(p.ui.d5SecondSentTime.slice(-5)) + 2) };
         if (item.id === "d5-shiyu-04" && typeof p.ui?.d5SecondSentTime === "string")
           return { ...item, time: clockStamp(p.ui.d5SecondSentTime, clockMinutes(p.ui.d5SecondSentTime.slice(-5)) + 3) };
+        if (item.id === "d5-player-04" && typeof p.ui?.d5ThirdSentTime === "string")
+          return { ...item, time: p.ui.d5ThirdSentTime };
         const match = /d1-shiyu-reply-0([1-4])$/.exec(item.id);
         if (match && replyTime)
           return { ...item, time: clockStamp(replyTime, clockMinutes(replyTime.slice(-5)) + replyOffsets[Number(match[1]) - 1]) };
@@ -462,28 +487,18 @@ export function MymyInstagram(p: SkinProps) {
   const allPosts = p.items.filter((i) => i.folder !== "私信" && i.meta.story !== "true");
   const unlockedPosts = allPosts.filter((i) => Number(i.meta.unlockDay || 1) <= currentDay);
   // The player's complete posting history is always visible; only external accounts unlock by day.
-  const homePosts = (p.creator
+  const homePosts = shuffleDailyVideos((p.creator
       ? unlockedPosts.filter((i) => i.meta.owner !== "true")
       : allPosts.filter((i) => i.meta.owner !== "true" && !/^ig-tws-video-\d+$/.test(i.id) && Number(i.meta.unlockDay || 1) === currentDay)
-    ).sort((a, b) => {
-      const av = /^ig-tws-video-(\d+)$/.exec(a.id);
-      const bv = /^ig-tws-video-(\d+)$/.exec(b.id);
-      if (av && bv) {
-        const shift = (currentDay - 1) % 8;
-        return ((Number(av[1]) - 1 - shift + 8) % 8) - ((Number(bv[1]) - 1 - shift + 8) % 8);
-      }
-      if (av) return -1;
-      if (bv) return 1;
-      return b.time.localeCompare(a.time);
-    }),
-    profilePosts = (selectedProfile
+    ).sort((a, b) => b.time.localeCompare(a.time)), currentDay),
+    profilePosts = shuffleDailyVideos((selectedProfile
       ? allPosts.filter((i) => (i.meta.profileKey || i.meta.handle || i.sender) === selectedProfile)
       : allPosts.filter((i) => i.meta.owner === "true")
-    ).sort((a, b) => b.time.localeCompare(a.time)),
+    ).sort((a, b) => b.time.localeCompare(a.time)), currentDay),
     selectedPosts = selected
-      ? allPosts
+      ? shuffleDailyVideos(allPosts
           .filter((i) => (i.meta.profileKey || i.meta.handle || i.sender) === (selected.meta.profileKey || selected.meta.handle || selected.sender))
-          .sort((a, b) => b.time.localeCompare(a.time))
+          .sort((a, b) => b.time.localeCompare(a.time)), currentDay)
       : [],
     searchablePosts = unlockedPosts.filter((i) => /^ig-tws-video-\d+$/.test(i.id) && i.kind === "video"),
     stories = p.items.filter((i) => i.meta.story === "true"),
@@ -710,9 +725,9 @@ export function MymyInstagram(p: SkinProps) {
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
               />
-              {renderDatedPosts(searchablePosts
+              {renderDatedPosts(shuffleDailyVideos(searchablePosts
                 .filter((i) => (i.title + i.body + i.sender).includes(draft))
-                .sort((a, b) => b.time.localeCompare(a.time)))}
+                .sort((a, b) => b.time.localeCompare(a.time)), currentDay))}
             </>
           )}
         </div>
