@@ -217,7 +217,7 @@ function PhoneRuntime({
           Math.min(
             1,
             (el.parentElement!.clientWidth - 24) / 407,
-            (window.innerHeight - (creator ? 170 : external ? 150 : 40)) / 866,
+            (el.parentElement!.clientHeight - (creator ? 170 : external ? 150 : 40)) / 866,
           ),
         ),
       );
