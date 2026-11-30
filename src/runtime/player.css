@@ -1,4 +1,7 @@
 .story-runtime {
+  position: fixed;
+  left: 0;
+  right: 0;
   height: 100svh;
   min-height: 0;
   width: 100%;
