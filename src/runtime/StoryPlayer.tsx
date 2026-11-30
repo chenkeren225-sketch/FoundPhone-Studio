@@ -25,6 +25,28 @@ function personalize(input: Work, playerName: string): Work {
 }
 
 function StoryPlayer() {
+  const [viewport, setViewport] = useState(() => ({
+    height: window.visualViewport?.height ?? window.innerHeight,
+    top: window.visualViewport?.offsetTop ?? 0,
+  }));
+  useEffect(() => {
+    const updateViewport = () => {
+      setViewport({
+        height: window.visualViewport?.height ?? window.innerHeight,
+        top: window.visualViewport?.offsetTop ?? 0,
+      });
+    };
+    const visualViewport = window.visualViewport;
+    visualViewport?.addEventListener("resize", updateViewport);
+    visualViewport?.addEventListener("scroll", updateViewport);
+    window.addEventListener("resize", updateViewport);
+    updateViewport();
+    return () => {
+      visualViewport?.removeEventListener("resize", updateViewport);
+      visualViewport?.removeEventListener("scroll", updateViewport);
+      window.removeEventListener("resize", updateViewport);
+    };
+  }, []);
   const [work, setWork] = useState<Work | null>(null);
   const [playerWork, setPlayerWork] = useState<Work | null>(null);
   const [playerName, setPlayerName] = useState("");
@@ -68,7 +90,10 @@ function StoryPlayer() {
   };
 
   return (
-    <main className="story-runtime">
+    <main
+      className="story-runtime"
+      style={{ height: viewport.height, top: viewport.top }}
+    >
       {playerWork && stage === "play" ? (
         <Phone work={playerWork} />
       ) : work && stage === "name" ? (
