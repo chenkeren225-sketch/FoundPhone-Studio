@@ -381,7 +381,7 @@ export function MymyKakao(p: SkinProps) {
                     </span>
                     <span className="kzkmt">
                       {last.time.slice(-5)}
-                      {g.items.some((message) => !message.outgoing && !message.read) &&
+                      {g.items.some((message) => !message.outgoing && !message.read && !p.readIds?.includes(message.id)) &&
                         <i aria-label="未读消息" title="未读消息" style={{ display: "block", width: 9, minWidth: 9, height: 9, borderRadius: "50%", backgroundColor: "#f6c343", opacity: 1, visibility: "visible", flex: "0 0 9px" }} />}
                       {last.meta.unread && (
                         <i className="kzkbd">{last.meta.unread}</i>

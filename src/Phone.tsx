@@ -1549,6 +1549,7 @@ function AppContent({
               owner={work.phone.owner}
               virtualTime={`${state.date || work.phone.date} ${state.time}`}
               ui={state.ui?.[app.id]}
+              readIds={state.read}
               onUi={creator ? undefined : onUi}
               name={name}
               items={shown}
