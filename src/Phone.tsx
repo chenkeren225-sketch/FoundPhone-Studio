@@ -1486,6 +1486,7 @@ function AppContent({
   const openKeyboard = useContext(KeyboardContext);
   const shown = items
     .filter((i) => creator || visible(i, state))
+    .filter((i) => !(app.id === "notes" && i.id === "d3-diary" && state.ui?.notes?.day3DiarySaved !== true))
     .filter((i) =>
       (i.title + i.body + i.sender).toLowerCase().includes(q.toLowerCase()),
     );
