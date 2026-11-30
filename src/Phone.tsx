@@ -35,6 +35,7 @@ import { WeChatSkin, WhatsAppSkin } from "./AppSkins";
 import { RichText } from "./RichText";
 import {
   useEffect,
+  useLayoutEffect,
   useState,
   useRef,
   Suspense,
@@ -207,28 +208,32 @@ function PhoneRuntime({
   const [selectedTestDay, setSelectedTestDay] = useState(initialTestDay);
   const [testLoadRequest, setTestLoadRequest] = useState(0);
   const testSaveKey = devTestMode ? `${work.id}::test-day-${testDay}` : work.id;
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = shell.current;
-    if (!el) return;
+    const parent = el?.parentElement;
+    if (!el || !parent) return;
     const fit = () => {
+      const width = parent.clientWidth;
+      const height = parent.clientHeight;
+      if (width <= 0 || height <= 0) return;
       setDeviceScale(
-        Math.max(
-          0.4,
-          Math.min(
-            1,
-            (el.parentElement!.clientWidth - 24) / 407,
-            (el.parentElement!.clientHeight - 24) / 866,
-          ),
-        ),
+        Math.max(0.4, Math.min(1, (width - 24) / 407, (height - 24) / 866)),
       );
     };
     const observer = new ResizeObserver(fit);
-    observer.observe(el.parentElement!);
+    observer.observe(parent);
+    const visualViewport = window.visualViewport;
+    visualViewport?.addEventListener("resize", fit);
     window.addEventListener("resize", fit);
+    window.addEventListener("orientationchange", fit);
+    window.addEventListener("pageshow", fit);
     fit();
     return () => {
       observer.disconnect();
+      visualViewport?.removeEventListener("resize", fit);
       window.removeEventListener("resize", fit);
+      window.removeEventListener("orientationchange", fit);
+      window.removeEventListener("pageshow", fit);
     };
   }, [creator, ready]);
   const s = external ?? own;
