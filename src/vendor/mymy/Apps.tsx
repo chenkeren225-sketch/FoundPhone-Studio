@@ -481,7 +481,7 @@ export function MymyInstagram(p: SkinProps) {
           .filter((i) => (i.meta.profileKey || i.meta.handle || i.sender) === (selected.meta.profileKey || selected.meta.handle || selected.sender))
           .sort((a, b) => b.time.localeCompare(a.time))
       : [],
-    searchablePosts = unlockedPosts.filter((i) => i.meta.owner !== "true"),
+    searchablePosts = unlockedPosts.filter((i) => /^ig-tws-video-\d+$/.test(i.id) && i.kind === "video"),
     stories = p.items.filter((i) => i.meta.story === "true"),
     dms = p.items.filter((i) => i.folder === "私信"),
     active = stories[story - 1];
