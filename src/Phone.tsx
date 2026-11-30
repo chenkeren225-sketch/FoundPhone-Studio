@@ -414,6 +414,7 @@ function PhoneRuntime({
       app === "kakao" &&
       runtimeRef.current.date === "2026-02-04" &&
       Number(runtimeRef.current.ui?.kakao?.d5ReplyCount ?? 0) >= 3 &&
+      runtimeRef.current.unlocked.includes("d5-player-04") &&
       runtimeRef.current.variables.d5ExploreStarted !== true &&
       runtimeRef.current.variables.d5ExploreCompleted !== true;
     setApp("");
