@@ -1,6 +1,6 @@
 .story-runtime {
-  height: 100dvh;
-  min-height: 320px;
+  height: 100svh;
+  min-height: 0;
   width: 100%;
   display: flex;
   align-items: center;
