@@ -304,21 +304,22 @@ function PhoneRuntime({
       const next = advance(work, previous, elapsed, realMsPerGameMinute);
       if (app === "kakao") next.notifications = previous.notifications;
       const gameMinute = (state: Runtime) => {
-        const date = state.date || work.phone.date;
         const [hour, minute] = state.time.split(":").map(Number);
-        return Date.parse(date + "T00:00:00Z") / 60000 + hour * 60 + minute;
+        return hour * 60 + minute;
       };
       const nextGameMinute = gameMinute(next);
+      const elapsedGameMinutes = (startedAt: number) =>
+        (nextGameMinute - startedAt + 1440) % 1440;
       const exploreStart = previous.variables.d4ExploreStartedAt;
       const dayFourExploreFinished =
         dayFourExploreActive &&
         typeof exploreStart === "number" &&
-        nextGameMinute - exploreStart >= 120;
+        elapsedGameMinutes(exploreStart) >= 120;
       const dayFiveExploreStart = previous.variables.d5ExploreStartedAt;
       const dayFiveExploreFinished =
         dayFiveExploreActive &&
         typeof dayFiveExploreStart === "number" &&
-        nextGameMinute - dayFiveExploreStart >= 120;
+        elapsedGameMinutes(dayFiveExploreStart) >= 120;
       if (dayFourExploreFinished) {
         next.variables = {
           ...next.variables,
@@ -425,7 +426,7 @@ function PhoneRuntime({
         variables: {
           ...current.variables,
           d4ExploreStarted: true,
-          d4ExploreStartedAt: Date.parse((current.date || work.phone.date) + "T00:00:00Z") / 60000 + Number(current.time.slice(0, 2)) * 60 + Number(current.time.slice(3, 5)),
+          d4ExploreStartedAt: Number(current.time.slice(0, 2)) * 60 + Number(current.time.slice(3, 5)),
         },
       });
       setExploreHint(true);
@@ -440,7 +441,7 @@ function PhoneRuntime({
         variables: {
           ...current.variables,
           d5ExploreStarted: true,
-          d5ExploreStartedAt: Date.parse((current.date || work.phone.date) + "T00:00:00Z") / 60000 + Number(current.time.slice(0, 2)) * 60 + Number(current.time.slice(3, 5)),
+          d5ExploreStartedAt: Number(current.time.slice(0, 2)) * 60 + Number(current.time.slice(3, 5)),
         },
       });
       setExploreHint(true);
