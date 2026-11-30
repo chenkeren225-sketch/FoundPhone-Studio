@@ -99,3 +99,12 @@
   opacity: .38;
   cursor: not-allowed;
 }
+
+/* The player uses the original iOS18 mobile reference size.
+   Override PhoneRuntime's inline fit variable on narrow screens so the
+   embedded phone cannot expand to fill the browser viewport. */
+@media (max-width: 430px) {
+  .story-runtime .phone-shell.ios18 {
+    --phone-scale: 0.7 !important;
+  }
+}
