@@ -9982,20 +9982,38 @@
         },
         {
           "type": "unlock",
-          "key": "d5-shiyu-04",
+          "key": "d5-shiyu-withdrawn",
           "value": true
-        },
+        }
+      ],
+      "next": [
+        "d5-shiyu-after-withdraw"
+      ],
+      "once": true,
+      "delayMs": 2000,
+      "x": 4080,
+      "y": 700
+    },
+    {
+      "id": "d5-shiyu-after-withdraw",
+      "label": "第五天·撤回提示后申惟再改口",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
         {
           "type": "unlock",
-          "key": "d5-shiyu-withdrawn",
+          "key": "d5-shiyu-04",
           "value": true
         }
       ],
       "next": [],
       "once": true,
-      "delayMs": 2000,
+      "delayMs": 1200,
       "x": 4080,
-      "y": 700
+      "y": 760
     }
   ],
   "tests": [
