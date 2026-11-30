@@ -211,13 +211,18 @@ function PhoneRuntime({
     const el = shell.current;
     if (!el) return;
     const fit = () => {
+      // In the standalone player, reserve room for the title, page padding,
+      // spacing and footer so the entire device (including the home indicator)
+      // stays inside the visible mobile viewport.
+      const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
+      const reservedHeight = creator ? 170 : external ? 150 : 210;
       setDeviceScale(
         Math.max(
           0.4,
           Math.min(
             1,
             (el.parentElement!.clientWidth - 24) / 407,
-            (window.innerHeight - (creator ? 170 : external ? 150 : 40)) / 866,
+            (viewportHeight - reservedHeight) / 866,
           ),
         ),
       );
@@ -225,10 +230,12 @@ function PhoneRuntime({
     const observer = new ResizeObserver(fit);
     observer.observe(el.parentElement!);
     window.addEventListener("resize", fit);
+    window.visualViewport?.addEventListener("resize", fit);
     fit();
     return () => {
       observer.disconnect();
       window.removeEventListener("resize", fit);
+      window.visualViewport?.removeEventListener("resize", fit);
     };
   }, [creator, ready]);
   const s = external ?? own;
