@@ -166,8 +166,10 @@ export function MymyKakao(p: SkinProps) {
           return { ...item, time: clockStamp(p.ui.d5FirstSentTime, clockMinutes(p.ui.d5FirstSentTime.slice(-5)) + 1) };
         if (item.id === "d5-shiyu-03" && typeof p.ui?.d5SecondSentTime === "string")
           return { ...item, time: clockStamp(p.ui.d5SecondSentTime, clockMinutes(p.ui.d5SecondSentTime.slice(-5)) + 1) };
-        if (item.id === "d5-shiyu-04" && typeof p.ui?.d5SecondSentTime === "string")
+        if (item.id === "d5-shiyu-withdrawn" && typeof p.ui?.d5SecondSentTime === "string")
           return { ...item, time: clockStamp(p.ui.d5SecondSentTime, clockMinutes(p.ui.d5SecondSentTime.slice(-5)) + 2) };
+        if (item.id === "d5-shiyu-04" && typeof p.ui?.d5SecondSentTime === "string")
+          return { ...item, time: clockStamp(p.ui.d5SecondSentTime, clockMinutes(p.ui.d5SecondSentTime.slice(-5)) + 3) };
         const match = /d1-shiyu-reply-0([1-4])$/.exec(item.id);
         if (match && replyTime)
           return { ...item, time: clockStamp(replyTime, clockMinutes(replyTime.slice(-5)) + replyOffsets[Number(match[1]) - 1]) };
