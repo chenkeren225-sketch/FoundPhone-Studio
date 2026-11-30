@@ -243,8 +243,8 @@ function PhoneRuntime({
   const dayThreeVideoReady = s.date === "2026-02-02" && s.variables.d3VideoDay === true && s.unlocked.includes("d3-mango-video");
   const dayThreeDiaryReady = s.date === "2026-02-02" && s.unlocked.includes("d3-shiyu-evening-03");
   const dayFourKktReady = s.date === "2026-02-03" && s.unlocked.includes("d4-shiyu-04");
-  // Outside KakaoTalk the clock always runs at 5 game minutes per real second.
-  const realMsPerGameMinute = app === "kakao" ? 1000 : 200;
+  // KakaoTalk and Notes run at 1 game minute per real second; other pages run at 5.
+  const realMsPerGameMinute = app === "kakao" || app === "notes" ? 1000 : 200;
   const update = (next: Runtime) => {
     runtimeRef.current = next;
     setOwn(next);
@@ -413,7 +413,7 @@ function PhoneRuntime({
     const finishedDayFiveKakao =
       app === "kakao" &&
       runtimeRef.current.date === "2026-02-04" &&
-      Number(runtimeRef.current.ui?.kakao?.d5ReplyCount ?? 0) >= 2 &&
+      Number(runtimeRef.current.ui?.kakao?.d5ReplyCount ?? 0) >= 3 &&
       runtimeRef.current.variables.d5ExploreStarted !== true &&
       runtimeRef.current.variables.d5ExploreCompleted !== true;
     setApp("");
@@ -932,8 +932,9 @@ function PhoneRuntime({
                     );
                     update(next);
                     if (app === "kakao" && key === "d5ReplyCount") {
-                      if (Number(value) === 1) event("d5-player-one-sent", "");
+                      if (Number(value) === 1) window.setTimeout(() => event("d5-player-one-sent", ""), 2000);
                       if (Number(value) === 2) window.setTimeout(() => event("d5-player-two-sent", ""), 2000);
+                      if (Number(value) === 3) window.setTimeout(() => event("d5-player-three-sent", ""), 2000);
                     }
                   }}
                   onVideoEnded={(id) => {
