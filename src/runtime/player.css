@@ -1,7 +1,12 @@
 .story-runtime {
-  height: 100dvh;
-  min-height: 320px;
-  width: 100%;
+  /* Use the small viewport on mobile Safari: 100dvh/100vh can include
+     space behind the expanded address and bottom toolbars in in-app browsers. */
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
