@@ -450,7 +450,8 @@ function PhoneRuntime({
       dayOneExitTimer.current = window.setTimeout(() => {
         const nextDate = finishedDayOne ? "2026-02-01" : finishedDayTwo ? "2026-02-02" : "2026-02-03";
         const dayNumber = Math.round((Date.parse(nextDate + "T00:00:00Z") - Date.parse("2026-01-31T00:00:00Z")) / 86400000) + 1;
-        setDayTransitionLabel(`第${dayNumber}天`);
+        const dayLabels = ["", "第一天", "第二天", "第三天", "第四天", "第五天"];
+        setDayTransitionLabel(dayLabels[dayNumber] ?? `第${dayNumber}天`);
         setApp("");
         setHomeRequest((value) => value + 1);
         setScreenOff(true);
