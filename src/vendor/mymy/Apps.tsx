@@ -94,9 +94,9 @@ export function MymyKakao(p: SkinProps) {
   const dayThreeReplyEnabled = p.items.some((item) => item.id === "d3-shiyu-01");
   const dayFiveChatEnabled = p.virtualTime?.startsWith("2026-02-04") === true;
   const dayFiveReplyIndex = Number(p.ui?.d5ReplyCount ?? 0);
-  const dayFiveReplies = ["我们之前有一起去过环球影城吗？", "那", "我们之前关系很好吗？", "？"];
+  const dayFiveReplies = ["我们之前有一起去过环球影城吗？", "我们之前关系很好吗？"];
   const activeReplyIndex = dayFiveChatEnabled ? dayFiveReplyIndex : replyIndex;
-  const maxReplies = dayFiveChatEnabled ? 4 : dayThreeReplyEnabled ? 8 : dayTwoReplyEnabled ? 6 : 2;
+  const maxReplies = dayFiveChatEnabled ? 2 : dayThreeReplyEnabled ? 8 : dayTwoReplyEnabled ? 6 : 2;
   const fixedReply = (dayFiveChatEnabled ? dayFiveReplies[dayFiveReplyIndex] : scriptedReplies[replyIndex]) || "";
   const submitReply = () => {
     if (p.creator) {
@@ -109,10 +109,10 @@ export function MymyKakao(p: SkinProps) {
     const activeDate = dayFiveChatEnabled ? "2026-02-04" : dayThreeReplyEnabled ? "2026-02-02" : dayTwoReplyEnabled ? "2026-02-01" : "2026-01-31";
     if (dayFiveChatEnabled) {
       const now = clockMinutes(p.virtualTime || "11:00");
-      const offsets = [10, 13, 14, 16];
+      const offsets = [10, 13];
       const sentTime = clockStamp(activeDate + " 11:00", Math.max(now, 11 * 60 + offsets[dayFiveReplyIndex]));
       setSent([...sent, JSON.stringify([p.thread, fixedReply, sentTime])]);
-      p.onUi?.("d5ReplyCount", Math.min(4, dayFiveReplyIndex + 1));
+      p.onUi?.("d5ReplyCount", Math.min(2, dayFiveReplyIndex + 1));
       setDraft("");
       openKeyboard(false);
       return;
@@ -382,7 +382,7 @@ export function MymyKakao(p: SkinProps) {
                     <span className="kzkmt">
                       {last.time.slice(-5)}
                       {g.items.some((message) => !message.outgoing && !message.read) &&
-                        <i className="kzk-unread-dot" aria-label="未读消息" />}
+                        <i aria-label="未读消息" title="未读消息" style={{ display: "block", width: 9, minWidth: 9, height: 9, borderRadius: "50%", backgroundColor: "#f6c343", opacity: 1, visibility: "visible", flex: "0 0 9px" }} />}
                       {last.meta.unread && (
                         <i className="kzkbd">{last.meta.unread}</i>
                       )}
@@ -444,7 +444,7 @@ export function MymyInstagram(p: SkinProps) {
   // The player's complete posting history is always visible; only external accounts unlock by day.
   const homePosts = (p.creator
       ? unlockedPosts.filter((i) => i.meta.owner !== "true")
-      : allPosts.filter((i) => i.meta.owner !== "true" && Number(i.meta.unlockDay || 1) === currentDay)
+      : allPosts.filter((i) => i.meta.owner !== "true" && (/^ig-tws-video-\d+$/.test(i.id) || Number(i.meta.unlockDay || 1) === currentDay))
     ).sort((a, b) => {
       const av = /^ig-tws-video-(\d+)$/.exec(a.id);
       const bv = /^ig-tws-video-(\d+)$/.exec(b.id);

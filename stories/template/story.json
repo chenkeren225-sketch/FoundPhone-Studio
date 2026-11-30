@@ -580,7 +580,7 @@
         },
         {
           "id": "d5-player-02",
-          "body": "那",
+          "body": "我们之前关系很好吗？",
           "time": "2026-02-04 11:13",
           "senderId": "owner",
           "hidden": true
@@ -10059,11 +10059,6 @@
         {
           "type": "unlock",
           "key": "d5-shiyu-01",
-          "value": true
-        },
-        {
-          "type": "unlock",
-          "key": "d5-shiyu-02",
           "value": true
         }
       ],

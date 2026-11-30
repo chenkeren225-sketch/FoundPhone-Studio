@@ -238,8 +238,8 @@ function PhoneRuntime({
   const dayThreeVideoReady = s.date === "2026-02-02" && s.variables.d3VideoDay === true && s.unlocked.includes("d3-mango-video");
   const dayThreeDiaryReady = s.date === "2026-02-02" && s.unlocked.includes("d3-shiyu-evening-03");
   const dayFourKktReady = s.date === "2026-02-03" && s.unlocked.includes("d4-shiyu-04");
-  const freeExploreMode =
-    !creator && (Number(s.ui?.kakao?.replyCount ?? 0) >= 2 || dayThreeExploreReady || s.variables.d4ExploreStarted === true || s.variables.d5ExploreStarted === true);
+  // Outside KakaoTalk the clock always runs at 5 game minutes per real second.
+  const realMsPerGameMinute = app === "kakao" ? 1000 : 200;
   const update = (next: Runtime) => {
     runtimeRef.current = next;
     setOwn(next);
@@ -301,18 +301,24 @@ function PhoneRuntime({
       const dayFourExploreActive = previous.variables.d4ExploreStarted === true;
       const dayFiveExploreActive = previous.variables.d5ExploreStarted === true;
       if (locked && !dayFourExploreActive && !dayFiveExploreActive) return;
-      const next = advance(work, previous, elapsed, freeExploreMode ? 200 : 1000);
+      const next = advance(work, previous, elapsed, realMsPerGameMinute);
       if (app === "kakao") next.notifications = previous.notifications;
+      const gameMinute = (state: Runtime) => {
+        const date = state.date || work.phone.date;
+        const [hour, minute] = state.time.split(":").map(Number);
+        return Date.parse(date + "T00:00:00Z") / 60000 + hour * 60 + minute;
+      };
+      const nextGameMinute = gameMinute(next);
       const exploreStart = previous.variables.d4ExploreStartedAt;
       const dayFourExploreFinished =
         dayFourExploreActive &&
         typeof exploreStart === "number" &&
-        (next.elapsedMs ?? 0) - exploreStart >= 120 * 200;
+        nextGameMinute - exploreStart >= 120;
       const dayFiveExploreStart = previous.variables.d5ExploreStartedAt;
       const dayFiveExploreFinished =
         dayFiveExploreActive &&
         typeof dayFiveExploreStart === "number" &&
-        (next.elapsedMs ?? 0) - dayFiveExploreStart >= 120 * 200;
+        nextGameMinute - dayFiveExploreStart >= 120;
       if (dayFourExploreFinished) {
         next.variables = {
           ...next.variables,
@@ -353,7 +359,7 @@ function PhoneRuntime({
       }
     }, 500);
     return () => clearInterval(interval);
-  }, [creator, ready, app, locked, freeExploreMode, work.id, work.updatedAt]);
+  }, [creator, ready, app, locked, realMsPerGameMinute, work.id, work.updatedAt]);
   const event = (event: string, target: string) => {
     if (!creator) {
       const next = dispatch(work, runtimeRef.current, event, target);
@@ -374,7 +380,8 @@ function PhoneRuntime({
     const finishedDayThree =
       app === "notes" &&
       runtimeRef.current.date === "2026-02-02" &&
-      runtimeRef.current.read.includes("d3-diary") &&
+      (runtimeRef.current.read.includes("d3-diary") ||
+        runtimeRef.current.ui?.notes?.day3DiarySaved === true) &&
       !dayThreeTransitionStarted.current;
     const finishedDayThreePhotos =
       app === "photos" &&
@@ -388,7 +395,8 @@ function PhoneRuntime({
       app === "notes" &&
       runtimeRef.current.date === "2026-02-03" &&
       runtimeRef.current.variables.d4KakaoExited === true &&
-      runtimeRef.current.read.includes("d4-diary") &&
+      (runtimeRef.current.read.includes("d4-diary") ||
+        runtimeRef.current.ui?.notes?.day4DiarySaved === true) &&
       runtimeRef.current.variables.d4ExploreStarted !== true &&
       runtimeRef.current.variables.d4ExploreCompleted !== true;
     const finishedDayFiveNotes =
@@ -399,7 +407,7 @@ function PhoneRuntime({
     const finishedDayFiveKakao =
       app === "kakao" &&
       runtimeRef.current.date === "2026-02-04" &&
-      Number(runtimeRef.current.ui?.kakao?.d5ReplyCount ?? 0) >= 4 &&
+      Number(runtimeRef.current.ui?.kakao?.d5ReplyCount ?? 0) >= 2 &&
       runtimeRef.current.variables.d5ExploreStarted !== true &&
       runtimeRef.current.variables.d5ExploreCompleted !== true;
     setApp("");
@@ -417,7 +425,7 @@ function PhoneRuntime({
         variables: {
           ...current.variables,
           d4ExploreStarted: true,
-          d4ExploreStartedAt: current.elapsedMs ?? 0,
+          d4ExploreStartedAt: Date.parse((current.date || work.phone.date) + "T00:00:00Z") / 60000 + Number(current.time.slice(0, 2)) * 60 + Number(current.time.slice(3, 5)),
         },
       });
       setExploreHint(true);
@@ -432,7 +440,7 @@ function PhoneRuntime({
         variables: {
           ...current.variables,
           d5ExploreStarted: true,
-          d5ExploreStartedAt: current.elapsedMs ?? 0,
+          d5ExploreStartedAt: Date.parse((current.date || work.phone.date) + "T00:00:00Z") / 60000 + Number(current.time.slice(0, 2)) * 60 + Number(current.time.slice(3, 5)),
         },
       });
       setExploreHint(true);
@@ -837,8 +845,8 @@ function PhoneRuntime({
               }}
             >
               <strong style={{ fontSize: 13, fontWeight: 650 }}>提示</strong>
-              <span style={{ fontSize: 14 }}>{s.date === "2026-02-01" ? "请探索 Instagram 内容，并在探索完成后用备忘录添加今日日记。" : s.date === "2026-02-02" && dayThreeDiaryReady ? "请打开备忘录，写下今天的日记。" : s.date === "2026-02-02" && dayThreeVideoReady ? "请打开相册，查看新加入的视频。" : s.date === "2026-02-02" && dayThreeExploreReady ? "此段为自由时间，请自由探索手机。" : s.date === "2026-02-03" && s.variables.d4ExploreStarted === true ? "此段为自由时间，请自由探索手机中的其他软件。" : s.date === "2026-02-04" && s.variables.d5ExploreStarted === true ? "此段为自由时间，请自由探索手机中的其他软件。" : s.date === "2026-02-03" && s.variables.d4KakaoExited === true ? "请打开备忘录，查看今天已经写好的日记。" : s.date === "2026-02-03" && dayFourKktReady ? "请打开 KakaoTalk，查看申惟发来的聊天记录。" : "请自由探索手机中的其他软件。"}</span>
-              <span style={{ fontSize: 11, color: "rgba(255,255,255,.68)" }}>{s.date === "2026-02-02" && dayThreeDiaryReady ? "今天的记录可以保存在备忘录里。" : s.date === "2026-02-02" && dayThreeVideoReady ? "视频播放结束后，时间会推进到晚上。" : s.date === "2026-02-02" ? "18:00 会有新的内容出现。" : s.date === "2026-02-03" && s.variables.d4ExploreStarted === true ? "90 分钟后手机将自动息屏。" : s.date === "2026-02-04" && s.variables.d5ExploreStarted === true ? "两小时后需要补充日记。" : s.date === "2026-02-03" && s.variables.d4KakaoExited === true ? "日记已经写好，不需要输入或保存。" : s.date === "2026-02-03" && dayFourKktReady ? "聊天内容已经自动更新，不需要回复。" : "探索期间，时间将继续流逝。"}</span>
+              <span style={{ fontSize: 14 }}>{s.date === "2026-02-01" ? "请探索 Instagram 内容，并在探索完成后用备忘录添加今日日记。" : s.date === "2026-02-02" && dayThreeDiaryReady ? "请打开备忘录，写下今天的日记。" : s.date === "2026-02-02" && dayThreeVideoReady ? "请打开相册，查看新加入的视频。" : s.date === "2026-02-02" && dayThreeExploreReady ? "此段为自由时间，请自由探索手机。" : s.date === "2026-02-03" && s.variables.d4ExploreStarted === true ? "此段为自由时间，请自由探索手机中的其他软件。" : s.date === "2026-02-04" && s.variables.d5ExploreStarted === true ? "此段为自由时间，请自由探索手机中的其他软件。" : s.date === "2026-02-03" && s.variables.d4KakaoExited === true ? "请打开备忘录，查看今日日记。" : s.date === "2026-02-03" && dayFourKktReady ? "请打开 KakaoTalk，查看申惟发来的聊天记录。" : "请自由探索手机中的其他软件。"}</span>
+              <span style={{ fontSize: 11, color: "rgba(255,255,255,.68)" }}>{s.date === "2026-02-02" && dayThreeDiaryReady ? "今天的记录可以保存在备忘录里。" : s.date === "2026-02-02" && dayThreeVideoReady ? "视频播放结束后，时间会推进到晚上。" : s.date === "2026-02-02" ? "18:00 会有新的内容出现。" : s.date === "2026-02-03" && s.variables.d4ExploreStarted === true ? "90 分钟后手机将自动息屏。" : s.date === "2026-02-04" && s.variables.d5ExploreStarted === true ? "两小时后需要补充日记。" : s.date === "2026-02-03" && s.variables.d4KakaoExited === true ? "今日日记" : s.date === "2026-02-03" && dayFourKktReady ? "聊天内容已经自动更新，不需要回复。" : "探索期间，时间将继续流逝。"}</span>
             </div>
           )}
           <AnimatePresence mode="wait">
@@ -921,7 +929,7 @@ function PhoneRuntime({
                     update(next);
                     if (app === "kakao" && key === "d5ReplyCount") {
                       if (Number(value) === 1) event("d5-player-one-sent", "");
-                      if (Number(value) === 3) event("d5-player-three-sent", "");
+                      if (Number(value) === 2) event("d5-player-three-sent", "");
                     }
                   }}
                   onVideoEnded={(id) => {
