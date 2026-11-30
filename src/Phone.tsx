@@ -155,6 +155,7 @@ function PhoneRuntime({
   const dayThreeDiaryHintShown = useRef(false);
   const dayThreeVideoFinished = useRef(false);
   const dayFourKktHintShown = useRef(false);
+  const dayFiveExploreHintShown = useRef(false);
   const dayFourDiaryRead = useRef(false);
   const dayThreeTransitionStarted = useRef(false);
   const keyboardControl = (open: boolean, value = "", onProgress?: (text: string) => void) => {
@@ -245,6 +246,11 @@ function PhoneRuntime({
   const dayThreeVideoReady = s.date === "2026-02-02" && s.variables.d3VideoDay === true && s.unlocked.includes("d3-mango-video");
   const dayThreeDiaryReady = s.date === "2026-02-02" && s.unlocked.includes("d3-shiyu-evening-03");
   const dayFourKktReady = s.date === "2026-02-03" && s.unlocked.includes("d4-shiyu-04");
+  const dayFiveQuestionSent =
+    s.date === "2026-02-04" &&
+    Number(s.ui?.kakao?.d5ReplyCount ?? 0) >= 3 &&
+    s.variables.d5ExploreStarted !== true &&
+    s.variables.d5ExploreCompleted !== true;
   // KakaoTalk and Notes run at 1 game minute per real second; other pages run at 5.
   const realMsPerGameMinute = app === "kakao" || app === "notes" ? 1000 : 200;
   const update = (next: Runtime) => {
@@ -603,6 +609,25 @@ function PhoneRuntime({
     return () => window.clearTimeout(timer);
   }, [creator, dayFourKktReady]);
   useEffect(() => {
+    if (creator || !dayFiveQuestionSent || dayFiveExploreHintShown.current) return;
+    dayFiveExploreHintShown.current = true;
+    const timer = window.setTimeout(() => {
+      if (runtimeRef.current.variables.d5ExploreStarted === true) return;
+      event("d5-player-three-sent", "");
+      const current = runtimeRef.current;
+      update({
+        ...current,
+        variables: {
+          ...current.variables,
+          d5ExploreStarted: true,
+          d5ExploreStartedAt: Number(current.time.slice(0, 2)) * 60 + Number(current.time.slice(3, 5)),
+        },
+      });
+      setExploreHint(true);
+    }, 2000);
+    return () => window.clearTimeout(timer);
+  }, [creator, dayFiveQuestionSent]);
+  useEffect(() => {
     if (!exploreHint) return;
     const timer = window.setTimeout(() => setExploreHint(false), 4500);
     return () => window.clearTimeout(timer);
@@ -617,6 +642,7 @@ function PhoneRuntime({
     dayThreeDiaryHintShown.current = false;
     dayThreeVideoFinished.current = false;
     dayFourKktHintShown.current = false;
+    dayFiveExploreHintShown.current = false;
     dayFourDiaryRead.current = false;
     dayThreeTransitionStarted.current = false;
     exploreHintShown.current = false;
@@ -952,20 +978,7 @@ function PhoneRuntime({
                     if (app === "kakao" && key === "d5ReplyCount") {
                       if (Number(value) === 1) window.setTimeout(() => event("d5-player-one-sent", ""), 2000);
                       if (Number(value) === 2) window.setTimeout(() => event("d5-player-two-sent", ""), 2000);
-                      if (Number(value) === 3) window.setTimeout(() => {
-                        if (runtimeRef.current.variables.d5ExploreStarted === true) return;
-                        event("d5-player-three-sent", "");
-                        const current = runtimeRef.current;
-                        update({
-                          ...current,
-                          variables: {
-                            ...current.variables,
-                            d5ExploreStarted: true,
-                            d5ExploreStartedAt: Number(current.time.slice(0, 2)) * 60 + Number(current.time.slice(3, 5)),
-                          },
-                        });
-                        setExploreHint(true);
-                      }, 2000);
+
                     }
                   }}
                   onVideoEnded={(id) => {
