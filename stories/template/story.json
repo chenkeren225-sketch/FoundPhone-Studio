@@ -586,6 +586,16 @@
           "hidden": true
         },
         {
+          "id": "d5-shiyu-withdrawn",
+          "body": "已撤回",
+          "time": "2026-02-04 11:14",
+          "senderId": "shiyu",
+          "hidden": true,
+          "meta": {
+            "system": "true"
+          }
+        },
+        {
           "id": "d5-shiyu-04",
           "body": "一般吧",
           "time": "2026-02-04 11:14",
@@ -9974,11 +9984,16 @@
           "type": "unlock",
           "key": "d5-shiyu-04",
           "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d5-shiyu-withdrawn",
+          "value": true
         }
       ],
       "next": [],
       "once": true,
-      "delayMs": 5000,
+      "delayMs": 2000,
       "x": 4080,
       "y": 700
     }
