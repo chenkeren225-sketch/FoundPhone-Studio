@@ -239,7 +239,9 @@ export function MymyKakao(p: SkinProps) {
                       {i === 0 || messages[i - 1].time.slice(0, 10) !== m.time.slice(0, 10) ? m.time.slice(0, 10) : "— " + m.time.slice(-5) + " —"}
                     </div>
                   )}
-                  <div
+                  {m.id === "d5-shiyu-withdrawn" ? (
+                    <div style={{ textAlign: "center", color: "#999", fontSize: 12, margin: "8px auto", padding: "4px 12px", borderRadius: 12, background: "rgba(0,0,0,.045)", width: "fit-content" }}>已撤回</div>
+                  ) : <div
                     className={
                       "kzm " +
                       (m.outgoing ? "kzmy" : "kzot") +
@@ -270,7 +272,7 @@ export function MymyKakao(p: SkinProps) {
                   {!m.outgoing && run.last && (
                     <span className="kzt">{m.time.slice(-5)}</span>
                   )}
-                  </div>
+                  </div>}
                 </div>
               );
             })}
