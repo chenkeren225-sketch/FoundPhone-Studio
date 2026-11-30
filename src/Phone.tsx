@@ -222,7 +222,10 @@ function PhoneRuntime({
       const verticalGutter = creator ? 24 : 36;
       const widthScale = (availableWidth - horizontalGutter) / 407;
       const heightScale = (availableHeight - verticalGutter) / 866;
-      const nextScale = Math.max(0.4, Math.min(1, widthScale, heightScale));
+      // Keep the original iPhone reference size from ios18.css (0.7 at <=420px).
+      // The runtime fit may shrink further when needed, but must not enlarge it.
+      const maxScale = window.matchMedia("(max-width: 420px)").matches ? 0.7 : 1;
+      const nextScale = Math.max(0.4, Math.min(maxScale, widthScale, heightScale));
       setDeviceScale(nextScale);
     };
     const observer = new ResizeObserver(fit);
