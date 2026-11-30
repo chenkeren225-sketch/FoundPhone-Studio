@@ -364,6 +364,7 @@ function PhoneRuntime({
   const event = (event: string, target: string) => {
     if (!creator) {
       const next = dispatch(work, runtimeRef.current, event, target);
+      if (event === "d5-explore-finished") next.ui = { ...next.ui, notes: { ...next.ui?.notes, d5DiarySupplemented: true } };
       if (app === "kakao") next.notifications = runtimeRef.current.notifications;
       update(next);
     }
@@ -886,10 +887,8 @@ function PhoneRuntime({
                     ...(work.data[app] ?? []).map((item) => ({
                       ...item,
                       read: s.read.includes(item.id),
-                      ...(app === "notes" &&
-                      item.id === "d5-diary" &&
-                      s.variables.d5DiarySupplemented === true
-                        ? { body: item.body + "\n\n脑残手机，我怎么会喜欢我的哥哥呢" }
+                      ...(app === "notes" && item.id === "d5-diary" && typeof s.ui?.notes?.d5DiarySupplement === "string" && s.ui.notes.d5DiarySupplement
+                        ? { body: item.body + "\n\n" + s.ui.notes.d5DiarySupplement }
                         : {}),
                     })),
                     ...(s.messages[app] ?? []).map((item) => ({
@@ -929,7 +928,7 @@ function PhoneRuntime({
                     update(next);
                     if (app === "kakao" && key === "d5ReplyCount") {
                       if (Number(value) === 1) event("d5-player-one-sent", "");
-                      if (Number(value) === 2) event("d5-player-two-sent", "");
+                      if (Number(value) === 2) window.setTimeout(() => event("d5-player-two-sent", ""), 2000);
                     }
                   }}
                   onVideoEnded={(id) => {
