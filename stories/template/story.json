@@ -9967,6 +9967,26 @@
       "y": 600
     },
     {
+      "id": "d5-player-three-sent",
+      "label": "第五天·玩家发送问号后显示最后一条消息",
+      "type": "event",
+      "event": "d5-player-three-sent",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d5-player-04",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 4080,
+      "y": 650
+    },
+    {
       "id": "d5-shiyu-withdraw",
       "label": "第五天·申惟停顿后改口",
       "type": "delay",
