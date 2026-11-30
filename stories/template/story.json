@@ -9605,7 +9605,7 @@
       "y": 450
     },
     {
-      "id": "d3-diary-save",
+      "id": "d3-diary-saved",
       "label": "第三天 · 玩家保存日记后解锁备忘录条目",
       "type": "event",
       "event": "d3-diary-saved",
