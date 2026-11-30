@@ -463,6 +463,11 @@ export function NotesSkin(p: Props) {
               </button>
             )}
             {!isDayThree && !isDayFour && !isDayFive && !instagramExplored && p.virtualTime?.startsWith("2026-02-01") && <span>请先探索 Instagram</span>}
+            {isDayFive && p.ui?.d5DiarySupplemented === true && !p.ui?.d5DiarySupplement && (
+              <button className="catalog-add" onClick={() => openKeyboard(true, "脑残手机，我怎么会喜欢我的哥哥呢", (value) => p.onUi?.("d5DiarySupplement", value))}>
+                <FileText size={15} /> 点击键盘补充日记
+              </button>
+            )}
             {saved && <span>今日日记已保存</span>}
             {p.creator && <Add p={p} label="新建备忘录" />}
           </div>
