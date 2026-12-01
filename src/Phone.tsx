@@ -68,6 +68,7 @@ import { dispatch, choose, visible, advance } from "./engine";
 import { gatedStoryNotes, hasStoryView, observeStoryViews, storyViewKey } from "./storyView";
 import { db } from "./persistence";
 import { availableTestDays, createDayTestRuntime } from "./devTestMode";
+import { endingAvailable, recordOwnerProfile, recordIgExit, revealConfession } from "./ending";
 export function AppIcon({
   id,
   name,
@@ -280,7 +281,7 @@ function PhoneRuntime({
     lateDay === 11 ? (latePhase === "ig" ? "ig" : latePhase === "chat" || latePhase === "final" ? "chat" : latePhase === "diary" ? "diary" : !latePhase ? "read" : "") :
     lateDay === 12 ? (latePhase === "diary" ? "diary" : !latePhase ? "read" : "") :
     lateDay === 13 ? (latePhase === "chat" ? "chat" : s.ui?.notes?.day13DiarySaved === true ? "" : "diary") :
-    lateDay === 14 ? (s.variables.d14MainFinished === true ? "finish" : latePhase === "free" ? "free" : latePhase === "profile" ? "" : latePhase === "failed" ? (Number(s.ui?.kakao?.d14ReplyCount ?? 0) >= 6 ? "" : "chat") : Number(s.ui?.kakao?.d14ReplyCount ?? 0) === 0 ? "chat" : "") : "";
+    lateDay === 14 ? (s.variables.d14MainFinished === true ? (s.variables.endingNotesReady === true ? (s.variables.endingConfessionRevealed === true ? "" : "endingNotes") : "finish") : latePhase === "free" ? "free" : latePhase === "profile" ? "" : latePhase === "failed" ? (Number(s.ui?.kakao?.d14ReplyCount ?? 0) >= 6 ? "" : "chat") : Number(s.ui?.kakao?.d14ReplyCount ?? 0) === 0 ? "chat" : "") : "";
   const dayFiveQuestionSent =
     s.date === "2026-02-04" &&
     Number(s.ui?.kakao?.d5ReplyCount ?? 0) >= 3 &&
@@ -362,6 +363,7 @@ function PhoneRuntime({
           if (restored.date === "2026-02-13" && Number(restored.ui?.kakao?.d14ReplyCount ?? 0) >= 3 && !restored.variables.d14Phase) {
             restored = setLateStoryPhase(restored,14,"free");
           }
+          restored = { ...restored, variables: { ...restored.variables, endingRoute: work.variables.endingRoute === "pseudo" ? "pseudo" : "true" } };
           setOwn(restored);
           if (!devTestMode) setSaveMenu(true);
         }
@@ -604,6 +606,9 @@ function PhoneRuntime({
         update(setLateStoryPhase(currentDay, 11, "final"));
       } else if (app === "notes" && lateDate === 13 && !phase && currentDay.ui?.notes?.day13DiarySaved === true) {
         update(setLateStoryPhase(currentDay, 13, "chat"));
+      } else if (app === "instagram" && lateDate === 14 && endingAvailable(currentDay)) {
+        const next = recordIgExit(currentDay,"instagram");
+        if (next !== currentDay) update(next);
       } else if (app === "instagram" && lateDate === 14 && (phase === "free" || phase === "profile") && hasStoryView(currentDay, "instagram", "d14-cleared-profile")) {
         const viewed = dispatch(work,currentDay,"d14-profile-viewed","");
         const exited = dispatch(work,viewed,"d14-profile-exited","");
@@ -798,6 +803,11 @@ function PhoneRuntime({
   };
   const open = (id: string) => {
     if (!work.apps.some((a) => a.id === id && a.installed)) return;
+    if (!creator && id !== "instagram" && activeAppRef.current === "instagram") {
+      const current = runtimeRef.current;
+      const next = recordIgExit(current,"instagram");
+      if (next !== current) update(next);
+    }
     if (!creator && id === "instagram") {
       const current = runtimeRef.current;
       if (current.date === "2026-02-10" && current.variables.d11Phase === "ig" && typeof current.ui?.instagram?.d11PostTime !== "string") {
@@ -993,11 +1003,15 @@ function PhoneRuntime({
   }, [creator, locked, screenOff, ready, saveMenu, s.date, s.unlocked, s.ui, lateDay, latePhase]);
   useEffect(() => {
     const key = lateDay + ":" + latePhase + ":" + lateDayHint;
-    if (creator || locked || !lateDayHint || lateDayHintShown.current === key) return;
+    if (creator || locked || saveMenu || !ready || !lateDayHint || lateDayHintShown.current === key) return;
+    const current = runtimeRef.current;
+    const persistedHint = lateDayHint === "finish" ? "endingFinishHintShown" : lateDayHint === "endingNotes" ? "endingNotesHintShown" : "";
+    if (persistedHint && current.variables[persistedHint] === true) return;
     lateDayHintShown.current = key;
+    if (persistedHint) update({ ...current, variables: { ...current.variables, [persistedHint]: true } });
     setBanner("");
     setExploreHint(true);
-  }, [creator, locked, lateDay, latePhase, lateDayHint]);
+  }, [creator, locked, ready, saveMenu, lateDay, latePhase, lateDayHint]);
   useEffect(() => {
     if (!exploreHint) return;
     const timer = window.setTimeout(() => setExploreHint(false), 7500);
@@ -1277,6 +1291,7 @@ function PhoneRuntime({
                 free: "此段为自由时间，请自由探索手机中的其他软件。",
                 timedExplore: "此段为自由时间，请自由探索手机中的其他软件。",
                 finish: "主线交互剧情已结束，请寻找" + work.phone.owner + "丢失的记忆",
+                endingNotes: "请查看备忘录的最近删除。",
               }[lateDayHint]) : dayNineHint ? ({
                 diary: "请完成今日日记。",
                 chat: "请打开 KakaoTalk，给申惟发信息。",
@@ -1298,7 +1313,8 @@ function PhoneRuntime({
                 ig: "浏览主页的帖子。",
                 free: "",
                 timedExplore: "两小时后手机将自动息屏。",
-                finish: "",
+                finish: "关键线索添加于提醒事项中，可选择自行探索或快速通关",
+                endingNotes: "",
               }[lateDayHint]) : dayNineHint ? ({
                 diary: "打开备忘录，添加并保存日记。",
                 chat: "请点击键盘输入消息。",
@@ -1372,8 +1388,16 @@ function PhoneRuntime({
                   onBack={closeCurrentApp}
                   onSettings={onSettings}
                   onUi={(key, value) => {
-                    if (key.startsWith("storyViewed:") && activeAppRef.current !== app) return;
+                    if ((key.startsWith("storyViewed:") || key.startsWith("ending")) && activeAppRef.current !== app) return;
                     const current = runtimeRef.current;
+                    if (key === "endingOwnProfileViewed") {
+                      if (value === true) { const next = recordOwnerProfile(current,app); if (next !== current) update(next); }
+                      return;
+                    }
+                    if (key === "endingRecentlyDeletedOpened") {
+                      if (value === true) { const next = revealConfession(current,app); if (next !== current) update(next); }
+                      return;
+                    }
                     const next = dispatch(
                       work,
                       {
@@ -2081,7 +2105,13 @@ function AppContent({
               appId={app.id}
               owner={work.phone.owner}
               virtualTime={`${state.date || work.phone.date} ${state.time}`}
-              ui={state.ui?.[app.id]}
+              ui={{ ...state.ui?.[app.id], ...(app.id === "instagram" || app.id === "notes" ? {
+                endingAvailable: endingAvailable(state),
+                endingOwnProfileViewed: state.variables.endingOwnProfileViewed === true,
+                endingNotesReady: state.variables.endingNotesReady === true,
+                endingConfessionRevealed: state.variables.endingConfessionRevealed === true,
+                endingRoute: state.variables.endingRoute === "pseudo" ? "pseudo" : "true",
+              } : {}) }}
               readIds={state.read}
               onUi={creator ? undefined : onUi}
               name={name}

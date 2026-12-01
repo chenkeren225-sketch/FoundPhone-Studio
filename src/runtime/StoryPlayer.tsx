@@ -5,7 +5,7 @@ import { validateWork, type Work } from "../schema";
 import "../styles.css";
 import "./player.css";
 
-function personalize(input: Work, playerName: string): Work {
+function personalize(input: Work, playerName: string, route: "true" | "pseudo"): Work {
   const replace = (value: unknown): unknown => {
     if (typeof value === "string") return value.replaceAll("{{playerName}}", playerName);
     if (Array.isArray(value)) return value.map(replace);
@@ -19,7 +19,8 @@ function personalize(input: Work, playerName: string): Work {
   const work = replace(input) as Work;
   let hash = 0;
   for (const char of playerName) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
-  work.id = `${input.id}-${hash.toString(36)}`;
+  work.id = `${input.id}-${hash.toString(36)}${route === "pseudo" ? "-pseudo" : ""}`;
+  work.variables = { ...work.variables, endingRoute: route };
   work.phone.owner = playerName;
   return work;
 }
@@ -50,6 +51,7 @@ function StoryPlayer() {
   const [work, setWork] = useState<Work | null>(null);
   const [playerWork, setPlayerWork] = useState<Work | null>(null);
   const [playerName, setPlayerName] = useState("");
+  const [route, setRoute] = useState<"true" | "pseudo" | "">("");
   const [stage, setStage] = useState<"name" | "disclaimer" | "play">("name");
   const [error, setError] = useState("");
 
@@ -84,8 +86,8 @@ function StoryPlayer() {
   }, []);
 
   const start = () => {
-    if (!work || !playerName.trim()) return;
-    setPlayerWork(personalize(work, playerName.trim()));
+    if (!work || !playerName.trim() || !route) return;
+    setPlayerWork(personalize(work, playerName.trim(), route));
     setStage("play");
   };
 
@@ -105,7 +107,7 @@ function StoryPlayer() {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                if (playerName.trim()) setStage("disclaimer");
+                if (playerName.trim() && route) setStage("disclaimer");
               }}
             >
               <input
@@ -116,7 +118,18 @@ function StoryPlayer() {
                 placeholder="输入称呼"
                 aria-label="你的称呼"
               />
-              <button type="submit" disabled={!playerName.trim()}>
+              <fieldset style={{border:0,padding:0,margin:"12px 0",textAlign:"left"}}>
+                <legend style={{fontSize:14,marginBottom:8}}>玩家偏好</legend>
+                <div style={{display:"flex",gap:12}}>
+                  {(["true","pseudo"] as const).map(value => (
+                    <label key={value} style={{flex:1,display:"flex",alignItems:"center",justifyContent:"center",gap:6,padding:12,border:"1px solid #d5cbc3",borderRadius:10,cursor:"pointer"}}>
+                      <input type="radio" name="ending-route" value={value} checked={route===value} onChange={()=>setRoute(value)} style={{width:16,margin:0}}/>
+                      {value==="true"?"真骨":"伪骨"}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+              <button type="submit" disabled={!playerName.trim() || !route}>
                 继续
               </button>
             </form>

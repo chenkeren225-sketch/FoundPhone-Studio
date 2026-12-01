@@ -652,8 +652,12 @@ export function MymyKakao(p: SkinProps) {
   );
 }
 export function MymyInstagram(p: SkinProps) {
-  const [tab, setTab] = useSkinState<string>(p, "mymyTab", "主页"),
-    [liked, setLiked] = useSkinState<string[]>(p, "mymyLiked", []),
+  const [storedTab, setStoredTab] = useSkinState<string>(p, "mymyTab", "主页");
+  const endingAvailable = !p.creator && p.ui?.endingAvailable === true;
+  const [endingTab,setEndingTab] = useState("主页");
+  const tab = endingAvailable ? endingTab : storedTab;
+  const setTab = endingAvailable ? setEndingTab : setStoredTab;
+  const [liked, setLiked] = useSkinState<string[]>(p, "mymyLiked", []),
     [saved, setSaved] = useSkinState<string[]>(p, "mymySaved", []),
     [replies, setReplies] = useSkinState<string[]>(p, "mymyReplies", []),
     [seen, setSeen] = useSkinState<string[]>(p, "mymySeen", []);
@@ -662,9 +666,10 @@ export function MymyInstagram(p: SkinProps) {
     [story, setStory] = useState(0),
     [draft, setDraft] = useState(""),
     [pop, setPop] = useState("");
-  const [selectedProfile, setSelectedProfile] = useState(p.ui?.d14ProfileCleared === true ? "shinyu1107" : "");
+  const [selectedProfile, setSelectedProfile] = useState(p.ui?.d14ProfileCleared === true && !endingAvailable ? "shinyu1107" : "");
   const [likesSheet, setLikesSheet] = useState<Item | null>(null);
   const [followingOpen, setFollowingOpen] = useState(false);
+  const [followersOpen,setFollowersOpen] = useState(false);
   const currentDate = p.virtualTime?.slice(0, 10) || "2026-01-31";
   const parsedDate = Date.parse(currentDate + "T00:00:00Z");
   const startDate = Date.UTC(2026, 0, 31);
@@ -674,17 +679,21 @@ export function MymyInstagram(p: SkinProps) {
   const allPosts = p.items.filter((i) => i.folder !== "私信" && i.meta.story !== "true" &&
     !(p.ui?.d14ProfileCleared === true && [i.meta.profileKey,i.meta.handle,i.sender].some(value => value === "shinyu1107" || value === "shinyu1109")));
   useEffect(() => {
-    if (p.ui?.d14ProfileCleared === true) {
+    if (endingAvailable) {
+      setSelectedProfile("");
+      setEndingTab("主页");
+      setSelected(null);
+    } else if (p.ui?.d14ProfileCleared === true) {
       setSelectedProfile("shinyu1107");
-      setTab("个人主页");
+      setStoredTab("个人主页");
     }
-  }, [p.ui?.d14ProfileCleared]);
+  }, [p.ui?.d14ProfileCleared,endingAvailable]);
 
   const unlockedPosts = allPosts.filter((i) => Number(i.meta.unlockDay || 1) <= currentDay);
   // The player's complete posting history is always visible; only external accounts unlock by day.
   const homePosts = shuffleDailyVideos((p.creator
       ? unlockedPosts.filter((i) => i.meta.owner !== "true")
-      : allPosts.filter((i) => i.meta.owner !== "true" && !/^ig-tws-video-\d+$/.test(i.id) && Number(i.meta.unlockDay || 1) === currentDay)
+      : allPosts.filter((i) => i.meta.endingAccount !== "true" && i.meta.owner !== "true" && !/^ig-tws-video-\d+$/.test(i.id) && Number(i.meta.unlockDay || 1) === currentDay)
     ).sort((a, b) => a.id === "d11-dinner-post" ? 1 : b.id === "d11-dinner-post" ? -1 : b.time.localeCompare(a.time)), currentDay),
     profilePosts = shuffleDailyVideos((selectedProfile
       ? allPosts.filter((i) => (i.meta.profileKey || i.meta.handle || i.sender) === selectedProfile)
@@ -702,9 +711,13 @@ export function MymyInstagram(p: SkinProps) {
   const igScroll = useRef<HTMLDivElement>(null);
   const igViewCallbacks = useRef({ onUi: p.onUi, onRead: p.onRead });
   igViewCallbacks.current = { onUi: p.onUi, onRead: p.onRead };
+  useEffect(() => {
+    if (!endingAvailable || p.ui?.endingOwnProfileViewed === true || selected || selectedProfile || tab !== "个人主页") return;
+    if (igScroll.current?.querySelector("[data-ending-owner-profile]")) igViewCallbacks.current.onUi?.("endingOwnProfileViewed",true);
+  }, [endingAvailable,p.ui?.endingOwnProfileViewed,selected,selectedProfile,tab]);
   const igGate = currentDay === 2 ? "d2-instagram" : currentDay === 5 ? "d5-instagram" :
     currentDay === 11 ? "d11-dinner-post" :
-    currentDay === 14 && p.ui?.d14ProfileCleared === true ? "d14-cleared-profile" : "";
+    currentDay === 14 && p.ui?.d14ProfileCleared === true && !endingAvailable ? "d14-cleared-profile" : "";
   const igGateDone = !!igGate && p.ui?.[storyViewKey(igGate)] === true;
   const igRenderKey = [tab, selected?.id, selectedProfile, homePosts.length, profilePosts.length, allPosts.length].join("|");
   useEffect(() => {
@@ -760,7 +773,7 @@ export function MymyInstagram(p: SkinProps) {
       const showDate = date !== previousDate;
       previousDate = date;
       const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
-      const label = match ? `${Number(match[2])}月${Number(match[3])}日` : date;
+      const label = match ? (item.meta.endingAccount === "true" ? `${match[1]}年${Number(match[2])}月${Number(match[3])}日` : `${Number(match[2])}月${Number(match[3])}日`) : date;
       return (
         <div className="ig-day-group" key={item.id}>
           {showDate && <div className="ig-date-divider">{label}</div>}
@@ -892,17 +905,18 @@ export function MymyInstagram(p: SkinProps) {
           )}
           {!selected && tab === "个人主页" && (
             <>
-              <div className="pf" data-cleared-profile={selectedProfile === "shinyu1107" && p.ui?.d14ProfileCleared === true && profilePosts.length === 0 ? "true" : undefined}>
+              <div className="pf" data-ending-owner-profile={endingAvailable && !selectedProfile ? "true" : undefined} data-cleared-profile={selectedProfile === "shinyu1107" && p.ui?.d14ProfileCleared === true && profilePosts.length === 0 ? "true" : undefined}>
                 <Avatar name={selectedProfile || p.owner || "机主"} src={profilePosts.find((item) => item.avatar)?.avatar || (selectedProfile === "shinyu1107" ? p.items.find(item => item.meta.profileKey === "shinyu1107" && item.avatar)?.avatar : undefined)} />
                 <div className="ps">
                   <div>
                     <b>{profilePosts.length}</b>
                     <small>帖子</small>
                   </div>
-                  <div>
-                    <b>{ownerProfile?.followersCount ?? "—"}</b>
-                    <small>粉丝</small>
-                  </div>
+                  {endingAvailable && !selectedProfile ? (
+                    <button type="button" className="ig-following-count" aria-label="查看粉丝列表" onClick={() => setFollowersOpen(true)}>
+                      <b>{ownerProfile?.followersCount ?? "—"}</b><small>粉丝</small>
+                    </button>
+                  ) : <div><b>{ownerProfile?.followersCount ?? "—"}</b><small>粉丝</small></div>}
                   {followingAccounts.length ? (
                     <button type="button" className="ig-following-count" aria-label={`查看关注列表，共 ${followingAccounts.length} 个账号`}
                       onClick={() => setFollowingOpen(true)}>
@@ -980,6 +994,16 @@ export function MymyInstagram(p: SkinProps) {
           ))}
         </nav>
       </div>
+      {followersOpen && endingAvailable && (
+        <div className="kzcs">
+          <button className="kzbk" aria-label="关闭粉丝列表背景" onClick={()=>setFollowersOpen(false)}/>
+          <section className="kzsh" role="dialog" aria-modal="true" aria-label="粉丝列表">
+            <div className="mymy-sheet-handle"/>
+            <header><b>粉丝</b><button aria-label="关闭粉丝列表" onClick={()=>setFollowersOpen(false)}><X/></button></header>
+            <ul className="mymy-comments ig-following-list"><li><button className="ig-following-row" type="button" onClick={()=>{setSelected(null);setSelectedProfile("egegia5");setFollowersOpen(false);setTab("个人主页");}}><Avatar name="egegia5"/><b>egegia5</b></button></li></ul>
+          </section>
+        </div>
+      )}
       {followingOpen && (
         <div className="kzcs" onKeyDown={(event) => {
           if (event.key === "Escape") setFollowingOpen(false);

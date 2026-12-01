@@ -1,3 +1,4 @@
+import { endingDiaryItems } from "../ending";
 export { WeatherSkin, HealthSkin } from "./CalibratedSystemApps";
 import { AudioPlayer, useTrack } from "../audio";
 import { useSkinState } from "../skinState";
@@ -409,7 +410,9 @@ export function NotesSkin(p: Props) {
     ? p.ui?.day3DiaryReady === true
     : instagramExplored && p.virtualTime?.startsWith("2026-02-01") === true));
   const updateDiaryDraft = (value: string) => { setTypedText(value); p.onUi?.(draftKey, value); };
-  const list = folder
+  const endingReady = p.ui?.endingNotesReady === true;
+  const deleted = endingReady && p.ui?.endingConfessionRevealed === true ? endingDiaryItems(p.ui?.endingRoute === "pseudo" ? "pseudo" : "true", p.owner || "机主") : [];
+  const list = folder === "最近删除" ? deleted : folder
     ? items.filter((i) => (i.folder || "备忘录") === folder)
     : items;
   return (
@@ -460,6 +463,9 @@ export function NotesSkin(p: Props) {
                     <small>{items.filter((i) => (i.folder || "备忘录") === g).length}</small>
                   </button>
                 ))}
+                {p.ui?.endingAvailable === true && <button type="button" onClick={() => { setFolder("最近删除"); setQ(""); if (endingReady) p.onUi?.("endingRecentlyDeletedOpened",true); }}>
+                  <Folder size={17}/> 最近删除 <small>{endingReady ? 10 : 0}</small>
+                </button>}
               </div>
             )}
             <div className="notes-list">
@@ -733,6 +739,7 @@ export function RemindersSkin(p: Props) {
             </button>
             <button onClick={() => p.onItem(i)}>
               <strong>{i.title}</strong>
+              {i.id === "ending-memory-clue" && <p style={{whiteSpace:"normal",lineHeight:1.6}}>{i.body}</p>}
               <small>
                 {i.time} · {i.folder}
               </small>

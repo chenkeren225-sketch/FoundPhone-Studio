@@ -1,5 +1,7 @@
 import { readFile, writeFile, mkdir, copyFile, access } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import JSZip from "jszip";
 import { createServer } from "vite";
 const [
   mode = "validate",
@@ -185,6 +187,36 @@ try {
           if (error.code !== "ENOENT") throw error;
         }
       }
+    }
+    if (raw.id === "template" || raw.events.some(e => e.id === "d14-finish-delay")) {
+      const account = JSON.parse(await readFile("stories/unreleased/egegia5/account.json","utf8"));
+      const { makeItem } = await server.ssrLoadModule("/src/schema.ts");
+      let archive;
+      try { archive = await JSZip.loadAsync(await readFile("egegia5_assets.zip")); }
+      catch (error) { if (error.code !== "ENOENT") throw error; }
+      await mkdir("public/photos/egegia5", {recursive:true});
+      let originalCount = 0;
+      for (const post of account.posts) {
+        let bytes;
+        if (archive?.file(post.image)) bytes = await archive.file(post.image).async("nodebuffer");
+        else {
+          for (const candidate of ["stories/unreleased/egegia5/"+post.image, post.sourceFile]) {
+            try { bytes = await readFile(candidate); break; } catch (error) { if (error.code !== "ENOENT") throw error; }
+          }
+        }
+        let media = "";
+        if (bytes) {
+          if (createHash("sha256").update(bytes).digest("hex") !== post.sha256) throw Error("小号原图校验失败："+post.sourceFile);
+          const fileName = post.id + ".jpeg";
+          await writeFile("public/photos/egegia5/"+fileName,bytes);
+          media = "./photos/egegia5/"+fileName;
+          originalCount++;
+        }
+        work.data.instagram.push(makeItem({ id:post.id,title:post.date,body:post.body,time:post.date+" 12:00",sender:account.username,kind:"image",media,folder:"动态",unlock:"d14MainFinished",meta:{handle:account.username,profileKey:account.username,endingAccount:"true"} }));
+      }
+      console.log("egegia5 original images: "+originalCount+"/"+account.posts.length);
+      if (originalCount !== account.posts.length) console.warn("尚未上传全部小号原图；缺失图片仅显示日期，不使用替代图片。");
+      (work.data.reminders ||= []).push(makeItem({id:"ending-memory-clue",title:"寻找丢失的记忆",body:"请打开自己的 IG 个人主页，查看粉丝列表中名为 egegia5 的账号。",sender:"",time:"2026-02-13",folder:"关键线索",kind:"note",unlock:"d14MainFinished"}));
     }
     await writeFile("public/work.json", JSON.stringify(work, null, 2) + "\n");
     const blank = compileStory(
