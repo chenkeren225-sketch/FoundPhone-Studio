@@ -167,6 +167,7 @@ function PhoneRuntime({
   const dayTwoExploreHintShown = useRef(false);
   const dayThreeExploreHintShown = useRef(false);
   const dayThreeVideoFinished = useRef(false);
+  const dayThreeVideoHintShown = useRef(false);
   const dayFourKktHintShown = useRef(false);
   const dayFiveTransitionTimer = useRef<number | undefined>(undefined);
   const daySixKktHintShown = useRef(false);
@@ -285,7 +286,7 @@ function PhoneRuntime({
   const dayThreeDiaryReady = s.date === "2026-02-02" && s.ui?.notes?.day3DiaryReady === true;
   const dayFiveSupplementReady = s.date === "2026-02-04" && s.variables.d5ExploreCompleted === true && hasDayFiveSocialView(s);
   const dayFiveMissingSocial = s.date === "2026-02-04" && s.variables.d5ExploreTimeMet === true && !hasDayFiveSocialView(s) && s.variables.d5ExploreStarted === true;
-  const dayFourKktReady = s.date === "2026-02-03" && s.unlocked.includes("d4-shiyu-04");
+  const dayFourKktReady = s.date === "2026-02-03" && s.unlocked.includes("d4-shiyu-04") && s.variables.d4KakaoExited !== true;
   const daySixKktReady = s.date === "2026-02-05" && s.unlocked.includes("d6-msg-08") && s.variables.d6KakaoExited !== true;
   const daySixFinalReady = s.date === "2026-02-05" && s.unlocked.includes("d6-msg-15") && s.variables.d6KakaoExited !== true;
   const daySevenHint = s.date !== "2026-02-06" ? "" :
@@ -959,11 +960,20 @@ function PhoneRuntime({
     return () => window.clearTimeout(timer);
   }, [creator, dayThreeExploreReady]);
   useEffect(() => {
-    if (creator || !dayFourKktReady || dayFourKktHintShown.current) return;
-    dayFourKktHintShown.current = true;
-    const timer = window.setTimeout(() => setExploreHint(true), 700);
+    if (creator || locked || screenOff || !ready || saveMenu || !dayThreeVideoReady ||
+      s.variables.d3VideoWatched === true || s.variables.d3VideoFinished === true ||
+      dayThreeVideoHintShown.current) return;
+    dayThreeVideoHintShown.current = true;
+    setExploreHint(true);
+  }, [creator, locked, screenOff, ready, saveMenu, dayThreeVideoReady, s.variables.d3VideoWatched, s.variables.d3VideoFinished]);
+  useEffect(() => {
+    if (creator || locked || screenOff || !ready || saveMenu || !dayFourKktReady || dayFourKktHintShown.current) return;
+    const timer = window.setTimeout(() => {
+      dayFourKktHintShown.current = true;
+      setExploreHint(true);
+    }, 700);
     return () => window.clearTimeout(timer);
-  }, [creator, dayFourKktReady]);
+  }, [creator, locked, screenOff, ready, saveMenu, dayFourKktReady]);
   useEffect(() => {
     if (creator || locked || !daySixKktReady || daySixKktHintShown.current) return;
     daySixKktHintShown.current = true;
@@ -1072,7 +1082,7 @@ function PhoneRuntime({
     if (!exploreHint) return;
     const timer = window.setTimeout(() => setExploreHint(false), lateDayHint === "finish" ? 15000 : lateDayHint === "endingNotes" ? 10000 : 7500);
     return () => window.clearTimeout(timer);
-  }, [exploreHint, dayFiveSupplementReady, dayFiveMissingSocial, daySevenHint, dayEightHint, dayNineHint, lateDayHint, latePhase, s.variables.d6KakaoExited]);
+  }, [exploreHint, dayThreeVideoReady, dayFiveSupplementReady, dayFiveMissingSocial, daySevenHint, dayEightHint, dayNineHint, lateDayHint, latePhase, s.variables.d6KakaoExited]);
   useEffect(() => {
     if (!reminderKey) { reminderClock.current=null; setRepeatHint(""); return; }
     const next = stepReminderClock(reminderClock.current,reminderKey,s.time,!!banner||exploreHint);
@@ -1083,7 +1093,7 @@ function PhoneRuntime({
     // These steps previously appeared as system notifications. Other steps
     // already have their own first prompt, including both Day 4 instructions.
     if (work.id !== "shiyu-phone-story-v3" ||
-      !["3:video", "5:first-diary", "5:chat"].includes(reminderKey) ||
+      !["5:first-diary", "5:chat"].includes(reminderKey) ||
       initialInstructionShown.current === reminderKey) return;
     initialInstructionShown.current = reminderKey;
     setExploreHint(false);
@@ -1105,6 +1115,7 @@ function PhoneRuntime({
     dayTwoExploreHintShown.current = false;
     dayThreeExploreHintShown.current = false;
     dayThreeVideoFinished.current = false;
+    dayThreeVideoHintShown.current = false;
     dayFourKktHintShown.current = false;
     window.clearTimeout(dayFiveTransitionTimer.current);
     dayFiveTransitionTimer.current = undefined;
