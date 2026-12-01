@@ -176,9 +176,17 @@ try {
         hasHeic = false;
       }
       if (hasHeic) {
-        execFileSync("heif-convert", ["IMG_2265.HEIC", "public/photos/d11-dinner-original.png"], { stdio: "inherit" });
-        await access("public/photos/d11-dinner-original.png");
-        dinnerPost.media = "./photos/d11-dinner-original.png";
+        try {
+          // Use a separately bundled decoder because the runner's system libheif
+          // fails on this particular HEIC. Preserve decoded pixels without resizing.
+          execFileSync("python3", ["-c", "from pillow_heif import register_heif_opener; from PIL import Image; register_heif_opener(); im=Image.open('IMG_2265.HEIC'); im.save('public/photos/d11-dinner-original.png'); print('Dinner original resolution:',im.size)"], {stdio:"inherit"});
+          await access("public/photos/d11-dinner-original.png");
+          dinnerPost.media = "./photos/d11-dinner-original.png";
+        } catch (error) {
+          console.warn("HEIC conversion failed, keeping original HEIC for compatible browsers:",error.message);
+          await copyFile("IMG_2265.HEIC","public/photos/d11-dinner-original.HEIC");
+          dinnerPost.media = "./photos/d11-dinner-original.HEIC";
+        }
       } else {
         try {
           await copyFile("IMG_2265.jpeg", "public/photos/d11-dinner-original.jpeg");

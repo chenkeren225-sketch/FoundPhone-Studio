@@ -68,7 +68,7 @@ import { dispatch, choose, visible, advance } from "./engine";
 import { gatedStoryNotes, hasStoryView, observeStoryViews, storyViewKey } from "./storyView";
 import { db } from "./persistence";
 import { availableTestDays, createDayTestRuntime } from "./devTestMode";
-import { endingAvailable, recordOwnerProfile, recordIgExit, revealConfession } from "./ending";
+import { endingAvailable, recordOwnerProfile, recordEndingPost, allEndingPostsRead, recordIgExit, revealConfession } from "./ending";
 export function AppIcon({
   id,
   name,
@@ -364,6 +364,9 @@ function PhoneRuntime({
             restored = setLateStoryPhase(restored,14,"free");
           }
           restored = { ...restored, variables: { ...restored.variables, endingRoute: work.variables.endingRoute === "pseudo" ? "pseudo" : "true" } };
+          if (restored.variables.endingNotesReady === true && !allEndingPostsRead(restored)) {
+            restored = { ...restored, variables: { ...restored.variables, endingNotesReady:false, endingNotesHintShown:false, endingConfessionRevealed:false } };
+          }
           setOwn(restored);
           if (!devTestMode) setSaveMenu(true);
         }
@@ -1394,6 +1397,10 @@ function PhoneRuntime({
                       if (value === true) { const next = recordOwnerProfile(current,app); if (next !== current) update(next); }
                       return;
                     }
+                    if (key === "endingPostRead") {
+                      if (typeof value === "string") { const next = recordEndingPost(current,app,value); if (next !== current) update(next); }
+                      return;
+                    }
                     if (key === "endingRecentlyDeletedOpened") {
                       if (value === true) { const next = revealConfession(current,app); if (next !== current) update(next); }
                       return;
@@ -2108,6 +2115,7 @@ function AppContent({
               ui={{ ...state.ui?.[app.id], ...(app.id === "instagram" || app.id === "notes" ? {
                 endingAvailable: endingAvailable(state),
                 endingOwnProfileViewed: state.variables.endingOwnProfileViewed === true,
+                endingPostsRead: Object.keys(state.variables).filter(key=>key.startsWith("endingRead:") && state.variables[key] === true).map(key=>key.slice("endingRead:".length)),
                 endingNotesReady: state.variables.endingNotesReady === true,
                 endingConfessionRevealed: state.variables.endingConfessionRevealed === true,
                 endingRoute: state.variables.endingRoute === "pseudo" ? "pseudo" : "true",

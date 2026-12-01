@@ -733,6 +733,21 @@ export function MymyInstagram(p: SkinProps) {
       if (igGate === "d11-dinner-post") igViewCallbacks.current.onRead(igGate);
     }, root, 0.3);
   }, [p.creator, igGate, igGateDone, igRenderKey]);
+  // The hidden account must be read in the full post view, not merely seen in the grid.
+  const endingReading = endingAvailable && selected?.meta.endingAccount === "true";
+  useEffect(() => {
+    if (!endingReading || !selected || !igScroll.current) return;
+    const target = igScroll.current.querySelector(`[data-ending-post-id="${selected.id}"]`);
+    if (target) target.scrollIntoView({block:"start"});
+  }, [endingReading,selected?.id]);
+  useEffect(() => {
+    if (!endingReading || !igScroll.current) return;
+    const root = igScroll.current;
+    return observeStoryViews(root.querySelectorAll("[data-ending-caption-end]"), element => {
+      const id = element.getAttribute("data-ending-caption-end");
+      if (id) igViewCallbacks.current.onUi?.("endingPostRead",id);
+    }, root, 0.95);
+  }, [endingReading,igRenderKey]);
   const ownerProfile = selectedProfile ? undefined : profilePosts.find((item) => item.meta.followingAccounts)?.meta;
   const followingAccounts = ownerProfile?.followingAccounts?.split("|").filter(Boolean) ?? [];
   const followingProfile = ownerProfile?.followingProfile;
@@ -783,7 +798,7 @@ export function MymyInstagram(p: SkinProps) {
     });
   };
   const post = (i: Item) => (
-    <article className="igp" key={i.id} data-dinner-post={i.id === "d11-dinner-post" ? "true" : undefined}>
+    <article className="igp" key={i.id} data-ending-post-id={i.meta.endingAccount === "true" ? i.id : undefined} data-dinner-post={i.id === "d11-dinner-post" ? "true" : undefined}>
       <header className="igph">
         <button className="ig-profile-avatar" aria-label={"打开" + i.sender + "的主页"} onClick={() => openProfile(i)}><Avatar name={i.sender} src={i.avatar} /></button>
         <div className="igpn">
@@ -846,14 +861,16 @@ export function MymyInstagram(p: SkinProps) {
         </button>
       </div>
       {i.meta.owner === "true" ? <button className="lk2" onClick={() => setLikesSheet(i)}>{i.likes + (liked.includes(i.id) ? 1 : 0)} 次赞</button> : <p className="lk2">{i.likes + (liked.includes(i.id) ? 1 : 0)} 次赞</p>}
-      <button
-        className="igc"
-        onClick={() => {
-          openPost(i);
-        }}
-      >
-        <b>{i.sender}</b> {i.body}
-      </button>
+      {i.meta.endingAccount === "true" ? (
+        <div className="igc" style={{whiteSpace:"pre-wrap",overflow:"visible",display:"block",maxHeight:"none",height:"auto",textAlign:"left",lineHeight:1.55}}>
+          <b>{i.sender}</b> {i.body}
+          <span data-ending-caption-end={i.id} style={{display:"block",height:8}} />
+        </div>
+      ) : (
+        <button className="igc" onClick={() => openPost(i)}>
+          <b>{i.sender}</b> {i.body}
+        </button>
+      )}
       <button className="cmall" onClick={() => setSheet(i)}>
         查看评论{" "}
         {i.comments.length +

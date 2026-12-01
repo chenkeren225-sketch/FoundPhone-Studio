@@ -8,12 +8,20 @@ export function recordOwnerProfile(state: Runtime, app: string): Runtime {
   if (!endingAvailable(state) || app !== "instagram" || state.variables.endingOwnProfileViewed === true) return state;
   return {...state,variables:{...state.variables,endingOwnProfileViewed:true}};
 }
+export const endingPostIds = Array.from({length:16},(_,i)=>"egegia5-"+String(i+1).padStart(2,"0"));
+export function allEndingPostsRead(state: Runtime): boolean {
+  return endingPostIds.every(id=>state.variables["endingRead:"+id] === true);
+}
+export function recordEndingPost(state: Runtime, app: string, id: string): Runtime {
+  if (!endingAvailable(state) || app !== "instagram" || state.variables.endingOwnProfileViewed !== true || !endingPostIds.includes(id) || state.variables["endingRead:"+id] === true) return state;
+  return {...state,variables:{...state.variables,["endingRead:"+id]:true}};
+}
 export function recordIgExit(state: Runtime, app: string): Runtime {
-  if (!endingAvailable(state) || app !== "instagram" || state.variables.endingOwnProfileViewed !== true || state.variables.endingNotesReady === true) return state;
+  if (!endingAvailable(state) || app !== "instagram" || state.variables.endingOwnProfileViewed !== true || !allEndingPostsRead(state) || state.variables.endingNotesReady === true) return state;
   return {...state,variables:{...state.variables,endingNotesReady:true}};
 }
 export function revealConfession(state: Runtime, app: string): Runtime {
-  if (!endingAvailable(state) || app !== "notes" || state.variables.endingNotesReady !== true || state.variables.endingConfessionRevealed === true) return state;
+  if (!endingAvailable(state) || app !== "notes" || state.variables.endingNotesReady !== true || !allEndingPostsRead(state) || state.variables.endingConfessionRevealed === true) return state;
   return {...state,variables:{...state.variables,endingConfessionRevealed:true}};
 }
 

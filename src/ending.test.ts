@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Runtime } from "./schema";
-import { endingAvailable, recordOwnerProfile, recordIgExit, revealConfession, endingDiaryItems } from "./ending";
+import { endingAvailable, recordOwnerProfile, recordEndingPost, endingPostIds, allEndingPostsRead, recordIgExit, revealConfession, endingDiaryItems } from "./ending";
 const state = (finished = true) => ({date:"2026-02-13",variables:{d14MainFinished:finished,endingRoute:"pseudo"}} as unknown as Runtime);
 describe("D14 ending exploration gates", () => {
   it("does not advance before main completion or from another app",()=>{
@@ -12,11 +12,22 @@ describe("D14 ending exploration gates", () => {
     expect(recordIgExit(s,"instagram")).toBe(s);
     expect(revealConfession(s,"notes")).toBe(s);
   });
-  it("persists actual owner-profile progress and prompts once after IG exit",()=>{
+  it("requires all sixteen distinct posts, then IG exit, across saved progress",()=>{
     const s=recordOwnerProfile(state(),"instagram");
-    const restored=JSON.parse(JSON.stringify(s)) as Runtime;
+    expect(recordIgExit(s,"instagram")).toBe(s);
+    expect(recordEndingPost(s,"twitter",endingPostIds[0])).toBe(s);
+    expect(recordEndingPost(s,"instagram","d11-dinner-post")).toBe(s);
+    const fifteen=endingPostIds.slice(0,15).reduce((v,id)=>recordEndingPost(v,"instagram",id),s);
+    expect(allEndingPostsRead(fifteen)).toBe(false);
+    expect(recordEndingPost(fifteen,"instagram",endingPostIds[0])).toBe(fifteen);
+    expect(recordIgExit(fifteen,"instagram")).toBe(fifteen);
+    const restored=JSON.parse(JSON.stringify(fifteen)) as Runtime;
     expect(recordIgExit(restored,"twitter")).toBe(restored);
-    const ready=recordIgExit(restored,"instagram");
+    const complete=recordEndingPost(restored,"instagram",endingPostIds[15]);
+    expect(allEndingPostsRead(complete)).toBe(true);
+    expect(complete.variables.endingNotesReady).not.toBe(true);
+    expect(revealConfession(complete,"notes")).toBe(complete);
+    const ready=recordIgExit(complete,"instagram");
     expect(ready.variables.endingNotesReady).toBe(true);
     expect(recordIgExit(ready,"instagram")).toBe(ready);
     expect(revealConfession(ready,"instagram")).toBe(ready);
