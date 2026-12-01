@@ -3,7 +3,7 @@
   "id": "shiyu-phone-story-v3",
   "title": "捡到一部手机",
   "description": "失去部分记忆后，我从手机里重新认识自称是我哥哥的申惟。 X 与 Threads 的动态内容为中文，面向中文玩家。",
-  "revision": 17,
+  "revision": 18,
   "phone": {
     "owner": "{{playerName}}",
     "date": "2026-01-31",
@@ -723,6 +723,64 @@
           "time": "2026-02-05 21:22",
           "senderId": "shiyu",
           "hidden": true
+        },
+        {
+          "id": "d7-msg-01",
+          "body": "医生说你这几天情况挺稳定的",
+          "time": "2026-02-06 13:00",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d7-msg-02",
+          "body": "顺利的话，再住一个星期就能出院了。",
+          "time": "2026-02-06 13:00",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d7-msg-03",
+          "body": "明天下午先做个康复评估，时间我帮你约好了。",
+          "time": "2026-02-06 13:00",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d7-msg-04",
+          "body": "注意事项都写在共享备忘录里了",
+          "time": "2026-02-06 13:00",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d7-sticker",
+          "body": "摸摸",
+          "time": "2026-02-06 13:02",
+          "senderId": "shiyu",
+          "hidden": true,
+          "kind": "image",
+          "media": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAACYCAYAAACyAeadAAAGIElEQVR42u2dvW7bMBSFaUPdgz5C1wDtknRPlsAPkqV7niJ7lzxIkCXd004BuuYRir5BOgkgVEqiJIq8P983trYjk+fce0jRdggAAAAAAAAAAAAAYI0/3x/eGQUIIYSjV/FjAgghhI6qD3QAp+LHFHDwXPk/frs9eJ78q/NLtQXgx++fBwyA8N0Jv7QRDogf4Xs2gsk1wJjIET/vb4iLXSDvkWeMp4c7tdd+c3tf5HWO1kWP+NPVUbP4x65/TRcwvQ2K+O1V/tLvA4E4y9pWxD8Vh5YsiDskywLTMxgA4bvmyBAgfjoAFBO/tIxdarsQAwhkzWG2rTtDY+K3uLjEADArfoSPARC/YDAoi2CEZZgt9wDUd4Bad3rZ8dEhfrUdQJvAqP4yxb/mSLSYDtCboNQnfUBOlZXMobXgU0gywfA6PVZ/DSZYqxmRawCt3SAWCjFJtvBVLIKtxqJco0gx1NPDnbguUEoTKnaBNBjBevWfGvvcTYznl8dw/fUkKvKq2ga9Or98194NtFX/LWu5WPhSEXUjLGegrs4v39mXlyF87eIX2QH6AUu1SqmxyNPid0nc0UCzDpASbiz655fH7I5A/JEVd7SIX1wEIhbprvyahK9qESw5FrH3nxb+38df4ex0Mdrhp5IAHWAwkGtiUamOMJwgPmE1H3fiOSMCFTbBklYrKRZZ2/4cmwNN4lcTgeKB7dtqy1h0c3v/391RL/HHivBVdYC5brB3LPJ+QrU3ujXxq+oAU91gaUcoIei+C3iIP1MFRrP4VRjg7HQxOsipnYax8yZ7rA2WmEArH75cmxV/CI2/GzQlxDW7CkMT9MwZoSQWjTAm/lzhsw1aMRKlJqXmXUlr26Nbxc8iWMACOSfDYgK/4m8egXJj0JqBbx2LNEaiknk/Nf4SI5DZL8ZKLZBjc00ZYWnHSL2Whm6Q8z4tVn0XBognb60R1gip5sJ7T+F7EL95A8x1g14Mw2PYNcRVk7Xvrx8zy0YwbYAx0e/ZDbRXfW9GOFoScvz4pc+RWr1bi7/EuNIBBJoEto+1hY7QIXzwbIQO0YNnI3QIHzwb4Yj4wfNc8QsxUAWJxyBEGGDu+4EA6AAAGACsIeFbOzAA0AG8VwHwO/9HxA+eTUAEAtd0klxv9TQm5OmhxX0BOgCwCAbwSpNb0WOLHiKQH8bu9teOQWI6AOL3hZT5JgIBa4DW8YfqTxeYi8d0AAAMAIABAHQagLM/IE0nzTsAC2AWwkQgAAwAgAEAMAAABgCoQMcQrGd4orHmjkbLv40BECcmJwLJZjhRpb9trrUw9n5/XooIawDD1VrKa2EAQV1g68SmXqNVZUz93RLCTb2G1QjpsgOsFYmWqrjlOr19MXHVz1+2+jDM3KROXcOW50oR/Nw1tn6PLb863YUB9qpskmLBXpW7VYGqZQA39wH2+mV4i+/PcuZ3vwaw+Evww+vbco1bn68Nl3eC4wnOqZgaBbHkPXq+Sej+KISHyecuOBEIAAMA+IxAr295j/v8yacKHI9P535Sx55TabLjBWrVrK5kfIhAtSZ3j9fYYIbU/5U4y6R5fOgAtSfm9W1TpWtW3ZWMDx1A8uQWfs1U5d7yb9bGx60BLJ8+3KPqW9vTbz3/VQ2w+wGnPdpxwdeMJ3su7+8iEOHjU00nEdV/IqnKidBSbbnQ5OYeRah2ZEHQ+LQ8CWpvDVBSuAUr25Rw4//LfZy18WmJ3fsA8QQJuNHz/PKY9VHK3MdZG59WiPmVSA5s+aN1/LEbgQC0GcDbh7Gp/ie/Bqjd5kAHLXRBBAIiEG0RvM5zMwMQg0CCHsRFILoA1d+NAcZcjwl8ib9lGmjeAYhCRB8WwXQBoo9nAxCFiD7uOwAmQPxEIOIQscezAaaqAiawI35JGx/iOgAmQPzuIxAmQPzu1wCYAPHXQPxNqNSnx2L4JJn8xa7km53id4HmBo9ugPhNd4DcTkA3kCV8DeJXZYAlRsAM7USvRfhqDbDEBBihrvC1iV+tAdYYAVOUF7tm4ZswwBYTQDk0H2k3cxYfIyB81wbADIgeA2AGRI8BMASCBwAAAAAAAAAAAAAAAAAAAAAAAAAAH/wD9dKJeJLvpjkAAAAASUVORK5CYII="
+        },
+        {
+          "id": "d7-final-1",
+          "body": "…",
+          "time": "2026-02-06 13:03",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d7-final-2",
+          "body": "知道了",
+          "time": "2026-02-06 13:04",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d7-final-3",
+          "body": "晚上给你带",
+          "time": "2026-02-06 13:05",
+          "senderId": "shiyu",
+          "hidden": true
         }
       ]
     }
@@ -902,6 +960,26 @@
         "kind": "note",
         "folder": "日记",
         "hidden": true
+      },
+      {
+        "id": "d7-recovery-note",
+        "title": "明天的康复评估",
+        "body": "2月7日下午两点，康复科。\n预约单和之前的检查报告放在一起了，到时候带上。",
+        "time": "2026-02-06 13:00",
+        "sender": "申惟",
+        "kind": "note",
+        "folder": "共享备忘录",
+        "hidden": true
+      },
+      {
+        "id": "d7-diary",
+        "title": "2月6日 日记",
+        "body": "申惟今天说我再过一个星期就能出院了，虽然不太记得家里长什么样，但肯定比住在医院好，本来想问申惟要不要给妈妈打电话的来着，但想想她一着急肯定马上赶过来，还是等回家再说吧。哥哥给我带的水果捞好好吃",
+        "time": "2026-02-06 17:30",
+        "sender": "{{playerName}}",
+        "kind": "note",
+        "folder": "日记",
+        "hidden": true
       }
     ],
     "twitter": [
@@ -915,8 +993,7 @@
         "folder": "时间线",
         "likes": 128,
         "comments": [
-          "哈哈哈哈你先冷静",
-          "冷静不了一点"
+          "昨天刚大胆许愿求张正面直拍，今天真刷到了。"
         ],
         "meta": {
           "unlockDay": "1",
@@ -933,8 +1010,7 @@
         "folder": "时间线",
         "likes": 64,
         "comments": [
-          "一分钟是追星人的计量单位吗",
-          "是的，而且还得乘以十"
+          "用谁当头像随意，但看主页之前我真的会误会是同担。"
         ],
         "meta": {
           "unlockDay": "2",
@@ -951,8 +1027,8 @@
         "folder": "时间线",
         "likes": 37,
         "comments": [
-          "报名链接呢我也要去",
-          "冠军请发表获奖感言"
+          "点开前以为是安利，读到最后像在报案。",
+          "「不发自拍」这条先解决一下行不行。"
         ],
         "meta": {
           "unlockDay": "3",
@@ -969,8 +1045,8 @@
         "folder": "时间线",
         "likes": 9,
         "comments": [
-          "熟悉的场面",
-          "找卡像考古"
+          "「开枪，我教过你的」这句打完我先笑场。",
+          "我攒了一整套，真被骂的时候还是只会打问号。"
         ],
         "meta": {
           "unlockDay": "4",
@@ -987,8 +1063,7 @@
         "folder": "时间线",
         "likes": 91,
         "comments": [
-          "这就是现场的魅力",
-          "每次看都想再看一遍"
+          "「求他别再帅了，我截图截得手机发烫」够不够。"
         ],
         "meta": {
           "handle": "morning_42",
@@ -1005,8 +1080,7 @@
         "folder": "时间线",
         "likes": 53,
         "comments": [
-          "半夜购物车最危险",
-          "先睡醒再决定哈哈"
+          "有时候也会想，要是当时手指再滑快一点，我们可能就没有这份快乐了。"
         ],
         "meta": {
           "handle": "pocket_tws",
@@ -1023,8 +1097,7 @@
         "folder": "时间线",
         "likes": 174,
         "comments": [
-          "懂的都懂",
-          "钱包：我做错了什么"
+          "哪一部呀，我搜到好几个同名的，蹲个简介。"
         ],
         "meta": {
           "handle": "bluehour.zip",
@@ -1041,8 +1114,7 @@
         "folder": "时间线",
         "likes": 132,
         "comments": [
-          "明天也会这样",
-          "已经是固定节目了"
+          "想看日常向还是抓马一点的？我收藏分了两个文件夹。"
         ],
         "meta": {
           "handle": "orbitcam",
@@ -1059,8 +1131,8 @@
         "folder": "时间线",
         "likes": 77,
         "comments": [
-          "申请加入非人类行列",
-          "抱抱你哈哈哈哈"
+          "先把出发机场和日期都放宽一格看看，价差可能比换平台还大。",
+          "记得把托运行李也算进去，上次我就是在这儿亏的。"
         ],
         "meta": {
           "handle": "mood_for_tws",
@@ -1077,8 +1149,8 @@
         "folder": "时间线",
         "likes": 108,
         "comments": [
-          "条件反射了属于是",
-          "脑内自动播放高清直拍"
+          "最近补了《步履不停》，全片像是在家里过了一天。",
+          "想看轻松的就《帕丁顿熊2》，心情不好也能看。"
         ],
         "meta": {
           "handle": "slowly_fan",
@@ -1095,8 +1167,7 @@
         "folder": "时间线",
         "likes": 64,
         "comments": [
-          "蹲蹲！",
-          "祝你换到想要的卡"
+          "本来只说入坑看看，今天已经开始按他行程排自己的周末。"
         ],
         "meta": {
           "handle": "bluepeach",
@@ -1113,8 +1184,7 @@
         "folder": "时间线",
         "likes": 188,
         "comments": [
-          "这首真的很适合现场",
-          "前奏一响鸡皮疙瘩"
+          "生煎包那位做错了什么，我先端走了。"
         ],
         "meta": {
           "handle": "tws_note",
@@ -1131,8 +1201,7 @@
         "folder": "时间线",
         "likes": 145,
         "comments": [
-          "安排得明明白白",
-          "工作日也可以这样吗"
+          "所以头痛那会儿是在同步接收红烧信号吗。"
         ],
         "meta": {
           "handle": "filmroll_02",
@@ -1149,8 +1218,7 @@
         "folder": "时间线",
         "likes": 128,
         "comments": [
-          "哈哈哈哈你先冷静",
-          "冷静不了一点"
+          "刚刷新就刷到你，我也在时间线上蹲着。"
         ],
         "meta": {
           "unlockDay": "1",
@@ -1170,8 +1238,7 @@
         "folder": "时间线",
         "likes": 128,
         "comments": [
-          "哈哈哈哈你先冷静",
-          "冷静不了一点"
+          "懂，路上遇到好看的云都会想他看见会说什么。"
         ],
         "meta": {
           "unlockDay": "1",
@@ -1191,8 +1258,7 @@
         "folder": "时间线",
         "likes": 128,
         "comments": [
-          "哈哈哈哈你先冷静",
-          "冷静不了一点"
+          "一定记得把蛋最后拌进年糕的酱里。"
         ],
         "meta": {
           "unlockDay": "2",
@@ -1212,8 +1278,7 @@
         "folder": "时间线",
         "likes": 128,
         "comments": [
-          "哈哈哈哈你先冷静",
-          "冷静不了一点"
+          "我暂停到最后连后面伴舞的表情都看清楚了。"
         ],
         "meta": {
           "unlockDay": "3",
@@ -1233,9 +1298,9 @@
         "folder": "时间线",
         "likes": 19,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "番茄鸡蛋盖饭，加一勺辣椒酱就很下饭。",
+          "想吃点热乎的我投馄饨，放紫菜和虾皮。",
+          "省洗碗的话，咖喱鸡腿饭一锅搞定。"
         ],
         "meta": {
           "unlockDay": "1",
@@ -1254,8 +1319,7 @@
         "folder": "时间线",
         "likes": 22,
         "comments": [
-          "好真实",
-          "抱抱"
+          "「自从追了你，我连开闹钟都挑你发预告的时间」。"
         ],
         "meta": {
           "unlockDay": "1",
@@ -1308,9 +1372,8 @@
         "folder": "时间线",
         "likes": 17,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "论文第四部分请论证为什么看到他会叫宝宝。",
+          "老师，建议先排除一份样本就是小猪的可能。"
         ],
         "meta": {
           "unlockDay": "1",
@@ -1329,8 +1392,7 @@
         "folder": "时间线",
         "likes": 20,
         "comments": [
-          "好真实",
-          "抱抱"
+          "你俩先把原话对一下，我怎么感觉他只是在发誓。"
         ],
         "meta": {
           "unlockDay": "1",
@@ -1379,9 +1441,7 @@
         "folder": "时间线",
         "likes": 15,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "给你一个无聊任务：把最近一周最奇怪的收藏翻出来。"
         ],
         "meta": {
           "unlockDay": "1",
@@ -1398,8 +1458,7 @@
         "folder": "时间线",
         "likes": 18,
         "comments": [
-          "好真实",
-          "抱抱"
+          "瞬移的时候带上我，我给你占调料台的位置。"
         ],
         "meta": {
           "unlockDay": "1",
@@ -1447,9 +1506,8 @@
         "folder": "时间线",
         "likes": 13,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "下午五点开始看菜单，感觉上班就是为了这一口。",
+          "吃完今天就自动下班，精神上先下班了。"
         ],
         "meta": {
           "unlockDay": "1",
@@ -1466,8 +1524,7 @@
         "folder": "时间线",
         "likes": 16,
         "comments": [
-          "好真实",
-          "抱抱"
+          "越提醒自己别想，脑子越像开了自动播放。"
         ],
         "meta": {
           "unlockDay": "1",
@@ -1484,9 +1541,8 @@
         "folder": "时间线",
         "likes": 12,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "蓝色那本一直记在心愿单里，发了请踹我一下。",
+          "我记得为这本存过一次开售提醒。"
         ],
         "meta": {
           "unlockDay": "2",
@@ -1505,8 +1561,7 @@
         "folder": "时间线",
         "likes": 15,
         "comments": [
-          "好真实",
-          "抱抱"
+          "这个理由比转发五百字的抽奖文案实在。"
         ],
         "meta": {
           "unlockDay": "2",
@@ -1559,9 +1614,7 @@
         "folder": "时间线",
         "likes": 24,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "宇宙如果听见了，记得给我一个会回消息的。"
         ],
         "meta": {
           "unlockDay": "2",
@@ -1580,8 +1633,7 @@
         "folder": "时间线",
         "likes": 13,
         "comments": [
-          "好真实",
-          "抱抱"
+          "他说去买瓶水，你脑子里已经演到人家递二维码了。"
         ],
         "meta": {
           "unlockDay": "2",
@@ -1630,9 +1682,7 @@
         "folder": "时间线",
         "likes": 22,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "我早上看了一次表，过了一个世纪再看才十点半。"
         ],
         "meta": {
           "unlockDay": "2",
@@ -1649,8 +1699,7 @@
         "folder": "时间线",
         "likes": 25,
         "comments": [
-          "好真实",
-          "抱抱"
+          "这种日子反而适合记一句吃了什么，过段时间再看挺有意思。"
         ],
         "meta": {
           "unlockDay": "2",
@@ -1698,9 +1747,7 @@
         "folder": "时间线",
         "likes": 20,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "我把它放到够不着的柜子上了，后来我站起来拿了。"
         ],
         "meta": {
           "unlockDay": "2",
@@ -1717,8 +1764,7 @@
         "folder": "时间线",
         "likes": 23,
         "comments": [
-          "好真实",
-          "抱抱"
+          "今晚先别给自己加事了，能早点躺下就算赚到。"
         ],
         "meta": {
           "unlockDay": "2",
@@ -1735,9 +1781,7 @@
         "folder": "时间线",
         "likes": 19,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "点开主页才知道在给谁过生日，那一秒真的会愣住。"
         ],
         "meta": {
           "unlockDay": "3",
@@ -1756,8 +1800,7 @@
         "folder": "时间线",
         "likes": 22,
         "comments": [
-          "好真实",
-          "抱抱"
+          "「不营业」三个字，以为你在说我那位失踪三周的担。"
         ],
         "meta": {
           "unlockDay": "3",
@@ -1810,9 +1853,7 @@
         "folder": "时间线",
         "likes": 17,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "「谢谢你这个月只发一张自拍，让我每次打开都像第一次。」"
         ],
         "meta": {
           "unlockDay": "3",
@@ -1831,8 +1872,7 @@
         "folder": "时间线",
         "likes": 20,
         "comments": [
-          "好真实",
-          "抱抱"
+          "有时候还挺想谢谢当时随手刷视频的自己。"
         ],
         "meta": {
           "unlockDay": "3",
@@ -1881,9 +1921,7 @@
         "folder": "时间线",
         "likes": 15,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "能随便去楼下兜一圈的时候，真的不会想到这也值得盼。"
         ],
         "meta": {
           "unlockDay": "3",
@@ -1900,8 +1938,7 @@
         "folder": "时间线",
         "likes": 18,
         "comments": [
-          "好真实",
-          "抱抱"
+          "我专门建了一个叫待看的文件夹，打开它又存了新的。"
         ],
         "meta": {
           "unlockDay": "3",
@@ -1949,9 +1986,7 @@
         "folder": "时间线",
         "likes": 13,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "刚关掉背景音那几分钟总想找点事做。"
         ],
         "meta": {
           "unlockDay": "3",
@@ -1968,8 +2003,7 @@
         "folder": "时间线",
         "likes": 16,
         "comments": [
-          "好真实",
-          "抱抱"
+          "留点力气给明天吧，今天这页可以先翻过去了。"
         ],
         "meta": {
           "unlockDay": "3",
@@ -1986,9 +2020,7 @@
         "folder": "时间线",
         "likes": 12,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "我跟朋友吐槽归吐槽，外人转述我就想出来逐句纠正。"
         ],
         "meta": {
           "unlockDay": "4",
@@ -2007,8 +2039,7 @@
         "folder": "时间线",
         "likes": 15,
         "comments": [
-          "好真实",
-          "抱抱"
+          "先蹲个发生了什么，感觉事情已经大到一句话说不完。"
         ],
         "meta": {
           "unlockDay": "4",
@@ -2061,9 +2092,7 @@
         "folder": "时间线",
         "likes": 24,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "好奇这次是谁在闹，我光看这六个字就想笑。"
         ],
         "meta": {
           "unlockDay": "4",
@@ -2082,8 +2111,7 @@
         "folder": "时间线",
         "likes": 13,
         "comments": [
-          "好真实",
-          "抱抱"
+          "我最近每看一次待办就想说一次这个词。"
         ],
         "meta": {
           "unlockDay": "4",
@@ -2132,9 +2160,7 @@
         "folder": "时间线",
         "likes": 22,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "我在地铁上忍笑失败，旁边的人跟我对视了两秒。"
         ],
         "meta": {
           "unlockDay": "4",
@@ -2151,8 +2177,7 @@
         "folder": "时间线",
         "likes": 25,
         "comments": [
-          "好真实",
-          "抱抱"
+          "买到喜欢的耳饰，我回家洗脸之前还会再戴一会儿。"
         ],
         "meta": {
           "unlockDay": "4",
@@ -2200,9 +2225,7 @@
         "folder": "时间线",
         "likes": 20,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "比昨天好一点就行，先记住今天怎么过来的。"
         ],
         "meta": {
           "unlockDay": "4",
@@ -2219,8 +2242,7 @@
         "folder": "时间线",
         "likes": 23,
         "comments": [
-          "好真实",
-          "抱抱"
+          "收到晚安了，我也准备刷完这一条就去关灯。"
         ],
         "meta": {
           "unlockDay": "4",
@@ -2237,9 +2259,7 @@
         "folder": "时间线",
         "likes": 19,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "我刷到这个话题就很难退出，明明两分钟前还在看别的。"
         ],
         "meta": {
           "unlockDay": "5",
@@ -2258,8 +2278,7 @@
         "folder": "时间线",
         "likes": 22,
         "comments": [
-          "好真实",
-          "抱抱"
+          "我觉得脾气稳、能把话讲清楚，比年龄本身更加分。"
         ],
         "meta": {
           "unlockDay": "5",
@@ -2295,8 +2314,7 @@
         "folder": "时间线",
         "likes": 20,
         "comments": [
-          "好真实",
-          "抱抱"
+          "我翻到去年写的「今天买到了最后一个蛋挞」，居然还能记得那条街。"
         ],
         "meta": {
           "unlockDay": "5",
@@ -2330,9 +2348,7 @@
         "folder": "时间线",
         "likes": 12,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "先把饭吃舒服了，再给自己找一条好看的时间线。"
         ],
         "meta": {
           "unlockDay": "6",
@@ -2350,8 +2366,7 @@
         "folder": "时间线",
         "likes": 15,
         "comments": [
-          "好真实",
-          "抱抱"
+          "支持，晴天连晾完衣服都像完成了一件值得记的事。"
         ],
         "meta": {
           "unlockDay": "6",
@@ -2398,9 +2413,7 @@
         "folder": "时间线",
         "likes": 24,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "有的事其实十分钟就办完，等那十分钟过来能看八次手机。"
         ],
         "meta": {
           "unlockDay": "6",
@@ -2417,8 +2430,7 @@
         "folder": "时间线",
         "likes": 13,
         "comments": [
-          "好真实",
-          "抱抱"
+          "像我昨天窗外那只麻雀，来了不到一分钟，记它记了一天。"
         ],
         "meta": {
           "unlockDay": "6",
@@ -2466,9 +2478,7 @@
         "folder": "时间线",
         "likes": 22,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "是哪个菜的味道？有时候闻到味儿就会先想起家里的厨房。"
         ],
         "meta": {
           "unlockDay": "6",
@@ -2485,8 +2495,7 @@
         "folder": "时间线",
         "likes": 25,
         "comments": [
-          "好真实",
-          "抱抱"
+          "写一行记个关键词就好，明早忘了也知道从哪接上。"
         ],
         "meta": {
           "unlockDay": "6",
@@ -2534,9 +2543,7 @@
         "folder": "时间线",
         "likes": 20,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "这种平平的日子多来几个也挺好。"
         ],
         "meta": {
           "unlockDay": "6",
@@ -2553,8 +2560,7 @@
         "folder": "时间线",
         "likes": 23,
         "comments": [
-          "好真实",
-          "抱抱"
+          "一首听完别开推荐，推荐列表会把夜拉长半小时。"
         ],
         "meta": {
           "unlockDay": "6",
@@ -2571,9 +2577,7 @@
         "folder": "时间线",
         "likes": 19,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "最喜欢不用把外套拎在手上的天气，穿着逛一下午刚好。"
         ],
         "meta": {
           "unlockDay": "7",
@@ -2591,8 +2595,7 @@
         "folder": "时间线",
         "likes": 22,
         "comments": [
-          "好真实",
-          "抱抱"
+          "先给菜单加个主食区，我每次列了三种甜品才想起来。"
         ],
         "meta": {
           "unlockDay": "7",
@@ -2639,9 +2642,7 @@
         "folder": "时间线",
         "likes": 17,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "循环到切歌的时候，脑子还会自己接下一句。"
         ],
         "meta": {
           "unlockDay": "7",
@@ -2658,8 +2659,7 @@
         "folder": "时间线",
         "likes": 20,
         "comments": [
-          "好真实",
-          "抱抱"
+          "我今天收到一条想等很久的回复，分你一点好运。"
         ],
         "meta": {
           "unlockDay": "7",
@@ -2707,9 +2707,7 @@
         "folder": "时间线",
         "likes": 15,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "我有时候故意把以前的搞笑截图翻出来重看，还是会笑。"
         ],
         "meta": {
           "unlockDay": "7",
@@ -2726,8 +2724,7 @@
         "folder": "时间线",
         "likes": 18,
         "comments": [
-          "好真实",
-          "抱抱"
+          "今天买早餐的时候，老板多装了一块我平时会点的点心。"
         ],
         "meta": {
           "unlockDay": "7",
@@ -2775,9 +2772,7 @@
         "folder": "时间线",
         "likes": 13,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "都这么说了，晚饭吃完来报个菜名吧。"
         ],
         "meta": {
           "unlockDay": "7",
@@ -2794,8 +2789,7 @@
         "folder": "时间线",
         "likes": 16,
         "comments": [
-          "好真实",
-          "抱抱"
+          "好，今天的尾巴先收起来。"
         ],
         "meta": {
           "unlockDay": "7",
@@ -2812,9 +2806,7 @@
         "folder": "时间线",
         "likes": 12,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "早醒的那几十分钟最适合坐着慢慢吃个早饭。"
         ],
         "meta": {
           "unlockDay": "8",
@@ -2832,8 +2824,7 @@
         "folder": "时间线",
         "likes": 15,
         "comments": [
-          "好真实",
-          "抱抱"
+          "懂，就是随便选条路一直走，走累了再买杯东西。"
         ],
         "meta": {
           "unlockDay": "8",
@@ -2880,9 +2871,7 @@
         "folder": "时间线",
         "likes": 24,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "看见这一条也去倒了杯水。"
         ],
         "meta": {
           "unlockDay": "8",
@@ -2899,8 +2888,7 @@
         "folder": "时间线",
         "likes": 13,
         "comments": [
-          "好真实",
-          "抱抱"
+          "我想的是小时候巷口卖的糯米饭，每次想吃都只能周末绕过去。"
         ],
         "meta": {
           "unlockDay": "8",
@@ -2948,9 +2936,7 @@
         "folder": "时间线",
         "likes": 22,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "拍了吗？有时候抬头那一秒和照片里的颜色完全不一样。"
         ],
         "meta": {
           "unlockDay": "8",
@@ -2967,8 +2953,7 @@
         "folder": "时间线",
         "likes": 25,
         "comments": [
-          "好真实",
-          "抱抱"
+          "那就把菜单分成饭和面，先挑一边。"
         ],
         "meta": {
           "unlockDay": "8",
@@ -3016,9 +3001,7 @@
         "folder": "时间线",
         "likes": 20,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "我靠等一件快递撑过了整个周一，确实管用。"
         ],
         "meta": {
           "unlockDay": "8",
@@ -3035,8 +3018,7 @@
         "folder": "时间线",
         "likes": 23,
         "comments": [
-          "好真实",
-          "抱抱"
+          "晚安，今天的事可以先放到这儿。"
         ],
         "meta": {
           "unlockDay": "8",
@@ -3053,9 +3035,7 @@
         "folder": "时间线",
         "likes": 19,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "今天能顺手做掉一件就算完成份额了。"
         ],
         "meta": {
           "unlockDay": "9",
@@ -3073,8 +3053,7 @@
         "folder": "时间线",
         "likes": 22,
         "comments": [
-          "好真实",
-          "抱抱"
+          "想去菜市场那种地方，光听别人聊天都挺有意思。"
         ],
         "meta": {
           "unlockDay": "9",
@@ -3121,9 +3100,7 @@
         "folder": "时间线",
         "likes": 17,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "刚下楼发现常买的那家又开门了，快乐来得有点突然。"
         ],
         "meta": {
           "unlockDay": "9",
@@ -3140,8 +3117,7 @@
         "folder": "时间线",
         "likes": 20,
         "comments": [
-          "好真实",
-          "抱抱"
+          "我这边是很淡的灰蓝色，窗外看着比桌面还干净。"
         ],
         "meta": {
           "unlockDay": "9",
@@ -3189,9 +3165,7 @@
         "folder": "时间线",
         "likes": 15,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "可以给特别想留的照片单独建个相册，一翻就找得到。"
         ],
         "meta": {
           "unlockDay": "9",
@@ -3208,8 +3182,7 @@
         "folder": "时间线",
         "likes": 18,
         "comments": [
-          "好真实",
-          "抱抱"
+          "借你吉言，我现在就差把最后一封邮件发完。"
         ],
         "meta": {
           "unlockDay": "9",
@@ -3257,9 +3230,7 @@
         "folder": "时间线",
         "likes": 13,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "那就收工吧，别替明天提前加班。"
         ],
         "meta": {
           "unlockDay": "9",
@@ -3276,8 +3247,7 @@
         "folder": "时间线",
         "likes": 16,
         "comments": [
-          "好真实",
-          "抱抱"
+          "明天在这里再打一次招呼。"
         ],
         "meta": {
           "unlockDay": "9",
@@ -3294,9 +3264,7 @@
         "folder": "时间线",
         "likes": 12,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "进度条今天就先停在这儿吧，假装是网速的问题。"
         ],
         "meta": {
           "unlockDay": "10",
@@ -3314,8 +3282,7 @@
         "folder": "时间线",
         "likes": 15,
         "comments": [
-          "好真实",
-          "抱抱"
+          "我今天最享受的行程是坐着喝完一杯茶，中间没有赶时间。"
         ],
         "meta": {
           "unlockDay": "10",
@@ -3362,9 +3329,7 @@
         "folder": "时间线",
         "likes": 24,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "可以找《深夜食堂》的配乐，放着当背景很舒服。"
         ],
         "meta": {
           "unlockDay": "10",
@@ -3381,8 +3346,7 @@
         "folder": "时间线",
         "likes": 13,
         "comments": [
-          "好真实",
-          "抱抱"
+          "我收藏完下意识倒回去看了第二遍，才想起可以以后再看。"
         ],
         "meta": {
           "unlockDay": "10",
@@ -3430,9 +3394,7 @@
         "folder": "时间线",
         "likes": 22,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "希望是那种买一个面包，店员恰好拿出刚烤好的那种。"
         ],
         "meta": {
           "unlockDay": "10",
@@ -3449,8 +3411,7 @@
         "folder": "时间线",
         "likes": 25,
         "comments": [
-          "好真实",
-          "抱抱"
+          "我今天绕了十分钟路，就为了看看另一条街现在长什么样。"
         ],
         "meta": {
           "unlockDay": "10",
@@ -3498,9 +3459,7 @@
         "folder": "时间线",
         "likes": 20,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "老笑话的坏处是明明记得包袱，却还是会笑。"
         ],
         "meta": {
           "unlockDay": "10",
@@ -3517,8 +3476,7 @@
         "folder": "时间线",
         "likes": 23,
         "comments": [
-          "好真实",
-          "抱抱"
+          "关屏去躺一会儿吧，今天收得挺整齐的。"
         ],
         "meta": {
           "unlockDay": "10",
@@ -3535,9 +3493,7 @@
         "folder": "时间线",
         "likes": 19,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "小假可以先从下班不安排后半场开始。"
         ],
         "meta": {
           "unlockDay": "11",
@@ -3555,8 +3511,7 @@
         "folder": "时间线",
         "likes": 22,
         "comments": [
-          "好真实",
-          "抱抱"
+          "海边找个能坐的台阶就行，我可以从下午坐到天黑。"
         ],
         "meta": {
           "unlockDay": "11",
@@ -3603,9 +3558,7 @@
         "folder": "时间线",
         "likes": 17,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "我也来许愿，今晚刷到这条的人都能早点关灯。"
         ],
         "meta": {
           "unlockDay": "11",
@@ -3622,8 +3575,7 @@
         "folder": "时间线",
         "likes": 20,
         "comments": [
-          "好真实",
-          "抱抱"
+          "把窗户也开一条缝吧，我最喜欢这个季节拉开窗帘的声音。"
         ],
         "meta": {
           "unlockDay": "11",
@@ -3671,9 +3623,7 @@
         "folder": "时间线",
         "likes": 15,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "照片会帮我记住那会儿总去哪个地方，比日期还好认。"
         ],
         "meta": {
           "unlockDay": "11",
@@ -3690,8 +3640,7 @@
         "folder": "时间线",
         "likes": 18,
         "comments": [
-          "好真实",
-          "抱抱"
+          "平顺的一天值得截个图存档。"
         ],
         "meta": {
           "unlockDay": "11",
@@ -3739,9 +3688,7 @@
         "folder": "时间线",
         "likes": 13,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "有期待也先留一点给明早拆。"
         ],
         "meta": {
           "unlockDay": "11",
@@ -3758,8 +3705,7 @@
         "folder": "时间线",
         "likes": 16,
         "comments": [
-          "好真实",
-          "抱抱"
+          "吃完饭稍微走一圈，给今天收个尾。"
         ],
         "meta": {
           "unlockDay": "11",
@@ -3776,9 +3722,7 @@
         "folder": "时间线",
         "likes": 12,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "我比较想念人行道上每一家店的灯都亮起来的那会儿。"
         ],
         "meta": {
           "unlockDay": "12",
@@ -3796,8 +3740,7 @@
         "folder": "时间线",
         "likes": 15,
         "comments": [
-          "好真实",
-          "抱抱"
+          "新品第一口是什么味？包装好看很容易让我先掏钱。"
         ],
         "meta": {
           "unlockDay": "12",
@@ -3844,9 +3787,7 @@
         "folder": "时间线",
         "likes": 24,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "蹲个表情包指路，我聊天里来回只有那几张。"
         ],
         "meta": {
           "unlockDay": "12",
@@ -3863,8 +3804,7 @@
         "folder": "时间线",
         "likes": 13,
         "comments": [
-          "好真实",
-          "抱抱"
+          "能先解决其中一件小事，剩下的可能也会顺眼一点。"
         ],
         "meta": {
           "unlockDay": "12",
@@ -3912,9 +3852,7 @@
         "folder": "时间线",
         "likes": 22,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "今天的饭盒清空就算小成就，记一笔。"
         ],
         "meta": {
           "unlockDay": "12",
@@ -3931,8 +3869,7 @@
         "folder": "时间线",
         "likes": 25,
         "comments": [
-          "好真实",
-          "抱抱"
+          "我收藏了三份旅行路线，还没走出家门，懂了。"
         ],
         "meta": {
           "unlockDay": "12",
@@ -3980,9 +3917,7 @@
         "folder": "时间线",
         "likes": 20,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "给自己多留一杯东西慢慢喝的时间。"
         ],
         "meta": {
           "unlockDay": "12",
@@ -3999,8 +3934,7 @@
         "folder": "时间线",
         "likes": 23,
         "comments": [
-          "好真实",
-          "抱抱"
+          "今天打烊，明天营业。"
         ],
         "meta": {
           "unlockDay": "12",
@@ -4017,9 +3951,7 @@
         "folder": "时间线",
         "likes": 19,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "我昨天把充电器放到床够不着的地方，确实早睡了十分钟。"
         ],
         "meta": {
           "unlockDay": "13",
@@ -4037,8 +3969,7 @@
         "folder": "时间线",
         "likes": 22,
         "comments": [
-          "好真实",
-          "抱抱"
+          "我最近爱点热豆浆，想要甜一点就加半勺糖。"
         ],
         "meta": {
           "unlockDay": "13",
@@ -4085,9 +4016,7 @@
         "folder": "时间线",
         "likes": 17,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "我最近循环的是陈绮贞的《旅行的意义》，晚上听很合适。"
         ],
         "meta": {
           "unlockDay": "13",
@@ -4104,8 +4033,7 @@
         "folder": "时间线",
         "likes": 20,
         "comments": [
-          "好真实",
-          "抱抱"
+          "我打算周末挑一条先看完，其他的还想继续存。"
         ],
         "meta": {
           "unlockDay": "13",
@@ -4153,9 +4081,7 @@
         "folder": "时间线",
         "likes": 15,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "等睡了一觉再看，有些问题自己就排好轻重了。"
         ],
         "meta": {
           "unlockDay": "13",
@@ -4172,8 +4098,7 @@
         "folder": "时间线",
         "likes": 18,
         "comments": [
-          "好真实",
-          "抱抱"
+          "每天想吃的一样样挑，先让今晚的菜单有个着落。"
         ],
         "meta": {
           "unlockDay": "13",
@@ -4221,9 +4146,7 @@
         "folder": "时间线",
         "likes": 13,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "饭后直接坐好发呆，谁来都叫不动了。"
         ],
         "meta": {
           "unlockDay": "13",
@@ -4240,8 +4163,7 @@
         "folder": "时间线",
         "likes": 16,
         "comments": [
-          "好真实",
-          "抱抱"
+          "希望明天比今天早点放下手机。"
         ],
         "meta": {
           "unlockDay": "13",
@@ -4258,9 +4180,7 @@
         "folder": "时间线",
         "likes": 12,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "我先从把昨天用过的杯子全收走开始。"
         ],
         "meta": {
           "unlockDay": "14",
@@ -4278,8 +4198,7 @@
         "folder": "时间线",
         "likes": 15,
         "comments": [
-          "好真实",
-          "抱抱"
+          "这种歌单通勤听到最后一首时，总有一点不想下车。"
         ],
         "meta": {
           "unlockDay": "14",
@@ -4326,9 +4245,7 @@
         "folder": "时间线",
         "likes": 24,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "最后一瓶冰水在我伸手的时候还没被拿走，算一件。"
         ],
         "meta": {
           "unlockDay": "14",
@@ -4345,8 +4262,7 @@
         "folder": "时间线",
         "likes": 13,
         "comments": [
-          "好真实",
-          "抱抱"
+          "今天哪首留在脑子里最久？"
         ],
         "meta": {
           "unlockDay": "14",
@@ -4394,9 +4310,7 @@
         "folder": "时间线",
         "likes": 22,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "能挑到自己喜欢吃的那一口，这顿就值了。"
         ],
         "meta": {
           "unlockDay": "14",
@@ -4413,8 +4327,7 @@
         "folder": "时间线",
         "likes": 25,
         "comments": [
-          "好真实",
-          "抱抱"
+          "把倒计时关掉一会儿，去做件有具体结果的小事。"
         ],
         "meta": {
           "unlockDay": "14",
@@ -4462,9 +4375,7 @@
         "folder": "时间线",
         "likes": 20,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "是那种当时觉得没什么，晚上想起来又笑一下的吗。"
         ],
         "meta": {
           "unlockDay": "14",
@@ -4481,8 +4392,7 @@
         "folder": "时间线",
         "likes": 23,
         "comments": [
-          "好真实",
-          "抱抱"
+          "晚安啦，等明天睡醒再上来。"
         ],
         "meta": {
           "unlockDay": "14",
@@ -4499,9 +4409,7 @@
         "folder": "时间线",
         "likes": 286,
         "comments": [
-          "有时候梦真的会影响心情",
-          "我觉得不用过度解读",
-          "抱抱，别想太多了"
+          "亲近的人难免会依赖吧，自己觉得自在最重要。"
         ],
         "meta": {
           "unlockDay": "5",
@@ -4518,9 +4426,7 @@
         "folder": "时间线",
         "likes": 142,
         "comments": [
-          "有时候梦真的会影响心情",
-          "我觉得不用过度解读",
-          "抱抱，别想太多了"
+          "我也梦到过现实里根本不会发生的事，洗完脸就忘了一半。"
         ],
         "meta": {
           "unlockDay": "5",
@@ -4537,9 +4443,7 @@
         "folder": "时间线",
         "likes": 93,
         "comments": [
-          "有时候梦真的会影响心情",
-          "我觉得不用过度解读",
-          "抱抱，别想太多了"
+          "有时醒了只剩一个感觉，倒是想不起是谁出现在梦里。"
         ],
         "meta": {
           "unlockDay": "5",
@@ -4660,8 +4564,7 @@
         "folder": "时间线",
         "likes": 83,
         "comments": [
-          "追星人的数学都是这个时候学会的",
-          "先把购物车关了哈哈"
+          "你懂，连他今天发型不好看都只能我自己说。"
         ],
         "meta": {
           "unlockDay": "1",
@@ -4678,8 +4581,7 @@
         "folder": "时间线",
         "likes": 112,
         "comments": [
-          "仪式感有了",
-          "现生：我谢谢你"
+          "发生什么了，先来这里坐一会儿再说。"
         ],
         "meta": {
           "unlockDay": "2",
@@ -4696,8 +4598,7 @@
         "folder": "时间线",
         "likes": 45,
         "comments": [
-          "五分钟变半小时",
-          "太真实了"
+          "今天是看到哪条公告开始生气了。"
         ],
         "meta": {
           "unlockDay": "3",
@@ -4714,8 +4615,7 @@
         "folder": "时间线",
         "likes": 7,
         "comments": [
-          "可以先挂个号吗",
-          "医生：又是你啊"
+          "先让我吃口瓜，哪位又在欺负人。"
         ],
         "meta": {
           "unlockDay": "4",
@@ -4732,8 +4632,7 @@
         "folder": "时间线",
         "likes": 61,
         "comments": [
-          "我甚至能背鼓点",
-          "耳机摘了脑子里还在响"
+          "现在已经发展到看到未接来电也要纳尼一下。"
         ],
         "meta": {
           "handle": "room_042",
@@ -4750,8 +4649,7 @@
         "folder": "时间线",
         "likes": 143,
         "comments": [
-          "我也是这样然后半夜下单",
-          "别说了"
+          "你是找长相像的还是笑起来像的，这两个方向差很多。"
         ],
         "meta": {
           "handle": "bluepeach",
@@ -4768,8 +4666,7 @@
         "folder": "时间线",
         "likes": 39,
         "comments": [
-          "这种随机掉落最幸福",
-          "懂！"
+          "全家出动都没找到的话，可能只能多看两遍本人。"
         ],
         "meta": {
           "handle": "pocket_day",
@@ -4786,8 +4683,7 @@
         "folder": "时间线",
         "likes": 87,
         "comments": [
-          "我用活页册",
-          "卡套分装很方便"
+          "每次他把脸皱成一团的时候，就很难不存图。"
         ],
         "meta": {
           "handle": "slowly_fan",
@@ -4804,8 +4700,7 @@
         "folder": "时间线",
         "likes": 171,
         "comments": [
-          "至少开始了哈哈",
-          "这也算进度"
+          "一睁眼先收菜，现实里的早餐倒是忘得一干二净。"
         ],
         "meta": {
           "handle": "soft_day_02",
@@ -4822,8 +4717,8 @@
         "folder": "时间线",
         "likes": 52,
         "comments": [
-          "repo真的会让人冲动",
-          "先看看钱包"
+          "穿浅色衣服就灰底，想拍得像电影海报我会选黑底。",
+          "站到镜头前发现光太暗的话就换灰的，比较显脸。"
         ],
         "meta": {
           "handle": "mood_for_tws",
@@ -4840,8 +4735,7 @@
         "folder": "时间线",
         "likes": 118,
         "comments": [
-          "现场真的不一样",
-          "希望下次能去"
+          "看到「秘密」以为要爆料，结果只好自己猜。"
         ],
         "meta": {
           "handle": "filmroll_02",
@@ -4858,8 +4752,7 @@
         "folder": "时间线",
         "likes": 73,
         "comments": [
-          "蛋糕无罪",
-          "吃完再睡哈哈"
+          "我选 E，但会在三分钟之后马上改成 F。"
         ],
         "meta": {
           "handle": "morning_42",
@@ -4876,8 +4769,7 @@
         "folder": "时间线",
         "likes": 45,
         "comments": [
-          "第一首不能动",
-          "我也是固定开场"
+          "相册从没整理成功过，每次都只是给喜欢的图再点一遍爱心。"
         ],
         "meta": {
           "handle": "concert_ready",
@@ -4894,8 +4786,7 @@
         "folder": "时间线",
         "likes": 83,
         "comments": [
-          "追星人的数学都是这个时候学会的",
-          "先把购物车关了哈哈"
+          "那我悄悄点个赞，也假装没见过你。"
         ],
         "meta": {
           "unlockDay": "1",
@@ -4915,8 +4806,7 @@
         "folder": "时间线",
         "likes": 83,
         "comments": [
-          "追星人的数学都是这个时候学会的",
-          "先把购物车关了哈哈"
+          "我躺下前把它放床尾，最后人也跟着挪到床尾了。"
         ],
         "meta": {
           "unlockDay": "1",
@@ -4936,8 +4826,7 @@
         "folder": "时间线",
         "likes": 83,
         "comments": [
-          "追星人的数学都是这个时候学会的",
-          "先把购物车关了哈哈"
+          "希望这个功能还有个午休十五分钟充到六成的选项。"
         ],
         "meta": {
           "unlockDay": "2",
@@ -4957,8 +4846,7 @@
         "folder": "时间线",
         "likes": 83,
         "comments": [
-          "追星人的数学都是这个时候学会的",
-          "先把购物车关了哈哈"
+          "随便放一张专辑听到完，中途都不用想接下来干嘛。"
         ],
         "meta": {
           "unlockDay": "3",
@@ -4978,9 +4866,7 @@
         "folder": "时间线",
         "likes": 19,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "高尺的话不用担心天气，但我还是想去 KSPO 听一次。"
         ],
         "meta": {
           "unlockDay": "1",
@@ -4999,8 +4885,7 @@
         "folder": "时间线",
         "likes": 22,
         "comments": [
-          "好真实",
-          "抱抱"
+          "天上下之前能不能沿路发张地图，让我也找一个。"
         ],
         "meta": {
           "unlockDay": "1",
@@ -5053,9 +4938,7 @@
         "folder": "时间线",
         "likes": 17,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "后面的台词可以忘，刚看到数据时原地坐直那一下忘不了。"
         ],
         "meta": {
           "unlockDay": "1",
@@ -5074,8 +4957,7 @@
         "folder": "时间线",
         "likes": 20,
         "comments": [
-          "好真实",
-          "抱抱"
+          "我最想念放假回家之后第二天醒来都不用看时间。"
         ],
         "meta": {
           "unlockDay": "1",
@@ -5124,9 +5006,7 @@
         "folder": "时间线",
         "likes": 15,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "看见脚印了，给你旁边也留一个。"
         ],
         "meta": {
           "unlockDay": "1",
@@ -5143,8 +5023,7 @@
         "folder": "时间线",
         "likes": 18,
         "comments": [
-          "好真实",
-          "抱抱"
+          "下班路上连闻见面包店都要重新考虑菜单。"
         ],
         "meta": {
           "unlockDay": "1",
@@ -5192,9 +5071,7 @@
         "folder": "时间线",
         "likes": 13,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "今天最晚也就到这里了，其他的留给明天早上的自己。"
         ],
         "meta": {
           "unlockDay": "1",
@@ -5211,8 +5088,7 @@
         "folder": "时间线",
         "likes": 16,
         "comments": [
-          "好真实",
-          "抱抱"
+          "我也准备睡了，明天有新的东西再说。"
         ],
         "meta": {
           "unlockDay": "1",
@@ -5229,9 +5105,7 @@
         "folder": "时间线",
         "likes": 12,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "这句话的重音全在「我哥哥」三个字上。"
         ],
         "meta": {
           "unlockDay": "2",
@@ -5250,8 +5124,7 @@
         "folder": "时间线",
         "likes": 15,
         "comments": [
-          "好真实",
-          "抱抱"
+          "「我的眼睛只能装下一颗星」这句好像可以写在照片背面。"
         ],
         "meta": {
           "unlockDay": "2",
@@ -5304,9 +5177,7 @@
         "folder": "时间线",
         "likes": 24,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "猪第一次意识到自己有心灵感应，已经在锅里了。"
         ],
         "meta": {
           "unlockDay": "2",
@@ -5325,8 +5196,7 @@
         "folder": "时间线",
         "likes": 13,
         "comments": [
-          "好真实",
-          "抱抱"
+          "那我先跟宇宙排个队，许一个不用等回执的愿。"
         ],
         "meta": {
           "unlockDay": "2",
@@ -5375,9 +5245,7 @@
         "folder": "时间线",
         "likes": 22,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "我下班最想干的事，两样一块儿解决就去买饭顺便走回家。"
         ],
         "meta": {
           "unlockDay": "2",
@@ -5394,8 +5262,7 @@
         "folder": "时间线",
         "likes": 25,
         "comments": [
-          "好真实",
-          "抱抱"
+          "我每次在等一条消息的时候也会感觉这个下午比别人长。"
         ],
         "meta": {
           "unlockDay": "2",
@@ -5443,9 +5310,7 @@
         "folder": "时间线",
         "likes": 20,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "我晚上会把白天跳过的慢歌再放一次，终于听得进去了。"
         ],
         "meta": {
           "unlockDay": "2",
@@ -5462,8 +5327,7 @@
         "folder": "时间线",
         "likes": 23,
         "comments": [
-          "好真实",
-          "抱抱"
+          "那明天先给自己留一个慢慢吃早餐的时间。"
         ],
         "meta": {
           "unlockDay": "2",
@@ -5480,9 +5344,7 @@
         "folder": "时间线",
         "likes": 19,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "是剧还是小说？如果是书，我也在犹豫要不要从第一章开始。"
         ],
         "meta": {
           "unlockDay": "3",
@@ -5501,8 +5363,7 @@
         "folder": "时间线",
         "likes": 22,
         "comments": [
-          "好真实",
-          "抱抱"
+          "你想看甜一点的还是看完会想半天的？两个收藏夹都满了。"
         ],
         "meta": {
           "unlockDay": "3",
@@ -5555,9 +5416,7 @@
         "folder": "时间线",
         "likes": 17,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "我上次追到把他出场的三秒来回拉进度条，是真的走火入魔。"
         ],
         "meta": {
           "unlockDay": "3",
@@ -5576,8 +5435,7 @@
         "folder": "时间线",
         "likes": 20,
         "comments": [
-          "好真实",
-          "抱抱"
+          "结果看完还是好想问，你那句「秘密」指的是谁。"
         ],
         "meta": {
           "unlockDay": "3",
@@ -5626,9 +5484,7 @@
         "folder": "时间线",
         "likes": 15,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "手机还剩八成，我今天倒是一直在低电量模式。"
         ],
         "meta": {
           "unlockDay": "3",
@@ -5645,8 +5501,7 @@
         "folder": "时间线",
         "likes": 18,
         "comments": [
-          "好真实",
-          "抱抱"
+          "冰柠檬茶第一口下去，我可以瞬间从椅子上坐直。"
         ],
         "meta": {
           "unlockDay": "3",
@@ -5694,9 +5549,7 @@
         "folder": "时间线",
         "likes": 13,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "有时是前奏那几秒就够，刚听到就轻松一点。"
         ],
         "meta": {
           "unlockDay": "3",
@@ -5713,8 +5566,7 @@
         "folder": "时间线",
         "likes": 16,
         "comments": [
-          "好真实",
-          "抱抱"
+          "晚安，你的这条是我睡前刷到的最后一条了。"
         ],
         "meta": {
           "unlockDay": "3",
@@ -5731,9 +5583,7 @@
         "folder": "时间线",
         "likes": 12,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "想蹲那种一笑起来眼睛就弯下去的，有没有对照图。"
         ],
         "meta": {
           "unlockDay": "4",
@@ -5752,8 +5602,7 @@
         "folder": "时间线",
         "likes": 15,
         "comments": [
-          "好真实",
-          "抱抱"
+          "代餐不好找，我倒是能把他那条直拍再看一遍。"
         ],
         "meta": {
           "unlockDay": "4",
@@ -5806,9 +5655,7 @@
         "folder": "时间线",
         "likes": 24,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "想要干净一点就灰底，头发轮廓清楚的话拍黑底很有氛围。"
         ],
         "meta": {
           "unlockDay": "4",
@@ -5827,8 +5674,7 @@
         "folder": "时间线",
         "likes": 13,
         "comments": [
-          "好真实",
-          "抱抱"
+          "我回放最多的是刚出场那几秒，队形一变就想再看。"
         ],
         "meta": {
           "unlockDay": "4",
@@ -5876,9 +5722,7 @@
         "folder": "时间线",
         "likes": 22,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "趁当时还记得，写一句就够。以后翻到会想起那天。"
         ],
         "meta": {
           "unlockDay": "4",
@@ -5895,8 +5739,7 @@
         "folder": "时间线",
         "likes": 25,
         "comments": [
-          "好真实",
-          "抱抱"
+          "平静过完一天也挺好，更新留给明天的你。"
         ],
         "meta": {
           "unlockDay": "4",
@@ -5944,9 +5787,7 @@
         "folder": "时间线",
         "likes": 20,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "也祝你今天想办的事情一次就办成。"
         ],
         "meta": {
           "unlockDay": "4",
@@ -5963,8 +5804,7 @@
         "folder": "时间线",
         "likes": 23,
         "comments": [
-          "好真实",
-          "抱抱"
+          "明天见，今天先把手机放下。"
         ],
         "meta": {
           "unlockDay": "4",
@@ -5981,9 +5821,7 @@
         "folder": "时间线",
         "likes": 19,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "想到和很亲近的人分开会难受，你还可以给自己留点喜欢做的事。"
         ],
         "meta": {
           "unlockDay": "5",
@@ -6002,8 +5840,7 @@
         "folder": "时间线",
         "likes": 22,
         "comments": [
-          "好真实",
-          "抱抱"
+          "被摸头的那一秒大概就够把那几句逞强的话全忘了。"
         ],
         "meta": {
           "unlockDay": "5",
@@ -6039,8 +5876,7 @@
         "folder": "时间线",
         "likes": 20,
         "comments": [
-          "好真实",
-          "抱抱"
+          "我今天的小快乐是路过那棵树，发现掉下来的叶子比昨天更多了。"
         ],
         "meta": {
           "unlockDay": "5",
@@ -6074,9 +5910,7 @@
         "folder": "时间线",
         "likes": 12,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "我投少冰葡萄汁，甜得刚好，喝完还有点酸。"
         ],
         "meta": {
           "unlockDay": "6",
@@ -6094,8 +5928,7 @@
         "folder": "时间线",
         "likes": 15,
         "comments": [
-          "好真实",
-          "抱抱"
+          "我最近一直放《家后》，听到副歌就又从头开一遍。"
         ],
         "meta": {
           "unlockDay": "6",
@@ -6142,9 +5975,7 @@
         "folder": "时间线",
         "likes": 24,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "太阳好的时候拿杯水出去坐五分钟也挺舒服。"
         ],
         "meta": {
           "unlockDay": "6",
@@ -6161,8 +5992,7 @@
         "folder": "时间线",
         "likes": 13,
         "comments": [
-          "好真实",
-          "抱抱"
+          "今天哪道比昨天好一点？我吃饭就靠这种小惊喜。"
         ],
         "meta": {
           "unlockDay": "6",
@@ -6210,9 +6040,7 @@
         "folder": "时间线",
         "likes": 22,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "照常吃饭、照常睡觉，有时候已经做了很多。"
         ],
         "meta": {
           "unlockDay": "6",
@@ -6229,8 +6057,7 @@
         "folder": "时间线",
         "likes": 25,
         "comments": [
-          "好真实",
-          "抱抱"
+          "尤其是等了半天消息，最后手机安安静静，也能松口气。"
         ],
         "meta": {
           "unlockDay": "6",
@@ -6278,9 +6105,7 @@
         "folder": "时间线",
         "likes": 20,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "我今天的大快乐就是奶茶吸到第一颗珍珠。"
         ],
         "meta": {
           "unlockDay": "6",
@@ -6297,8 +6122,7 @@
         "folder": "时间线",
         "likes": 23,
         "comments": [
-          "好真实",
-          "抱抱"
+          "晚安，明天睡饱再聊。"
         ],
         "meta": {
           "unlockDay": "6",
@@ -6315,9 +6139,7 @@
         "folder": "时间线",
         "likes": 19,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "想吃什么，报个名字让我看看要不要也加到自己的清单里。"
         ],
         "meta": {
           "unlockDay": "7",
@@ -6335,8 +6157,7 @@
         "folder": "时间线",
         "likes": 22,
         "comments": [
-          "好真实",
-          "抱抱"
+          "我最喜欢沿着没什么车的小路走，走到哪算哪。"
         ],
         "meta": {
           "unlockDay": "7",
@@ -6383,9 +6204,7 @@
         "folder": "时间线",
         "likes": 17,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "我把待看的视频存了三个月，新发的倒是立刻点了。"
         ],
         "meta": {
           "unlockDay": "7",
@@ -6402,8 +6221,7 @@
         "folder": "时间线",
         "likes": 20,
         "comments": [
-          "好真实",
-          "抱抱"
+          "希望窗帘一拉开就有太阳，这样早起也没那么亏。"
         ],
         "meta": {
           "unlockDay": "7",
@@ -6451,9 +6269,7 @@
         "folder": "时间线",
         "likes": 15,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "安静的时候连放水的声音都突然听得特别清楚。"
         ],
         "meta": {
           "unlockDay": "7",
@@ -6470,8 +6286,7 @@
         "folder": "时间线",
         "likes": 18,
         "comments": [
-          "好真实",
-          "抱抱"
+          "熟路上有家常去的店，光想起来就好像走到了门口。"
         ],
         "meta": {
           "unlockDay": "7",
@@ -6519,9 +6334,7 @@
         "folder": "时间线",
         "likes": 13,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "可以给今天写一句话，写完就先不往后想了。"
         ],
         "meta": {
           "unlockDay": "7",
@@ -6538,8 +6351,7 @@
         "folder": "时间线",
         "likes": 16,
         "comments": [
-          "好真实",
-          "抱抱"
+          "好，明天接着在这儿见。"
         ],
         "meta": {
           "unlockDay": "7",
@@ -6556,9 +6368,7 @@
         "folder": "时间线",
         "likes": 12,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "醒来感觉好多了的时候，我会想给自己慢慢做一顿早餐。"
         ],
         "meta": {
           "unlockDay": "8",
@@ -6576,8 +6386,7 @@
         "folder": "时间线",
         "likes": 15,
         "comments": [
-          "好真实",
-          "抱抱"
+          "海苔脆片我能一边看视频一边把整袋吃完。"
         ],
         "meta": {
           "unlockDay": "8",
@@ -6624,9 +6433,7 @@
         "folder": "时间线",
         "likes": 24,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "有一首歌每次听就会想起回家的那条公交线。"
         ],
         "meta": {
           "unlockDay": "8",
@@ -6643,8 +6450,7 @@
         "folder": "时间线",
         "likes": 13,
         "comments": [
-          "好真实",
-          "抱抱"
+          "发我看一眼，我存表情包的时候从来不嫌多。"
         ],
         "meta": {
           "unlockDay": "8",
@@ -6692,9 +6498,7 @@
         "folder": "时间线",
         "likes": 22,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "我本来只想确认时间，最后连后台花絮也看了。"
         ],
         "meta": {
           "unlockDay": "8",
@@ -6711,8 +6515,7 @@
         "folder": "时间线",
         "likes": 25,
         "comments": [
-          "好真实",
-          "抱抱"
+          "我杯里的水还剩一半，刷到你又喝了两口。"
         ],
         "meta": {
           "unlockDay": "8",
@@ -6760,9 +6563,7 @@
         "folder": "时间线",
         "likes": 20,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "灯亮起来的那一阵最好看，总想在外面多站一会儿。"
         ],
         "meta": {
           "unlockDay": "8",
@@ -6779,8 +6580,7 @@
         "folder": "时间线",
         "likes": 23,
         "comments": [
-          "好真实",
-          "抱抱"
+          "好，剩下的明天再看。"
         ],
         "meta": {
           "unlockDay": "8",
@@ -6797,9 +6597,7 @@
         "folder": "时间线",
         "likes": 19,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "我和朋友在一家咖啡店各玩各的手机一下午，出来还觉得挺开心。"
         ],
         "meta": {
           "unlockDay": "9",
@@ -6817,8 +6615,7 @@
         "folder": "时间线",
         "likes": 22,
         "comments": [
-          "好真实",
-          "抱抱"
+          "试试 Sunset Rollercoaster 的《My Jinji》，很适合边走边听。"
         ],
         "meta": {
           "unlockDay": "9",
@@ -6865,9 +6662,7 @@
         "folder": "时间线",
         "likes": 17,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "今天吃什么？我这个时间最经不起问晚饭。"
         ],
         "meta": {
           "unlockDay": "9",
@@ -6884,8 +6679,7 @@
         "folder": "时间线",
         "likes": 20,
         "comments": [
-          "好真实",
-          "抱抱"
+          "有时候第一眼只会记得照片里旁边那个人当时在笑什么。"
         ],
         "meta": {
           "unlockDay": "9",
@@ -6933,9 +6727,7 @@
         "folder": "时间线",
         "likes": 15,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "今天能耐心把自己的饭吃完就行，事一件件来。"
         ],
         "meta": {
           "unlockDay": "9",
@@ -6952,8 +6744,7 @@
         "folder": "时间线",
         "likes": 18,
         "comments": [
-          "好真实",
-          "抱抱"
+          "先把最短的那段看了吧，我待看区还在不停进新货。"
         ],
         "meta": {
           "unlockDay": "9",
@@ -7001,9 +6792,7 @@
         "folder": "时间线",
         "likes": 13,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "晚安，我也去把床头灯关掉。"
         ],
         "meta": {
           "unlockDay": "9",
@@ -7020,8 +6809,7 @@
         "folder": "时间线",
         "likes": 16,
         "comments": [
-          "好真实",
-          "抱抱"
+          "明天再见，今天就不加更了。"
         ],
         "meta": {
           "unlockDay": "9",
@@ -7038,9 +6826,7 @@
         "folder": "时间线",
         "likes": 12,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "倒杯热水等它凉一点再喝，也算给自己留了五分钟。"
         ],
         "meta": {
           "unlockDay": "10",
@@ -7058,8 +6844,7 @@
         "folder": "时间线",
         "likes": 15,
         "comments": [
-          "好真实",
-          "抱抱"
+          "热饭配汤就是有种今天可以放下心的感觉。"
         ],
         "meta": {
           "unlockDay": "10",
@@ -7106,9 +6891,7 @@
         "folder": "时间线",
         "likes": 24,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "我今天终于踩点赶上公交，也算一个。"
         ],
         "meta": {
           "unlockDay": "10",
@@ -7125,8 +6908,7 @@
         "folder": "时间线",
         "likes": 13,
         "comments": [
-          "好真实",
-          "抱抱"
+          "最想念的是晃到哪家店开着就进去逛一圈。"
         ],
         "meta": {
           "unlockDay": "10",
@@ -7174,9 +6956,7 @@
         "folder": "时间线",
         "likes": 22,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "如果明天有太阳，我打算出门买杯喜欢的饮料。"
         ],
         "meta": {
           "unlockDay": "10",
@@ -7193,8 +6973,7 @@
         "folder": "时间线",
         "likes": 25,
         "comments": [
-          "好真实",
-          "抱抱"
+          "适合把最近想晾的被子拿出去透透气。"
         ],
         "meta": {
           "unlockDay": "10",
@@ -7242,9 +7021,7 @@
         "folder": "时间线",
         "likes": 20,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "今天能过完就很棒了，明天的事留给明天。"
         ],
         "meta": {
           "unlockDay": "10",
@@ -7261,8 +7038,7 @@
         "folder": "时间线",
         "likes": 23,
         "comments": [
-          "好真实",
-          "抱抱"
+          "晚安啦，这条看完就放下手机。"
         ],
         "meta": {
           "unlockDay": "10",
@@ -7279,9 +7055,7 @@
         "folder": "时间线",
         "likes": 19,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "给自己买个爱吃的小东西吧，金额小一点也完全算奖励。"
         ],
         "meta": {
           "unlockDay": "11",
@@ -7299,8 +7073,7 @@
         "folder": "时间线",
         "likes": 22,
         "comments": [
-          "好真实",
-          "抱抱"
+          "我想念的是天刚黑时沿街的招牌，一家家亮起来。"
         ],
         "meta": {
           "unlockDay": "11",
@@ -7347,9 +7120,7 @@
         "folder": "时间线",
         "likes": 17,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "要是拍了就发出来，我相册里最多的也是天。"
         ],
         "meta": {
           "unlockDay": "11",
@@ -7366,8 +7137,7 @@
         "folder": "时间线",
         "likes": 20,
         "comments": [
-          "好真实",
-          "抱抱"
+          "列不完就每天吃一个，给今晚选个开头。"
         ],
         "meta": {
           "unlockDay": "11",
@@ -7415,9 +7185,7 @@
         "folder": "时间线",
         "likes": 15,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "今天早点到被窝里躺一会儿也算休息。"
         ],
         "meta": {
           "unlockDay": "11",
@@ -7434,8 +7202,7 @@
         "folder": "时间线",
         "likes": 18,
         "comments": [
-          "好真实",
-          "抱抱"
+          "热牛奶加一点蜂蜜，喝完杯子顺手拿热水一冲。"
         ],
         "meta": {
           "unlockDay": "11",
@@ -7483,9 +7250,7 @@
         "folder": "时间线",
         "likes": 13,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "我盼的是明天路过常去的店，恰好有喜欢的面包出炉。"
         ],
         "meta": {
           "unlockDay": "11",
@@ -7502,8 +7267,7 @@
         "folder": "时间线",
         "likes": 16,
         "comments": [
-          "好真实",
-          "抱抱"
+          "晚安，今天想不通的先放一放。"
         ],
         "meta": {
           "unlockDay": "11",
@@ -7520,9 +7284,7 @@
         "folder": "时间线",
         "likes": 12,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "喜欢的，写两句没人会专门催你讲完前因后果。"
         ],
         "meta": {
           "unlockDay": "12",
@@ -7540,8 +7302,7 @@
         "folder": "时间线",
         "likes": 15,
         "comments": [
-          "好真实",
-          "抱抱"
+          "平稳也好，给自己留点精神做件顺手的小事。"
         ],
         "meta": {
           "unlockDay": "12",
@@ -7588,9 +7349,7 @@
         "folder": "时间线",
         "likes": 24,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "明天买到了一定要回来发照片，想借你沾点口福。"
         ],
         "meta": {
           "unlockDay": "12",
@@ -7607,8 +7366,7 @@
         "folder": "时间线",
         "likes": 13,
         "comments": [
-          "好真实",
-          "抱抱"
+          "我遇见小狗也总会放慢步子，怕一转身就错过它回头。"
         ],
         "meta": {
           "unlockDay": "12",
@@ -7656,9 +7414,7 @@
         "folder": "时间线",
         "likes": 22,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "那种连终点都不用决定的散步，偶尔想起来真的很惦记。"
         ],
         "meta": {
           "unlockDay": "12",
@@ -7675,8 +7431,7 @@
         "folder": "时间线",
         "likes": 25,
         "comments": [
-          "好真实",
-          "抱抱"
+          "正犹豫要不要点面，刷到这条打算先点了再想。"
         ],
         "meta": {
           "unlockDay": "12",
@@ -7724,9 +7479,7 @@
         "folder": "时间线",
         "likes": 20,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "提前关灯十分钟，躺着听点舒缓的也好。"
         ],
         "meta": {
           "unlockDay": "12",
@@ -7743,8 +7496,7 @@
         "folder": "时间线",
         "likes": 23,
         "comments": [
-          "好真实",
-          "抱抱"
+          "收到了，明天接着说。"
         ],
         "meta": {
           "unlockDay": "12",
@@ -7761,9 +7513,7 @@
         "folder": "时间线",
         "likes": 19,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "我准备把「今晚十二点前」设成提醒，虽然昨天也设过。"
         ],
         "meta": {
           "unlockDay": "13",
@@ -7781,8 +7531,7 @@
         "folder": "时间线",
         "likes": 22,
         "comments": [
-          "好真实",
-          "抱抱"
+          "想吃现做的话，可以找看得到当天出炉时间的烘焙店。"
         ],
         "meta": {
           "unlockDay": "13",
@@ -7829,9 +7578,7 @@
         "folder": "时间线",
         "likes": 17,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "照片之外我还喜欢记一句当时谁说了什么。"
         ],
         "meta": {
           "unlockDay": "13",
@@ -7848,8 +7595,7 @@
         "folder": "时间线",
         "likes": 20,
         "comments": [
-          "好真实",
-          "抱抱"
+          "耳机都带了，这个早上已经有一件事稳稳当当。"
         ],
         "meta": {
           "unlockDay": "13",
@@ -7897,9 +7643,7 @@
         "folder": "时间线",
         "likes": 15,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "没大事也挺好，回家还能有力气给自己做顿饭。"
         ],
         "meta": {
           "unlockDay": "13",
@@ -7916,8 +7660,7 @@
         "folder": "时间线",
         "likes": 18,
         "comments": [
-          "好真实",
-          "抱抱"
+          "愿意把今天那件最急的先办了，就已经省下不少心了。"
         ],
         "meta": {
           "unlockDay": "13",
@@ -7965,9 +7708,7 @@
         "folder": "时间线",
         "likes": 13,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "认真生活打卡，我今天也终于把床单拿去洗了。"
         ],
         "meta": {
           "unlockDay": "13",
@@ -7984,8 +7725,7 @@
         "folder": "时间线",
         "likes": 16,
         "comments": [
-          "好真实",
-          "抱抱"
+          "晚安，留点精神给明天早饭。"
         ],
         "meta": {
           "unlockDay": "13",
@@ -8002,9 +7742,7 @@
         "folder": "时间线",
         "likes": 12,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "这里也给你一个，今天挺不容易的话可以提前收工。"
         ],
         "meta": {
           "unlockDay": "14",
@@ -8022,8 +7760,7 @@
         "folder": "时间线",
         "likes": 15,
         "comments": [
-          "好真实",
-          "抱抱"
+          "最想先去一个散步走累了也找得到长椅的地方。"
         ],
         "meta": {
           "unlockDay": "14",
@@ -8070,9 +7807,7 @@
         "folder": "时间线",
         "likes": 24,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "把以前加过又舍不得删的放一组，说不定又能听一下午。"
         ],
         "meta": {
           "unlockDay": "14",
@@ -8089,8 +7824,7 @@
         "folder": "时间线",
         "likes": 13,
         "comments": [
-          "好真实",
-          "抱抱"
+          "我给未来计划建了个随机抽取清单，周末抽中什么做什么。"
         ],
         "meta": {
           "unlockDay": "14",
@@ -8138,9 +7872,7 @@
         "folder": "时间线",
         "likes": 22,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "我投红豆布丁，凉一点吃真的很舒服。"
         ],
         "meta": {
           "unlockDay": "14",
@@ -8157,8 +7889,7 @@
         "folder": "时间线",
         "likes": 25,
         "comments": [
-          "好真实",
-          "抱抱"
+          "我下班看到楼下那两盏熟悉的灯，就感觉今天可以结束了。"
         ],
         "meta": {
           "unlockDay": "14",
@@ -8206,9 +7937,7 @@
         "folder": "时间线",
         "likes": 20,
         "comments": [
-          "ㅋㅋㅋㅋ",
-          "确实有点",
-          "我也是"
+          "好，今天合上这页。"
         ],
         "meta": {
           "unlockDay": "14",
@@ -8225,8 +7954,7 @@
         "folder": "时间线",
         "likes": 23,
         "comments": [
-          "好真实",
-          "抱抱"
+          "明天来报告一下睡得好不好，今天先关灯。"
         ],
         "meta": {
           "unlockDay": "14",
@@ -8243,9 +7971,7 @@
         "folder": "时间线",
         "likes": 286,
         "comments": [
-          "有时候梦真的会影响心情",
-          "我觉得不用过度解读",
-          "抱抱，别想太多了"
+          "我会，特别是梦里的情绪太真实，醒了还得坐一会儿。"
         ],
         "meta": {
           "unlockDay": "5",
@@ -8262,9 +7988,7 @@
         "folder": "时间线",
         "likes": 142,
         "comments": [
-          "有时候梦真的会影响心情",
-          "我觉得不用过度解读",
-          "抱抱，别想太多了"
+          "分得开啊，习惯跟谁说话是一回事，想怎么相处又是另一回事。"
         ],
         "meta": {
           "unlockDay": "5",
@@ -8281,9 +8005,7 @@
         "folder": "时间线",
         "likes": 93,
         "comments": [
-          "有时候梦真的会影响心情",
-          "我觉得不用过度解读",
-          "抱抱，别想太多了"
+          "昨天看了很久的电影，晚上就梦到自己住进了片子里的街区。"
         ],
         "meta": {
           "unlockDay": "5",
@@ -10292,7 +10014,7 @@
     },
     {
       "id": "d7-start",
-      "label": "第七天 · 进入下一天（剧情待添加）",
+      "label": "第七天 · 13:00 收到康复安排",
       "type": "event",
       "event": "__day7__",
       "target": "2026-02-06",
@@ -10312,7 +10034,32 @@
         {
           "type": "time",
           "key": "",
-          "value": "11:00"
+          "value": "13:00"
+        },
+        {
+          "type": "unlock",
+          "key": "d7-msg-01",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d7-msg-02",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d7-msg-03",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d7-msg-04",
+          "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:申惟发来了4条消息"
         }
       ],
       "next": [],
@@ -10339,6 +10086,219 @@
       "once": true,
       "x": 4880,
       "y": 650
+    },
+    {
+      "id": "d7-reply-sticker",
+      "label": "第七天 · 玩家发完第一轮消息",
+      "type": "event",
+      "event": "d7-player-reply",
+      "target": "2",
+      "conditions": [],
+      "logic": "and",
+      "actions": [],
+      "next": [
+        "d7-show-sticker"
+      ],
+      "once": true,
+      "x": 5080,
+      "y": 330
+    },
+    {
+      "id": "d7-show-sticker",
+      "label": "第七天 · 摸摸表情包",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d7-sticker",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "delayMs": 850,
+      "x": 5080,
+      "y": 380
+    },
+    {
+      "id": "d7-reply-fruit",
+      "label": "第七天 · 玩家发完第二轮消息",
+      "type": "event",
+      "event": "d7-player-reply",
+      "target": "4",
+      "conditions": [],
+      "logic": "and",
+      "actions": [],
+      "next": [
+        "d7-send-ellipsis"
+      ],
+      "once": true,
+      "x": 5080,
+      "y": 430
+    },
+    {
+      "id": "d7-send-ellipsis",
+      "label": "第七天 · 申惟发送省略号",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d7-final-1",
+          "value": true
+        }
+      ],
+      "next": [
+        "d7-send-ok"
+      ],
+      "once": true,
+      "delayMs": 850,
+      "x": 5080,
+      "y": 480
+    },
+    {
+      "id": "d7-send-ok",
+      "label": "第七天 · 申惟答应",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d7-final-2",
+          "value": true
+        }
+      ],
+      "next": [
+        "d7-send-tonight"
+      ],
+      "once": true,
+      "delayMs": 700,
+      "x": 5080,
+      "y": 530
+    },
+    {
+      "id": "d7-send-tonight",
+      "label": "第七天 · 晚上给你带",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d7-final-3",
+          "value": true
+        }
+      ],
+      "next": [
+        "d7-share-notes"
+      ],
+      "once": true,
+      "delayMs": 700,
+      "x": 5080,
+      "y": 580
+    },
+    {
+      "id": "d7-share-notes",
+      "label": "第七天 · 两秒后提示查看共享备忘录",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d7-recovery-note",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "delayMs": 2000,
+      "x": 5080,
+      "y": 630
+    },
+    {
+      "id": "d7-diary-saved",
+      "label": "第七天 · 保存后解锁日记",
+      "type": "event",
+      "event": "d7-diary-saved",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d7-diary",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 5080,
+      "y": 690
+    },
+    {
+      "id": "d8-start",
+      "label": "第八天 · 进入下一天（剧情待添加）",
+      "type": "event",
+      "event": "__day8__",
+      "target": "2026-02-07",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "variable",
+          "key": "activeStoryDay",
+          "value": 8
+        },
+        {
+          "type": "date",
+          "key": "",
+          "value": "2026-02-07"
+        },
+        {
+          "type": "time",
+          "key": "",
+          "value": "11:00"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 5080,
+      "y": 750
+    },
+    {
+      "id": "d7-test-only-ending",
+      "label": "DAY 07 校验专用终点",
+      "type": "ending",
+      "event": "__test_only__",
+      "target": "day07",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "ending",
+          "key": "",
+          "value": "DAY 07 校验完成"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 5080,
+      "y": 800
     }
   ],
   "tests": [
@@ -10479,6 +10439,62 @@
         "d6-msg-14",
         "d6-msg-15",
         "d6-diary"
+      ]
+    },
+    {
+      "name": "DAY 07 · 对话、共享备忘录和日记至第八天",
+      "steps": [
+        {
+          "event": "__day7__",
+          "target": "2026-02-06"
+        },
+        {
+          "event": "read",
+          "target": "d7-msg-04"
+        },
+        {
+          "event": "d7-player-reply",
+          "target": "2"
+        },
+        {
+          "advanceMs": 850
+        },
+        {
+          "event": "read",
+          "target": "d7-sticker"
+        },
+        {
+          "event": "d7-player-reply",
+          "target": "4"
+        },
+        {
+          "advanceMs": 4250
+        },
+        {
+          "event": "read",
+          "target": "d7-recovery-note"
+        },
+        {
+          "event": "d7-diary-saved",
+          "target": ""
+        },
+        {
+          "event": "__day8__",
+          "target": "2026-02-07"
+        },
+        {
+          "event": "__test_only__",
+          "target": "day07"
+        }
+      ],
+      "ending": "DAY 07 校验完成",
+      "expectUnlocked": [
+        "d7-msg-01",
+        "d7-msg-04",
+        "d7-diary",
+        "d7-sticker",
+        "d7-final-3",
+        "d7-recovery-note"
       ]
     }
   ]

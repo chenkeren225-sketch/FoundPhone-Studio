@@ -386,15 +386,17 @@ export function NotesSkin(p: Props) {
   const dayFiveDiaryBody = "昨晚做了一个很恐怖的梦…\n\n梦里和申惟一起去了环球影城，好像还是夏天去的，他穿的是一件衬衣，我穿的什么记不清了。\n\n只记得我们一直牵着手，玩了好几个项目。最后我走累了，我们就坐在了路边的长椅上。我居然还主动抱住他，一直往他怀里钻…\n\n更恐怖的是，申惟低头亲了我…\n\n我对哥哥怎么会有这样的想法呢，那可是亲生哥哥啊…这也太奇怪了";
   const isDaySix = p.virtualTime?.startsWith("2026-02-05") === true;
   const daySixDiaryBody = "申惟申惟申惟！！！你你你你！！！呀呀呀呀！！！明明是他先不回我信息的还好意思说我没礼貌！不是说之前关系一般吗还说什么一直都是这样对我好，前后矛盾的撒谎精！讨厌讨厌讨厌…而且该死的还总是想起那个梦…{{playerName}}，你清醒一点啊！\n算了，大人有大量不和他计较，明天还要点菜呢…".replace("{{playerName}}", p.owner || "机主");
-  const diaryBody = isDaySix ? daySixDiaryBody : isDayFive ? dayFiveDiaryBody : isDayFour ? dayFourDiaryBody : isDayThree ? dayThreeDiaryBody : dayTwoDiaryBody;
-  const draftKey = isDaySix ? "day6DiaryDraft" : isDayFive ? "day5DiaryDraft" : isDayFour ? "day4DiaryDraft" : isDayThree ? "day3DiaryDraft" : "diaryDraft";
-  const savedKey = isDaySix ? "day6DiarySaved" : isDayFive ? "day5DiarySaved" : isDayFour ? "day4DiarySaved" : isDayThree ? "day3DiarySaved" : "diarySaved";
+  const daySevenDiary = p.virtualTime?.startsWith("2026-02-06") === true;
+  const daySevenDiaryBody = "申惟今天说我再过一个星期就能出院了，虽然不太记得家里长什么样，但肯定比住在医院好，本来想问申惟要不要给妈妈打电话的来着，但想想她一着急肯定马上赶过来，还是等回家再说吧。哥哥给我带的水果捞好好吃";
+  const diaryBody = daySevenDiary ? daySevenDiaryBody : isDaySix ? daySixDiaryBody : isDayFive ? dayFiveDiaryBody : isDayFour ? dayFourDiaryBody : isDayThree ? dayThreeDiaryBody : dayTwoDiaryBody;
+  const draftKey = daySevenDiary ? "day7DiaryDraft" : isDaySix ? "day6DiaryDraft" : isDayFive ? "day5DiaryDraft" : isDayFour ? "day4DiaryDraft" : isDayThree ? "day3DiaryDraft" : "diaryDraft";
+  const savedKey = daySevenDiary ? "day7DiarySaved" : isDaySix ? "day6DiarySaved" : isDayFive ? "day5DiarySaved" : isDayFour ? "day4DiarySaved" : isDayThree ? "day3DiarySaved" : "diarySaved";
   const initialDraft = p.ui?.[draftKey];
   const [typedText, setTypedText] = useState(typeof initialDraft === "string" ? initialDraft : "");
   const openKeyboard = useContext(KeyboardContext);
   const saved = p.ui?.[savedKey] === true;
   const instagramExplored = p.ui?.instagramExplored === true;
-  const canWrite = isDaySix ? p.ui?.day6DiaryReady === true : isDayFive || (!isDayFour && (isDayThree
+  const canWrite = daySevenDiary ? p.ui?.day7DiaryReady === true : isDaySix ? p.ui?.day6DiaryReady === true : isDayFive || (!isDayFour && (isDayThree
     ? p.ui?.day3DiaryReady === true
     : instagramExplored && p.virtualTime?.startsWith("2026-02-01") === true));
   const updateDiaryDraft = (value: string) => { setTypedText(value); p.onUi?.(draftKey, value); };
@@ -408,8 +410,8 @@ export function NotesSkin(p: Props) {
       </Header>
       {writing ? (
         <div className="catalog-scroll" style={{ padding: 20 }}>
-          <div style={{ color: "#8e8e93", fontSize: 14, marginBottom: 12 }}>新建备忘录 · {isDaySix ? "2026年2月5日" : isDayFive ? "2026年2月4日" : isDayFour ? "2026年2月3日" : isDayThree ? "2026年2月2日" : "2026年2月1日"}</div>
-          <h2 style={{ fontSize: 20, margin: "0 0 14px" }}>{isDaySix ? "2月5日 日记" : isDayFive ? "2月4日 日记" : isDayFour ? "2月3日 日记" : isDayThree ? "2月2日 日记" : "2月1日 日记"}</h2>
+          <div style={{ color: "#8e8e93", fontSize: 14, marginBottom: 12 }}>新建备忘录 · {daySevenDiary ? "2026年2月6日" : isDaySix ? "2026年2月5日" : isDayFive ? "2026年2月4日" : isDayFour ? "2026年2月3日" : isDayThree ? "2026年2月2日" : "2026年2月1日"}</div>
+          <h2 style={{ fontSize: 20, margin: "0 0 14px" }}>{daySevenDiary ? "2月6日 日记" : isDaySix ? "2月5日 日记" : isDayFive ? "2月4日 日记" : isDayFour ? "2月3日 日记" : isDayThree ? "2月2日 日记" : "2月1日 日记"}</h2>
           <div style={{ minHeight: 330, whiteSpace: "pre-wrap", lineHeight: 1.7, fontSize: 14, color: "#222" }}>
             {typedText || <span style={{ color: "#aaa" }}>点击下方输入，开始写今天的日记……</span>}
           </div>
