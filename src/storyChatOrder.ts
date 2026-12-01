@@ -29,6 +29,10 @@ const rank = new Map<string,{day:number;index:number}>();
 for(const [day,ids] of Object.entries(storyChatOrder)) {
   ids.forEach((id,index)=>{if(!id.startsWith("local:"))rank.set(id,{day:Number(day),index});});
 }
+// Older saves can use the pre-authored D5 player IDs instead of local keyboard IDs.
+for (const [id,slot] of [["d5-player-01","local:1"],["d5-player-02","local:2"]]) {
+  rank.set(id,{day:5,index:storyChatOrder[5].indexOf(slot)});
+}
 export function orderStoryChat<T extends ChatItem>(items:T[]):T[] {
   const locations = new Map(rank);
   const local = items.filter(i=>/^local-kkt-\d+$/.test(i.id))

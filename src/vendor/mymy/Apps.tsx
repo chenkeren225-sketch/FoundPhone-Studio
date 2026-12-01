@@ -742,7 +742,22 @@ export function MymyInstagram(p: SkinProps) {
       if (igGate === "d11-dinner-post") igViewCallbacks.current.onRead(igGate);
     }, root, 0.3);
   }, [p.creator, igGate, igGateDone, igRenderKey]);
-  // The hidden account must be read in the full post view, not merely seen in the grid.
+  // Visiting the hidden profile or its full posts starts an independent 30-second gate.
+  const hiddenAccountActive = endingAvailable && (selected?.meta.endingAccount === "true" || (!selected && tab === "个人主页" && selectedProfile === "egegia5"));
+  const wasHiddenAccountActive = useRef(false);
+  useEffect(() => {
+    if (hiddenAccountActive) {
+      wasHiddenAccountActive.current = true;
+      igViewCallbacks.current.onUi?.("endingHiddenAccountOpened",true);
+      const timer = window.setTimeout(() => igViewCallbacks.current.onUi?.("endingHiddenAccountReady",true),30000);
+      return () => window.clearTimeout(timer);
+    }
+    if (wasHiddenAccountActive.current) {
+      wasHiddenAccountActive.current = false;
+      igViewCallbacks.current.onUi?.("endingHiddenAccountReady",true);
+    }
+  }, [hiddenAccountActive]);
+  // Track optional post reading progress independently of the confession gate.
   const endingReading = endingAvailable && selected?.meta.endingAccount === "true";
   useEffect(() => {
     if (!endingReading || !selected || !igScroll.current) return;

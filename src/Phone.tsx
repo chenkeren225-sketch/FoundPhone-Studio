@@ -69,7 +69,7 @@ import { gatedStoryNotes, hasStoryView, hasDayFiveSocialView, observeStoryViews,
 import { pendingStoryReminder, stepReminderClock, type ReminderClock } from "./storyReminder";
 import { db } from "./persistence";
 import { availableTestDays, createDayTestRuntime } from "./devTestMode";
-import { endingAvailable, recordOwnerProfile, recordEndingPost, allEndingPostsRead, recordIgExit, revealConfession, recordEndingDiary, recordEndingNotesExit, endingDiaryIds, preserveFinalDayNote } from "./ending";
+import { endingAvailable, recordOwnerProfile, recordEndingPost, recordHiddenAccountOpened, recordIgExit, revealConfession, recordEndingDiary, recordEndingNotesExit, endingDiaryIds, preserveFinalDayNote } from "./ending";
 export function AppIcon({
   id,
   name,
@@ -374,9 +374,6 @@ function PhoneRuntime({
             restored = setLateStoryPhase(restored,14,"free");
           }
           restored = { ...restored, variables: { ...restored.variables, endingRoute: work.variables.endingRoute === "pseudo" ? "pseudo" : "true" } };
-          if (restored.variables.endingNotesReady === true && !allEndingPostsRead(restored)) {
-            restored = { ...restored, variables: { ...restored.variables, endingNotesReady:false, endingNotesHintShown:false, endingConfessionRevealed:false, endingGameFinished:false } };
-          }
           if (restored.date === "2026-02-04" && restored.variables.d5NotesExited !== true) {
             restored = { ...restored, notifications: restored.notifications.includes("请先完成日记") ? ["请先完成日记"] : [] };
           }
@@ -1049,7 +1046,7 @@ function PhoneRuntime({
   }, [creator, locked, ready, saveMenu, lateDay, latePhase, lateDayHint]);
   useEffect(() => {
     if (!exploreHint) return;
-    const timer = window.setTimeout(() => setExploreHint(false), lateDayHint === "finish" ? 15000 : 7500);
+    const timer = window.setTimeout(() => setExploreHint(false), lateDayHint === "finish" ? 15000 : lateDayHint === "endingNotes" ? 10000 : 7500);
     return () => window.clearTimeout(timer);
   }, [exploreHint, dayFiveSupplementReady, dayFiveMissingSocial, daySevenHint, dayEightHint, dayNineHint, lateDayHint, latePhase, s.variables.d6KakaoExited]);
   useEffect(() => {
@@ -1060,7 +1057,7 @@ function PhoneRuntime({
   }, [reminderKey,s.time,banner,exploreHint]);
   useEffect(() => {
     if(!repeatHint) return;
-    const timer=window.setTimeout(()=>setRepeatHint(""),repeatHint === "14:memory" ? 15000 : 7500);
+    const timer=window.setTimeout(()=>setRepeatHint(""),repeatHint === "14:memory" ? 15000 : repeatHint === "14:deleted" ? 10000 : 7500);
     return ()=>window.clearTimeout(timer);
   }, [repeatHint]);
   const resetTransientTestState = () => {
@@ -1348,7 +1345,7 @@ function PhoneRuntime({
                 free: "此段为自由时间，请自由探索手机中的其他软件。",
                 timedExplore: "此段为自由时间，请自由探索手机中的其他软件。",
                 finish: "主线交互剧情已结束，请寻找" + work.phone.owner + "丢失的记忆",
-                endingNotes: "请查看备忘录的最近删除。",
+                endingNotes: "还有一些关于哥哥的事，你没有想起来。",
               }[lateDayHint]) : dayNineHint ? ({
                 diary: "请完成今日日记。",
                 chat: "请打开 KakaoTalk，给申惟发信息。",
@@ -1371,7 +1368,7 @@ function PhoneRuntime({
                 free: "",
                 timedExplore: "两小时后手机将自动息屏。",
                 finish: "关键线索添加于提醒事项中，可选择自行探索或快速通关",
-                endingNotes: "",
+                endingNotes: "试着查看备忘录中的「最近删除」吧。",
               }[lateDayHint]) : dayNineHint ? ({
                 diary: "打开备忘录，添加并保存日记。",
                 chat: "请点击键盘输入消息。",
@@ -1449,6 +1446,14 @@ function PhoneRuntime({
                     const current = runtimeRef.current;
                     if (key === "endingOwnProfileViewed") {
                       if (value === true) { const next = recordOwnerProfile(current,app); if (next !== current) update(next); }
+                      return;
+                    }
+                    if (key === "endingHiddenAccountOpened") {
+                      if (value === true) { const next = recordHiddenAccountOpened(current,app); if (next !== current) update(next); }
+                      return;
+                    }
+                    if (key === "endingHiddenAccountReady") {
+                      if (value === true) { const next = recordIgExit(current,app); if (next !== current) update(next); }
                       return;
                     }
                     if (key === "endingPostRead") {

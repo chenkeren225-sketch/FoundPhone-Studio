@@ -1,6 +1,6 @@
 import type { Runtime } from "./schema";
 import { hasStoryView, hasDayFiveSocialView } from "./storyView";
-import { allEndingPostsRead, allEndingDiariesRead } from "./ending";
+import { allEndingDiariesRead } from "./ending";
 
 export type StoryReminder = { key: string; text: string; detail: string };
 
@@ -85,8 +85,7 @@ export function pendingStoryReminder(s: Runtime, owner: string): StoryReminder |
     case 14:
       if(v.d14MainFinished===true){
         if(v.endingConfessionRevealed===true)return allEndingDiariesRead(s)?exitNotes():hint("confession","请继续查看备忘录的最近删除。");
-        if(v.endingNotesReady===true)return hint("deleted","请查看备忘录的最近删除。");
-        if(allEndingPostsRead(s))return hint("exit-ending-ig","请退出 Instagram，继续探索。");
+        if(v.endingNotesReady===true)return hint("deleted","还有一些关于哥哥的事，你没有想起来。","试着查看备忘录中的「最近删除」吧。");
         return hint("memory","主线交互剧情已结束，请寻找"+owner+"丢失的记忆","关键线索添加于提醒事项中，可选择自行探索或快速通关");
       }
       if(phase==="profile")return viewed("instagram","d14-cleared-profile")?hint("exit-profile","请退出 Instagram，继续剧情。"):hint("free","此段为自由时间，请自由探索手机中的其他软件。");

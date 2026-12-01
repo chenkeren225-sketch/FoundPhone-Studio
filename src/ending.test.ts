@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { makeItem, type Runtime } from "./schema";
-import { endingAvailable, recordOwnerProfile, recordEndingPost, endingPostIds, allEndingPostsRead, recordIgExit, revealConfession, endingDiaryItems, endingDiaryIds, recordEndingDiary, recordEndingNotesExit, allEndingDiariesRead, preserveFinalDayNote } from "./ending";
+import { endingAvailable, recordOwnerProfile, recordHiddenAccountOpened, recordEndingPost, endingPostIds, allEndingPostsRead, recordIgExit, revealConfession, endingDiaryItems, endingDiaryIds, recordEndingDiary, recordEndingNotesExit, allEndingDiariesRead, preserveFinalDayNote } from "./ending";
 const state = (finished = true) => ({date:"2026-02-13",variables:{d14MainFinished:finished,endingRoute:"pseudo"}} as unknown as Runtime);
 describe("D14 ending exploration gates", () => {
   it("does not advance before main completion or from another app",()=>{
@@ -12,29 +12,24 @@ describe("D14 ending exploration gates", () => {
     expect(recordIgExit(s,"instagram")).toBe(s);
     expect(revealConfession(s,"notes")).toBe(s);
   });
-  it("requires all sixteen distinct posts, then IG exit, across saved progress",()=>{
+  it("unlocks Notes after visiting the hidden account, even without reading every post",()=>{
     const s=recordOwnerProfile(state(),"instagram");
     expect(recordIgExit(s,"instagram")).toBe(s);
-    expect(recordEndingPost(s,"twitter",endingPostIds[0])).toBe(s);
-    expect(recordEndingPost(s,"instagram","d11-dinner-post")).toBe(s);
-    const fifteen=endingPostIds.slice(0,15).reduce((v,id)=>recordEndingPost(v,"instagram",id),s);
-    expect(allEndingPostsRead(fifteen)).toBe(false);
-    expect(recordEndingPost(fifteen,"instagram",endingPostIds[0])).toBe(fifteen);
-    expect(recordIgExit(fifteen,"instagram")).toBe(fifteen);
-    const restored=JSON.parse(JSON.stringify(fifteen)) as Runtime;
+    expect(recordHiddenAccountOpened(s,"notes")).toBe(s);
+    const visited=recordHiddenAccountOpened(s,"instagram");
+    expect(allEndingPostsRead(visited)).toBe(false);
+    expect(revealConfession(visited,"notes")).toBe(visited);
+    const restored=JSON.parse(JSON.stringify(visited)) as Runtime;
     expect(recordIgExit(restored,"twitter")).toBe(restored);
-    const complete=recordEndingPost(restored,"instagram",endingPostIds[15]);
-    expect(allEndingPostsRead(complete)).toBe(true);
-    expect(complete.variables.endingNotesReady).not.toBe(true);
-    expect(revealConfession(complete,"notes")).toBe(complete);
-    const ready=recordIgExit(complete,"instagram");
+    const ready=recordIgExit(restored,"instagram");
     expect(ready.variables.endingNotesReady).toBe(true);
     expect(recordIgExit(ready,"instagram")).toBe(ready);
     expect(revealConfession(ready,"instagram")).toBe(ready);
     const revealed=revealConfession(ready,"notes");
     expect(revealed.variables.endingConfessionRevealed).toBe(true);
-    expect(revealConfession(revealed,"notes")).toBe(revealed);
     expect(revealed.variables.endingRoute).toBe("pseudo");
+    const oldSave=recordEndingPost(s,"instagram",endingPostIds[0]);
+    expect(recordIgExit(oldSave,"instagram").variables.endingNotesReady).toBe(true);
   });
   it("keeps all previously written notes visible on Day 14 but does not reveal future notes early",()=>{
     const final = state();
