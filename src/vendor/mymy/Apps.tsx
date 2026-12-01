@@ -503,18 +503,26 @@ export function MymyKakao(p: SkinProps) {
             >
               <Plus size={21} />
             </button>
-            <textarea
-              rows={Math.max(1, Math.min(3, Math.ceil(Array.from(draft).length / 12)))}
-              aria-label="KKT消息"
-              placeholder={p.creator ? "输入消息" : dayEightStickerReady ? "点击笑脸发送表情包" : p.appId === "kakao" && activeReplyIndex < maxReplies ? ((daySixChatEnabled || daySevenChatEnabled || dayEightChatEnabled || dayNineChatEnabled || lateChat) ? "请继续输入" : "点击输入消息") : ""}
-              value={draft}
-              maxLength={2000}
-              readOnly={!p.creator}
-              inputMode={p.creator ? undefined : "none"}
-              disabled={!p.creator && (p.appId !== "kakao" || activeReplyIndex >= maxReplies)}
-              onClick={showReplyKeyboard}
-              onChange={(e) => p.creator && setDraft(e.target.value)}
-            />
+            {p.creator ? (
+              <textarea
+                rows={Math.max(1, Math.min(3, Math.ceil(Array.from(draft).length / 12)))}
+                aria-label="KKT消息"
+                placeholder="输入消息"
+                value={draft}
+                maxLength={2000}
+                onChange={(e) => setDraft(e.target.value)}
+              />
+            ) : (
+              <button
+                type="button"
+                className="kkt-scripted-input"
+                aria-label="KKT消息"
+                disabled={p.appId !== "kakao" || activeReplyIndex >= maxReplies}
+                onClick={showReplyKeyboard}
+              >
+                {draft || <span className="kkt-input-placeholder">{dayEightStickerReady ? "点击笑脸发送表情包" : p.appId === "kakao" && activeReplyIndex < maxReplies ? ((daySixChatEnabled || daySevenChatEnabled || dayEightChatEnabled || dayNineChatEnabled || lateChat) ? "请继续输入" : "点击输入消息") : ""}</span>}
+              </button>
+            )}
             {dayEightStickerReady ? (
               <button type="button" aria-label="发送表情包" title="发送表情包" onClick={sendDayEight}><Smile size={22} /></button>
             ) : <Smile size={22} />}

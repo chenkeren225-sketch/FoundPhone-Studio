@@ -97,3 +97,17 @@
   opacity: .38;
   cursor: not-allowed;
 }
+
+/* Use the stable small layout viewport for the game, not the transient
+   visual viewport (browser zoom, keyboard animation, address bar scroll). */
+.story-runtime.story-runtime-playing {
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.story-runtime-playing .phone-screen {
+  touch-action: pan-y;
+}

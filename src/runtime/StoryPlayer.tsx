@@ -93,8 +93,8 @@ function StoryPlayer() {
 
   return (
     <main
-      className="story-runtime"
-      style={{ height: viewport.height, top: viewport.top }}
+      className={"story-runtime" + (stage === "play" ? " story-runtime-playing" : "")}
+      style={stage === "play" ? undefined : { height: viewport.height, top: viewport.top }}
     >
       {playerWork && stage === "play" ? (
         <Phone work={playerWork} />

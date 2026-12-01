@@ -228,6 +228,8 @@ function PhoneRuntime({
     const parent = el?.parentElement;
     if (!el || !parent) return;
     const fit = () => {
+      // Ignore pinch/focus zoom feedback; the playing stage has a stable layout viewport.
+      if (!creator && Math.abs((window.visualViewport?.scale ?? 1) - 1) > 0.02) return;
       const width = parent.clientWidth;
       const height = parent.clientHeight;
       if (width <= 0 || height <= 0) return;
@@ -250,7 +252,7 @@ function PhoneRuntime({
       window.removeEventListener("orientationchange", fit);
       window.removeEventListener("pageshow", fit);
     };
-  }, [creator, ready]);
+  }, [creator, ready, saveMenu]);
   const s = external ?? own;
   const endingGameFinished = !creator && s.variables.endingGameFinished === true;
   const runtimeRef = useRef(s);
