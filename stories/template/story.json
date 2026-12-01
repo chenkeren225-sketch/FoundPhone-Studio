@@ -891,6 +891,104 @@
           "time": "2026-02-07 15:16",
           "senderId": "shiyu",
           "hidden": true
+        },
+        {
+          "id": "d9-player-1",
+          "body": "申惟",
+          "time": "2026-02-08 11:01",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d9-player-2",
+          "body": "我失忆之前和现在区别大吗",
+          "time": "2026-02-08 11:02",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d9-shiyu-1",
+          "body": "怎么突然问这个？",
+          "time": "2026-02-08 11:03",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d9-player-3",
+          "body": "好奇啊",
+          "time": "2026-02-08 11:04",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d9-shiyu-2",
+          "body": "没什么区别",
+          "time": "2026-02-08 11:05",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d9-shiyu-3",
+          "body": "以前也挺有脾气的",
+          "time": "2026-02-08 11:06",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d9-player-4",
+          "body": "比如呢？",
+          "time": "2026-02-08 11:07",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d9-shiyu-4",
+          "body": "生气了就不理人",
+          "time": "2026-02-08 11:08",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d9-player-5",
+          "body": "那最后都是谁先道歉的",
+          "time": "2026-02-08 11:09",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d9-shiyu-5",
+          "body": "还能是谁啊ㅋㅋ",
+          "time": "2026-02-08 11:10",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d9-player-6",
+          "body": "ㅋㅋㅋㅋㅋㅋ",
+          "time": "2026-02-08 11:11",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d9-player-7",
+          "body": "那我以前过得还挺好的嘛",
+          "time": "2026-02-08 11:12",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d9-shiyu-6",
+          "body": "嗯",
+          "time": "2026-02-08 11:13",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d9-shiyu-7",
+          "body": "以后也会过得很好的",
+          "time": "2026-02-08 11:14",
+          "senderId": "shiyu",
+          "hidden": true
         }
       ]
     }
@@ -1100,6 +1198,16 @@
         "title": "2月7日 日记",
         "body": "刚刚护士把报告送来了，说没什么问题，再过一周就可以出院啦！\n原本想等哥哥来了再把这个好消息告诉他，好像等不及了…",
         "time": "2026-02-07 17:00",
+        "sender": "{{playerName}}",
+        "kind": "note",
+        "folder": "日记",
+        "hidden": true
+      },
+      {
+        "id": "d9-diary",
+        "title": "2月8日 日记",
+        "body": "…到底是怎么回事\n为什么又梦到申惟了？？\n这次梦到我和他冷战了好久，他过来哄我，然后我们就接吻了…救命…\n我不会真的喜欢…\n冷静…失忆前的我到底是什么样的？那时候我也会做这样的梦吗？",
+        "time": "2026-02-08 11:00",
         "sender": "{{playerName}}",
         "kind": "note",
         "folder": "日记",
@@ -10906,7 +11014,7 @@
     },
     {
       "id": "d9-start",
-      "label": "第九天 · 进入下一天",
+      "label": "第九天 · 11:00 完成今日日记",
       "type": "event",
       "event": "__day9__",
       "target": "2026-02-08",
@@ -10953,6 +11061,397 @@
       "once": true,
       "x": 5530,
       "y": 1200
+    },
+    {
+      "id": "d9-diary-saved",
+      "label": "第九天 · 保存日记",
+      "type": "event",
+      "event": "d9-diary-saved",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d9-diary",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 6020,
+      "y": 120
+    },
+    {
+      "id": "d9-notes-exited",
+      "label": "第九天 · 退出备忘录后开始聊天",
+      "type": "event",
+      "event": "d9-notes-exited",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "variable",
+          "key": "d9ChatReady",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 6020,
+      "y": 180
+    },
+    {
+      "id": "d9-player-send-1",
+      "label": "第九天 · 玩家发送第1条消息",
+      "type": "event",
+      "event": "d9-player-reply",
+      "target": "1",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d9-player-1",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 6020,
+      "y": 300
+    },
+    {
+      "id": "d9-player-send-2",
+      "label": "第九天 · 玩家发送第2条消息",
+      "type": "event",
+      "event": "d9-player-reply",
+      "target": "2",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d9-player-2",
+          "value": true
+        }
+      ],
+      "next": [
+        "d9-shiyu-send-1"
+      ],
+      "once": true,
+      "x": 6020,
+      "y": 360
+    },
+    {
+      "id": "d9-player-send-3",
+      "label": "第九天 · 玩家发送第3条消息",
+      "type": "event",
+      "event": "d9-player-reply",
+      "target": "3",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d9-player-3",
+          "value": true
+        }
+      ],
+      "next": [
+        "d9-shiyu-send-2"
+      ],
+      "once": true,
+      "x": 6020,
+      "y": 420
+    },
+    {
+      "id": "d9-player-send-4",
+      "label": "第九天 · 玩家发送第4条消息",
+      "type": "event",
+      "event": "d9-player-reply",
+      "target": "4",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d9-player-4",
+          "value": true
+        }
+      ],
+      "next": [
+        "d9-shiyu-send-4"
+      ],
+      "once": true,
+      "x": 6020,
+      "y": 480
+    },
+    {
+      "id": "d9-player-send-5",
+      "label": "第九天 · 玩家发送第5条消息",
+      "type": "event",
+      "event": "d9-player-reply",
+      "target": "5",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d9-player-5",
+          "value": true
+        }
+      ],
+      "next": [
+        "d9-shiyu-send-5"
+      ],
+      "once": true,
+      "x": 6020,
+      "y": 540
+    },
+    {
+      "id": "d9-player-send-6",
+      "label": "第九天 · 玩家发送第6条消息",
+      "type": "event",
+      "event": "d9-player-reply",
+      "target": "6",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d9-player-6",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 6020,
+      "y": 600
+    },
+    {
+      "id": "d9-player-send-7",
+      "label": "第九天 · 玩家发送第7条消息",
+      "type": "event",
+      "event": "d9-player-reply",
+      "target": "7",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d9-player-7",
+          "value": true
+        }
+      ],
+      "next": [
+        "d9-shiyu-send-6"
+      ],
+      "once": true,
+      "x": 6020,
+      "y": 660
+    },
+    {
+      "id": "d9-shiyu-send-1",
+      "label": "第九天 · 申惟回复第1条",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d9-shiyu-1",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "delayMs": 2000,
+      "x": 6020,
+      "y": 780
+    },
+    {
+      "id": "d9-shiyu-send-2",
+      "label": "第九天 · 申惟回复第2条",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d9-shiyu-2",
+          "value": true
+        }
+      ],
+      "next": [
+        "d9-shiyu-send-3"
+      ],
+      "once": true,
+      "delayMs": 2000,
+      "x": 6020,
+      "y": 840
+    },
+    {
+      "id": "d9-shiyu-send-3",
+      "label": "第九天 · 申惟回复第3条",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d9-shiyu-3",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "delayMs": 750,
+      "x": 6020,
+      "y": 900
+    },
+    {
+      "id": "d9-shiyu-send-4",
+      "label": "第九天 · 申惟回复第4条",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d9-shiyu-4",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "delayMs": 2000,
+      "x": 6020,
+      "y": 960
+    },
+    {
+      "id": "d9-shiyu-send-5",
+      "label": "第九天 · 申惟回复第5条",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d9-shiyu-5",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "delayMs": 2000,
+      "x": 6020,
+      "y": 1020
+    },
+    {
+      "id": "d9-shiyu-send-6",
+      "label": "第九天 · 申惟回复第6条",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d9-shiyu-6",
+          "value": true
+        }
+      ],
+      "next": [
+        "d9-shiyu-send-7"
+      ],
+      "once": true,
+      "delayMs": 2000,
+      "x": 6020,
+      "y": 1080
+    },
+    {
+      "id": "d9-shiyu-send-7",
+      "label": "第九天 · 申惟回复第7条",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d9-shiyu-7",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "delayMs": 750,
+      "x": 6020,
+      "y": 1140
+    },
+    {
+      "id": "d10-start",
+      "label": "第十天 · 进入下一天（剧情待添加）",
+      "type": "event",
+      "event": "__day10__",
+      "target": "2026-02-09",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "variable",
+          "key": "activeStoryDay",
+          "value": 10
+        },
+        {
+          "type": "date",
+          "key": "",
+          "value": "2026-02-09"
+        },
+        {
+          "type": "time",
+          "key": "",
+          "value": "11:00"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 6020,
+      "y": 1240
+    },
+    {
+      "id": "d9-test-only-ending",
+      "label": "DAY 09 校验专用终点",
+      "type": "ending",
+      "event": "__test_only__",
+      "target": "day09",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "ending",
+          "key": "",
+          "value": "DAY 09 校验完成"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 6020,
+      "y": 1300
     }
   ],
   "tests": [
@@ -11255,6 +11754,92 @@
         "d8-diary",
         "d8-player-9",
         "d8-shiyu-6"
+      ]
+    },
+    {
+      "name": "DAY 09 · 先保存日记、退出后聊天并跨天",
+      "steps": [
+        {
+          "event": "__day9__",
+          "target": "2026-02-08"
+        },
+        {
+          "event": "d9-diary-saved",
+          "target": ""
+        },
+        {
+          "event": "d9-notes-exited",
+          "target": ""
+        },
+        {
+          "event": "d9-player-reply",
+          "target": "1"
+        },
+        {
+          "event": "d9-player-reply",
+          "target": "2"
+        },
+        {
+          "advanceMs": 2000
+        },
+        {
+          "event": "d9-player-reply",
+          "target": "3"
+        },
+        {
+          "advanceMs": 2750
+        },
+        {
+          "event": "d9-player-reply",
+          "target": "4"
+        },
+        {
+          "advanceMs": 2000
+        },
+        {
+          "event": "d9-player-reply",
+          "target": "5"
+        },
+        {
+          "advanceMs": 2000
+        },
+        {
+          "event": "d9-player-reply",
+          "target": "6"
+        },
+        {
+          "event": "d9-player-reply",
+          "target": "7"
+        },
+        {
+          "advanceMs": 2750
+        },
+        {
+          "event": "__day10__",
+          "target": "2026-02-09"
+        },
+        {
+          "event": "__test_only__",
+          "target": "day09"
+        }
+      ],
+      "ending": "DAY 09 校验完成",
+      "expectUnlocked": [
+        "d9-diary",
+        "d9-player-1",
+        "d9-player-2",
+        "d9-shiyu-1",
+        "d9-player-3",
+        "d9-shiyu-2",
+        "d9-shiyu-3",
+        "d9-player-4",
+        "d9-shiyu-4",
+        "d9-player-5",
+        "d9-shiyu-5",
+        "d9-player-6",
+        "d9-player-7",
+        "d9-shiyu-6",
+        "d9-shiyu-7"
       ]
     }
   ]

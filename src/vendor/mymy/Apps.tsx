@@ -133,16 +133,26 @@ export function MymyKakao(p: SkinProps) {
     "报告拿到了！下周出院哦！", "医生说我恢复的很快呢", "快夸我",
   ];
   const dayEightStickerReady = !p.creator && dayEightChatEnabled && dayEightReplyIndex === 8 && p.ui?.d8AfterDiary === true;
-  const activeReplyIndex = dayEightChatEnabled ? dayEightReplyIndex : daySevenChatEnabled ? daySevenReplyIndex : daySixChatEnabled ? daySixReplyIndex
+  const dayNineChatEnabled = p.virtualTime?.startsWith("2026-02-08") === true;
+  const dayNineReplyIndex = Number(p.ui?.d9ReplyCount ?? 0);
+  const dayNineReplies = ["申惟","我失忆之前和现在区别大吗","好奇啊","比如呢？","那最后都是谁先道歉的","ㅋㅋㅋㅋㅋㅋ","那我以前过得还挺好的嘛"];
+  const dayNineAnswerReady = (i: number) => p.items.some((item) => item.id === "d9-shiyu-" + i);
+  const dayNineMaxReplies = p.ui?.d9AfterDiary !== true ? 0 :
+    dayNineReplyIndex < 2 ? 2 :
+    dayNineReplyIndex === 2 ? (dayNineAnswerReady(1) ? 3 : 2) :
+    dayNineReplyIndex === 3 ? (dayNineAnswerReady(3) ? 4 : 3) :
+    dayNineReplyIndex === 4 ? (dayNineAnswerReady(4) ? 5 : 4) :
+    dayNineReplyIndex === 5 ? (dayNineAnswerReady(5) ? 7 : 5) : 7;
+  const activeReplyIndex = dayNineChatEnabled ? dayNineReplyIndex : dayEightChatEnabled ? dayEightReplyIndex : daySevenChatEnabled ? daySevenReplyIndex : daySixChatEnabled ? daySixReplyIndex
     : dayFiveChatEnabled ? dayFiveReplyIndex : replyIndex;
-  const dayNineReadOnly = p.virtualTime?.startsWith("2026-02-08") === true;
-  const maxReplies = dayEightChatEnabled ? (p.ui?.d8AfterDiary === true ? 8 : 5)
+  const dayTenReadOnly = p.virtualTime?.startsWith("2026-02-09") === true;
+  const maxReplies = dayNineChatEnabled ? dayNineMaxReplies : dayEightChatEnabled ? (p.ui?.d8AfterDiary === true ? 8 : 5)
     : daySevenChatEnabled ? (!daySevenFirstMessagesReady ? 0 : daySevenStickerReady ? 4 : 2)
     : daySixChatEnabled ? (daySixFinalAnswered || !daySixEveningStarted ? 0 : daySixFirstAnswered ? 2 : 1)
-    : dayNineReadOnly ? 0 : dayFiveChatEnabled
+    : dayTenReadOnly ? 0 : dayFiveChatEnabled
     ? dayFiveReplyIndex === 0 ? 1 : dayFiveReplyIndex === 1 ? (dayFiveFirstReplyReady ? 2 : 1) : dayFiveReplyIndex === 2 ? (dayFiveFinalReplyReady ? 3 : 2) : 3
     : dayThreeReplyEnabled ? 8 : dayTwoReplyEnabled ? 6 : 2;
-  const fixedReply = (dayEightChatEnabled ? dayEightReplies[dayEightReplyIndex] : daySevenChatEnabled ? daySevenReplies[daySevenReplyIndex]
+  const fixedReply = (dayNineChatEnabled ? dayNineReplies[dayNineReplyIndex] : dayEightChatEnabled ? dayEightReplies[dayEightReplyIndex] : daySevenChatEnabled ? daySevenReplies[daySevenReplyIndex]
     : daySixChatEnabled ? daySixReplies[daySixReplyIndex]
     : dayFiveChatEnabled ? dayFiveReplies[dayFiveReplyIndex] : scriptedReplies[replyIndex]) || "";
   const sendDayEight = () => {
@@ -160,6 +170,14 @@ export function MymyKakao(p: SkinProps) {
       return;
     }
     if (p.appId !== "kakao" || activeReplyIndex >= maxReplies || draft !== fixedReply) return;
+    if (dayNineChatEnabled) {
+      const reply = dayNineReplyIndex + 1;
+      p.onUi?.(`d9Sent-${reply}`, p.virtualTime || "2026-02-08 11:00");
+      p.onUi?.("d9ReplyCount", reply);
+      setDraft("");
+      openKeyboard(false);
+      return;
+    }
     if (dayEightChatEnabled) {
       sendDayEight();
       return;
@@ -242,6 +260,15 @@ export function MymyKakao(p: SkinProps) {
   const list = grouped(p.items),
     messages = [
       ...p.items.filter((i) => i.title === p.thread && i.meta.threadOnly !== "true").map((item) => {
+        if (item.id.startsWith("d9-player-")) {
+          const stamp = p.ui?.[`d9Sent-${item.id.slice(10)}`];
+          if (typeof stamp === "string") return { ...item, time: stamp };
+        }
+        const dayNineAnswer = /^d9-shiyu-([1-7])$/.exec(item.id);
+        if (dayNineAnswer) {
+          const anchor = p.ui?.[`d9Sent-${[2,3,3,4,5,7,7][Number(dayNineAnswer[1]) - 1]}`];
+          if (typeof anchor === "string") return { ...item, time: clockStamp(anchor, clockMinutes(anchor.slice(-5)) + 1) };
+        }
         if (item.id.startsWith("d8-player-")) {
           const stamp = p.ui?.[`d8Sent-${item.id.slice(10)}`];
           if (typeof stamp === "string") return { ...item, time: stamp };
@@ -418,7 +445,7 @@ export function MymyKakao(p: SkinProps) {
             </button>
             <input
               aria-label="KKT消息"
-              placeholder={p.creator ? "输入消息" : dayEightStickerReady ? "点击笑脸发送表情包" : p.appId === "kakao" && activeReplyIndex < maxReplies ? ((daySixChatEnabled || daySevenChatEnabled || dayEightChatEnabled) ? "请继续输入" : "点击输入消息") : ""}
+              placeholder={p.creator ? "输入消息" : dayEightStickerReady ? "点击笑脸发送表情包" : p.appId === "kakao" && activeReplyIndex < maxReplies ? ((daySixChatEnabled || daySevenChatEnabled || dayEightChatEnabled || dayNineChatEnabled) ? "请继续输入" : "点击输入消息") : ""}
               value={draft}
               maxLength={2000}
               readOnly={!p.creator}

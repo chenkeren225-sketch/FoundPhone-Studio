@@ -390,15 +390,17 @@ export function NotesSkin(p: Props) {
   const daySevenDiaryBody = "申惟今天说我再过一个星期就能出院了，虽然不太记得家里长什么样，但肯定比住在医院好。\n本来想问申惟要不要给妈妈打电话的来着，但想想她一着急肯定马上赶过来，还是等回家再说吧。\n哥哥给我带的水果捞好好吃";
   const dayEightDiary = p.virtualTime?.startsWith("2026-02-07") === true;
   const dayEightDiaryBody = "刚刚护士把报告送来了，说没什么问题，再过一周就可以出院啦！\n原本想等哥哥来了再把这个好消息告诉他，好像等不及了…";
-  const diaryBody = dayEightDiary ? dayEightDiaryBody : daySevenDiary ? daySevenDiaryBody : isDaySix ? daySixDiaryBody : isDayFive ? dayFiveDiaryBody : isDayFour ? dayFourDiaryBody : isDayThree ? dayThreeDiaryBody : dayTwoDiaryBody;
-  const draftKey = dayEightDiary ? "day8DiaryDraft" : daySevenDiary ? "day7DiaryDraft" : isDaySix ? "day6DiaryDraft" : isDayFive ? "day5DiaryDraft" : isDayFour ? "day4DiaryDraft" : isDayThree ? "day3DiaryDraft" : "diaryDraft";
-  const savedKey = dayEightDiary ? "day8DiarySaved" : daySevenDiary ? "day7DiarySaved" : isDaySix ? "day6DiarySaved" : isDayFive ? "day5DiarySaved" : isDayFour ? "day4DiarySaved" : isDayThree ? "day3DiarySaved" : "diarySaved";
+  const dayNineDiary = p.virtualTime?.startsWith("2026-02-08") === true;
+  const dayNineDiaryBody = "…到底是怎么回事\n为什么又梦到申惟了？？\n这次梦到我和他冷战了好久，他过来哄我，然后我们就接吻了…救命…\n我不会真的喜欢…\n冷静…失忆前的我到底是什么样的？那时候我也会做这样的梦吗？";
+  const diaryBody = dayNineDiary ? dayNineDiaryBody : dayEightDiary ? dayEightDiaryBody : daySevenDiary ? daySevenDiaryBody : isDaySix ? daySixDiaryBody : isDayFive ? dayFiveDiaryBody : isDayFour ? dayFourDiaryBody : isDayThree ? dayThreeDiaryBody : dayTwoDiaryBody;
+  const draftKey = dayNineDiary ? "day9DiaryDraft" : dayEightDiary ? "day8DiaryDraft" : daySevenDiary ? "day7DiaryDraft" : isDaySix ? "day6DiaryDraft" : isDayFive ? "day5DiaryDraft" : isDayFour ? "day4DiaryDraft" : isDayThree ? "day3DiaryDraft" : "diaryDraft";
+  const savedKey = dayNineDiary ? "day9DiarySaved" : dayEightDiary ? "day8DiarySaved" : daySevenDiary ? "day7DiarySaved" : isDaySix ? "day6DiarySaved" : isDayFive ? "day5DiarySaved" : isDayFour ? "day4DiarySaved" : isDayThree ? "day3DiarySaved" : "diarySaved";
   const initialDraft = p.ui?.[draftKey];
   const [typedText, setTypedText] = useState(typeof initialDraft === "string" ? initialDraft : "");
   const openKeyboard = useContext(KeyboardContext);
   const saved = p.ui?.[savedKey] === true;
   const instagramExplored = p.ui?.instagramExplored === true;
-  const canWrite = dayEightDiary ? p.ui?.day8DiaryReady === true : daySevenDiary ? p.ui?.day7DiaryReady === true : isDaySix ? p.ui?.day6DiaryReady === true : isDayFive || (!isDayFour && (isDayThree
+  const canWrite = dayNineDiary ? true : dayEightDiary ? p.ui?.day8DiaryReady === true : daySevenDiary ? p.ui?.day7DiaryReady === true : isDaySix ? p.ui?.day6DiaryReady === true : isDayFive || (!isDayFour && (isDayThree
     ? p.ui?.day3DiaryReady === true
     : instagramExplored && p.virtualTime?.startsWith("2026-02-01") === true));
   const updateDiaryDraft = (value: string) => { setTypedText(value); p.onUi?.(draftKey, value); };
@@ -412,8 +414,8 @@ export function NotesSkin(p: Props) {
       </Header>
       {writing ? (
         <div className="catalog-scroll" style={{ padding: 20 }}>
-          <div style={{ color: "#8e8e93", fontSize: 14, marginBottom: 12 }}>新建备忘录 · {dayEightDiary ? "2026年2月7日" : daySevenDiary ? "2026年2月6日" : isDaySix ? "2026年2月5日" : isDayFive ? "2026年2月4日" : isDayFour ? "2026年2月3日" : isDayThree ? "2026年2月2日" : "2026年2月1日"}</div>
-          <h2 style={{ fontSize: 20, margin: "0 0 14px" }}>{dayEightDiary ? "2月7日 日记" : daySevenDiary ? "2月6日 日记" : isDaySix ? "2月5日 日记" : isDayFive ? "2月4日 日记" : isDayFour ? "2月3日 日记" : isDayThree ? "2月2日 日记" : "2月1日 日记"}</h2>
+          <div style={{ color: "#8e8e93", fontSize: 14, marginBottom: 12 }}>新建备忘录 · {dayNineDiary ? "2026年2月8日" : dayEightDiary ? "2026年2月7日" : daySevenDiary ? "2026年2月6日" : isDaySix ? "2026年2月5日" : isDayFive ? "2026年2月4日" : isDayFour ? "2026年2月3日" : isDayThree ? "2026年2月2日" : "2026年2月1日"}</div>
+          <h2 style={{ fontSize: 20, margin: "0 0 14px" }}>{dayNineDiary ? "2月8日 日记" : dayEightDiary ? "2月7日 日记" : daySevenDiary ? "2月6日 日记" : isDaySix ? "2月5日 日记" : isDayFive ? "2月4日 日记" : isDayFour ? "2月3日 日记" : isDayThree ? "2月2日 日记" : "2月1日 日记"}</h2>
           <div style={{ minHeight: 330, whiteSpace: "pre-wrap", lineHeight: 1.7, fontSize: 14, color: "#222" }}>
             {typedText || <span style={{ color: "#aaa" }}>点击下方输入，开始写今天的日记……</span>}
           </div>
