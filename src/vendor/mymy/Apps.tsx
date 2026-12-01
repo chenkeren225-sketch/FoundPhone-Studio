@@ -125,17 +125,33 @@ export function MymyKakao(p: SkinProps) {
   const daySevenReplies = ["太好了TT", "这一个星期我都快无聊死了", "还好有哥哥^^", "我想吃水果捞"];
   const daySevenFirstMessagesReady = p.items.some((item) => item.id === "d7-msg-04");
   const daySevenStickerReady = p.items.some((item) => item.id === "d7-sticker");
-  const activeReplyIndex = daySevenChatEnabled ? daySevenReplyIndex : daySixChatEnabled ? daySixReplyIndex
+  const dayEightChatEnabled = p.virtualTime?.startsWith("2026-02-07") === true;
+  const dayEightReplyIndex = Number(p.ui?.d8ReplyCount ?? 0);
+  const dayEightReplies = [
+    "哥哥", "我做完检查啦", "护士说报告晚点送到病房",
+    "还有，楼下有个人遛狗，走两步就得把狗抱起来", "也不知道谁遛谁。",
+    "报告拿到了！下周出院哦！", "医生说我恢复的很快呢", "快夸我",
+  ];
+  const dayEightStickerReady = !p.creator && dayEightChatEnabled && dayEightReplyIndex === 8 && p.ui?.d8AfterDiary === true;
+  const activeReplyIndex = dayEightChatEnabled ? dayEightReplyIndex : daySevenChatEnabled ? daySevenReplyIndex : daySixChatEnabled ? daySixReplyIndex
     : dayFiveChatEnabled ? dayFiveReplyIndex : replyIndex;
-  const dayEightReadOnly = p.virtualTime?.startsWith("2026-02-07") === true;
-  const maxReplies = daySevenChatEnabled ? (!daySevenFirstMessagesReady ? 0 : daySevenStickerReady ? 4 : 2)
+  const dayNineReadOnly = p.virtualTime?.startsWith("2026-02-08") === true;
+  const maxReplies = dayEightChatEnabled ? (p.ui?.d8AfterDiary === true ? 8 : 5)
+    : daySevenChatEnabled ? (!daySevenFirstMessagesReady ? 0 : daySevenStickerReady ? 4 : 2)
     : daySixChatEnabled ? (daySixFinalAnswered || !daySixEveningStarted ? 0 : daySixFirstAnswered ? 2 : 1)
-    : dayEightReadOnly ? 0 : dayFiveChatEnabled
+    : dayNineReadOnly ? 0 : dayFiveChatEnabled
     ? dayFiveReplyIndex === 0 ? 1 : dayFiveReplyIndex === 1 ? (dayFiveFirstReplyReady ? 2 : 1) : dayFiveReplyIndex === 2 ? (dayFiveFinalReplyReady ? 3 : 2) : 3
     : dayThreeReplyEnabled ? 8 : dayTwoReplyEnabled ? 6 : 2;
-  const fixedReply = (daySevenChatEnabled ? daySevenReplies[daySevenReplyIndex]
+  const fixedReply = (dayEightChatEnabled ? dayEightReplies[dayEightReplyIndex] : daySevenChatEnabled ? daySevenReplies[daySevenReplyIndex]
     : daySixChatEnabled ? daySixReplies[daySixReplyIndex]
     : dayFiveChatEnabled ? dayFiveReplies[dayFiveReplyIndex] : scriptedReplies[replyIndex]) || "";
+  const sendDayEight = () => {
+    const reply = dayEightReplyIndex + 1;
+    p.onUi?.(`d8Sent-${reply}`, p.virtualTime || "2026-02-07 15:00");
+    p.onUi?.("d8ReplyCount", reply);
+    setDraft("");
+    openKeyboard(false);
+  };
   const submitReply = () => {
     if (p.creator) {
       if (!draft.trim()) return;
@@ -144,6 +160,10 @@ export function MymyKakao(p: SkinProps) {
       return;
     }
     if (p.appId !== "kakao" || activeReplyIndex >= maxReplies || draft !== fixedReply) return;
+    if (dayEightChatEnabled) {
+      sendDayEight();
+      return;
+    }
     if (daySixChatEnabled) {
       const firstSent = p.ui?.d6FirstSentTime;
       const firstAnswerMinute = typeof firstSent === "string" ? clockMinutes(firstSent.slice(-5)) + 1 : 0;
@@ -222,6 +242,17 @@ export function MymyKakao(p: SkinProps) {
   const list = grouped(p.items),
     messages = [
       ...p.items.filter((i) => i.title === p.thread && i.meta.threadOnly !== "true").map((item) => {
+        if (item.id.startsWith("d8-player-")) {
+          const stamp = p.ui?.[`d8Sent-${item.id.slice(10)}`];
+          if (typeof stamp === "string") return { ...item, time: stamp };
+        }
+        const dayEightAnswer = /^d8-shiyu-([1-6])$/.exec(item.id);
+        if (dayEightAnswer) {
+          const index = Number(dayEightAnswer[1]);
+          const anchor = p.ui?.[index <= 3 ? "d8Sent-5" : "d8Sent-9"];
+          if (typeof anchor === "string")
+            return { ...item, time: clockStamp(anchor, clockMinutes(anchor.slice(-5)) + (index <= 3 ? 5 : 1)) };
+        }
         if ((item.id === "d6-msg-12" || item.id === "d6-msg-13") && typeof p.ui?.d6FirstSentTime === "string") {
           const sent = p.ui.d6FirstSentTime;
           return { ...item, time: item.id === "d6-msg-12" ? sent : clockStamp(sent, clockMinutes(sent.slice(-5)) + 1) };
@@ -316,6 +347,7 @@ export function MymyKakao(p: SkinProps) {
           <div className="msgs kk" ref={scroll}>
             {messages.map((m, i) => {
               const run = messageRun(messages, i);
+              const quoted = m.meta.replyTo ? messages.find((message) => message.id === m.meta.replyTo) : undefined;
               return (
                 <div key={m.id} style={{ display: "contents" }}>
                   {(i === 0 || messages[i - 1].time.slice(0, 10) !== m.time.slice(0, 10) ||
@@ -352,6 +384,12 @@ export function MymyKakao(p: SkinProps) {
                     className={"kzbub" + (m.media ? " kzimg" : "")}
                     onClick={() => m.meta.local !== "true" && read(p, m)}
                   >
+                    {quoted && (
+                      <span className="kkt-quoted-message">
+                        <strong>回复 {quoted.sender}</strong>
+                        <span>{quoted.body}</span>
+                      </span>
+                    )}
                     {m.media ? <Media item={m} /> : m.body}
                   </button>
                   {!m.outgoing && run.last && (
@@ -380,7 +418,7 @@ export function MymyKakao(p: SkinProps) {
             </button>
             <input
               aria-label="KKT消息"
-              placeholder={p.creator ? "输入消息" : p.appId === "kakao" && activeReplyIndex < maxReplies ? ((daySixChatEnabled || daySevenChatEnabled) ? "请继续输入" : "点击输入消息") : ""}
+              placeholder={p.creator ? "输入消息" : dayEightStickerReady ? "点击笑脸发送表情包" : p.appId === "kakao" && activeReplyIndex < maxReplies ? ((daySixChatEnabled || daySevenChatEnabled || dayEightChatEnabled) ? "请继续输入" : "点击输入消息") : ""}
               value={draft}
               maxLength={2000}
               readOnly={!p.creator}
@@ -389,7 +427,9 @@ export function MymyKakao(p: SkinProps) {
               onClick={showReplyKeyboard}
               onChange={(e) => p.creator && setDraft(e.target.value)}
             />
-            <Smile size={22} />
+            {dayEightStickerReady ? (
+              <button type="button" aria-label="发送表情包" title="发送表情包" onClick={sendDayEight}><Smile size={22} /></button>
+            ) : <Smile size={22} />}
             <button
               type="button"
               className={(p.creator ? draft.trim() : activeReplyIndex < maxReplies && draft === fixedReply) ? "go" : ""}

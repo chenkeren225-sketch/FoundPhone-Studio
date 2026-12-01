@@ -1332,7 +1332,7 @@
   z-index: 10000;
   background: #000;
   pointer-events: auto;
-  animation: phone-screen-off-fade var(--screen-off-duration) ease both;
+  animation: phone-screen-off-fade 800ms ease-in-out both;
 }
 
 .phone-screen-off-short {
@@ -1341,7 +1341,7 @@
 
 @keyframes phone-screen-off-fade {
   0% { opacity: 0; }
-  15%, 100% { opacity: 1; }
+  100% { opacity: 1; }
 }
 
 

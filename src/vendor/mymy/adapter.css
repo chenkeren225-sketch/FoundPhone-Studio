@@ -660,3 +660,13 @@
   outline-offset: -2px;
   border-radius: 6px;
 }
+
+.kkt-quoted-message {
+  display: grid;
+  gap: 2px;
+  margin-bottom: 7px;
+  padding: 0 0 6px 8px;
+  border-inline-start: 2px solid #768897;
+  font-size: .8em;
+  line-height: 1.35;
+}
