@@ -715,7 +715,7 @@ export function MymyInstagram(p: SkinProps) {
     if (!endingAvailable || p.ui?.endingOwnProfileViewed === true || selected || selectedProfile || tab !== "个人主页") return;
     if (igScroll.current?.querySelector("[data-ending-owner-profile]")) igViewCallbacks.current.onUi?.("endingOwnProfileViewed",true);
   }, [endingAvailable,p.ui?.endingOwnProfileViewed,selected,selectedProfile,tab]);
-  const igGate = currentDay === 2 ? "d2-instagram" : currentDay === 5 ? "d5-instagram" :
+  const igGate = currentDay === 2 ? "d2-instagram" :
     currentDay === 11 ? "d11-dinner-post" :
     currentDay === 14 && p.ui?.d14ProfileCleared === true && !endingAvailable ? "d14-cleared-profile" : "";
   const igGateDone = !!igGate && p.ui?.[storyViewKey(igGate)] === true;
@@ -723,7 +723,7 @@ export function MymyInstagram(p: SkinProps) {
   useEffect(() => {
     if (p.creator || !igGate || igGateDone || !igScroll.current) return;
     const root = igScroll.current;
-    const selector = igGate === "d2-instagram" || igGate === "d5-instagram" ? "[data-story-ig-media]" :
+    const selector = igGate === "d2-instagram" ? "[data-story-ig-media]" :
       igGate === "d11-dinner-post" ? '[data-story-ig-media="d11-dinner-post"]' : "[data-cleared-profile]";
     let marked = false;
     return observeStoryViews(root.querySelectorAll(selector), () => {
@@ -1168,6 +1168,21 @@ export function MymyX(p: SkinProps) {
   const visibleItems = [...p.items]
     .filter((i) => p.creator || !i.meta.unlockDay || Number(i.meta.unlockDay) === currentDay)
     .sort((a, b) => Number(b.meta.unlockDay || 1) - Number(a.meta.unlockDay || 1));
+  const xFeed = useRef<HTMLDivElement>(null);
+  const xOnView = useRef(p.onUi);
+  xOnView.current = p.onUi;
+  const dayFiveXViewed = p.ui?.[storyViewKey("d5-x")] === true;
+  const xViewKey = [tab,query,visibleItems.map(i=>i.id).join(",")].join("|");
+  useEffect(() => {
+    if (p.creator || currentDay !== 5 || dayFiveXViewed || !xFeed.current) return;
+    const root = xFeed.current;
+    let marked = false;
+    return observeStoryViews(root.querySelectorAll(".kzxt .kzxx"), () => {
+      if (marked) return;
+      marked = true;
+      xOnView.current?.(storyViewKey("d5-x"), true);
+    }, root, 0.01, 0);
+  }, [p.creator,currentDay,dayFiveXViewed,xViewKey]);
   const isLiked = (id: string) =>
     typeof p.ui?.["liked-" + id] === "boolean"
       ? Boolean(p.ui["liked-" + id])
@@ -1213,7 +1228,7 @@ export function MymyX(p: SkinProps) {
             placeholder="搜索"
           />
         )}
-        <div className="kzxfd">
+        <div className="kzxfd" ref={xFeed}>
           {visibleItems
             .filter((i) => (i.title + i.body).includes(query))
             .map((i) => (

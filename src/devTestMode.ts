@@ -34,7 +34,7 @@ function setUi(
 function startDay(work: Work, state: Runtime, day: number) {
   const node = work.nodes.find((entry) => entry.event === `__day${day}__`);
   if (!node) return state;
-  return dispatch(work, state, node.event, node.target);
+  return dispatch(work, day === 5 ? { ...state, notifications: [] } : state, node.event, node.target);
 }
 
 function unlockSocialPostsThrough(work: Work, state: Runtime, day: number) {

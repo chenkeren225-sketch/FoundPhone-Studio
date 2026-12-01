@@ -1,8 +1,16 @@
 import { describe, expect, it } from "vitest";
 import type { Runtime } from "./schema";
-import { gatedStoryNotes, hasStoryView, storyViewKey } from "./storyView";
+import { gatedStoryNotes, hasStoryView, hasDayFiveSocialView, storyViewKey } from "./storyView";
 
 describe("deliberate story view gates", () => {
+  it("Day 5 accepts either X or Threads, not IG or mere app visits", () => {
+    const state = (ui: Runtime["ui"]) => ({ui,visited:["twitter","threads","instagram"]} as unknown as Runtime);
+    expect(hasDayFiveSocialView(state({}))).toBe(false);
+    expect(hasDayFiveSocialView(state({instagram:{[storyViewKey("d5-instagram")]:true}}))).toBe(false);
+    expect(hasDayFiveSocialView(state({twitter:{[storyViewKey("d5-x")]:true}}))).toBe(true);
+    expect(hasDayFiveSocialView(state({threads:{[storyViewKey("d5-threads")]:true}}))).toBe(true);
+    expect(hasDayFiveSocialView(state({twitter:{[storyViewKey("d5-x")]:false},threads:{[storyViewKey("d5-threads")]:false}}))).toBe(false);
+  });
   it("does not treat opening an app, a read receipt, or unlocking content as viewing it", () => {
     const state = { visited: ["notes", "kakao", "instagram"], read: ["d1-shared-note", "d4-shiyu-10", "d11-dinner-post"], unlocked: ["d1-shared-note"] } as unknown as Runtime;
     expect(hasStoryView(state, "notes", "d1-shared-note")).toBe(false);
