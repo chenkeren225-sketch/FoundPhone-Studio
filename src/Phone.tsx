@@ -1109,7 +1109,7 @@ function PhoneRuntime({
     if (current.date === "2026-02-02" && viewed("d3-shiyu-evening-03") && app !== "kakao" && current.ui?.notes?.day3DiaryReady !== true) {
       update({ ...current, ui: { ...current.ui, notes: { ...current.ui?.notes, day3DiaryReady: true } } });
       setBanner(""); setExploreHint(true);
-    } else if (current.date === "2026-02-03" && viewed("d4-shiyu-10") && current.variables.d4KakaoExited !== true) {
+    } else if (current.date === "2026-02-03" && viewed("d4-shiyu-10") && app !== "kakao" && activeAppRef.current !== "kakao" && current.variables.d4KakaoExited !== true) {
       update(dispatch(work,current,"d4-kakao-exited","")); setBanner("");
     } else if (current.date === "2026-02-07" && has("d8-shiyu-6") && dayEightTransitionTimer.current === undefined) {
       dayEightTransitionTimer.current = window.setTimeout(() => {

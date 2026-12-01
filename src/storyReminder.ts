@@ -37,7 +37,7 @@ export function pendingStoryReminder(s: Runtime, owner: string): StoryReminder |
       return null;
     case 4:
       if(v.d4ExploreStarted===true||v.d4ExploreCompleted===true)return null;
-      if(v.d4KakaoExited!==true)return readChat();
+      if(v.d4KakaoExited!==true)return viewed("kakao","d4-shiyu-10")?null:readChat();
       return viewed("notes","d4-diary")?exitNotes():hint("read-diary","请打开备忘录，查看今日日记。");
     case 5:
       if(v.d5ExploreCompleted===true&&hasDayFiveSocialView(s))return n?.d5DiarySupplement==="脑残手机，我怎么会喜欢我的哥哥呢"?exitNotes():hint("supplement","请打开备忘录，补充今天的日记。","打开今天的日记继续填写。");

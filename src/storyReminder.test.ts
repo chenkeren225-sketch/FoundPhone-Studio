@@ -44,6 +44,13 @@ describe("two game hour story reminders",()=>{
     expect(pendingStoryReminder(state(day, saved, { kakao: viewed, notes: { day3DiaryReady: true } }, unlocked), "玩家")?.key)
       .toBe("3:diary");
   });
+  it("keeps Day 4 quiet after the final message until the player exits KakaoTalk",()=>{
+    const day="2026-02-03";
+    const ui={kakao:{"storyViewed:d4-shiyu-10":true}};
+    expect(pendingStoryReminder(state(day),"玩家")?.key).toBe("4:read-chat");
+    expect(pendingStoryReminder(state(day,{},ui),"玩家")).toBeNull();
+    expect(pendingStoryReminder(state(day,{d4KakaoExited:true},ui),"玩家")?.key).toBe("4:read-diary");
+  });
   it("follows actual progress, including exit gates and ending reveal",()=>{
     expect(pendingStoryReminder(state("2026-02-10",{d11Phase:"ig"}),"玩家")?.key).toBe("11:ig");
     expect(pendingStoryReminder(state("2026-02-10",{d11Phase:"ig"},{instagram:{"storyViewed:d11-dinner-post":true}}),"玩家")?.key).toBe("11:exit-ig");
