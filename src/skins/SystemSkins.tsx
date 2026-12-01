@@ -385,9 +385,9 @@ export function NotesSkin(p: Props) {
   const dayFourDiaryBody = "虽然没有记忆，但好像比想象中的更加熟悉和依赖申惟…还是因为在医院太无聊了？也有可能…好想出院呀…不过明天申惟说他要加班不能来找我了，好吧";
   const dayFiveDiaryBody = "昨晚做了一个很恐怖的梦…\n\n梦里和申惟一起去了环球影城，好像还是夏天去的，他穿的是一件衬衣，我穿的什么记不清了。\n\n只记得我们一直牵着手，玩了好几个项目。最后我走累了，我们就坐在了路边的长椅上。我居然还主动抱住他，一直往他怀里钻…\n\n更恐怖的是，申惟低头亲了我…\n\n我对哥哥怎么会有这样的想法呢，那可是亲生哥哥啊…这也太奇怪了";
   const isDaySix = p.virtualTime?.startsWith("2026-02-05") === true;
-  const daySixDiaryBody = "申惟申惟申惟！！！你你你你！！！呀呀呀呀！！！明明是他先不回我信息的还好意思说我没礼貌！不是说之前关系一般吗还说什么一直都是这样对我好，前后矛盾的撒谎精！讨厌讨厌讨厌…而且该死的还总是想起那个梦…{{playerName}}，你清醒一点啊！\n算了，大人有大量不和他计较，明天还要点菜呢…".replace("{{playerName}}", p.owner || "机主");
+  const daySixDiaryBody = "申惟申惟申惟！！！你你你你！！！呀呀呀呀！！！\n明明是他先不回我信息的还好意思说我没礼貌！\n不是说之前关系一般吗还说什么一直都是这样对我好，前后矛盾的撒谎精！讨厌讨厌讨厌…\n而且该死的还总是想起那个梦…{{playerName}}，你清醒一点啊！\n算了，大人有大量不和他计较，明天还要点菜呢…".replace("{{playerName}}", p.owner || "机主");
   const daySevenDiary = p.virtualTime?.startsWith("2026-02-06") === true;
-  const daySevenDiaryBody = "申惟今天说我再过一个星期就能出院了，虽然不太记得家里长什么样，但肯定比住在医院好，本来想问申惟要不要给妈妈打电话的来着，但想想她一着急肯定马上赶过来，还是等回家再说吧。哥哥给我带的水果捞好好吃";
+  const daySevenDiaryBody = "申惟今天说我再过一个星期就能出院了，虽然不太记得家里长什么样，但肯定比住在医院好。\n本来想问申惟要不要给妈妈打电话的来着，但想想她一着急肯定马上赶过来，还是等回家再说吧。\n哥哥给我带的水果捞好好吃";
   const dayEightDiary = p.virtualTime?.startsWith("2026-02-07") === true;
   const dayEightDiaryBody = "刚刚护士把报告送来了，说没什么问题，再过一周就可以出院啦！\n原本想等哥哥来了再把这个好消息告诉他，好像等不及了…";
   const diaryBody = dayEightDiary ? dayEightDiaryBody : daySevenDiary ? daySevenDiaryBody : isDaySix ? daySixDiaryBody : isDayFive ? dayFiveDiaryBody : isDayFour ? dayFourDiaryBody : isDayThree ? dayThreeDiaryBody : dayTwoDiaryBody;
