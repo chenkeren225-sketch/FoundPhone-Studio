@@ -180,36 +180,6 @@ try {
 ]) {
       await copyFile(name, "public/photos/" + name);
     }
-    const heicPosts = (work.data.instagram || []).filter(({ media }) =>
-      /^\.\/photos\/[^/\\]+\.heic$/i.test(media),
-    );
-    if (heicPosts.length) {
-      const sources = [...new Set(heicPosts.map(({ media }) => media))];
-      // Keep original photos in the repository and give browsers a JPEG at full resolution.
-      execFileSync("python3", ["-c", `
-from pathlib import Path
-from shutil import copyfile
-from sys import argv
-from PIL import Image, ImageOps
-from pillow_heif import register_heif_opener
-
-register_heif_opener()
-for filename in argv[1:]:
-    source = Path(filename)
-    output = source.with_suffix(".browser.jpg")
-    # A checked-in JPEG can cover images the build decoder cannot read.
-    prepared = Path(output.name)
-    if prepared.is_file():
-        copyfile(prepared, output)
-        continue
-    with Image.open(source) as original:
-        image = ImageOps.exif_transpose(original).convert("RGB")
-        image.save(output, quality=90, optimize=True)
-`, ...sources.map((media) => "public/" + media.slice(2))], { stdio: "inherit" });
-      for (const post of heicPosts) {
-        post.media = post.media.replace(/\.heic$/i, ".browser.jpg");
-      }
-    }
     const dinnerPost = work.data.instagram?.find(item => item.id === "d11-dinner-post");
     if (dinnerPost) {
       // Preserve full resolution: decode the HEIC to lossless PNG for all browsers.
@@ -276,6 +246,25 @@ for filename in argv[1:]:
       console.log("egegia5 original images: "+originalCount+"/"+account.posts.length);
       if (originalCount !== account.posts.length) console.warn("尚未上传全部小号原图；缺失图片仅显示日期，不使用替代图片。");
       (work.data.reminders ||= []).push(makeItem({id:"ending-memory-clue",title:"寻找丢失的记忆",body:"请打开自己的 IG 个人主页，查看粉丝列表中名为 egegia5 的账号。",sender:"",time:"2026-02-13",folder:"关键线索",kind:"note",unlock:"d14MainFinished"}));
+    }
+    const instagramImages = [];
+    for (const item of work.data.instagram || []) {
+      if (item.kind === "image" && item.media) instagramImages.push([item, "media"]);
+      if (item.avatar) instagramImages.push([item, "avatar"]);
+      if (item.meta.media2) instagramImages.push([item.meta, "media2"]);
+    }
+    const localImages = instagramImages.filter(([record, field]) =>
+      /^\.\/photos\/[A-Za-z0-9_()./-]+\.(heic|jpe?g|png|webp)$/i.test(record[field]),
+    );
+    if (localImages.length) {
+      const sources = [...new Set(localImages.map(([record, field]) => record[field]))];
+      const published = JSON.parse(execFileSync("python3", ["scripts/prepare-instagram-images.py"], {
+        input: JSON.stringify(sources),
+        encoding: "utf8",
+      }));
+      for (const [record, field] of localImages) {
+        record[field] = published[record[field]];
+      }
     }
     await writeFile("public/work.json", JSON.stringify(work, null, 2) + "\n");
     const blank = compileStory(

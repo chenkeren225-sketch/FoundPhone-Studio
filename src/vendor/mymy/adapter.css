@@ -197,6 +197,19 @@
 .mymy-ui .carw video {
   height: auto;
 }
+.mymy-ui .ig-photo-slides {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+.mymy-ui .ig-photo-slides img {
+  flex: 0 0 100%;
+  aspect-ratio: 1;
+  scroll-snap-align: start;
+}
 .mymy-ui .carw .media-placeholder {
   min-height: 240px;
 }

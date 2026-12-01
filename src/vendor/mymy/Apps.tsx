@@ -29,7 +29,7 @@ import {
 import type { SkinProps } from "../../AppSkins";
 import { Avatar, Media } from "../../skins/shared";
 import { useSkinState } from "../../skinState";
-import { makeItem, type Item } from "../../schema";
+import { makeItem, safeMedia, type Item } from "../../schema";
 import { observeStoryViews, storyViewKey } from "../../storyView";
 import { orderStoryChat, storyChatGap } from "../../storyChatOrder";
 import "./ui.css";
@@ -821,6 +821,17 @@ export function MymyInstagram(p: SkinProps) {
       );
     });
   };
+  const postMedia = (item: Item) => {
+    const firstPhoto = item.kind === "image" ? safeMedia(item.media) : "";
+    const secondPhoto = firstPhoto ? safeMedia(item.meta.media2) : "";
+    if (!secondPhoto) return <Media item={item} />;
+    return (
+      <div className="ig-photo-slides" role="region" aria-label="左右滑动查看两张配图" tabIndex={0}>
+        <img loading="lazy" src={firstPhoto} alt={item.title + "（第 1 张）"} />
+        <img loading="lazy" src={secondPhoto} alt={item.title + "（第 2 张）"} />
+      </div>
+    );
+  };
   const post = (i: Item) => (
     <article className="igp" key={i.id} data-ending-post-id={i.meta.endingAccount === "true" ? i.id : undefined} data-dinner-post={i.id === "d11-dinner-post" ? "true" : undefined}>
       <header className="igph">
@@ -843,7 +854,7 @@ export function MymyInstagram(p: SkinProps) {
           setPop(i.id);
         }}
       >
-        <Media item={i} />
+        {postMedia(i)}
         {pop === i.id && (
           <Heart
             className="mymy-heart-pop"
