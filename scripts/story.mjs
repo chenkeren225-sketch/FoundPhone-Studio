@@ -180,6 +180,36 @@ try {
 ]) {
       await copyFile(name, "public/photos/" + name);
     }
+    const heicPosts = (work.data.instagram || []).filter(({ media }) =>
+      /^\.\/photos\/[^/\\]+\.heic$/i.test(media),
+    );
+    if (heicPosts.length) {
+      const sources = [...new Set(heicPosts.map(({ media }) => media))];
+      // Keep original photos in the repository and give browsers a JPEG at full resolution.
+      execFileSync("python3", ["-c", `
+from pathlib import Path
+from shutil import copyfile
+from sys import argv
+from PIL import Image, ImageOps
+from pillow_heif import register_heif_opener
+
+register_heif_opener()
+for filename in argv[1:]:
+    source = Path(filename)
+    output = source.with_suffix(".browser.jpg")
+    # A checked-in JPEG can cover images the build decoder cannot read.
+    prepared = Path(output.name)
+    if prepared.is_file():
+        copyfile(prepared, output)
+        continue
+    with Image.open(source) as original:
+        image = ImageOps.exif_transpose(original).convert("RGB")
+        image.save(output, quality=90, optimize=True)
+`, ...sources.map((media) => "public/" + media.slice(2))], { stdio: "inherit" });
+      for (const post of heicPosts) {
+        post.media = post.media.replace(/\.heic$/i, ".browser.jpg");
+      }
+    }
     const dinnerPost = work.data.instagram?.find(item => item.id === "d11-dinner-post");
     if (dinnerPost) {
       // Preserve full resolution: decode the HEIC to lossless PNG for all browsers.
