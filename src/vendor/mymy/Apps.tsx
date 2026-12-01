@@ -113,7 +113,8 @@ export function MymyKakao(p: SkinProps) {
   const dayFiveFirstReplyReady = p.items.some((item) => item.id === "d5-shiyu-01");
   const dayFiveFinalReplyReady = p.items.some((item) => item.id === "d5-shiyu-04");
   const activeReplyIndex = dayFiveChatEnabled ? dayFiveReplyIndex : replyIndex;
-  const maxReplies = dayFiveChatEnabled
+  const daySixOrSevenReadOnly = /^2026-02-0[56]/.test(p.virtualTime ?? "");
+  const maxReplies = daySixOrSevenReadOnly ? 0 : dayFiveChatEnabled
     ? dayFiveReplyIndex === 0 ? 1 : dayFiveReplyIndex === 1 ? (dayFiveFirstReplyReady ? 2 : 1) : dayFiveReplyIndex === 2 ? (dayFiveFinalReplyReady ? 3 : 2) : 3
     : dayThreeReplyEnabled ? 8 : dayTwoReplyEnabled ? 6 : 2;
   const fixedReply = (dayFiveChatEnabled ? dayFiveReplies[dayFiveReplyIndex] : scriptedReplies[replyIndex]) || "";

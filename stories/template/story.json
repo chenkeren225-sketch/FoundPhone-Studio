@@ -618,6 +618,111 @@
           "meta": {
             "threadOnly": "true"
           }
+        },
+        {
+          "id": "d6-msg-01",
+          "body": "有什么想吃的吗",
+          "time": "2026-02-05 11:00",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d6-msg-02",
+          "body": "晚上给你买过去",
+          "time": "2026-02-05 11:00",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d6-msg-03",
+          "body": "随便",
+          "time": "2026-02-05 11:01",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d6-msg-04",
+          "body": "对哥哥不要这么没礼貌",
+          "time": "2026-02-05 11:02",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d6-msg-05",
+          "body": "你先不回信息的啊",
+          "time": "2026-02-05 11:03",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d6-msg-06",
+          "body": "不要和哥哥说平语",
+          "time": "2026-02-05 11:04",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d6-msg-07",
+          "body": "？",
+          "time": "2026-02-05 11:05",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d6-msg-08",
+          "body": "ㅋㅋ..知道了，哥哥给你带好吃的，别生气了",
+          "time": "2026-02-05 11:06",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d6-msg-09",
+          "body": "电热毯开好了，水给你放在床边了，如果明天有什么想吃的再发信息给我",
+          "time": "2026-02-05 20:30",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d6-msg-10",
+          "body": "做完检查回来以后就好好睡觉吧",
+          "time": "2026-02-05 20:30",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d6-msg-11",
+          "body": "哥先回家了",
+          "time": "2026-02-05 20:30",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d6-msg-12",
+          "body": "你之前一直对我这么好吗？",
+          "time": "2026-02-05 21:00",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d6-msg-13",
+          "body": "嗯，一直是这样。",
+          "time": "2026-02-05 21:01",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d6-msg-14",
+          "body": "不是说我们之前关系一般吗？",
+          "time": "2026-02-05 21:02",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d6-msg-15",
+          "body": "这是作为哥哥的责任啊",
+          "time": "2026-02-05 21:22",
+          "senderId": "shiyu",
+          "hidden": true
         }
       ]
     }
@@ -783,6 +888,16 @@
         "title": "2月4日 日记",
         "body": "昨晚做了一个很恐怖的梦…\n\n梦里和申惟一起去了环球影城，好像还是夏天去的，他穿的是一件衬衣，我穿的什么记不清了。\n\n只记得我们一直牵着手，玩了好几个项目。最后我走累了，我们就坐在了路边的长椅上。我居然还主动抱住他，一直往他怀里钻…\n\n更恐怖的是，申惟低头亲了我…\n\n我对哥哥怎么会有这样的想法呢，那可是亲生哥哥啊…这也太奇怪了",
         "time": "2026-02-04 11:00",
+        "sender": "{{playerName}}",
+        "kind": "note",
+        "folder": "日记",
+        "hidden": true
+      },
+      {
+        "id": "d6-diary",
+        "title": "2月5日 日记",
+        "body": "申惟申惟申惟！！！你你你你！！！呀呀呀呀！！！明明是他先不回我信息的还好意思说我没礼貌！不是说之前关系一般吗还说什么一直都是这样对我好，前后矛盾的撒谎精！讨厌讨厌讨厌…而且该死的还总是想起那个梦…{{playerName}}，你清醒一点啊！\n算了，大人有大量不和他计较，明天还要点菜呢…",
+        "time": "2026-02-05 21:30",
         "sender": "{{playerName}}",
         "kind": "note",
         "folder": "日记",
@@ -10034,6 +10149,201 @@
       "delayMs": 1200,
       "x": 4080,
       "y": 760
+    },
+    {
+      "id": "d6-start",
+      "label": "第六天 · 21:30 查看已完成聊天记录",
+      "type": "event",
+      "event": "__day6__",
+      "target": "2026-02-05",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "variable",
+          "key": "activeStoryDay",
+          "value": 6
+        },
+        {
+          "type": "date",
+          "key": "",
+          "value": "2026-02-05"
+        },
+        {
+          "type": "time",
+          "key": "",
+          "value": "21:30"
+        },
+        {
+          "type": "unlock",
+          "key": "d6-msg-01",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d6-msg-02",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d6-msg-03",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d6-msg-04",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d6-msg-05",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d6-msg-06",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d6-msg-07",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d6-msg-08",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d6-msg-09",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d6-msg-10",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d6-msg-11",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d6-msg-12",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d6-msg-13",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d6-msg-14",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d6-msg-15",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 4580,
+      "y": 250
+    },
+    {
+      "id": "d6-kakao-exited",
+      "label": "第六天 · 退出KakaoTalk后写日记",
+      "type": "event",
+      "event": "d6-kakao-exited",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "variable",
+          "key": "d6KakaoExited",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 4580,
+      "y": 450
+    },
+    {
+      "id": "d6-diary-saved",
+      "label": "第六天 · 保存日记后解锁备忘录条目",
+      "type": "event",
+      "event": "d6-diary-saved",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d6-diary",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 4580,
+      "y": 650
+    },
+    {
+      "id": "d7-start",
+      "label": "第七天 · 进入下一天（剧情待添加）",
+      "type": "event",
+      "event": "__day7__",
+      "target": "2026-02-06",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "variable",
+          "key": "activeStoryDay",
+          "value": 7
+        },
+        {
+          "type": "date",
+          "key": "",
+          "value": "2026-02-06"
+        },
+        {
+          "type": "time",
+          "key": "",
+          "value": "11:00"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 5080,
+      "y": 250
+    },
+    {
+      "id": "d6-test-only-ending",
+      "label": "DAY 06 校验专用终点",
+      "type": "ending",
+      "event": "__test_only__",
+      "target": "day06",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "ending",
+          "key": "",
+          "value": "DAY 06 校验完成"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 4880,
+      "y": 650
     }
   ],
   "tests": [
@@ -10131,6 +10441,50 @@
         "d4-diary"
       ],
       "ending": "DAY 04 校验完成"
+    },
+    {
+      "name": "DAY 06 · 预置聊天、保存日记及进入第七天",
+      "steps": [
+        {
+          "event": "__day6__",
+          "target": "2026-02-05"
+        },
+        {
+          "event": "d6-kakao-exited",
+          "target": ""
+        },
+        {
+          "event": "d6-diary-saved",
+          "target": ""
+        },
+        {
+          "event": "__day7__",
+          "target": "2026-02-06"
+        },
+        {
+          "event": "__test_only__",
+          "target": "day06"
+        }
+      ],
+      "ending": "DAY 06 校验完成",
+      "expectUnlocked": [
+        "d6-msg-01",
+        "d6-msg-02",
+        "d6-msg-03",
+        "d6-msg-04",
+        "d6-msg-05",
+        "d6-msg-06",
+        "d6-msg-07",
+        "d6-msg-08",
+        "d6-msg-09",
+        "d6-msg-10",
+        "d6-msg-11",
+        "d6-msg-12",
+        "d6-msg-13",
+        "d6-msg-14",
+        "d6-msg-15",
+        "d6-diary"
+      ]
     }
   ]
 }
