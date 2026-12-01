@@ -31,7 +31,7 @@ import { Avatar, Media } from "../../skins/shared";
 import { useSkinState } from "../../skinState";
 import { makeItem, type Item } from "../../schema";
 import { observeStoryViews, storyViewKey } from "../../storyView";
-import { orderDayElevenChat, dayElevenChatGap } from "../../dayElevenChat";
+import { orderStoryChat, storyChatGap } from "../../storyChatOrder";
 import "./ui.css";
 import "./adapter.css";
 function grouped(items: Item[]) {
@@ -277,7 +277,7 @@ export function MymyKakao(p: SkinProps) {
   const day2ReplyTime = typeof p.ui?.day2ReplyTime === "string" ? p.ui.day2ReplyTime : "";
   const replyOffsets = [1, 4, 7, 10];
   const list = grouped(p.items),
-    messages = orderDayElevenChat([
+    messages = orderStoryChat([
       ...p.items.filter((i) => i.title === p.thread && i.meta.threadOnly !== "true").map((item) => {
         const latePlayer = /^d(1[0134])-player-(\d+)$/.exec(item.id);
         if (latePlayer) {
@@ -438,7 +438,7 @@ export function MymyKakao(p: SkinProps) {
               return (
                 <div key={m.id} style={{ display: "contents" }}>
                   {(i === 0 || messages[i - 1].time.slice(0, 10) !== m.time.slice(0, 10) ||
-                    dayElevenChatGap(messages[i - 1], m, clockMinutes(m.time.slice(-5)) - clockMinutes(messages[i - 1].time.slice(-5))) >= 60) && (
+                    storyChatGap(messages[i - 1], m, clockMinutes(m.time.slice(-5)) - clockMinutes(messages[i - 1].time.slice(-5))) >= 60) && (
                     <div style={{ textAlign: "center", color: "#999", fontSize: 11, margin: "14px 0", padding: "5px 12px", borderRadius: 14, background: "rgba(0,0,0,.045)", width: "fit-content", marginLeft: "auto", marginRight: "auto" }}>
                       {i === 0 || messages[i - 1].time.slice(0, 10) !== m.time.slice(0, 10) ? m.time.slice(0, 10) : "— " + m.time.slice(-5) + " —"}
                     </div>
