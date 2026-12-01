@@ -65,6 +65,7 @@ import {
   type UiValue,
 } from "./schema";
 import { dispatch, choose, visible, advance } from "./engine";
+import { gatedStoryNotes, hasStoryView, observeStoryViews, storyViewKey } from "./storyView";
 import { db } from "./persistence";
 import { availableTestDays, createDayTestRuntime } from "./devTestMode";
 export function AppIcon({
@@ -136,6 +137,8 @@ function PhoneRuntime({
   onRuntime?: (s: Runtime) => void;
 }) {
   const [app, setApp] = useState("");
+  const activeAppRef = useRef(app);
+  activeAppRef.current = app;
   const [homeRequest, setHomeRequest] = useState(0);
   const [locked, setLocked] = useState(!creator);
   const [pinOpen, setPinOpen] = useState(false);
@@ -147,7 +150,6 @@ function PhoneRuntime({
   const [screenOff, setScreenOff] = useState(false);
   const [dayTransitionLabel, setDayTransitionLabel] = useState("");
   const dayOneExitTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const dayOneNoteRead = useRef(false);
   const dayOneTransitionStarted = useRef(false);
   const dayTwoTransitionStarted = useRef(false);
   const dayTwoExploreHintShown = useRef(false);
@@ -165,7 +167,6 @@ function PhoneRuntime({
   const lateDayHintShown = useRef("");
   const lateDayTimer = useRef<number | undefined>(undefined);
   const dayNineTransitionTimer = useRef<number | undefined>(undefined);
-  const dayFourDiaryRead = useRef(false);
   const dayThreeTransitionStarted = useRef(false);
   const keyboardControl = (open: boolean, value = "", onProgress?: (text: string) => void) => {
     if (open) {
@@ -271,7 +272,7 @@ function PhoneRuntime({
     typeof s.variables.d9ExploreStartedAt === "number" ? "explore" :
     s.variables.d9ChatReady === true ? (Number(s.ui?.kakao?.d9ReplyCount ?? 0) === 0 ? "chat" : "") :
     s.ui?.notes?.day9DiarySaved === true ? "" : "diary";
-  const lateDay = ["2026-02-09","2026-02-10","2026-02-11","2026-02-12","2026-02-13"].indexOf(s.date) + 10;
+  const lateDay = ["2026-02-09","2026-02-10","2026-02-11","2026-02-12","2026-02-13"].indexOf(s.date || "") + 10;
   const latePhase = String(s.variables[`d${lateDay}Phase`] || "");
   const lateDayHint = lateDay === 10 ? (latePhase === "diary" ? "diary" : "") :
     lateDay === 11 ? (latePhase === "ig" ? "ig" : latePhase === "chat" || latePhase === "final" ? "chat" : latePhase === "diary" ? "diary" : !latePhase ? "read" : "") :
@@ -515,6 +516,9 @@ function PhoneRuntime({
   };
   const closeCurrentApp = () => {
     const currentDay = runtimeRef.current;
+    activeAppRef.current = "";
+    const chatViewed = (id: string) => hasStoryView(currentDay, "kakao", id);
+    const noteViewed = (id: string) => hasStoryView(currentDay, "notes", id);
     if (
       app === "notes" &&
       currentDay.date === "2026-02-04" &&
@@ -542,7 +546,7 @@ function PhoneRuntime({
       }
       return;
     }
-    const lateDate = ["2026-02-09","2026-02-10","2026-02-11","2026-02-12","2026-02-13"].indexOf(currentDay.date) + 10;
+    const lateDate = ["2026-02-09","2026-02-10","2026-02-11","2026-02-12","2026-02-13"].indexOf(currentDay.date || "") + 10;
     if (!creator && lateDate >= 10) {
       setApp("");
       setKeyboard(false);
@@ -568,21 +572,21 @@ function PhoneRuntime({
         }, 3000);
       };
       if (lateDate === 10) {
-        if (app === "kakao" && !phase && currentDay.unlocked.includes("d10-shiyu-5")) changePhase("diary");
+        if (app === "kakao" && !phase && chatViewed("d10-shiyu-5")) changePhase("diary");
         else if (app === "notes" && currentDay.ui?.notes?.day10DiarySaved === true) nextDay(11,"2026-02-10","第十一天");
       } else if (lateDate === 11) {
-        if (app === "kakao" && !phase) changePhase("ig");
-        else if (app === "instagram" && phase === "ig" && currentDay.read.includes("d11-dinner-post")) changePhase("chat");
-        else if (app === "kakao" && phase === "chat" && currentDay.unlocked.includes("d11-shiyu-4")) changePhase("diary");
+        if (app === "kakao" && !phase && chatViewed("d11-intro-1") && chatViewed("d11-intro-2")) changePhase("ig");
+        else if (app === "instagram" && phase === "ig" && hasStoryView(currentDay, "instagram", "d11-dinner-post")) changePhase("chat");
+        else if (app === "kakao" && phase === "chat" && chatViewed("d11-shiyu-4")) changePhase("diary");
         else if (app === "notes" && phase === "diary" && currentDay.ui?.notes?.day11DiarySaved === true) changePhase("final");
-        else if (app === "kakao" && phase === "final" && currentDay.unlocked.includes("d11-shiyu-6")) nextDay(12,"2026-02-11","第十二天");
+        else if (app === "kakao" && phase === "final" && chatViewed("d11-shiyu-6")) nextDay(12,"2026-02-11","第十二天");
       } else if (lateDate === 12) {
-        if (app === "kakao" && !phase) changePhase("diary");
+        if (app === "kakao" && !phase && chatViewed("d12-intro-14")) changePhase("diary");
         else if (app === "notes" && currentDay.ui?.notes?.day12DiarySaved === true) nextDay(13,"2026-02-12","第十三天");
       } else if (lateDate === 13) {
         if (app === "notes" && currentDay.ui?.notes?.day13DiarySaved === true && !phase) changePhase("chat");
-        else if (app === "kakao" && currentDay.unlocked.includes("d13-shiyu-1")) nextDay(14,"2026-02-13","第十四天");
-      } else if (lateDate === 14 && app === "instagram" && phase === "free" && currentDay.variables.d14ProfileCleared === true) {
+        else if (app === "kakao" && chatViewed("d13-shiyu-1")) nextDay(14,"2026-02-13","第十四天");
+      } else if (lateDate === 14 && app === "instagram" && phase === "free" && hasStoryView(currentDay, "instagram", "d14-cleared-profile")) {
         changePhase("failed");
       }
       return;
@@ -593,7 +597,7 @@ function PhoneRuntime({
         if (app === "notes" && currentDay.ui?.notes?.day9DiarySaved === true && currentDay.variables.d9ChatReady !== true) {
           const next = dispatch(work, currentDay, "d9-notes-exited", "");
           update({ ...next, ui: { ...next.ui, kakao: { ...next.ui?.kakao, d9AfterDiary: true } } });
-        } else if (app === "kakao" && currentDay.unlocked.includes("d9-shiyu-7") && typeof currentDay.variables.d9ExploreStartedAt !== "number") {
+        } else if (app === "kakao" && chatViewed("d9-shiyu-7") && typeof currentDay.variables.d9ExploreStartedAt !== "number") {
           const [hour, minute] = currentDay.time.split(":").map(Number);
           update({ ...currentDay, variables: { ...currentDay.variables, d9ExploreStartedAt: hour * 60 + minute } });
         }
@@ -602,7 +606,7 @@ function PhoneRuntime({
     }
     if (!creator && currentDay.date === "2026-02-07") {
       setApp("");
-      if (app === "kakao" && currentDay.unlocked.includes("d8-shiyu-6")) {
+      if (app === "kakao" && chatViewed("d8-shiyu-6")) {
         if (dayEightTransitionTimer.current !== undefined) return;
         dayEightTransitionTimer.current = window.setTimeout(() => {
           darkenForNextDay("第九天");
@@ -613,7 +617,7 @@ function PhoneRuntime({
             setDayTransitionLabel("");
           }, 3000);
         }, 3000);
-      } else if (app === "kakao" && currentDay.unlocked.includes("d8-shiyu-3") &&
+      } else if (app === "kakao" && chatViewed("d8-shiyu-3") &&
         typeof currentDay.variables.d8ExploreStartedAt !== "number"
       ) {
         const [hour, minute] = currentDay.time.split(":").map(Number);
@@ -643,7 +647,7 @@ function PhoneRuntime({
             setDayTransitionLabel("");
           }, 3000);
         }, 3000);
-      } else if (currentDay.read.includes("d7-recovery-note") &&
+      } else if (noteViewed("d7-recovery-note") &&
         typeof currentDay.variables.d7ExploreStartedAt !== "number"
       ) {
         const [hour, minute] = currentDay.time.split(":").map(Number);
@@ -656,7 +660,7 @@ function PhoneRuntime({
     }
     if (currentDay.date === "2026-02-05") {
       setApp("");
-      if (app === "kakao" && currentDay.unlocked.includes("d6-msg-15") &&
+      if (app === "kakao" && chatViewed("d6-msg-15") &&
         currentDay.variables.d6KakaoExited !== true
       ) {
         const next = dispatch(work, currentDay, "d6-kakao-exited", "");
@@ -684,8 +688,7 @@ function PhoneRuntime({
     const finishedDayOne =
       app === "notes" &&
       currentDay.date === "2026-01-31" &&
-      (dayOneNoteRead.current ||
-        runtimeRef.current.read.includes("d1-shared-note")) &&
+      noteViewed("d1-shared-note") &&
       !dayOneTransitionStarted.current;
     const finishedDayTwo =
       app === "notes" &&
@@ -695,22 +698,24 @@ function PhoneRuntime({
     const finishedDayThree =
       app === "notes" &&
       runtimeRef.current.date === "2026-02-02" &&
-      (runtimeRef.current.read.includes("d3-diary") ||
-        runtimeRef.current.ui?.notes?.day3DiarySaved === true) &&
+      runtimeRef.current.ui?.notes?.day3DiarySaved === true &&
       !dayThreeTransitionStarted.current;
     const finishedDayThreePhotos =
       app === "photos" &&
-      runtimeRef.current.date === "2026-02-02";
+      currentDay.date === "2026-02-02" &&
+      currentDay.variables.d3VideoWatched === true &&
+      currentDay.unlocked.includes("d3-mango-video") &&
+      currentDay.variables.d3VideoFinished !== true;
     const finishedDayFourKakao =
       app === "kakao" &&
       runtimeRef.current.date === "2026-02-03" &&
+      chatViewed("d4-shiyu-10") &&
       runtimeRef.current.variables.d4KakaoExited !== true;
     const finishedDayFourNotes =
       app === "notes" &&
       runtimeRef.current.date === "2026-02-03" &&
       runtimeRef.current.variables.d4KakaoExited === true &&
-      (runtimeRef.current.read.includes("d4-diary") ||
-        runtimeRef.current.ui?.notes?.day4DiarySaved === true) &&
+      noteViewed("d4-diary") &&
       runtimeRef.current.variables.d4ExploreStarted !== true &&
       runtimeRef.current.variables.d4ExploreCompleted !== true;
     const finishedDayFiveNotes =
@@ -722,7 +727,7 @@ function PhoneRuntime({
     if (
       app === "kakao" &&
       currentDay.date === "2026-02-02" &&
-      currentDay.read.includes("d3-shiyu-evening-03") &&
+      chatViewed("d3-shiyu-evening-03") &&
       currentDay.ui?.notes?.day3DiaryReady !== true
     ) {
       update({
@@ -828,9 +833,6 @@ function PhoneRuntime({
           ui: { ...current.ui, instagram: { ...current.ui?.instagram, d14ProfileCleared: true, mymyTab: "个人主页" } } });
       }
     }
-    if (!creator && id === "instagram" && runtimeRef.current.date === "2026-02-01") {
-      update({ ...runtimeRef.current, variables: { ...runtimeRef.current.variables, d2InstagramExplored: true } });
-    }
     if (!creator && id === "notes" && runtimeRef.current.variables.d2InstagramExplored === true) {
       update({ ...runtimeRef.current, ui: { ...runtimeRef.current.ui, notes: { ...runtimeRef.current.ui?.notes, instagramExplored: true } } });
     }
@@ -842,6 +844,7 @@ function PhoneRuntime({
       setBanner("目前还无法使用这个 App");
       return;
     }
+    activeAppRef.current = id;
     setApp(id);
     setKeyboard(false);
     setRecent((v) => [id, ...v.filter((a) => a !== id)].slice(0, 8));
@@ -973,7 +976,6 @@ function PhoneRuntime({
   }, [exploreHint, dayFiveSupplementReady, daySevenHint, dayEightHint, dayNineHint, lateDayHint, latePhase, s.variables.d6KakaoExited]);
   const resetTransientTestState = () => {
     if (dayOneExitTimer.current) window.clearTimeout(dayOneExitTimer.current);
-    dayOneNoteRead.current = false;
     dayOneTransitionStarted.current = false;
     dayTwoTransitionStarted.current = false;
     dayTwoExploreHintShown.current = false;
@@ -999,7 +1001,6 @@ function PhoneRuntime({
     daySevenHintShown.current = "";
     window.clearTimeout(daySevenTransitionTimer.current);
     daySevenTransitionTimer.current = undefined;
-    dayFourDiaryRead.current = false;
     dayThreeTransitionStarted.current = false;
     exploreHintShown.current = false;
     noticesSeen.current = 0;
@@ -1333,8 +1334,6 @@ function PhoneRuntime({
                   creator={creator}
                   state={s}
                   onRead={(id) => {
-                    if (id === "d1-shared-note") dayOneNoteRead.current = true;
-                    if (id === "d4-diary") dayFourDiaryRead.current = true;
                     event("read", id);
                   }}
                   onEdit={(item) => onEdit?.(app, item)}
@@ -1342,6 +1341,7 @@ function PhoneRuntime({
                   onBack={closeCurrentApp}
                   onSettings={onSettings}
                   onUi={(key, value) => {
+                    if (key.startsWith("storyViewed:") && activeAppRef.current !== app) return;
                     const current = runtimeRef.current;
                     const next = dispatch(
                       work,
@@ -1356,6 +1356,9 @@ function PhoneRuntime({
                       `ui:${app}:${key}`,
                     );
                     update(next);
+                    if (app === "instagram" && key === storyViewKey("d2-instagram") && value === true && next.date === "2026-02-01") {
+                      update({ ...next, variables: { ...next.variables, d2InstagramExplored: true } });
+                    }
                     if (app === "notes" && key === "day3DiarySaved" && value === true) {
                       event("d3-diary-saved", "");
                     }
@@ -1936,13 +1939,27 @@ function AppContent({
       : tab === app.tabs[0]
         ? shown
         : shown.filter((i) => i.folder === tab);
+  const noteViewCallbacks = useRef({ onRead, onUi });
+  noteViewCallbacks.current = { onRead, onUi };
+  const viewedNoteId = !creator && app.id === "notes" && detail && gatedStoryNotes.has(detail.id) &&
+    (!detail.password || unlocks.includes(detail.id)) ? detail.id : "";
+  const noteAlreadyViewed = !!viewedNoteId && hasStoryView(state, "notes", viewedNoteId);
+  useEffect(() => {
+    if (!viewedNoteId || noteAlreadyViewed) return;
+    const paper = document.querySelector(".native-detail-notes .native-note-paper");
+    if (!paper) return;
+    return observeStoryViews([paper], () => {
+      noteViewCallbacks.current.onUi?.(storyViewKey(viewedNoteId), true);
+      noteViewCallbacks.current.onRead(viewedNoteId);
+    }, null, 0.25);
+  }, [viewedNoteId, noteAlreadyViewed]);
   const read = (i: Item) => {
     if (creator) {
       onEdit(i);
       return;
     }
     setDetail(i);
-    if (!i.password || unlocks.includes(i.id)) onRead(i.id);
+    if ((!i.password || unlocks.includes(i.id)) && !(app.id === "notes" && gatedStoryNotes.has(i.id))) onRead(i.id);
   };
   const chats = [...new Set(shown.map((i) => i.title))];
   const back = () => {

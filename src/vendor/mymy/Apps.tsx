@@ -30,6 +30,7 @@ import type { SkinProps } from "../../AppSkins";
 import { Avatar, Media } from "../../skins/shared";
 import { useSkinState } from "../../skinState";
 import { makeItem, type Item } from "../../schema";
+import { observeStoryViews, storyViewKey } from "../../storyView";
 import "./ui.css";
 import "./adapter.css";
 function grouped(items: Item[]) {
@@ -378,14 +379,37 @@ export function MymyKakao(p: SkinProps) {
     const node = scroll.current;
     if (node) node.scrollTop = node.scrollHeight;
   }, [p.thread, messages.length]);
-  const eveningMessageId = "d3-shiyu-evening-03";
-  const eveningMessageVisible = !p.creator && p.virtualTime?.startsWith("2026-02-02") &&
-    !!p.thread && messages.some((item) => item.id === eveningMessageId);
-  const eveningMessageRead = p.readIds?.includes(eveningMessageId);
-  const markRead = p.onRead;
+  const chatViewCallbacks = useRef({ onUi: p.onUi, onRead: p.onRead });
+  chatViewCallbacks.current = { onUi: p.onUi, onRead: p.onRead };
+  const today = p.virtualTime?.slice(0, 10) || "";
+  const requiredChatViews: Record<string, string[]> = {
+    "2026-02-02": ["d3-shiyu-evening-03"],
+    "2026-02-03": ["d4-shiyu-10"],
+    "2026-02-05": ["d6-msg-15"],
+    "2026-02-07": ["d8-shiyu-3","d8-shiyu-6"],
+    "2026-02-08": ["d9-shiyu-7"],
+    "2026-02-09": ["d10-shiyu-5"],
+    "2026-02-10": ["d11-intro-1","d11-intro-2","d11-shiyu-4","d11-shiyu-6"],
+    "2026-02-11": ["d12-intro-14"],
+    "2026-02-12": ["d13-shiyu-1"],
+  };
+  const pendingChatViews = (requiredChatViews[today] || [])
+    .filter(id => messages.some(m => m.id === id) && p.ui?.[storyViewKey(id)] !== true)
+    .join("|");
   useEffect(() => {
-    if (eveningMessageVisible && !eveningMessageRead) markRead(eveningMessageId);
-  }, [eveningMessageVisible, eveningMessageRead, markRead]);
+    if (p.creator || !p.thread || !pendingChatViews || !scroll.current) return;
+    const root = scroll.current;
+    const targets = pendingChatViews.split("|").flatMap(id => {
+      const el = root.querySelector('[data-story-message="' + id + '"]');
+      return el ? [el] : [];
+    });
+    return observeStoryViews(targets, element => {
+      const id = element.getAttribute("data-story-message");
+      if (!id) return;
+      chatViewCallbacks.current.onUi?.(storyViewKey(id), true);
+      chatViewCallbacks.current.onRead(id);
+    }, root);
+  }, [p.creator, p.thread, pendingChatViews]);
   return (
     <div className="mymy-ui mymy-kakao" data-mymy="kakao">
       {p.thread ? (
@@ -437,6 +461,7 @@ export function MymyKakao(p: SkinProps) {
                   )}
                   <button
                     className={"kzbub" + (m.media ? " kzimg" : "")}
+                    data-story-message={m.id}
                     onClick={() => m.meta.local !== "true" && read(p, m)}
                   >
                     {quoted && (
@@ -646,20 +671,7 @@ export function MymyInstagram(p: SkinProps) {
       setTab("个人主页");
     }
   }, []);
-  const dinnerPost = allPosts.find(i => i.id === "d11-dinner-post");
-  useEffect(() => {
-    if (currentDay !== 11 || tab !== "主页" || !dinnerPost || p.readIds?.includes(dinnerPost.id)) return;
-    const el = document.querySelector('[data-dinner-post="true"]');
-    if (!el) return;
-    const obs = new IntersectionObserver(entries => {
-      if (entries.some(e => e.isIntersecting && e.intersectionRatio >= .35)) {
-        read(p,dinnerPost);
-        obs.disconnect();
-      }
-    }, {threshold:.35});
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [currentDay, tab, dinnerPost?.id, p.readIds?.includes("d11-dinner-post")]);
+
   const unlockedPosts = allPosts.filter((i) => Number(i.meta.unlockDay || 1) <= currentDay);
   // The player's complete posting history is always visible; only external accounts unlock by day.
   const homePosts = shuffleDailyVideos((p.creator
@@ -679,6 +691,27 @@ export function MymyInstagram(p: SkinProps) {
     stories = p.items.filter((i) => i.meta.story === "true"),
     dms = p.items.filter((i) => i.folder === "私信"),
     active = stories[story - 1];
+  const igScroll = useRef<HTMLDivElement>(null);
+  const igViewCallbacks = useRef({ onUi: p.onUi, onRead: p.onRead });
+  igViewCallbacks.current = { onUi: p.onUi, onRead: p.onRead };
+  const igGate = currentDay === 2 ? "d2-instagram" :
+    currentDay === 11 ? "d11-dinner-post" :
+    currentDay === 14 && p.ui?.d14ProfileCleared === true ? "d14-cleared-profile" : "";
+  const igGateDone = !!igGate && p.ui?.[storyViewKey(igGate)] === true;
+  const igRenderKey = [tab, selected?.id, selectedProfile, homePosts.length, profilePosts.length, allPosts.length].join("|");
+  useEffect(() => {
+    if (p.creator || !igGate || igGateDone || !igScroll.current) return;
+    const root = igScroll.current;
+    const selector = igGate === "d2-instagram" ? "[data-story-ig-media]" :
+      igGate === "d11-dinner-post" ? '[data-story-ig-media="d11-dinner-post"]' : "[data-cleared-profile]";
+    let marked = false;
+    return observeStoryViews(root.querySelectorAll(selector), () => {
+      if (marked) return;
+      marked = true;
+      igViewCallbacks.current.onUi?.(storyViewKey(igGate), true);
+      if (igGate === "d11-dinner-post") igViewCallbacks.current.onRead(igGate);
+    }, root, 0.3);
+  }, [p.creator, igGate, igGateDone, igRenderKey]);
   const ownerProfile = selectedProfile ? undefined : profilePosts.find((item) => item.meta.followingAccounts)?.meta;
   const followingAccounts = ownerProfile?.followingAccounts?.split("|").filter(Boolean) ?? [];
   const followingProfile = ownerProfile?.followingProfile;
@@ -744,6 +777,7 @@ export function MymyInstagram(p: SkinProps) {
       </header>
       <div
         className="carw"
+        data-story-ig-media={i.id}
         onDoubleClick={() => {
           if (!liked.includes(i.id)) setLiked([...liked, i.id]);
           setPop(i.id);
@@ -824,7 +858,7 @@ export function MymyInstagram(p: SkinProps) {
             <Send />
           </button>
         </header>
-        <div className="igb">
+        <div className="igb" ref={igScroll}>
           {selected && renderDatedPosts(selectedPosts)}
           {!selected && tab === "主页" && (
             <>
@@ -850,7 +884,7 @@ export function MymyInstagram(p: SkinProps) {
           )}
           {!selected && tab === "个人主页" && (
             <>
-              <div className="pf">
+              <div className="pf" data-cleared-profile={selectedProfile === "shinyu1107" && p.ui?.d14ProfileCleared === true && profilePosts.length === 0 ? "true" : undefined}>
                 <Avatar name={selectedProfile || p.owner || "机主"} src={profilePosts.find((item) => item.avatar)?.avatar || (selectedProfile === "shinyu1107" ? p.items.find(item => item.meta.profileKey === "shinyu1107" && item.avatar)?.avatar : undefined)} />
                 <div className="ps">
                   <div>
@@ -883,7 +917,7 @@ export function MymyInstagram(p: SkinProps) {
               </div>
               <div className="ig-profile-grid">
                 {profilePosts.map((item) => (
-                  <button className="ig-profile-tile" key={item.id} aria-label={"打开帖子：" + item.title} onClick={() => openPost(item)}>
+                  <button className="ig-profile-tile" key={item.id} data-story-ig-media={item.id} aria-label={"打开帖子：" + item.title} onClick={() => openPost(item)}>
                     <Media item={item} />
                   </button>
                 ))}

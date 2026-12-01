@@ -107,6 +107,8 @@ try {
       "ig-avatar-tws.jpg",
       "ig-avatar-player.jpg",
       "ig-avatar-shinyu.jpg",
+      "ig-avatar-yuna.webp",
+      "d11-dinner.webp",
       "day7-fruit-yogurt.jpg",
       "IMG_2115.jpeg",
       "IMG_2116.jpeg",
