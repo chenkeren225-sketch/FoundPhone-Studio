@@ -989,6 +989,358 @@
           "time": "2026-02-08 11:14",
           "senderId": "shiyu",
           "hidden": true
+        },
+        {
+          "id": "d10-intro-1",
+          "body": "我跟爸妈说了。也跟他们说了你现在挺好的，叫他们别着急。",
+          "time": "2026-02-09 15:00",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d10-player-1",
+          "body": "妈妈没说现在就要来吧？",
+          "time": "2026-02-09 15:01",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d10-shiyu-1",
+          "body": "说了啊。她都要换衣服出门了。",
+          "time": "2026-02-09 15:02",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d10-shiyu-2",
+          "body": "我劝住了。出院那天他们来接你回家。",
+          "time": "2026-02-09 15:03",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d10-player-2",
+          "body": "可是我现在这样，妈妈看见了不会哭吧",
+          "time": "2026-02-09 15:04",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d10-shiyu-3",
+          "body": "肯定会啊",
+          "time": "2026-02-09 15:05",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d10-player-3",
+          "body": "啊啊啊我最受不了她哭了",
+          "time": "2026-02-09 15:06",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d10-shiyu-4",
+          "body": "那就告诉她你恢复的很好",
+          "time": "2026-02-09 15:07",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d10-player-4",
+          "body": "好吧",
+          "time": "2026-02-09 15:08",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d10-player-5",
+          "body": "还好我没有把爸爸妈妈也忘掉",
+          "time": "2026-02-09 15:09",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d10-shiyu-5",
+          "body": "嗯，还好",
+          "time": "2026-02-09 15:10",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d11-intro-1",
+          "body": "今晚有事情哦不过去了",
+          "time": "2026-02-10 19:30",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d11-intro-2",
+          "body": "好吧，知道了",
+          "time": "2026-02-10 19:31",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d11-player-1",
+          "body": "原来有事是要陪人吃饭啊",
+          "time": "2026-02-10 20:01",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d11-shiyu-1",
+          "body": "应酬啦",
+          "time": "2026-02-10 20:02",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d11-player-2",
+          "body": "跟我解释干什么，吃饭就吃饭呗",
+          "time": "2026-02-10 20:03",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d11-shiyu-2",
+          "body": "{{playerName}}因为我不去找你生气了吗？",
+          "time": "2026-02-10 20:04",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d11-player-3",
+          "body": "我有什么好生气的？",
+          "time": "2026-02-10 20:05",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d11-shiyu-3",
+          "body": "乖乖休息",
+          "time": "2026-02-10 20:06",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d11-shiyu-4",
+          "body": "我保证明天一早就去找你",
+          "time": "2026-02-10 20:07",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d11-player-4",
+          "body": "哥哥，难道我以前喜欢你吗？",
+          "time": "2026-02-10 20:08",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d11-shiyu-5",
+          "body": "嗯",
+          "time": "2026-02-10 20:09",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d11-shiyu-6",
+          "body": "喜欢的",
+          "time": "2026-02-10 20:10",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d12-intro-1",
+          "body": "醒了吗？",
+          "time": "2026-02-11 08:30",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d12-intro-2",
+          "body": "刚醒",
+          "time": "2026-02-11 08:30",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d12-intro-3",
+          "body": "哥哥快到了",
+          "time": "2026-02-11 08:31",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d12-intro-4",
+          "body": "这么早啊？？",
+          "time": "2026-02-11 08:31",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d12-intro-5",
+          "body": "嗯，昨天答应你了啊",
+          "time": "2026-02-11 08:32",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d12-intro-6",
+          "body": "已经到家了",
+          "time": "2026-02-11 14:00",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d12-intro-7",
+          "body": "刚刚看了一下你的房间，东西都还在，不用另外买什么了",
+          "time": "2026-02-11 14:00",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d12-intro-8",
+          "body": "我的房间大吗",
+          "time": "2026-02-11 14:01",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d12-intro-9",
+          "body": "不小",
+          "time": "2026-02-11 14:01",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d12-intro-10",
+          "body": "床呢？医院的床睡得我腰好痛",
+          "time": "2026-02-11 14:02",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d12-intro-11",
+          "body": "ㅋㅋ..回家就能好好睡觉了",
+          "time": "2026-02-11 14:02",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d12-intro-12",
+          "body": "床单被套都给你换好了",
+          "time": "2026-02-11 14:03",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d12-intro-13",
+          "body": "辛苦哥哥啦^^",
+          "time": "2026-02-11 14:03",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d12-intro-14",
+          "body": "嗯，下午好好休息",
+          "time": "2026-02-11 14:04",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d13-player-1",
+          "body": "对了，等我出院了，我也给哥哥做顿饭吧。这几天都是你给我带吃的。",
+          "time": "2026-02-12 11:01",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d13-shiyu-1",
+          "body": "好啊。",
+          "time": "2026-02-12 11:02",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d14-intro-1",
+          "body": "这几天哥哥已经把关于你的事情都整理在备忘录里了。出院以后记得按照上面写的好好生活。哥哥最近有工作上的事情需要处理，要离开一段时间。",
+          "time": "2026-02-13 15:00",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d14-player-1",
+          "body": "那你不跟我一起回家啊",
+          "time": "2026-02-13 15:01",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d14-shiyu-1",
+          "body": "嗯",
+          "time": "2026-02-13 15:02",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d14-shiyu-2",
+          "body": "我们{{playerName}}也可以照顾好自己，对不对？",
+          "time": "2026-02-13 15:03",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d14-shiyu-3",
+          "body": "不用担心哥哥。等事情处理完，哥哥就去找你。",
+          "time": "2026-02-13 15:04",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d14-player-2",
+          "body": "好吧",
+          "time": "2026-02-13 15:05",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d14-player-3",
+          "body": "知道啦",
+          "time": "2026-02-13 15:06",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d14-player-4",
+          "body": "哥哥，你的ig主页怎么清空了",
+          "time": "2026-02-13 15:07",
+          "senderId": "owner",
+          "hidden": true,
+          "meta": {
+            "failed": "true"
+          }
+        },
+        {
+          "id": "d14-player-5",
+          "body": "？",
+          "time": "2026-02-13 15:08",
+          "senderId": "owner",
+          "hidden": true,
+          "meta": {
+            "failed": "true"
+          }
+        },
+        {
+          "id": "d14-player-6",
+          "body": "怎么回事？",
+          "time": "2026-02-13 15:09",
+          "senderId": "owner",
+          "hidden": true,
+          "meta": {
+            "failed": "true"
+          }
         }
       ]
     }
@@ -1211,6 +1563,56 @@
         "sender": "{{playerName}}",
         "kind": "note",
         "folder": "日记",
+        "hidden": true
+      },
+      {
+        "id": "d10-diary",
+        "title": "2月9日 日记",
+        "body": "申惟今天终于把我出车祸的事情告诉爸爸妈妈了。\n光是想想妈妈见到我以后哭哭啼啼的样子就有点头疼ㅋㅋ不过这么久没见，我也确实有点想他们了。\n医生说恢复记忆这种事情急不来，让我不要给自己太大的压力。其实我现在已经没有刚醒来的时候那么着急了，反正回家以后应该也能慢慢熟悉起来吧。\n不过说起来真的很奇怪，明明还记得爸爸妈妈的样子，怎么偏偏把申惟忘得那么干净啊？要是他不来找我，我岂不是连自己有个哥哥都不知道了？\n也不知道发现我不认识他的时候，他有没有偷偷难过。\n算了，反正现在也重新认识了。",
+        "time": "2026-02-09 15:00",
+        "sender": "{{playerName}}",
+        "kind": "note",
+        "folder": "日记",
+        "hidden": true
+      },
+      {
+        "id": "d11-diary",
+        "title": "2月10日 日记",
+        "body": "{{playerName}}，你到底怎么了？只是申惟出去吃个饭而已，这很正常啊\n吃个饭有必要笑的那么开心吗？还要被人拍出来！我是病人啊不来照顾我还去和别人吃饭\n不对不对…不对不对…\n我这是在吃醋吗…我…喜欢申惟吗",
+        "time": "2026-02-10 20:00",
+        "sender": "{{playerName}}",
+        "kind": "note",
+        "folder": "日记",
+        "hidden": true
+      },
+      {
+        "id": "d12-diary",
+        "title": "2月11日 日记",
+        "body": "今天一睁眼就看见申惟了ㅋㅋ 居然真的那么早就过来了，我还以为他昨天只是哄哄我呢。下午他回家帮我收拾房间了，还问我有没有什么需要的东西。拜托，我连自己的房间长什么样都不知道啊…\n不过感觉什么都不用操心，申惟都会帮我弄好的。",
+        "time": "2026-02-11 14:00",
+        "sender": "{{playerName}}",
+        "kind": "note",
+        "folder": "日记",
+        "hidden": true
+      },
+      {
+        "id": "d13-diary",
+        "title": "2月12日 日记",
+        "body": "明天就要回家了。\n虽然医生说我恢复的很好，但是除了爸爸妈妈的脸以外，其他的我居然都没想起来。\n一直说想走想离开医院，真的要离开这样的生活，居然有点舍不得了。\n其实也不是，说实话是有点舍不得这样每天被哥哥照顾着的日子。\n如果我以后恢复记忆了，和哥哥又会回到以前那样关系一般的状态吗？如果是那样的话，还是不要想起来好了。\n我喜欢申惟的，我确定。",
+        "time": "2026-02-12 11:00",
+        "sender": "{{playerName}}",
+        "kind": "note",
+        "folder": "日记",
+        "hidden": true
+      },
+      {
+        "id": "d14-shared-note",
+        "title": "出院以后",
+        "body": "出院以后先好好休息，按照医生交代的时间吃药、复诊。\n有哪里不舒服就告诉爸爸妈妈，不要自己硬撑。\n回家以后好好吃饭，好好睡觉。",
+        "time": "2026-02-13 15:00",
+        "sender": "申惟",
+        "kind": "note",
+        "folder": "共享备忘录",
         "hidden": true
       }
     ],
@@ -8951,6 +9353,24 @@
           "unlockDay": "1"
         },
         "avatar": "./photos/ig-avatar-shinyu.jpg"
+      },
+      {
+        "id": "d11-dinner-post",
+        "title": "和我一起吃饭的人",
+        "body": "和我一起吃饭的人",
+        "time": "2026-02-10 20:00",
+        "sender": "Yuna",
+        "kind": "image",
+        "media": "./photos/sy3.JPG",
+        "avatar": "./photos/ig-avatar-yuna.jpg",
+        "likes": 19,
+        "comments": [],
+        "hidden": true,
+        "meta": {
+          "handle": "yuna",
+          "profileKey": "yuna",
+          "unlockDay": "11"
+        }
       }
     ]
   },
@@ -11405,7 +11825,7 @@
     },
     {
       "id": "d10-start",
-      "label": "第十天 · 进入下一天（剧情待添加）",
+      "label": "第十天 · 15:00 申惟发来消息",
       "type": "event",
       "event": "__day10__",
       "target": "2026-02-09",
@@ -11425,7 +11845,17 @@
         {
           "type": "time",
           "key": "",
-          "value": "11:00"
+          "value": "15:00"
+        },
+        {
+          "type": "unlock",
+          "key": "d10-intro-1",
+          "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:申惟发来了消息"
         }
       ],
       "next": [],
@@ -11452,6 +11882,1114 @@
       "once": true,
       "x": 6020,
       "y": 1300
+    },
+    {
+      "id": "d10-diary-saved",
+      "label": "第10天 · 保存日记",
+      "type": "event",
+      "event": "d10-diary-saved",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d10-diary",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 6500,
+      "y": 0
+    },
+    {
+      "id": "d10-send-1",
+      "label": "第10天 · 玩家发送第1条",
+      "type": "event",
+      "event": "d10-player-reply",
+      "target": "1",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d10-player-1",
+          "value": true
+        }
+      ],
+      "next": [
+        "d10-answer-1"
+      ],
+      "once": true,
+      "x": 6500,
+      "y": 65
+    },
+    {
+      "id": "d10-answer-1",
+      "label": "第10天 · 申惟回复第1条",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d10-shiyu-1",
+          "value": true
+        }
+      ],
+      "next": [
+        "d10-answer-2"
+      ],
+      "once": true,
+      "delayMs": 2000,
+      "x": 6500,
+      "y": 130
+    },
+    {
+      "id": "d10-answer-2",
+      "label": "第10天 · 申惟回复第2条",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d10-shiyu-2",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "delayMs": 750,
+      "x": 6500,
+      "y": 195
+    },
+    {
+      "id": "d10-send-2",
+      "label": "第10天 · 玩家发送第2条",
+      "type": "event",
+      "event": "d10-player-reply",
+      "target": "2",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d10-player-2",
+          "value": true
+        }
+      ],
+      "next": [
+        "d10-answer-3"
+      ],
+      "once": true,
+      "x": 6500,
+      "y": 260
+    },
+    {
+      "id": "d10-answer-3",
+      "label": "第10天 · 申惟回复第3条",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d10-shiyu-3",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "delayMs": 2000,
+      "x": 6500,
+      "y": 325
+    },
+    {
+      "id": "d10-send-3",
+      "label": "第10天 · 玩家发送第3条",
+      "type": "event",
+      "event": "d10-player-reply",
+      "target": "3",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d10-player-3",
+          "value": true
+        }
+      ],
+      "next": [
+        "d10-answer-4"
+      ],
+      "once": true,
+      "x": 6500,
+      "y": 390
+    },
+    {
+      "id": "d10-answer-4",
+      "label": "第10天 · 申惟回复第4条",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d10-shiyu-4",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "delayMs": 2000,
+      "x": 6500,
+      "y": 455
+    },
+    {
+      "id": "d10-send-4",
+      "label": "第10天 · 玩家发送第4条",
+      "type": "event",
+      "event": "d10-player-reply",
+      "target": "4",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d10-player-4",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 6500,
+      "y": 520
+    },
+    {
+      "id": "d10-send-5",
+      "label": "第10天 · 玩家发送第5条",
+      "type": "event",
+      "event": "d10-player-reply",
+      "target": "5",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d10-player-5",
+          "value": true
+        }
+      ],
+      "next": [
+        "d10-answer-5"
+      ],
+      "once": true,
+      "x": 6500,
+      "y": 585
+    },
+    {
+      "id": "d10-answer-5",
+      "label": "第10天 · 申惟回复第5条",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d10-shiyu-5",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "delayMs": 2000,
+      "x": 6500,
+      "y": 650
+    },
+    {
+      "id": "d11-start",
+      "label": "第11天 · 20:00",
+      "type": "event",
+      "event": "__day11__",
+      "target": "2026-02-10",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "variable",
+          "key": "activeStoryDay",
+          "value": 11
+        },
+        {
+          "type": "date",
+          "key": "",
+          "value": "2026-02-10"
+        },
+        {
+          "type": "time",
+          "key": "",
+          "value": "20:00"
+        },
+        {
+          "type": "unlock",
+          "key": "d11-intro-1",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d11-intro-2",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 6960,
+      "y": 715
+    },
+    {
+      "id": "d11-diary-saved",
+      "label": "第11天 · 保存日记",
+      "type": "event",
+      "event": "d11-diary-saved",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d11-diary",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 6960,
+      "y": 780
+    },
+    {
+      "id": "d11-send-1",
+      "label": "第11天 · 玩家发送第1条",
+      "type": "event",
+      "event": "d11-player-reply",
+      "target": "1",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d11-player-1",
+          "value": true
+        }
+      ],
+      "next": [
+        "d11-answer-1"
+      ],
+      "once": true,
+      "x": 6960,
+      "y": 845
+    },
+    {
+      "id": "d11-answer-1",
+      "label": "第11天 · 申惟回复第1条",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d11-shiyu-1",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "delayMs": 2000,
+      "x": 6960,
+      "y": 910
+    },
+    {
+      "id": "d11-send-2",
+      "label": "第11天 · 玩家发送第2条",
+      "type": "event",
+      "event": "d11-player-reply",
+      "target": "2",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d11-player-2",
+          "value": true
+        }
+      ],
+      "next": [
+        "d11-answer-2"
+      ],
+      "once": true,
+      "x": 6960,
+      "y": 975
+    },
+    {
+      "id": "d11-answer-2",
+      "label": "第11天 · 申惟回复第2条",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d11-shiyu-2",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "delayMs": 2000,
+      "x": 6960,
+      "y": 1040
+    },
+    {
+      "id": "d11-send-3",
+      "label": "第11天 · 玩家发送第3条",
+      "type": "event",
+      "event": "d11-player-reply",
+      "target": "3",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d11-player-3",
+          "value": true
+        }
+      ],
+      "next": [
+        "d11-answer-3"
+      ],
+      "once": true,
+      "x": 6960,
+      "y": 1105
+    },
+    {
+      "id": "d11-answer-3",
+      "label": "第11天 · 申惟回复第3条",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d11-shiyu-3",
+          "value": true
+        }
+      ],
+      "next": [
+        "d11-answer-4"
+      ],
+      "once": true,
+      "delayMs": 2000,
+      "x": 6960,
+      "y": 1170
+    },
+    {
+      "id": "d11-answer-4",
+      "label": "第11天 · 申惟回复第4条",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d11-shiyu-4",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "delayMs": 750,
+      "x": 6960,
+      "y": 1235
+    },
+    {
+      "id": "d11-send-4",
+      "label": "第11天 · 玩家发送第4条",
+      "type": "event",
+      "event": "d11-player-reply",
+      "target": "4",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d11-player-4",
+          "value": true
+        }
+      ],
+      "next": [
+        "d11-answer-5"
+      ],
+      "once": true,
+      "x": 6960,
+      "y": 1300
+    },
+    {
+      "id": "d11-answer-5",
+      "label": "第11天 · 申惟回复第5条",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d11-shiyu-5",
+          "value": true
+        }
+      ],
+      "next": [
+        "d11-answer-6"
+      ],
+      "once": true,
+      "delayMs": 2000,
+      "x": 6960,
+      "y": 1365
+    },
+    {
+      "id": "d11-answer-6",
+      "label": "第11天 · 申惟回复第6条",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d11-shiyu-6",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "delayMs": 750,
+      "x": 6960,
+      "y": 1430
+    },
+    {
+      "id": "d12-start",
+      "label": "第12天 · 14:00",
+      "type": "event",
+      "event": "__day12__",
+      "target": "2026-02-11",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "variable",
+          "key": "activeStoryDay",
+          "value": 12
+        },
+        {
+          "type": "date",
+          "key": "",
+          "value": "2026-02-11"
+        },
+        {
+          "type": "time",
+          "key": "",
+          "value": "14:00"
+        },
+        {
+          "type": "unlock",
+          "key": "d12-intro-1",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d12-intro-2",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d12-intro-3",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d12-intro-4",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d12-intro-5",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d12-intro-6",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d12-intro-7",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d12-intro-8",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d12-intro-9",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d12-intro-10",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d12-intro-11",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d12-intro-12",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d12-intro-13",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d12-intro-14",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 7420,
+      "y": 1495
+    },
+    {
+      "id": "d12-diary-saved",
+      "label": "第12天 · 保存日记",
+      "type": "event",
+      "event": "d12-diary-saved",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d12-diary",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 7420,
+      "y": 1560
+    },
+    {
+      "id": "d13-start",
+      "label": "第13天 · 11:00",
+      "type": "event",
+      "event": "__day13__",
+      "target": "2026-02-12",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "variable",
+          "key": "activeStoryDay",
+          "value": 13
+        },
+        {
+          "type": "date",
+          "key": "",
+          "value": "2026-02-12"
+        },
+        {
+          "type": "time",
+          "key": "",
+          "value": "11:00"
+        },
+        {
+          "type": "variable",
+          "key": "d13DiaryReady",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 7880,
+      "y": 1625
+    },
+    {
+      "id": "d13-diary-saved",
+      "label": "第13天 · 保存日记",
+      "type": "event",
+      "event": "d13-diary-saved",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d13-diary",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 7880,
+      "y": 1690
+    },
+    {
+      "id": "d13-send-1",
+      "label": "第13天 · 玩家发送第1条",
+      "type": "event",
+      "event": "d13-player-reply",
+      "target": "1",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d13-player-1",
+          "value": true
+        }
+      ],
+      "next": [
+        "d13-answer-1"
+      ],
+      "once": true,
+      "x": 7880,
+      "y": 1755
+    },
+    {
+      "id": "d13-answer-1",
+      "label": "第13天 · 申惟回复第1条",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d13-shiyu-1",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "delayMs": 2000,
+      "x": 7880,
+      "y": 1820
+    },
+    {
+      "id": "d14-start",
+      "label": "第14天 · 15:00",
+      "type": "event",
+      "event": "__day14__",
+      "target": "2026-02-13",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "variable",
+          "key": "activeStoryDay",
+          "value": 14
+        },
+        {
+          "type": "date",
+          "key": "",
+          "value": "2026-02-13"
+        },
+        {
+          "type": "time",
+          "key": "",
+          "value": "15:00"
+        },
+        {
+          "type": "unlock",
+          "key": "d14-intro-1",
+          "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:申惟发来了消息"
+        },
+        {
+          "type": "unlock",
+          "key": "d14-shared-note",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 8340,
+      "y": 1885
+    },
+    {
+      "id": "d14-send-1",
+      "label": "第14天 · 玩家发送第1条",
+      "type": "event",
+      "event": "d14-player-reply",
+      "target": "1",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d14-player-1",
+          "value": true
+        }
+      ],
+      "next": [
+        "d14-answer-1"
+      ],
+      "once": true,
+      "x": 8340,
+      "y": 0
+    },
+    {
+      "id": "d14-answer-1",
+      "label": "第14天 · 申惟回复第1条",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d14-shiyu-1",
+          "value": true
+        }
+      ],
+      "next": [
+        "d14-answer-2"
+      ],
+      "once": true,
+      "delayMs": 2000,
+      "x": 8340,
+      "y": 65
+    },
+    {
+      "id": "d14-answer-2",
+      "label": "第14天 · 申惟回复第2条",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d14-shiyu-2",
+          "value": true
+        }
+      ],
+      "next": [
+        "d14-answer-3"
+      ],
+      "once": true,
+      "delayMs": 750,
+      "x": 8340,
+      "y": 130
+    },
+    {
+      "id": "d14-answer-3",
+      "label": "第14天 · 申惟回复第3条",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d14-shiyu-3",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "delayMs": 750,
+      "x": 8340,
+      "y": 195
+    },
+    {
+      "id": "d14-send-2",
+      "label": "第14天 · 玩家发送第2条",
+      "type": "event",
+      "event": "d14-player-reply",
+      "target": "2",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d14-player-2",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 8340,
+      "y": 260
+    },
+    {
+      "id": "d14-send-3",
+      "label": "第14天 · 玩家发送第3条",
+      "type": "event",
+      "event": "d14-player-reply",
+      "target": "3",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d14-player-3",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 8340,
+      "y": 325
+    },
+    {
+      "id": "d14-send-4",
+      "label": "第14天 · 玩家发送第4条",
+      "type": "event",
+      "event": "d14-player-reply",
+      "target": "4",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d14-player-4",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 8340,
+      "y": 390
+    },
+    {
+      "id": "d14-send-5",
+      "label": "第14天 · 玩家发送第5条",
+      "type": "event",
+      "event": "d14-player-reply",
+      "target": "5",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d14-player-5",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 8340,
+      "y": 455
+    },
+    {
+      "id": "d14-send-6",
+      "label": "第14天 · 玩家发送第6条",
+      "type": "event",
+      "event": "d14-player-reply",
+      "target": "6",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d14-player-6",
+          "value": true
+        }
+      ],
+      "next": [
+        "d14-finish-delay"
+      ],
+      "once": true,
+      "x": 8340,
+      "y": 520
+    },
+    {
+      "id": "d11-ig-open",
+      "label": "第十一天 · 公开聚餐帖",
+      "type": "event",
+      "event": "d11-ig-open",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d11-dinner-post",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 6960,
+      "y": 585
+    },
+    {
+      "id": "d14-finish-delay",
+      "label": "第十四天 · 主线结束",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "variable",
+          "key": "d14MainFinished",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "delayMs": 10000,
+      "x": 8340,
+      "y": 650
+    },
+    {
+      "id": "d10-test-only-ending",
+      "label": "DAY 10 校验完成",
+      "type": "ending",
+      "event": "__test_only__",
+      "target": "day10",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "ending",
+          "key": "",
+          "value": "DAY 10 校验完成"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 6500,
+      "y": 715
+    },
+    {
+      "id": "d11-test-only-ending",
+      "label": "DAY 11 校验完成",
+      "type": "ending",
+      "event": "__test_only__",
+      "target": "day11",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "ending",
+          "key": "",
+          "value": "DAY 11 校验完成"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 6960,
+      "y": 780
+    },
+    {
+      "id": "d12-test-only-ending",
+      "label": "DAY 12 校验完成",
+      "type": "ending",
+      "event": "__test_only__",
+      "target": "day12",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "ending",
+          "key": "",
+          "value": "DAY 12 校验完成"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 7420,
+      "y": 845
+    },
+    {
+      "id": "d13-test-only-ending",
+      "label": "DAY 13 校验完成",
+      "type": "ending",
+      "event": "__test_only__",
+      "target": "day13",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "ending",
+          "key": "",
+          "value": "DAY 13 校验完成"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 7880,
+      "y": 910
+    },
+    {
+      "id": "d14-test-only-ending",
+      "label": "DAY 14 校验完成",
+      "type": "ending",
+      "event": "__test_only__",
+      "target": "day14",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "ending",
+          "key": "",
+          "value": "DAY 14 校验完成"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 8340,
+      "y": 975
     }
   ],
   "tests": [
@@ -11840,6 +13378,257 @@
         "d9-player-7",
         "d9-shiyu-6",
         "d9-shiyu-7"
+      ]
+    },
+    {
+      "name": "DAY 10 · 剧情校验",
+      "steps": [
+        {
+          "event": "__day10__",
+          "target": "2026-02-09"
+        },
+        {
+          "event": "d10-player-reply",
+          "target": "1"
+        },
+        {
+          "advanceMs": 2750
+        },
+        {
+          "event": "d10-player-reply",
+          "target": "2"
+        },
+        {
+          "advanceMs": 2000
+        },
+        {
+          "event": "d10-player-reply",
+          "target": "3"
+        },
+        {
+          "advanceMs": 2000
+        },
+        {
+          "event": "d10-player-reply",
+          "target": "4"
+        },
+        {
+          "event": "d10-player-reply",
+          "target": "5"
+        },
+        {
+          "advanceMs": 2000
+        },
+        {
+          "event": "d10-diary-saved",
+          "target": ""
+        },
+        {
+          "event": "__test_only__",
+          "target": "day10"
+        }
+      ],
+      "ending": "DAY 10 校验完成",
+      "expectUnlocked": [
+        "d10-intro-1",
+        "d10-player-1",
+        "d10-shiyu-1",
+        "d10-shiyu-2",
+        "d10-player-2",
+        "d10-shiyu-3",
+        "d10-player-3",
+        "d10-shiyu-4",
+        "d10-player-4",
+        "d10-player-5",
+        "d10-shiyu-5",
+        "d10-diary"
+      ]
+    },
+    {
+      "name": "DAY 11 · 剧情校验",
+      "steps": [
+        {
+          "event": "__day11__",
+          "target": "2026-02-10"
+        },
+        {
+          "event": "d11-ig-open",
+          "target": ""
+        },
+        {
+          "event": "d11-player-reply",
+          "target": "1"
+        },
+        {
+          "advanceMs": 2000
+        },
+        {
+          "event": "d11-player-reply",
+          "target": "2"
+        },
+        {
+          "advanceMs": 2000
+        },
+        {
+          "event": "d11-player-reply",
+          "target": "3"
+        },
+        {
+          "advanceMs": 2750
+        },
+        {
+          "event": "d11-diary-saved",
+          "target": ""
+        },
+        {
+          "event": "d11-player-reply",
+          "target": "4"
+        },
+        {
+          "advanceMs": 2750
+        },
+        {
+          "event": "__test_only__",
+          "target": "day11"
+        }
+      ],
+      "ending": "DAY 11 校验完成",
+      "expectUnlocked": [
+        "d11-intro-1",
+        "d11-intro-2",
+        "d11-player-1",
+        "d11-shiyu-1",
+        "d11-player-2",
+        "d11-shiyu-2",
+        "d11-player-3",
+        "d11-shiyu-3",
+        "d11-shiyu-4",
+        "d11-player-4",
+        "d11-shiyu-5",
+        "d11-shiyu-6",
+        "d11-diary",
+        "d11-dinner-post"
+      ]
+    },
+    {
+      "name": "DAY 12 · 剧情校验",
+      "steps": [
+        {
+          "event": "__day12__",
+          "target": "2026-02-11"
+        },
+        {
+          "event": "d12-diary-saved",
+          "target": ""
+        },
+        {
+          "event": "__test_only__",
+          "target": "day12"
+        }
+      ],
+      "ending": "DAY 12 校验完成",
+      "expectUnlocked": [
+        "d12-intro-1",
+        "d12-intro-2",
+        "d12-intro-3",
+        "d12-intro-4",
+        "d12-intro-5",
+        "d12-intro-6",
+        "d12-intro-7",
+        "d12-intro-8",
+        "d12-intro-9",
+        "d12-intro-10",
+        "d12-intro-11",
+        "d12-intro-12",
+        "d12-intro-13",
+        "d12-intro-14",
+        "d12-diary"
+      ]
+    },
+    {
+      "name": "DAY 13 · 剧情校验",
+      "steps": [
+        {
+          "event": "__day13__",
+          "target": "2026-02-12"
+        },
+        {
+          "event": "d13-diary-saved",
+          "target": ""
+        },
+        {
+          "event": "d13-player-reply",
+          "target": "1"
+        },
+        {
+          "advanceMs": 2000
+        },
+        {
+          "event": "__test_only__",
+          "target": "day13"
+        }
+      ],
+      "ending": "DAY 13 校验完成",
+      "expectUnlocked": [
+        "d13-player-1",
+        "d13-shiyu-1",
+        "d13-diary"
+      ]
+    },
+    {
+      "name": "DAY 14 · 剧情校验",
+      "steps": [
+        {
+          "event": "__day14__",
+          "target": "2026-02-13"
+        },
+        {
+          "event": "d14-player-reply",
+          "target": "1"
+        },
+        {
+          "advanceMs": 3500
+        },
+        {
+          "event": "d14-player-reply",
+          "target": "2"
+        },
+        {
+          "event": "d14-player-reply",
+          "target": "3"
+        },
+        {
+          "event": "d14-player-reply",
+          "target": "4"
+        },
+        {
+          "event": "d14-player-reply",
+          "target": "5"
+        },
+        {
+          "event": "d14-player-reply",
+          "target": "6"
+        },
+        {
+          "advanceMs": 10000
+        },
+        {
+          "event": "__test_only__",
+          "target": "day14"
+        }
+      ],
+      "ending": "DAY 14 校验完成",
+      "expectUnlocked": [
+        "d14-intro-1",
+        "d14-player-1",
+        "d14-shiyu-1",
+        "d14-shiyu-2",
+        "d14-shiyu-3",
+        "d14-player-2",
+        "d14-player-3",
+        "d14-player-4",
+        "d14-player-5",
+        "d14-player-6"
       ]
     }
   ]

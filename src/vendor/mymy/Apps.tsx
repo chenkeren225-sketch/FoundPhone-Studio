@@ -143,16 +143,25 @@ export function MymyKakao(p: SkinProps) {
     dayNineReplyIndex === 3 ? (dayNineAnswerReady(3) ? 4 : 3) :
     dayNineReplyIndex === 4 ? (dayNineAnswerReady(4) ? 5 : 4) :
     dayNineReplyIndex === 5 ? (dayNineAnswerReady(5) ? 7 : 5) : 7;
-  const activeReplyIndex = dayNineChatEnabled ? dayNineReplyIndex : dayEightChatEnabled ? dayEightReplyIndex : daySevenChatEnabled ? daySevenReplyIndex : daySixChatEnabled ? daySixReplyIndex
+  const lateChatDay = ["2026-02-09","2026-02-10","2026-02-11","2026-02-12","2026-02-13"].indexOf(p.virtualTime?.slice(0,10) || "") + 10;
+  const lateChat = lateChatDay >= 10;
+  const lateReplies: Record<number,string[]> = {"10":["妈妈没说现在就要来吧？","可是我现在这样，妈妈看见了不会哭吧","啊啊啊我最受不了她哭了","好吧","还好我没有把爸爸妈妈也忘掉"],"11":["原来有事是要陪人吃饭啊","跟我解释干什么，吃饭就吃饭呗","我有什么好生气的？","哥哥，难道我以前喜欢你吗？"],"12":[],"13":["对了，等我出院了，我也给哥哥做顿饭吧。这几天都是你给我带吃的。"],"14":["那你不跟我一起回家啊","好吧","知道啦","哥哥，你的ig主页怎么清空了","？","怎么回事？"]};
+  const lateIndex = Number(p.ui?.[`d${lateChatDay}ReplyCount`] ?? 0);
+  const latePhase = p.ui?.[`d${lateChatDay}Phase`];
+  const hasAnswer = (i: number) => p.items.some(item => item.id === `d${lateChatDay}-shiyu-${i}`);
+  const lateMax = lateChatDay === 10 ? (lateIndex === 0 ? 1 : lateIndex === 1 ? (hasAnswer(2) ? 2 : 1) : lateIndex === 2 ? (hasAnswer(3) ? 3 : 2) : lateIndex === 3 ? (hasAnswer(4) ? 5 : 3) : 5) :
+    lateChatDay === 11 ? (latePhase === "chat" ? (lateIndex === 0 ? 1 : lateIndex === 1 ? (hasAnswer(1) ? 2 : 1) : lateIndex === 2 ? (hasAnswer(2) ? 3 : 2) : 3) : latePhase === "final" ? 4 : 0) :
+    lateChatDay === 13 ? (latePhase === "chat" ? 1 : 0) :
+    lateChatDay === 14 ? (latePhase === "failed" ? 6 : latePhase === "free" ? 3 : lateIndex === 0 ? 1 : hasAnswer(3) ? 3 : 1) : 0;
+  const activeReplyIndex = lateChat ? lateIndex : dayNineChatEnabled ? dayNineReplyIndex : dayEightChatEnabled ? dayEightReplyIndex : daySevenChatEnabled ? daySevenReplyIndex : daySixChatEnabled ? daySixReplyIndex
     : dayFiveChatEnabled ? dayFiveReplyIndex : replyIndex;
-  const dayTenReadOnly = p.virtualTime?.startsWith("2026-02-09") === true;
-  const maxReplies = dayNineChatEnabled ? dayNineMaxReplies : dayEightChatEnabled ? (p.ui?.d8AfterDiary === true ? 8 : 5)
+  const maxReplies = lateChat ? lateMax : dayNineChatEnabled ? dayNineMaxReplies : dayEightChatEnabled ? (p.ui?.d8AfterDiary === true ? 8 : 5)
     : daySevenChatEnabled ? (!daySevenFirstMessagesReady ? 0 : daySevenStickerReady ? 4 : 2)
     : daySixChatEnabled ? (daySixFinalAnswered || !daySixEveningStarted ? 0 : daySixFirstAnswered ? 2 : 1)
-    : dayTenReadOnly ? 0 : dayFiveChatEnabled
+    : dayFiveChatEnabled
     ? dayFiveReplyIndex === 0 ? 1 : dayFiveReplyIndex === 1 ? (dayFiveFirstReplyReady ? 2 : 1) : dayFiveReplyIndex === 2 ? (dayFiveFinalReplyReady ? 3 : 2) : 3
     : dayThreeReplyEnabled ? 8 : dayTwoReplyEnabled ? 6 : 2;
-  const fixedReply = (dayNineChatEnabled ? dayNineReplies[dayNineReplyIndex] : dayEightChatEnabled ? dayEightReplies[dayEightReplyIndex] : daySevenChatEnabled ? daySevenReplies[daySevenReplyIndex]
+  const fixedReply = (lateChat ? lateReplies[lateChatDay]?.[lateIndex] : dayNineChatEnabled ? dayNineReplies[dayNineReplyIndex] : dayEightChatEnabled ? dayEightReplies[dayEightReplyIndex] : daySevenChatEnabled ? daySevenReplies[daySevenReplyIndex]
     : daySixChatEnabled ? daySixReplies[daySixReplyIndex]
     : dayFiveChatEnabled ? dayFiveReplies[dayFiveReplyIndex] : scriptedReplies[replyIndex]) || "";
   const sendDayEight = () => {
@@ -170,6 +179,14 @@ export function MymyKakao(p: SkinProps) {
       return;
     }
     if (p.appId !== "kakao" || activeReplyIndex >= maxReplies || draft !== fixedReply) return;
+    if (lateChat) {
+      const reply = lateIndex + 1;
+      p.onUi?.(`d${lateChatDay}Sent-${reply}`, p.virtualTime || "");
+      p.onUi?.(`d${lateChatDay}ReplyCount`, reply);
+      setDraft("");
+      openKeyboard(false);
+      return;
+    }
     if (dayNineChatEnabled) {
       const reply = dayNineReplyIndex + 1;
       p.onUi?.(`d9Sent-${reply}`, p.virtualTime || "2026-02-08 11:00");
@@ -260,6 +277,17 @@ export function MymyKakao(p: SkinProps) {
   const list = grouped(p.items),
     messages = [
       ...p.items.filter((i) => i.title === p.thread && i.meta.threadOnly !== "true").map((item) => {
+        const latePlayer = /^d(1[0134])-player-(\d+)$/.exec(item.id);
+        if (latePlayer) {
+          const stamp = p.ui?.[`d${latePlayer[1]}Sent-${latePlayer[2]}`];
+          if (typeof stamp === "string" && stamp) return { ...item, time: stamp };
+        }
+        const lateAnswer = /^d(1[0134])-shiyu-(\d+)$/.exec(item.id);
+        if (lateAnswer) {
+          const anchors: Record<number, number[]> = {10:[1,1,2,3,5],11:[1,2,3,3,4,4],13:[1],14:[1,1,1]};
+          const stamp = p.ui?.[`d${lateAnswer[1]}Sent-${anchors[Number(lateAnswer[1])][Number(lateAnswer[2])-1]}`];
+          if (typeof stamp === "string" && stamp) return { ...item, time: stamp };
+        }
         if (item.id.startsWith("d9-player-")) {
           const stamp = p.ui?.[`d9Sent-${item.id.slice(10)}`];
           if (typeof stamp === "string") return { ...item, time: stamp };
@@ -400,9 +428,9 @@ export function MymyKakao(p: SkinProps) {
                       <div className="kzmn">{m.sender}</div>
                     </>
                   )}
-                  {m.outgoing && run.last && (
+                  {m.outgoing && (run.last || m.meta.failed === "true") && (
                     <span className="kzt">
-                      {m.meta.unread || ""}
+                      {m.meta.failed === "true" ? <span style={{color:"#c83737"}}>! 无法发送</span> : m.meta.unread || ""}
                       <br />
                       {m.time.slice(-5)}
                     </span>
@@ -445,7 +473,7 @@ export function MymyKakao(p: SkinProps) {
             </button>
             <input
               aria-label="KKT消息"
-              placeholder={p.creator ? "输入消息" : dayEightStickerReady ? "点击笑脸发送表情包" : p.appId === "kakao" && activeReplyIndex < maxReplies ? ((daySixChatEnabled || daySevenChatEnabled || dayEightChatEnabled || dayNineChatEnabled) ? "请继续输入" : "点击输入消息") : ""}
+              placeholder={p.creator ? "输入消息" : dayEightStickerReady ? "点击笑脸发送表情包" : p.appId === "kakao" && activeReplyIndex < maxReplies ? ((daySixChatEnabled || daySevenChatEnabled || dayEightChatEnabled || dayNineChatEnabled || lateChat) ? "请继续输入" : "点击输入消息") : ""}
               value={draft}
               maxLength={2000}
               readOnly={!p.creator}
@@ -601,7 +629,7 @@ export function MymyInstagram(p: SkinProps) {
     [story, setStory] = useState(0),
     [draft, setDraft] = useState(""),
     [pop, setPop] = useState("");
-  const [selectedProfile, setSelectedProfile] = useState("");
+  const [selectedProfile, setSelectedProfile] = useState(p.ui?.d14ProfileCleared === true ? "shinyu1107" : "");
   const [likesSheet, setLikesSheet] = useState<Item | null>(null);
   const [followingOpen, setFollowingOpen] = useState(false);
   const currentDate = p.virtualTime?.slice(0, 10) || "2026-01-31";
@@ -610,13 +638,34 @@ export function MymyInstagram(p: SkinProps) {
   const currentDay = Number.isFinite(parsedDate)
     ? Math.max(1, Math.floor((parsedDate - startDate) / 86400000) + 1)
     : 1;
-  const allPosts = p.items.filter((i) => i.folder !== "私信" && i.meta.story !== "true");
+  const allPosts = p.items.filter((i) => i.folder !== "私信" && i.meta.story !== "true" &&
+    !(p.ui?.d14ProfileCleared === true && (i.meta.profileKey || i.meta.handle || i.sender) === "shinyu1107"));
+  useEffect(() => {
+    if (p.ui?.d14ProfileCleared === true) {
+      setSelectedProfile("shinyu1107");
+      setTab("个人主页");
+    }
+  }, []);
+  const dinnerPost = allPosts.find(i => i.id === "d11-dinner-post");
+  useEffect(() => {
+    if (currentDay !== 11 || tab !== "主页" || !dinnerPost || p.readIds?.includes(dinnerPost.id)) return;
+    const el = document.querySelector('[data-dinner-post="true"]');
+    if (!el) return;
+    const obs = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting && e.intersectionRatio >= .35)) {
+        read(p,dinnerPost);
+        obs.disconnect();
+      }
+    }, {threshold:.35});
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [currentDay, tab, dinnerPost?.id, p.readIds?.includes("d11-dinner-post")]);
   const unlockedPosts = allPosts.filter((i) => Number(i.meta.unlockDay || 1) <= currentDay);
   // The player's complete posting history is always visible; only external accounts unlock by day.
   const homePosts = shuffleDailyVideos((p.creator
       ? unlockedPosts.filter((i) => i.meta.owner !== "true")
       : allPosts.filter((i) => i.meta.owner !== "true" && !/^ig-tws-video-\d+$/.test(i.id) && Number(i.meta.unlockDay || 1) === currentDay)
-    ).sort((a, b) => b.time.localeCompare(a.time)), currentDay),
+    ).sort((a, b) => a.id === "d11-dinner-post" ? 1 : b.id === "d11-dinner-post" ? -1 : b.time.localeCompare(a.time)), currentDay),
     profilePosts = shuffleDailyVideos((selectedProfile
       ? allPosts.filter((i) => (i.meta.profileKey || i.meta.handle || i.sender) === selectedProfile)
       : allPosts.filter((i) => i.meta.owner === "true")
@@ -680,7 +729,7 @@ export function MymyInstagram(p: SkinProps) {
     });
   };
   const post = (i: Item) => (
-    <article className="igp" key={i.id}>
+    <article className="igp" key={i.id} data-dinner-post={i.id === "d11-dinner-post" ? "true" : undefined}>
       <header className="igph">
         <button className="ig-profile-avatar" aria-label={"打开" + i.sender + "的主页"} onClick={() => openProfile(i)}><Avatar name={i.sender} src={i.avatar} /></button>
         <div className="igpn">
@@ -802,7 +851,7 @@ export function MymyInstagram(p: SkinProps) {
           {!selected && tab === "个人主页" && (
             <>
               <div className="pf">
-                <Avatar name={selectedProfile || p.owner || "机主"} src={profilePosts.find((item) => item.avatar)?.avatar} />
+                <Avatar name={selectedProfile || p.owner || "机主"} src={profilePosts.find((item) => item.avatar)?.avatar || (selectedProfile === "shinyu1107" ? p.items.find(item => item.meta.profileKey === "shinyu1107" && item.avatar)?.avatar : undefined)} />
                 <div className="ps">
                   <div>
                     <b>{profilePosts.length}</b>

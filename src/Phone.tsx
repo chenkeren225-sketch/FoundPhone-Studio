@@ -162,6 +162,8 @@ function PhoneRuntime({
   const dayFadeTimer = useRef<number | undefined>(undefined);
   const dayEightHintShown = useRef("");
   const dayNineHintShown = useRef("");
+  const lateDayHintShown = useRef("");
+  const lateDayTimer = useRef<number | undefined>(undefined);
   const dayNineTransitionTimer = useRef<number | undefined>(undefined);
   const dayFourDiaryRead = useRef(false);
   const dayThreeTransitionStarted = useRef(false);
@@ -269,6 +271,13 @@ function PhoneRuntime({
     typeof s.variables.d9ExploreStartedAt === "number" ? "explore" :
     s.variables.d9ChatReady === true ? (Number(s.ui?.kakao?.d9ReplyCount ?? 0) === 0 ? "chat" : "") :
     s.ui?.notes?.day9DiarySaved === true ? "" : "diary";
+  const lateDay = ["2026-02-09","2026-02-10","2026-02-11","2026-02-12","2026-02-13"].indexOf(s.date) + 10;
+  const latePhase = String(s.variables[`d${lateDay}Phase`] || "");
+  const lateDayHint = lateDay === 10 ? (latePhase === "diary" ? "diary" : "") :
+    lateDay === 11 ? (latePhase === "ig" ? "ig" : latePhase === "chat" || latePhase === "final" ? "chat" : latePhase === "diary" ? "diary" : !latePhase ? "read" : "") :
+    lateDay === 12 ? (latePhase === "diary" ? "diary" : !latePhase ? "read" : "") :
+    lateDay === 13 ? (latePhase === "chat" ? "chat" : s.ui?.notes?.day13DiarySaved === true ? "" : "diary") :
+    lateDay === 14 ? (s.variables.d14MainFinished === true ? "finish" : latePhase === "free" ? "free" : latePhase === "failed" ? "chat" : "") : "";
   const dayFiveQuestionSent =
     s.date === "2026-02-04" &&
     Number(s.ui?.kakao?.d5ReplyCount ?? 0) >= 3 &&
@@ -533,7 +542,52 @@ function PhoneRuntime({
       }
       return;
     }
-    if (!creator && (currentDay.date === "2026-02-08" || currentDay.date === "2026-02-09")) {
+    const lateDate = ["2026-02-09","2026-02-10","2026-02-11","2026-02-12","2026-02-13"].indexOf(currentDay.date) + 10;
+    if (!creator && lateDate >= 10) {
+      setApp("");
+      setKeyboard(false);
+      const phase = String(currentDay.variables[`d${lateDate}Phase`] || "");
+      const changePhase = (value: string) => update({
+        ...currentDay,
+        variables: { ...currentDay.variables, [`d${lateDate}Phase`]: value },
+        ui: { ...currentDay.ui,
+          notes: { ...currentDay.ui?.notes, [`day${lateDate}DiaryReady`]: value === "diary" },
+          kakao: { ...currentDay.ui?.kakao, [`d${lateDate}Phase`]: value },
+        },
+      });
+      const nextDay = (day: number, date: string, label: string) => {
+        if (lateDayTimer.current !== undefined) return;
+        lateDayTimer.current = window.setTimeout(() => {
+          darkenForNextDay(label);
+          lateDayTimer.current = window.setTimeout(() => {
+            update(dispatch(work, { ...runtimeRef.current, notifications: [] }, `__day${day}__`, date));
+            lateDayTimer.current = undefined;
+            setScreenOff(false);
+            setDayTransitionLabel("");
+          }, 3000);
+        }, 3000);
+      };
+      if (lateDate === 10) {
+        if (app === "kakao" && !phase && currentDay.unlocked.includes("d10-shiyu-5")) changePhase("diary");
+        else if (app === "notes" && currentDay.ui?.notes?.day10DiarySaved === true) nextDay(11,"2026-02-10","第十一天");
+      } else if (lateDate === 11) {
+        if (app === "kakao" && !phase) changePhase("ig");
+        else if (app === "instagram" && phase === "ig" && currentDay.read.includes("d11-dinner-post")) changePhase("chat");
+        else if (app === "kakao" && phase === "chat" && currentDay.unlocked.includes("d11-shiyu-4")) changePhase("diary");
+        else if (app === "notes" && phase === "diary" && currentDay.ui?.notes?.day11DiarySaved === true) changePhase("final");
+        else if (app === "kakao" && phase === "final" && currentDay.unlocked.includes("d11-shiyu-6")) nextDay(12,"2026-02-11","第十二天");
+      } else if (lateDate === 12) {
+        if (app === "kakao" && !phase) changePhase("diary");
+        else if (app === "notes" && currentDay.ui?.notes?.day12DiarySaved === true) nextDay(13,"2026-02-12","第十三天");
+      } else if (lateDate === 13) {
+        if (app === "notes" && currentDay.ui?.notes?.day13DiarySaved === true && !phase) changePhase("chat");
+        else if (app === "kakao" && currentDay.unlocked.includes("d13-shiyu-1")) nextDay(14,"2026-02-13","第十四天");
+      } else if (lateDate === 14 && app === "instagram" && phase === "free" && currentDay.variables.d14ProfileCleared === true) {
+        changePhase("failed");
+      }
+      return;
+    }
+    if (!creator && currentDay.date === "2026-02-08") {
       setApp("");
       if (currentDay.date === "2026-02-08") {
         if (app === "notes" && currentDay.ui?.notes?.day9DiarySaved === true && currentDay.variables.d9ChatReady !== true) {
@@ -763,6 +817,17 @@ function PhoneRuntime({
   };
   const open = (id: string) => {
     if (!work.apps.some((a) => a.id === id && a.installed)) return;
+    if (!creator && id === "instagram") {
+      const current = runtimeRef.current;
+      if (current.date === "2026-02-10" && current.variables.d11Phase === "ig" && !current.unlocked.includes("d11-dinner-post")) {
+        const next = dispatch(work, current, "d11-ig-open", "");
+        update({ ...next, ui: { ...next.ui, instagram: { ...next.ui?.instagram, mymyTab: "主页", d11PostTime: current.date + " " + current.time } } });
+      }
+      if (current.date === "2026-02-13" && current.variables.d14Phase === "free") {
+        update({ ...current, variables: { ...current.variables, d14ProfileCleared: true },
+          ui: { ...current.ui, instagram: { ...current.ui?.instagram, d14ProfileCleared: true, mymyTab: "个人主页" } } });
+      }
+    }
     if (!creator && id === "instagram" && runtimeRef.current.date === "2026-02-01") {
       update({ ...runtimeRef.current, variables: { ...runtimeRef.current.variables, d2InstagramExplored: true } });
     }
@@ -895,10 +960,17 @@ function PhoneRuntime({
     setExploreHint(true);
   }, [creator, locked, dayNineHint]);
   useEffect(() => {
+    const key = lateDay + ":" + latePhase + ":" + lateDayHint;
+    if (creator || locked || !lateDayHint || lateDayHintShown.current === key) return;
+    lateDayHintShown.current = key;
+    setBanner("");
+    setExploreHint(true);
+  }, [creator, locked, lateDay, latePhase, lateDayHint]);
+  useEffect(() => {
     if (!exploreHint) return;
     const timer = window.setTimeout(() => setExploreHint(false), 4500);
     return () => window.clearTimeout(timer);
-  }, [exploreHint, dayFiveSupplementReady, daySevenHint, dayEightHint, dayNineHint, s.variables.d6KakaoExited]);
+  }, [exploreHint, dayFiveSupplementReady, daySevenHint, dayEightHint, dayNineHint, lateDayHint, latePhase, s.variables.d6KakaoExited]);
   const resetTransientTestState = () => {
     if (dayOneExitTimer.current) window.clearTimeout(dayOneExitTimer.current);
     dayOneNoteRead.current = false;
@@ -915,6 +987,9 @@ function PhoneRuntime({
     daySixKktHintShown.current = false;
     dayEightHintShown.current = "";
     dayNineHintShown.current = "";
+    lateDayHintShown.current = "";
+    window.clearTimeout(lateDayTimer.current);
+    lateDayTimer.current = undefined;
     window.clearTimeout(dayNineTransitionTimer.current);
     dayNineTransitionTimer.current = undefined;
     window.clearTimeout(dayEightTransitionTimer.current);
@@ -1143,7 +1218,7 @@ function PhoneRuntime({
               </span>
             </button>
           </div>
-          {exploreHint && !locked && (s.date !== "2026-02-07" || dayEightHint) && (s.date !== "2026-02-08" || dayNineHint) && (
+          {exploreHint && !locked && (s.date !== "2026-02-07" || dayEightHint) && (s.date !== "2026-02-08" || dayNineHint) && (lateDay < 10 || lateDayHint) && (
             <div
               role="status"
               style={{
@@ -1164,7 +1239,14 @@ function PhoneRuntime({
               }}
             >
               <strong style={{ fontSize: 13, fontWeight: 650 }}>提示</strong>
-              <span style={{ fontSize: 14 }}>{dayNineHint ? ({
+              <span style={{ fontSize: 14 }}>{lateDayHint ? ({
+                diary: "请完成今日日记。",
+                read: "请打开 KakaoTalk，查看今天的聊天记录。",
+                chat: "请打开 KakaoTalk，给申惟发信息。",
+                ig: "请打开 Instagram，查看动态。",
+                free: "此段为自由时间，请自由探索手机中的其他软件。",
+                finish: "主线交互剧情已结束，请寻找" + work.phone.owner + "丢失的记忆",
+              }[lateDayHint]) : dayNineHint ? ({
                 diary: "请完成今日日记。",
                 chat: "请打开 KakaoTalk，给申惟发信息。",
                 explore: "此段为自由时间，请自由探索手机中的其他软件。",
@@ -1178,7 +1260,14 @@ function PhoneRuntime({
                 explore: "此段为自由时间，请自由探索手机中的其他软件。",
                 diary: "请完成今日日记。",
               }[daySevenHint]) : s.date === "2026-02-05" ? (s.variables.d6ExploreStarted === true ? "此段为自由时间，请自由探索手机中的其他软件。" : s.variables.d6KakaoExited === true ? "请完成今日日记" : "请打开 KakaoTalk，查看今天的聊天记录。") : s.date === "2026-02-01" ? "请探索 Instagram 内容，并在探索完成后用备忘录添加今日日记。" : s.date === "2026-02-02" && dayThreeDiaryReady ? "请打开备忘录，写下今天的日记。" : s.date === "2026-02-02" && dayThreeVideoReady ? "请打开相册，查看新加入的视频。" : s.date === "2026-02-02" && dayThreeExploreReady ? "此段为自由时间，请自由探索手机。" : s.date === "2026-02-03" && s.variables.d4ExploreStarted === true ? "此段为自由时间，请自由探索手机中的其他软件。" : dayFiveSupplementReady ? "请打开备忘录，补充今天的日记。" : s.date === "2026-02-04" && s.variables.d5ExploreStarted === true ? "此段为自由时间，请自由探索手机中的其他软件。" : s.date === "2026-02-03" && s.variables.d4KakaoExited === true ? "请打开备忘录，查看今日日记。" : s.date === "2026-02-03" && dayFourKktReady ? "请打开 KakaoTalk，查看申惟发来的聊天记录。" : "请自由探索手机中的其他软件。"}</span>
-              <span style={{ fontSize: 11, color: "rgba(255,255,255,.68)" }}>{dayNineHint ? ({
+              <span style={{ fontSize: 11, color: "rgba(255,255,255,.68)" }}>{lateDayHint ? ({
+                diary: "打开备忘录，添加并保存日记。",
+                read: "聊天内容已经更新，不需要回复。",
+                chat: "请点击键盘输入消息。",
+                ig: "浏览主页的帖子。",
+                free: "",
+                finish: "",
+              }[lateDayHint]) : dayNineHint ? ({
                 diary: "打开备忘录，添加并保存日记。",
                 chat: "请点击键盘输入消息。",
                 explore: "两小时后手机将自动息屏。",
@@ -1231,6 +1320,7 @@ function PhoneRuntime({
                     ...(work.data[app] ?? []).map((item) => ({
                       ...item,
                       read: s.read.includes(item.id),
+                      ...(item.id === "d11-dinner-post" && typeof s.ui?.instagram?.d11PostTime === "string" ? { time: s.ui.instagram.d11PostTime } : {}),
                       ...(app === "notes" && item.id === "d5-diary" && typeof s.ui?.notes?.d5DiarySupplement === "string" && s.ui.notes.d5DiarySupplement
                         ? { body: item.body + "\n\n" + s.ui.notes.d5DiarySupplement }
                         : {}),
@@ -1283,6 +1373,19 @@ function PhoneRuntime({
                     if (app === "notes" && key === "day9DiarySaved" && value === true) {
                       event("d9-diary-saved", "");
                       setExploreHint(false);
+                    }
+                    if (app === "notes" && /^day1[0-3]DiarySaved$/.test(key) && value === true) {
+                      event(`d${key.slice(3,5)}-diary-saved`, "");
+                      setExploreHint(false);
+                    }
+                    if (app === "kakao" && /^d1[0134]ReplyCount$/.test(key)) {
+                      const day = Number(key.slice(1,3));
+                      event(`d${day}-player-reply`, String(value));
+                      if (day === 14 && Number(value) === 3) {
+                        const state = runtimeRef.current;
+                        update({ ...state, variables: { ...state.variables, d14Phase: "free" },
+                          ui: { ...state.ui, kakao: { ...state.ui?.kakao, d14Phase: "free" } } });
+                      }
                     }
                     if (app === "kakao" && key === "d9ReplyCount") {
                       event("d9-player-reply", String(value));
