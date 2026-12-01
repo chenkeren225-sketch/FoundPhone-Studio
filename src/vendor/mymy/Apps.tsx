@@ -816,23 +816,24 @@ export function MymyInstagram(p: SkinProps) {
       return (
         <div className="ig-day-group" key={item.id}>
           {showDate && <div className="ig-date-divider">{label}</div>}
-          {post(item)}
+          {post(item, !selected && tab === "主页")}
         </div>
       );
     });
   };
-  const postMedia = (item: Item) => {
+  const postMedia = (item: Item, homeFeed: boolean) => {
     const firstPhoto = item.kind === "image" ? safeMedia(item.media) : "";
     const secondPhoto = firstPhoto ? safeMedia(item.meta.media2) : "";
-    if (!secondPhoto) return <Media item={item} />;
+    const loading = homeFeed ? "eager" : "lazy";
+    if (!secondPhoto) return <Media item={item} className={homeFeed && firstPhoto ? "ig-feed-photo" : ""} imageLoading={loading} />;
     return (
       <div className="ig-photo-slides" role="region" aria-label="左右滑动查看两张配图" tabIndex={0}>
-        <img loading="lazy" src={firstPhoto} alt={item.title + "（第 1 张）"} />
-        <img loading="lazy" src={secondPhoto} alt={item.title + "（第 2 张）"} />
+        <img loading={loading} src={firstPhoto} alt={item.title + "（第 1 张）"} />
+        <img loading={loading} src={secondPhoto} alt={item.title + "（第 2 张）"} />
       </div>
     );
   };
-  const post = (i: Item) => (
+  const post = (i: Item, homeFeed: boolean) => (
     <article className="igp" key={i.id} data-ending-post-id={i.meta.endingAccount === "true" ? i.id : undefined} data-dinner-post={i.id === "d11-dinner-post" ? "true" : undefined}>
       <header className="igph">
         <button className="ig-profile-avatar" aria-label={"打开" + i.sender + "的主页"} onClick={() => openProfile(i)}><Avatar name={i.sender} src={i.avatar} /></button>
@@ -854,7 +855,7 @@ export function MymyInstagram(p: SkinProps) {
           setPop(i.id);
         }}
       >
-        {postMedia(i)}
+        {postMedia(i, homeFeed)}
         {pop === i.id && (
           <Heart
             className="mymy-heart-pop"

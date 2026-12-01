@@ -110,11 +110,13 @@ export function Media({
   className = "",
   onEnded,
   disableFullscreen = false,
+  imageLoading = "lazy",
 }: {
   item: Item;
   className?: string;
   onEnded?: () => void;
   disableFullscreen?: boolean;
+  imageLoading?: "eager" | "lazy";
 }) {
   const src = safeMedia(item.media);
   return src ? (
@@ -134,7 +136,7 @@ export function Media({
         onEnded={onEnded}
       />
     ) : (
-      <img className={className} loading="lazy" alt={item.title} src={src} />
+      <img className={className} loading={imageLoading} alt={item.title} src={src} />
     )
   ) : (
     <div className={`catalog-art ${className}`}>

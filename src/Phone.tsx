@@ -66,7 +66,7 @@ import {
 } from "./schema";
 import { dispatch, choose, visible, advance } from "./engine";
 import { gatedStoryNotes, hasStoryView, hasDayFiveSocialView, observeStoryViews, storyViewKey } from "./storyView";
-import { pendingStoryReminder, stepReminderClock, type ReminderClock } from "./storyReminder";
+import { isWorkingOnReminder, pendingStoryReminder, stepReminderClock, type ReminderClock } from "./storyReminder";
 import { db } from "./persistence";
 import { availableTestDays, createDayTestRuntime } from "./devTestMode";
 import { endingAvailable, recordOwnerProfile, recordEndingPost, recordHiddenAccountOpened, recordIgExit, revealConfession, recordEndingDiary, recordEndingNotesExit, endingDiaryIds, preserveFinalDayNote } from "./ending";
@@ -280,12 +280,17 @@ function PhoneRuntime({
   const endingGameFinished = !creator && s.variables.endingGameFinished === true;
   const pendingReminder = !creator && !locked && !screenOff && ready && !saveMenu ? pendingStoryReminder(s,work.phone.owner) : null;
   const reminderKey = pendingReminder?.key || "";
-  const showPendingHint = !!reminderKey && repeatHint === reminderKey && !exploreHint;
+  const workingOnReminder = isWorkingOnReminder(reminderKey, app) ||
+    (app === "kakao" && ["3:diary", "4:read-diary"].includes(reminderKey)) ||
+    (app === "photos" && s.date === "2026-02-02" &&
+      s.unlocked.includes("d3-mango-video") && s.variables.d3VideoWatched !== true);
+  const showPendingHint = !!reminderKey && repeatHint === reminderKey && !exploreHint && !workingOnReminder;
   const showAppUnavailableHint = banner === appUnavailableHint && !locked && !screenOff;
   const runtimeRef = useRef(s);
   runtimeRef.current = s;
   const dayThreeExploreReady = s.date === "2026-02-02" && s.unlocked.includes("d3-shiyu-05");
-  const dayThreeVideoReady = s.date === "2026-02-02" && s.variables.d3VideoDay === true && s.unlocked.includes("d3-mango-video");
+  const dayThreeVideoReady = s.date === "2026-02-02" && s.variables.d3VideoDay === true &&
+    s.unlocked.includes("d3-mango-video") && s.variables.d3VideoWatched !== true && s.variables.d3VideoFinished !== true;
   const dayThreeDiaryReady = s.date === "2026-02-02" && s.ui?.notes?.day3DiaryReady === true;
   const dayFiveSupplementReady = s.date === "2026-02-04" && s.variables.d5ExploreCompleted === true && hasDayFiveSocialView(s);
   const dayFiveMissingSocial = s.date === "2026-02-04" && s.variables.d5ExploreTimeMet === true && !hasDayFiveSocialView(s) && s.variables.d5ExploreStarted === true;
@@ -314,6 +319,8 @@ function PhoneRuntime({
     lateDay === 13 ? (latePhase === "chat" ? "chat" : s.ui?.notes?.day13DiarySaved === true ? "" : "diary") :
     lateDay === 14 ? (s.variables.d14MainFinished === true ? (s.variables.endingNotesReady === true ? (s.variables.endingConfessionRevealed === true ? "" : "endingNotes") : "finish") : latePhase === "free" ? "free" : latePhase === "profile" ? "" : latePhase === "failed" ? (Number(s.ui?.kakao?.d14ReplyCount ?? 0) >= 6 ? "" : "chat") : Number(s.ui?.kakao?.d14ReplyCount ?? 0) === 0 ? "chat" : "") : "";
   const showExploreHint = exploreHint && !locked && !screenOff &&
+    (!dayThreeVideoReady || (app !== "photos" && app !== "kakao")) &&
+    (!dayThreeDiaryReady || (app !== "notes" && app !== "kakao" && s.ui?.notes?.day3DiarySaved !== true)) &&
     (s.date !== "2026-02-04" || (s.variables.d5ExploreStarted === true || dayFiveSupplementReady)) &&
     (s.date !== "2026-02-07" || dayEightHint) &&
     (s.date !== "2026-02-08" || dayNineHint) &&
@@ -966,12 +973,11 @@ function PhoneRuntime({
     return () => window.clearTimeout(timer);
   }, [creator, dayThreeExploreReady]);
   useEffect(() => {
-    if (creator || locked || screenOff || !ready || saveMenu || !dayThreeVideoReady ||
-      s.variables.d3VideoWatched === true || s.variables.d3VideoFinished === true ||
+    if (creator || locked || screenOff || !ready || saveMenu || !dayThreeVideoReady || app === "photos" || app === "kakao" ||
       dayThreeVideoHintShown.current) return;
     dayThreeVideoHintShown.current = true;
     setExploreHint(true);
-  }, [creator, locked, screenOff, ready, saveMenu, dayThreeVideoReady, s.variables.d3VideoWatched, s.variables.d3VideoFinished]);
+  }, [creator, locked, screenOff, ready, saveMenu, dayThreeVideoReady, app]);
   useEffect(() => {
     if (creator || locked || screenOff || !ready || saveMenu || !dayFourKktReady || dayFourKktHintShown.current) return;
     const timer = window.setTimeout(() => {
@@ -1039,7 +1045,7 @@ function PhoneRuntime({
     const [hour, minute] = current.time.split(":").map(Number);
     const now = hour * 60 + minute;
     const phase = String(current.variables[`d${lateDay}Phase`] || "");
-    if (current.date === "2026-02-02" && has("d3-shiyu-evening-03") && current.ui?.notes?.day3DiaryReady !== true) {
+    if (current.date === "2026-02-02" && viewed("d3-shiyu-evening-03") && app !== "kakao" && current.ui?.notes?.day3DiaryReady !== true) {
       update({ ...current, ui: { ...current.ui, notes: { ...current.ui?.notes, day3DiaryReady: true } } });
       setBanner(""); setExploreHint(true);
     } else if (current.date === "2026-02-03" && viewed("d4-shiyu-10") && current.variables.d4KakaoExited !== true) {
@@ -1072,7 +1078,7 @@ function PhoneRuntime({
     } else if (lateDay === 14 && !phase && Number(current.ui?.kakao?.d14ReplyCount ?? 0) >= 3) {
       update(setLateStoryPhase(current,14,"free"));
     }
-  }, [creator, locked, screenOff, endingGameFinished, ready, saveMenu, s.date, s.unlocked, s.ui, lateDay, latePhase]);
+  }, [creator, locked, screenOff, endingGameFinished, ready, saveMenu, s.date, s.unlocked, s.ui, lateDay, latePhase, app]);
   useEffect(() => {
     const key = lateDay + ":" + latePhase + ":" + lateDayHint;
     if (creator || locked || saveMenu || !ready || !lateDayHint || lateDayHintShown.current === key) return;
@@ -1090,21 +1096,25 @@ function PhoneRuntime({
     return () => window.clearTimeout(timer);
   }, [exploreHint, dayThreeVideoReady, dayFiveSupplementReady, dayFiveMissingSocial, daySevenHint, dayEightHint, dayNineHint, lateDayHint, latePhase, s.variables.d6KakaoExited]);
   useEffect(() => {
-    if (!reminderKey) { reminderClock.current=null; setRepeatHint(""); return; }
+    if (!reminderKey || workingOnReminder) {
+      reminderClock.current = null;
+      setRepeatHint("");
+      return;
+    }
     const next = stepReminderClock(reminderClock.current,reminderKey,s.time,!!banner||exploreHint);
     reminderClock.current=next.clock;
     if(next.show) setRepeatHint(reminderKey);
-  }, [reminderKey,s.time,banner,exploreHint]);
+  }, [reminderKey,s.time,banner,exploreHint,workingOnReminder]);
   useEffect(() => {
     // These steps previously appeared as system notifications. The first
     // display and any repeat now use the same pending-step text.
     if (!isMainStory ||
       !["4:read-diary", "5:first-diary", "5:chat"].includes(reminderKey) ||
-      initialInstructionShown.current === reminderKey) return;
+      workingOnReminder || initialInstructionShown.current === reminderKey) return;
     initialInstructionShown.current = reminderKey;
     setExploreHint(false);
     setRepeatHint(reminderKey);
-  }, [reminderKey, isMainStory]);
+  }, [reminderKey, isMainStory, workingOnReminder]);
   useEffect(() => {
     if(!repeatHint) return;
     const timer=window.setTimeout(()=>setRepeatHint(""),repeatHint === "14:memory" ? 15000 : repeatHint === "14:deleted" ? 10000 : 7500);
@@ -1258,9 +1268,12 @@ function PhoneRuntime({
         <div
           className={`phone-screen wallpaper-${work.phone.wallpaper} ${locked ? "is-locked" : ""} ${app ? "in-app" : ""} ${keyboard ? "keyboard-open" : ""}`}
           data-app={app}
+          onScrollCapture={() => { reminderClock.current = null; }}
+          onKeyDownCapture={() => { reminderClock.current = null; }}
           onDragStart={(e) => e.preventDefault()}
           onPointerDown={(e) => {
             if (endingGameFinished) return;
+            reminderClock.current = null;
             gestureConsumed.current = false;
             const button = (e.target as HTMLElement).closest<HTMLElement>(
               "[data-app-id]",
@@ -1396,7 +1409,7 @@ function PhoneRuntime({
                 ig: "请打开 Instagram，查看动态。",
                 free: "此段为自由时间，请自由探索手机中的其他软件。",
                 timedExplore: "此段为自由时间，请自由探索手机中的其他软件。",
-                finish: "主线交互剧情已结束，请寻找" + work.phone.owner + "丢失的记忆",
+                finish: work.phone.owner + "，再找找你忘记的那些事吧。",
                 endingNotes: "还有一些关于哥哥的事，你没有想起来。",
               }[lateDayHint]) : dayNineHint ? ({
                 diary: "请完成今日日记。",
@@ -1411,7 +1424,7 @@ function PhoneRuntime({
                 notes: "请查看共享备忘录。",
                 explore: "此段为自由时间，请自由探索手机中的其他软件。",
                 diary: "请完成今日日记。",
-              }[daySevenHint]) : s.date === "2026-02-05" ? (s.variables.d6ExploreStarted === true ? "此段为自由时间，请自由探索手机中的其他软件。" : s.variables.d6KakaoExited === true ? "请完成今日日记" : "请打开 KakaoTalk，查看今天的聊天记录。") : s.date === "2026-02-01" ? "请探索 Instagram 内容，并在探索完成后用备忘录添加今日日记。" : s.date === "2026-02-02" && dayThreeDiaryReady ? "请打开备忘录，写下今天的日记。" : s.date === "2026-02-02" && dayThreeVideoReady ? "请打开相册，查看新加入的视频。" : s.date === "2026-02-02" && dayThreeExploreReady ? "此段为自由时间，请自由探索手机。" : s.date === "2026-02-03" && s.variables.d4ExploreStarted === true ? "此段为自由时间，请自由探索手机中的其他软件。" : dayFiveSupplementReady ? "请打开备忘录，补充今天的日记。" : dayFiveMissingSocial ? "请打开 X 或 Threads，浏览任意一条动态。" : s.date === "2026-02-04" && s.variables.d5ExploreStarted === true ? "此段为自由时间，请自由探索手机中的其他软件。" : s.date === "2026-02-03" && s.variables.d4KakaoExited === true ? "请打开备忘录，查看今日日记。" : s.date === "2026-02-03" && dayFourKktReady ? "请打开 KakaoTalk，查看申惟发来的聊天记录。" : "请自由探索手机中的其他软件。"}</span>
+              }[daySevenHint]) : s.date === "2026-02-05" ? (s.variables.d6ExploreStarted === true ? "此段为自由时间，请自由探索手机中的其他软件。" : s.variables.d6KakaoExited === true ? "请完成今日日记" : "请打开 KakaoTalk，查看今天的聊天记录。") : s.date === "2026-02-01" ? "请探索 Instagram 内容，并在探索完成后用备忘录添加今日日记。" : s.date === "2026-02-02" && dayThreeDiaryReady ? "请打开备忘录，写下今天的日记。" : s.date === "2026-02-02" && dayThreeVideoReady ? "请打开相册，查看新加入的视频。" : s.date === "2026-02-02" && dayThreeExploreReady ? "此段为自由时间，请自由探索手机。" : s.date === "2026-02-03" && s.variables.d4ExploreStarted === true ? "此段为自由时间，请自由探索手机中的其他软件。" : dayFiveSupplementReady ? "请打开备忘录，补充今天的日记。" : dayFiveMissingSocial ? "请打开 X 或 Threads，浏览任意一条动态。" : s.date === "2026-02-04" && s.variables.d5ExploreStarted === true ? "此段为自由时间，请自由探索手机中的其他软件。" : s.date === "2026-02-03" && s.variables.d4KakaoExited === true ? "请打开备忘录，查看今日日记。" : s.date === "2026-02-03" && dayFourKktReady ? "请打开 KakaoTalk，查看和申惟的聊天记录。" : "请自由探索手机中的其他软件。"}</span>
               <span style={{ fontSize: 11, color: "rgba(255,255,255,.68)" }}>{showAppUnavailableHint ? "" : showPendingHint ? pendingReminder?.detail : lateDayHint ? ({
                 diary: "打开备忘录，添加并保存日记。",
                 read: "聊天内容已经更新，不需要回复。",
@@ -1419,7 +1432,7 @@ function PhoneRuntime({
                 ig: "浏览主页的帖子。",
                 free: "",
                 timedExplore: "两小时后手机将自动息屏。",
-                finish: "关键线索添加于提醒事项中，可选择自行探索或快速通关",
+                finish: "可以自己翻翻手机，也可以先看看提醒事项。",
                 endingNotes: "试着查看备忘录中的「最近删除」吧。",
               }[lateDayHint]) : dayNineHint ? ({
                 diary: "打开备忘录，添加并保存日记。",
@@ -1434,7 +1447,7 @@ function PhoneRuntime({
                 notes: "康复评估的注意事项已更新。",
                 explore: "三小时后需要完成日记。",
                 diary: "打开备忘录，添加并保存日记。",
-              }[daySevenHint]) : s.date === "2026-02-05" ? (s.variables.d6ExploreStarted === true ? "三小时后手机将自动息屏。" : s.variables.d6KakaoExited === true ? "使用备忘录完成并保存日记。" : "请先查看白天的消息，晚些时候会收到新消息。") : s.date === "2026-02-02" && dayThreeDiaryReady ? "今天的记录可以保存在备忘录里。" : s.date === "2026-02-02" && dayThreeVideoReady ? "视频播放结束后，时间会推进到晚上。" : s.date === "2026-02-02" ? "18:00 会有新的内容出现。" : s.date === "2026-02-03" && s.variables.d4ExploreStarted === true ? "三小时后手机将自动息屏。" : dayFiveSupplementReady ? "打开今天的日记继续填写。" : dayFiveMissingSocial ? "任意一个软件看到动态即可，无需看完。" : s.date === "2026-02-04" && s.variables.d5ExploreStarted === true ? "请探索 X 或 Threads，三小时后需要补充日记。" : s.date === "2026-02-03" && s.variables.d4KakaoExited === true ? "今日日记" : s.date === "2026-02-03" && dayFourKktReady ? "聊天内容已经自动更新，不需要回复。" : "探索期间，时间将继续流逝。"}</span>
+              }[daySevenHint]) : s.date === "2026-02-05" ? (s.variables.d6ExploreStarted === true ? "三小时后手机将自动息屏。" : s.variables.d6KakaoExited === true ? "使用备忘录完成并保存日记。" : "请先查看白天的消息，晚些时候会收到新消息。") : s.date === "2026-02-02" && dayThreeDiaryReady ? "今天的记录可以保存在备忘录里。" : s.date === "2026-02-02" && dayThreeVideoReady ? "" : s.date === "2026-02-02" ? "18:00 会有新的内容出现。" : s.date === "2026-02-03" && s.variables.d4ExploreStarted === true ? "三小时后手机将自动息屏。" : dayFiveSupplementReady ? "打开今天的日记继续填写。" : dayFiveMissingSocial ? "任意一个软件看到动态即可，无需看完。" : s.date === "2026-02-04" && s.variables.d5ExploreStarted === true ? "请探索 X 或 Threads，三小时后需要补充日记。" : s.date === "2026-02-03" && s.variables.d4KakaoExited === true ? "今日日记" : s.date === "2026-02-03" && dayFourKktReady ? "聊天内容已经自动更新，不需要回复。" : "探索期间，时间将继续流逝。"}</span>
             </div>
           )}
           <AnimatePresence mode="wait">
@@ -2387,7 +2400,7 @@ function AppContent({
             </button>
           ) : (
             <div className="chat-compose muted">
-              根据剧情推进，互动回复将在这里出现。
+              有消息可以回复时，输入框会亮起。
             </div>
           )}
         </div>

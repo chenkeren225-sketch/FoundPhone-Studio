@@ -197,6 +197,12 @@
 .mymy-ui .carw video {
   height: auto;
 }
+.mymy-ui .carw > .ig-feed-photo {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  max-height: 100%;
+}
 .mymy-ui .ig-photo-slides {
   display: flex;
   width: 100%;

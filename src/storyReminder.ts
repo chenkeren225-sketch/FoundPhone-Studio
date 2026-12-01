@@ -14,9 +14,9 @@ export function pendingStoryReminder(s: Runtime, owner: string): StoryReminder |
   const viewed=(app:string,id:string)=>hasStoryView(s,app,id);
   const hint=(step:string,text:string,detail=""):StoryReminder=>({key:day+":"+step,text,detail});
   const chat=(step="chat")=>hint(step,"请打开 KakaoTalk，给申惟发信息。","请点击键盘输入消息。");
-  const readChat=()=>hint("read-chat","请打开 KakaoTalk，查看今天的聊天记录。","聊天内容已经更新，不需要回复。");
+  const readChat=()=>hint("read-chat","请打开 KakaoTalk，查看和申惟的聊天记录。","这段聊天只要看看就好。");
   const diary=()=>hint("diary","请完成今日日记。","打开备忘录，添加并保存日记。");
-  const exitNotes=()=>hint("exit-notes","请退出备忘录，继续剧情。");
+  const exitNotes=()=>hint("exit-notes","看完后，可以回到手机桌面。");
   const phase=String(v["d"+day+"Phase"]||"");
   switch(day){
     case 1:
@@ -32,7 +32,8 @@ export function pendingStoryReminder(s: Runtime, owner: string): StoryReminder |
       if(count("replyCount")<8)return chat();
       if(n?.day3DiarySaved===true)return exitNotes();
       if(n?.day3DiaryReady===true)return diary();
-      if(has("d3-mango-video")&&v.d3VideoFinished!==true)return v.d3VideoWatched===true?hint("exit-photo","请退出相册，继续剧情。"):hint("video","请打开相册，查看新加入的视频。","视频播放结束后，时间会推进到晚上。");
+      if(has("d3-mango-video")&&v.d3VideoFinished!==true)return v.d3VideoWatched===true?hint("exit-photo","看完视频后，可以退出相册。"):hint("video","请打开相册，看看新收到的视频。");
+      if(has("d3-shiyu-evening-03")&&!viewed("kakao","d3-shiyu-evening-03"))return readChat();
       return null;
     case 4:
       if(v.d4ExploreStarted===true||v.d4ExploreCompleted===true)return null;
@@ -70,7 +71,7 @@ export function pendingStoryReminder(s: Runtime, owner: string): StoryReminder |
       return count("d10ReplyCount")<5?chat():null;
     case 11:
       if(phase==="explore")return null;
-      if(phase==="ig")return viewed("instagram","d11-dinner-post")?hint("exit-ig","请退出 Instagram，继续剧情。"):hint("ig","请打开 Instagram，查看动态。","浏览主页的帖子。");
+      if(phase==="ig")return viewed("instagram","d11-dinner-post")?hint("exit-ig","看完这条动态后，可以回到手机桌面。"):hint("ig","请打开 Instagram，查看动态。","浏览主页的帖子。");
       if(phase==="diary")return n?.day11DiarySaved===true?exitNotes():diary();
       if(phase==="chat")return count("d11ReplyCount")<3?chat():null;
       if(phase==="final")return count("d11ReplyCount")<4?chat("final-chat"):null;
@@ -86,13 +87,48 @@ export function pendingStoryReminder(s: Runtime, owner: string): StoryReminder |
       if(v.d14MainFinished===true){
         if(v.endingConfessionRevealed===true)return allEndingDiariesRead(s)?exitNotes():hint("confession","请继续查看备忘录的最近删除。");
         if(v.endingNotesReady===true)return hint("deleted","还有一些关于哥哥的事，你没有想起来。","试着查看备忘录中的「最近删除」吧。");
-        return hint("memory","主线交互剧情已结束，请寻找"+owner+"丢失的记忆","关键线索添加于提醒事项中，可选择自行探索或快速通关");
+        return hint("memory",owner+"，再找找你忘记的那些事吧。","可以自己翻翻手机，也可以先看看提醒事项。");
       }
-      if(phase==="profile")return viewed("instagram","d14-cleared-profile")?hint("exit-profile","请退出 Instagram，继续剧情。"):hint("free","此段为自由时间，请自由探索手机中的其他软件。");
+      if(phase==="profile")return viewed("instagram","d14-cleared-profile")?hint("exit-profile","可以退出 Instagram，看看手机里还有什么。"):hint("free","此段为自由时间，请自由探索手机中的其他软件。");
       if(phase==="free")return hint("free","此段为自由时间，请自由探索手机中的其他软件。");
       if(phase==="failed")return count("d14ReplyCount")<6?chat("failed-chat"):null;
       return count("d14ReplyCount")<3?chat():null;
     default:return null;
+  }
+}
+
+export function isWorkingOnReminder(key: string, app: string): boolean {
+  if (!app) return false;
+  const step = key.split(":")[1];
+  switch (step) {
+    case "chat":
+    case "final-chat":
+    case "failed-chat":
+    case "read-chat":
+    case "report":
+      return app === "kakao";
+    case "first-diary":
+    case "diary":
+    case "shared":
+    case "read-diary":
+    case "recovery":
+    case "supplement":
+    case "deleted":
+    case "confession":
+      return app === "notes";
+    case "video":
+      return app === "photos";
+    case "ig":
+    case "ig-diary":
+      return app === "instagram";
+    case "social":
+      return app === "twitter" || app === "threads";
+    case "memory":
+      return ["instagram", "notes", "reminders"].includes(app);
+    case "free":
+      return true;
+    default:
+      return false;
   }
 }
 

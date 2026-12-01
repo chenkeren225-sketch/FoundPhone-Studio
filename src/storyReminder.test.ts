@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Runtime } from "./schema";
-import { pendingStoryReminder, stepReminderClock } from "./storyReminder";
+import { isWorkingOnReminder, pendingStoryReminder, stepReminderClock } from "./storyReminder";
 const state=(date:string,variables:Runtime["variables"]={},ui:Runtime["ui"]={},unlocked:string[]=[])=>({date,variables,ui,unlocked} as Runtime);
 describe("two game hour story reminders",()=>{
   it("repeats only after 120 game minutes, including midnight",()=>{
@@ -23,6 +23,26 @@ describe("two game hour story reminders",()=>{
     expect(pendingStoryReminder(state("2026-02-04",{d5ExploreStarted:true,d5ExploreTimeMet:true}),"玩家")?.key).toBe("5:social");
     expect(pendingStoryReminder(state("2026-02-10",{d11Phase:"explore"}),"玩家")).toBeNull();
     expect(pendingStoryReminder(state("2026-02-07",{d8ExploreStartedAt:900}),"玩家")).toBeNull();
+  });
+  it("treats viewing the video or opening the requested app as engagement", () => {
+    expect(isWorkingOnReminder("3:video", "photos")).toBe(true);
+    expect(isWorkingOnReminder("3:video", "")).toBe(false);
+    expect(isWorkingOnReminder("3:read-chat", "kakao")).toBe(true);
+    expect(isWorkingOnReminder("3:diary", "notes")).toBe(true);
+    expect(isWorkingOnReminder("5:social", "threads")).toBe(true);
+  });
+  it("asks for the Day 3 chat before suggesting the diary", () => {
+    const day = "2026-02-02";
+    const unlocked = ["d3-mango-video", "d3-shiyu-evening-03"];
+    const saved = { d3VideoWatched: true, d3VideoFinished: true };
+    const kakao = { replyCount: 8 };
+    expect(pendingStoryReminder(state(day, saved, { kakao }, unlocked), "玩家")?.key)
+      .toBe("3:read-chat");
+    const viewed = { ...kakao, "storyViewed:d3-shiyu-evening-03": true };
+    expect(pendingStoryReminder(state(day, saved, { kakao: viewed }, unlocked), "玩家"))
+      .toBeNull();
+    expect(pendingStoryReminder(state(day, saved, { kakao: viewed, notes: { day3DiaryReady: true } }, unlocked), "玩家")?.key)
+      .toBe("3:diary");
   });
   it("follows actual progress, including exit gates and ending reveal",()=>{
     expect(pendingStoryReminder(state("2026-02-10",{d11Phase:"ig"}),"玩家")?.key).toBe("11:ig");

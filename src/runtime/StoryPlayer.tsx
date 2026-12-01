@@ -26,28 +26,6 @@ function personalize(input: Work, playerName: string, route: "true" | "pseudo"):
 }
 
 function StoryPlayer() {
-  const [viewport, setViewport] = useState(() => ({
-    height: window.visualViewport?.height ?? window.innerHeight,
-    top: window.visualViewport?.offsetTop ?? 0,
-  }));
-  useEffect(() => {
-    const updateViewport = () => {
-      setViewport({
-        height: window.visualViewport?.height ?? window.innerHeight,
-        top: window.visualViewport?.offsetTop ?? 0,
-      });
-    };
-    const visualViewport = window.visualViewport;
-    visualViewport?.addEventListener("resize", updateViewport);
-    visualViewport?.addEventListener("scroll", updateViewport);
-    window.addEventListener("resize", updateViewport);
-    updateViewport();
-    return () => {
-      visualViewport?.removeEventListener("resize", updateViewport);
-      visualViewport?.removeEventListener("scroll", updateViewport);
-      window.removeEventListener("resize", updateViewport);
-    };
-  }, []);
   const [work, setWork] = useState<Work | null>(null);
   const [playerWork, setPlayerWork] = useState<Work | null>(null);
   const [playerName, setPlayerName] = useState("");
@@ -94,7 +72,6 @@ function StoryPlayer() {
   return (
     <main
       className={"story-runtime" + (stage === "play" ? " story-runtime-playing" : "")}
-      style={stage === "play" ? undefined : { height: viewport.height, top: viewport.top }}
     >
       {playerWork && stage === "play" ? (
         <Phone work={playerWork} />
@@ -111,7 +88,6 @@ function StoryPlayer() {
               }}
             >
               <input
-                autoFocus
                 value={playerName}
                 maxLength={16}
                 onChange={(e) => setPlayerName(e.target.value)}
