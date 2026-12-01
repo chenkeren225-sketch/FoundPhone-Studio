@@ -12808,7 +12808,13 @@
       "type": "event",
       "event": "d14-player-reply",
       "target": "4",
-      "conditions": [],
+      "conditions": [
+        {
+          "key": "d14Phase",
+          "op": "eq",
+          "value": "failed"
+        }
+      ],
       "logic": "and",
       "actions": [
         {
@@ -12828,7 +12834,13 @@
       "type": "event",
       "event": "d14-player-reply",
       "target": "5",
-      "conditions": [],
+      "conditions": [
+        {
+          "key": "d14Phase",
+          "op": "eq",
+          "value": "failed"
+        }
+      ],
       "logic": "and",
       "actions": [
         {
@@ -12848,7 +12860,13 @@
       "type": "event",
       "event": "d14-player-reply",
       "target": "6",
-      "conditions": [],
+      "conditions": [
+        {
+          "key": "d14Phase",
+          "op": "eq",
+          "value": "failed"
+        }
+      ],
       "logic": "and",
       "actions": [
         {
@@ -13025,6 +13043,89 @@
       "delayMs": 1000,
       "x": 6150,
       "y": 1290
+    },
+    {
+      "id": "d14-profile-opened",
+      "label": "第十四天 · 打开清空主页",
+      "type": "event",
+      "event": "d14-profile-opened",
+      "target": "",
+      "conditions": [
+        {
+          "key": "d14Phase",
+          "op": "eq",
+          "value": "free"
+        }
+      ],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "variable",
+          "key": "d14Phase",
+          "value": "profile"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 8750,
+      "y": 1400
+    },
+    {
+      "id": "d14-profile-viewed",
+      "label": "第十四天 · 已查看清空主页",
+      "type": "event",
+      "event": "d14-profile-viewed",
+      "target": "",
+      "conditions": [
+        {
+          "key": "d14Phase",
+          "op": "eq",
+          "value": "profile"
+        }
+      ],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "variable",
+          "key": "d14ProfileViewed",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 8750,
+      "y": 1400
+    },
+    {
+      "id": "d14-profile-exited",
+      "label": "第十四天 · 查看清空主页后退出",
+      "type": "event",
+      "event": "d14-profile-exited",
+      "target": "",
+      "conditions": [
+        {
+          "key": "d14Phase",
+          "op": "eq",
+          "value": "profile"
+        },
+        {
+          "key": "d14ProfileViewed",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "variable",
+          "key": "d14Phase",
+          "value": "failed"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 8750,
+      "y": 1400
     }
   ],
   "tests": [
@@ -13635,6 +13736,18 @@
         {
           "event": "d14-player-reply",
           "target": "3"
+        },
+        {
+          "event": "d14-profile-opened",
+          "target": ""
+        },
+        {
+          "event": "d14-profile-viewed",
+          "target": ""
+        },
+        {
+          "event": "d14-profile-exited",
+          "target": ""
         },
         {
           "event": "d14-player-reply",

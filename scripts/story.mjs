@@ -162,6 +162,15 @@ try {
 ]) {
       await copyFile(name, "public/photos/" + name);
     }
+    const dinnerPost = work.data.instagram?.find(item => item.id === "d11-dinner-post");
+    if (dinnerPost) {
+      try {
+        await copyFile("IMG_2265.jpeg", "public/photos/d11-dinner-original.jpeg");
+        dinnerPost.media = "./photos/d11-dinner-original.jpeg";
+      } catch (error) {
+        if (error.code !== "ENOENT") throw error;
+      }
+    }
     await writeFile("public/work.json", JSON.stringify(work, null, 2) + "\n");
     const blank = compileStory(
       JSON.parse(await readFile("stories/blank/story.json", "utf8")),

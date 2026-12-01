@@ -280,7 +280,7 @@ function PhoneRuntime({
     lateDay === 11 ? (latePhase === "ig" ? "ig" : latePhase === "chat" || latePhase === "final" ? "chat" : latePhase === "diary" ? "diary" : !latePhase ? "read" : "") :
     lateDay === 12 ? (latePhase === "diary" ? "diary" : !latePhase ? "read" : "") :
     lateDay === 13 ? (latePhase === "chat" ? "chat" : s.ui?.notes?.day13DiarySaved === true ? "" : "diary") :
-    lateDay === 14 ? (s.variables.d14MainFinished === true ? "finish" : latePhase === "free" || latePhase === "profile" ? "free" : latePhase === "failed" ? (Number(s.ui?.kakao?.d14ReplyCount ?? 0) >= 6 ? "" : "chat") : Number(s.ui?.kakao?.d14ReplyCount ?? 0) === 0 ? "chat" : "") : "";
+    lateDay === 14 ? (s.variables.d14MainFinished === true ? "finish" : latePhase === "free" ? "free" : latePhase === "profile" ? "" : latePhase === "failed" ? (Number(s.ui?.kakao?.d14ReplyCount ?? 0) >= 6 ? "" : "chat") : Number(s.ui?.kakao?.d14ReplyCount ?? 0) === 0 ? "chat" : "") : "";
   const dayFiveQuestionSent =
     s.date === "2026-02-04" &&
     Number(s.ui?.kakao?.d5ReplyCount ?? 0) >= 3 &&
@@ -605,7 +605,9 @@ function PhoneRuntime({
       } else if (app === "notes" && lateDate === 13 && !phase && currentDay.ui?.notes?.day13DiarySaved === true) {
         update(setLateStoryPhase(currentDay, 13, "chat"));
       } else if (app === "instagram" && lateDate === 14 && (phase === "free" || phase === "profile") && hasStoryView(currentDay, "instagram", "d14-cleared-profile")) {
-        update(setLateStoryPhase(currentDay, 14, "failed"));
+        const viewed = dispatch(work,currentDay,"d14-profile-viewed","");
+        const exited = dispatch(work,viewed,"d14-profile-exited","");
+        update(setLateStoryPhase(exited,14,"failed"));
       }
       return;
     }
@@ -803,7 +805,8 @@ function PhoneRuntime({
         update({ ...next, ui: { ...next.ui, instagram: { ...next.ui?.instagram, mymyTab: "主页", d11PostTime: current.date + " " + current.time } } });
       }
       if (current.date === "2026-02-13" && ["free","profile"].includes(String(current.variables.d14Phase))) {
-        const next = setLateStoryPhase(current,14,"profile");
+        const opened = dispatch(work,current,"d14-profile-opened","");
+        const next = setLateStoryPhase(opened,14,"profile");
         update({ ...next, variables: { ...next.variables, d14ProfileCleared: true },
           ui: { ...next.ui, instagram: { ...next.ui?.instagram, d14ProfileCleared: true, mymyTab: "个人主页" } } });
       }
