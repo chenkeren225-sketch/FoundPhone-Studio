@@ -93,10 +93,12 @@ export function Avatar({
   round?: boolean;
   src?: string;
 }) {
+  const avatar = safeMedia(src);
+  const image = avatar.startsWith("data:image/") || /\.(?:png|jpe?g|webp|gif)$/i.test(avatar);
   return (
     <span className={`catalog-avatar ${round ? "round" : ""}`}>
-      {safeMedia(src)?.startsWith("data:image/") ? (
-        <img src={safeMedia(src)} alt="" />
+      {image ? (
+        <img src={avatar} alt="" />
       ) : (
         name.slice(0, 1) || "人"
       )}

@@ -979,7 +979,11 @@
         "sender": "{{playerName}}",
         "kind": "note",
         "folder": "日记",
-        "hidden": true
+        "hidden": true,
+        "media": "./photos/day7-fruit-yogurt.jpg",
+        "meta": {
+          "mediaAlt": "水果捞"
+        }
       }
     ],
     "twitter": [
@@ -1433,15 +1437,15 @@
       },
       {
         "id": "x-daily-01-09",
-        "title": "今天也在和无聊斗智斗勇。",
-        "body": "今天也在和无聊斗智斗勇。",
+        "title": "明星，我拼尽全力终于成为你生命里的陌生人了",
+        "body": "明星，我拼尽全力终于成为你生命里的陌生人了",
         "time": "2026-01-31 08:32",
         "sender": "daylight_woo",
         "kind": "post",
         "folder": "时间线",
         "likes": 15,
         "comments": [
-          "给你一个无聊任务：把最近一周最奇怪的收藏翻出来。"
+          "追了好几年，有时看他对镜头打招呼，还真会愣一下。"
         ],
         "meta": {
           "unlockDay": "1",
@@ -1674,15 +1678,15 @@
       },
       {
         "id": "x-daily-02-09",
-        "title": "原来一天也可以过得这么慢。",
-        "body": "原来一天也可以过得这么慢。",
+        "title": "泪是透明的血 苏坡是爱豆的笑容",
+        "body": "泪是透明的血 苏坡是爱豆的笑容",
         "time": "2026-02-01 08:32",
         "sender": "room_042",
         "kind": "post",
         "folder": "时间线",
         "likes": 22,
         "comments": [
-          "我早上看了一次表，过了一个世纪再看才十点半。"
+          "看到上半句准备跟着难过，看到苏坡两个字脑子自己开始播直拍。"
         ],
         "meta": {
           "unlockDay": "2",
@@ -1913,15 +1917,15 @@
       },
       {
         "id": "x-daily-03-09",
-        "title": "想念可以随时出门的日子。",
-        "body": "想念可以随时出门的日子。",
+        "title": "很痛的文案：你的创新点在哪里",
+        "body": "很痛的文案：你的创新点在哪里",
         "time": "2026-02-02 08:32",
         "sender": "morning_42",
         "kind": "post",
         "folder": "时间线",
         "likes": 15,
         "comments": [
-          "能随便去楼下兜一圈的时候，真的不会想到这也值得盼。"
+          "老师追问「那你和前人有什么区别」的时候，我连文档在哪儿都忘了。"
         ],
         "meta": {
           "unlockDay": "3",
@@ -2152,15 +2156,15 @@
       },
       {
         "id": "x-daily-04-09",
-        "title": "刷到好笑的东西真的会忍不住笑出声。",
-        "body": "刷到好笑的东西真的会忍不住笑出声。",
+        "title": "关于家庭的眼泪我还要流到多少岁",
+        "body": "关于家庭的眼泪我还要流到多少岁",
         "time": "2026-02-03 08:32",
         "sender": "stage.archive",
         "kind": "post",
         "folder": "时间线",
         "likes": 22,
         "comments": [
-          "我在地铁上忍笑失败，旁边的人跟我对视了两秒。"
+          "有时候都以为过去了，回家吃顿饭，听见熟悉的语气，还是会想哭。"
         ],
         "meta": {
           "unlockDay": "4",
@@ -2470,15 +2474,15 @@
       },
       {
         "id": "x-daily-06-09",
-        "title": "今天的饭菜终于有一点熟悉的味道。",
-        "body": "今天的饭菜终于有一点熟悉的味道。",
+        "title": "我们不要在这里，跟我回去十八岁，躲在杜鹃花丛下，不要被命运找到",
+        "body": "我们不要在这里，跟我回去十八岁，躲在杜鹃花丛下，不要被命运找到",
         "time": "2026-02-05 08:32",
         "sender": "pocket_day",
         "kind": "post",
         "folder": "时间线",
         "likes": 22,
         "comments": [
-          "是哪个菜的味道？有时候闻到味儿就会先想起家里的厨房。"
+          "我也想回十八岁，那时候觉得随便换条路走，一切都还能重新开始。"
         ],
         "meta": {
           "unlockDay": "6",
@@ -2699,15 +2703,15 @@
       },
       {
         "id": "x-daily-07-09",
-        "title": "想起一件开心的事，心情就变好了。",
-        "body": "想起一件开心的事，心情就变好了。",
+        "title": "女孩你这辈子不会完蛋 因为没蛋的女孩是不会完蛋的。",
+        "body": "女孩你这辈子不会完蛋 因为没蛋的女孩是不会完蛋的。",
         "time": "2026-02-06 08:32",
         "sender": "concert_ready",
         "kind": "post",
         "folder": "时间线",
         "likes": 15,
         "comments": [
-          "我有时候故意把以前的搞笑截图翻出来重看，还是会笑。"
+          "好的女孩，今日蛋白质摄入全靠这条帖。"
         ],
         "meta": {
           "unlockDay": "7",
@@ -4998,15 +5002,15 @@
       },
       {
         "id": "threads-daily-01-09",
-        "title": "今天没有什么大事，来这里留个脚印。",
-        "body": "今天没有什么大事，来这里留个脚印。",
+        "title": "今天是周六，我感觉非常美好。死之前的前一天，跟兄弟打了几把游戏打了几通电话，感觉挺好的。还有人劝我不要死，挺好的。我觉得死之前完成一些事情也是不错的，也改变了一些想法，我想结束的是痛苦，而不是生命。感谢你们，希望明天会改变想法，让我不死。谢谢。",
+        "body": "今天是周六，我感觉非常美好。死之前的前一天，跟兄弟打了几把游戏打了几通电话，感觉挺好的。还有人劝我不要死，挺好的。我觉得死之前完成一些事情也是不错的，也改变了一些想法，我想结束的是痛苦，而不是生命。感谢你们，希望明天会改变想法，让我不死。谢谢。",
         "time": "2026-01-31 08:32",
         "sender": "daylight_woo",
         "kind": "post",
         "folder": "时间线",
         "likes": 15,
         "comments": [
-          "看见脚印了，给你旁边也留一个。"
+          "看到你说还想让明天变一变，我想和你一起等到明天。现在再给刚才通话的朋友打回去吧，问问他能不能陪着你。"
         ],
         "meta": {
           "unlockDay": "1",
@@ -5237,15 +5241,15 @@
       },
       {
         "id": "threads-daily-02-09",
-        "title": "我需要一点新鲜空气和一份好吃的。",
-        "body": "我需要一点新鲜空气和一份好吃的。",
+        "title": "一旦我开始透露岀我的脆弱，开始撒娇，开始流泪，好，我完蛋了。",
+        "body": "一旦我开始透露岀我的脆弱，开始撒娇，开始流泪，好，我完蛋了。",
         "time": "2026-02-01 08:32",
         "sender": "room_042",
         "kind": "post",
         "folder": "时间线",
         "likes": 22,
         "comments": [
-          "我下班最想干的事，两样一块儿解决就去买饭顺便走回家。"
+          "懂，平时嘴最硬的人一委屈，第一反应还是去找那个最想见的人。"
         ],
         "meta": {
           "unlockDay": "2",
@@ -5476,15 +5480,15 @@
       },
       {
         "id": "threads-daily-03-09",
-        "title": "手机电量比我的精神状态稳定。",
-        "body": "手机电量比我的精神状态稳定。",
+        "title": "宙斯将人们劈成两半 从此人们以爱之名寻找另一半自己",
+        "body": "宙斯将人们劈成两半 从此人们以爱之名寻找另一半自己",
         "time": "2026-02-02 08:32",
         "sender": "morning_42",
         "kind": "post",
         "folder": "时间线",
         "likes": 15,
         "comments": [
-          "手机还剩八成，我今天倒是一直在低电量模式。"
+          "我喜欢这个说法，遇到一个太合拍的人，连沉默都像以前认识过。"
         ],
         "meta": {
           "unlockDay": "3",
@@ -5714,15 +5718,15 @@
       },
       {
         "id": "threads-daily-04-09",
-        "title": "把小小的开心记下来。",
-        "body": "把小小的开心记下来。",
+        "title": "和我相处很累的话，放弃我就好了呀，没关系，什么都没关系，错也行，错过也行，不重要了，我不要了。",
+        "body": "和我相处很累的话，放弃我就好了呀，没关系，什么都没关系，错也行，错过也行，不重要了，我不要了。",
         "time": "2026-02-03 08:32",
         "sender": "stage.archive",
         "kind": "post",
         "folder": "时间线",
         "likes": 22,
         "comments": [
-          "趁当时还记得，写一句就够。以后翻到会想起那天。"
+          "连着说了这么多句没关系，看到最后那句反而最难受。"
         ],
         "meta": {
           "unlockDay": "4",
@@ -6032,15 +6036,15 @@
       },
       {
         "id": "threads-daily-06-09",
-        "title": "不需要每天都很有意义。",
-        "body": "不需要每天都很有意义。",
+        "title": "看着身边之前比我落很多名次的同学比我高出那么多 我时常想是我不够努力还是终究比不过厚积薄发的天赋人",
+        "body": "看着身边之前比我落很多名次的同学比我高出那么多 我时常想是我不够努力还是终究比不过厚积薄发的天赋人",
         "time": "2026-02-05 08:32",
         "sender": "pocket_day",
         "kind": "post",
         "folder": "时间线",
         "likes": 22,
         "comments": [
-          "照常吃饭、照常睡觉，有时候已经做了很多。"
+          "看到名次掉下去的时候，我也会忘了自己这段时间明明有做对很多题。"
         ],
         "meta": {
           "unlockDay": "6",
@@ -6261,15 +6265,15 @@
       },
       {
         "id": "threads-daily-07-09",
-        "title": "安静的时间也有安静的好处。",
-        "body": "安静的时间也有安静的好处。",
+        "title": "眼泪其实是黏人的胶水，你抬手擦去我脸颊泪痕的时候，我的半缕魂魄，就此与你粘在了一处",
+        "body": "眼泪其实是黏人的胶水，你抬手擦去我脸颊泪痕的时候，我的半缕魂魄，就此与你粘在了一处",
         "time": "2026-02-06 08:32",
         "sender": "concert_ready",
         "kind": "post",
         "folder": "时间线",
         "likes": 15,
         "comments": [
-          "安静的时候连放水的声音都突然听得特别清楚。"
+          "写得好准，有时候比起为什么哭，更记得那天是谁给我擦的眼泪。"
         ],
         "meta": {
           "unlockDay": "7",
@@ -8116,7 +8120,8 @@
           "location": "Practice room",
           "owner": "true",
           "likedBy": "dance_with_me|momo"
-        }
+        },
+        "avatar": "./photos/ig-avatar-player.jpg"
       },
       {
         "id": "ig-post-06",
@@ -8135,7 +8140,8 @@
           "location": "Seoul",
           "owner": "true",
           "likedBy": "archive_01|little_star"
-        }
+        },
+        "avatar": "./photos/ig-avatar-player.jpg"
       },
       {
         "id": "ig-post-07",
@@ -8154,7 +8160,8 @@
           "location": "Seoul, Korea",
           "owner": "true",
           "likedBy": "u_make_me|sunday"
-        }
+        },
+        "avatar": "./photos/ig-avatar-player.jpg"
       },
       {
         "id": "ig-post-08",
@@ -8173,7 +8180,8 @@
           "location": "Seoul",
           "owner": "true",
           "likedBy": "always|haeun"
-        }
+        },
+        "avatar": "./photos/ig-avatar-player.jpg"
       },
       {
         "id": "ig-pool-01",
@@ -8189,7 +8197,8 @@
           "handle": "shinyu1107",
           "unlockDay": "1",
           "profileKey": "shinyu1107"
-        }
+        },
+        "avatar": "./photos/ig-avatar-shinyu.jpg"
       },
       {
         "id": "ig-pool-02",
@@ -8205,7 +8214,8 @@
           "handle": "shinyu1107",
           "unlockDay": "2",
           "profileKey": "shinyu1107"
-        }
+        },
+        "avatar": "./photos/ig-avatar-shinyu.jpg"
       },
       {
         "id": "ig-pool-03",
@@ -8220,7 +8230,8 @@
         "meta": {
           "handle": "tws_pledis",
           "unlockDay": "3"
-        }
+        },
+        "avatar": "./photos/ig-avatar-tws.jpg"
       },
       {
         "id": "ig-pool-04",
@@ -8311,7 +8322,8 @@
           "handle": "shinyu1109",
           "unlockDay": "7",
           "profileKey": "shinyu1107"
-        }
+        },
+        "avatar": "./photos/ig-avatar-shinyu.jpg"
       },
       {
         "id": "ig-pool-10",
@@ -8475,7 +8487,8 @@
         "meta": {
           "owner": "true"
         },
-        "likes": 14
+        "likes": 14,
+        "avatar": "./photos/ig-avatar-player.jpg"
       },
       {
         "id": "ig-post-14",
@@ -8488,7 +8501,8 @@
         "meta": {
           "owner": "true"
         },
-        "likes": 21
+        "likes": 21,
+        "avatar": "./photos/ig-avatar-player.jpg"
       },
       {
         "id": "ig-tws-video-01",
@@ -8504,7 +8518,8 @@
           "handle": "tws_pledis",
           "profileKey": "tws_pledis",
           "unlockDay": "1"
-        }
+        },
+        "avatar": "./photos/ig-avatar-tws.jpg"
       },
       {
         "id": "ig-tws-video-02",
@@ -8520,7 +8535,8 @@
           "handle": "tws_pledis",
           "profileKey": "tws_pledis",
           "unlockDay": "1"
-        }
+        },
+        "avatar": "./photos/ig-avatar-tws.jpg"
       },
       {
         "id": "ig-tws-video-03",
@@ -8536,7 +8552,8 @@
           "handle": "tws_pledis",
           "profileKey": "tws_pledis",
           "unlockDay": "1"
-        }
+        },
+        "avatar": "./photos/ig-avatar-tws.jpg"
       },
       {
         "id": "ig-tws-video-04",
@@ -8552,7 +8569,8 @@
           "handle": "tws_pledis",
           "profileKey": "tws_pledis",
           "unlockDay": "1"
-        }
+        },
+        "avatar": "./photos/ig-avatar-tws.jpg"
       },
       {
         "id": "ig-tws-video-05",
@@ -8568,7 +8586,8 @@
           "handle": "tws_pledis",
           "profileKey": "tws_pledis",
           "unlockDay": "1"
-        }
+        },
+        "avatar": "./photos/ig-avatar-tws.jpg"
       },
       {
         "id": "ig-tws-video-06",
@@ -8584,7 +8603,8 @@
           "handle": "tws_pledis",
           "profileKey": "tws_pledis",
           "unlockDay": "1"
-        }
+        },
+        "avatar": "./photos/ig-avatar-tws.jpg"
       },
       {
         "id": "ig-tws-video-07",
@@ -8600,7 +8620,8 @@
           "handle": "tws_pledis",
           "profileKey": "tws_pledis",
           "unlockDay": "1"
-        }
+        },
+        "avatar": "./photos/ig-avatar-tws.jpg"
       },
       {
         "id": "ig-tws-video-08",
@@ -8616,7 +8637,8 @@
           "handle": "tws_pledis",
           "profileKey": "tws_pledis",
           "unlockDay": "1"
-        }
+        },
+        "avatar": "./photos/ig-avatar-tws.jpg"
       },
       {
         "id": "ig-jihoon-photo-01",
@@ -8696,7 +8718,8 @@
           "handle": "shinyu1107",
           "profileKey": "shinyu1107",
           "unlockDay": "1"
-        }
+        },
+        "avatar": "./photos/ig-avatar-shinyu.jpg"
       }
     ]
   },

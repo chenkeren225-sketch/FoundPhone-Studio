@@ -729,7 +729,7 @@ export function MymyInstagram(p: SkinProps) {
           {!selected && tab === "个人主页" && (
             <>
               <div className="pf">
-                <Avatar name={selectedProfile || p.owner || "机主"} />
+                <Avatar name={selectedProfile || p.owner || "机主"} src={profilePosts.find((item) => item.avatar)?.avatar} />
                 <div className="ps">
                   <div>
                     <b>{profilePosts.length}</b>

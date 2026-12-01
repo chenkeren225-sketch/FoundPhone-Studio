@@ -148,6 +148,11 @@ export function NativeDetail({
             <time>{item.time}</time>
             <h1>{item.title}</h1>
             <RichText value={item.richText} fallback={item.body} />
+            {media && (
+              <img src={media} alt={item.meta.mediaAlt || item.title} loading="lazy"
+                style={{ display: "block", maxWidth: "100%", height: "auto", marginTop: 16, borderRadius: 8 }}
+              />
+            )}
             {children}
           </div>
           <footer className="native-detail-toolbar">

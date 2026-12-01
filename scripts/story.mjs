@@ -104,6 +104,10 @@ try {
     await mkdir("public", { recursive: true });
     await mkdir("public/photos", { recursive: true });
     for (const name of [
+      "ig-avatar-tws.jpg",
+      "ig-avatar-player.jpg",
+      "ig-avatar-shinyu.jpg",
+      "day7-fruit-yogurt.jpg",
       "IMG_2115.jpeg",
       "IMG_2116.jpeg",
       "IMG_2117.jpeg",
