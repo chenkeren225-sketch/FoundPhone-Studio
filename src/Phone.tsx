@@ -1049,7 +1049,7 @@ function PhoneRuntime({
   }, [creator, locked, ready, saveMenu, lateDay, latePhase, lateDayHint]);
   useEffect(() => {
     if (!exploreHint) return;
-    const timer = window.setTimeout(() => setExploreHint(false), 7500);
+    const timer = window.setTimeout(() => setExploreHint(false), lateDayHint === "finish" ? 15000 : 7500);
     return () => window.clearTimeout(timer);
   }, [exploreHint, dayFiveSupplementReady, dayFiveMissingSocial, daySevenHint, dayEightHint, dayNineHint, lateDayHint, latePhase, s.variables.d6KakaoExited]);
   useEffect(() => {
@@ -1060,7 +1060,7 @@ function PhoneRuntime({
   }, [reminderKey,s.time,banner,exploreHint]);
   useEffect(() => {
     if(!repeatHint) return;
-    const timer=window.setTimeout(()=>setRepeatHint(""),7500);
+    const timer=window.setTimeout(()=>setRepeatHint(""),repeatHint === "14:memory" ? 15000 : 7500);
     return ()=>window.clearTimeout(timer);
   }, [repeatHint]);
   const resetTransientTestState = () => {
