@@ -66,6 +66,7 @@ import {
 } from "./schema";
 import { dispatch, choose, visible, advance } from "./engine";
 import { gatedStoryNotes, hasStoryView, hasDayFiveSocialView, observeStoryViews, storyViewKey } from "./storyView";
+import { pendingStoryReminder, stepReminderClock, type ReminderClock } from "./storyReminder";
 import { db } from "./persistence";
 import { availableTestDays, createDayTestRuntime } from "./devTestMode";
 import { endingAvailable, recordOwnerProfile, recordEndingPost, allEndingPostsRead, recordIgExit, revealConfession, recordEndingDiary, recordEndingNotesExit, endingDiaryIds, preserveFinalDayNote } from "./ending";
@@ -182,6 +183,8 @@ function PhoneRuntime({
   const appSnapshots = useRef(new Map<string, HTMLElement>());
   const [banner, setBanner] = useState("");
   const [exploreHint, setExploreHint] = useState(false);
+  const [repeatHint, setRepeatHint] = useState("");
+  const reminderClock = useRef<ReminderClock | null>(null);
   const exploreHintShown = useRef(false);
   const noticesSeen = useRef(0);
   const [contextApp, setContextApp] = useState("");
@@ -255,6 +258,9 @@ function PhoneRuntime({
   }, [creator, ready, saveMenu]);
   const s = external ?? own;
   const endingGameFinished = !creator && s.variables.endingGameFinished === true;
+  const pendingReminder = !creator && !locked && !screenOff && ready && !saveMenu ? pendingStoryReminder(s,work.phone.owner) : null;
+  const reminderKey = pendingReminder?.key || "";
+  const showRepeatHint = !!reminderKey && repeatHint === reminderKey && !banner && !exploreHint;
   const runtimeRef = useRef(s);
   runtimeRef.current = s;
   const dayThreeExploreReady = s.date === "2026-02-02" && s.unlocked.includes("d3-shiyu-05");
@@ -1046,7 +1052,20 @@ function PhoneRuntime({
     const timer = window.setTimeout(() => setExploreHint(false), 7500);
     return () => window.clearTimeout(timer);
   }, [exploreHint, dayFiveSupplementReady, dayFiveMissingSocial, daySevenHint, dayEightHint, dayNineHint, lateDayHint, latePhase, s.variables.d6KakaoExited]);
+  useEffect(() => {
+    if (!reminderKey) { reminderClock.current=null; setRepeatHint(""); return; }
+    const next = stepReminderClock(reminderClock.current,reminderKey,s.time,!!banner||exploreHint);
+    reminderClock.current=next.clock;
+    if(next.show) setRepeatHint(reminderKey);
+  }, [reminderKey,s.time,banner,exploreHint]);
+  useEffect(() => {
+    if(!repeatHint) return;
+    const timer=window.setTimeout(()=>setRepeatHint(""),7500);
+    return ()=>window.clearTimeout(timer);
+  }, [repeatHint]);
   const resetTransientTestState = () => {
+    reminderClock.current=null;
+    setRepeatHint("");
     setEndingSequencePlaying(false);
     if (dayOneExitTimer.current) window.clearTimeout(dayOneExitTimer.current);
     dayOneTransitionStarted.current = false;
@@ -1300,7 +1319,7 @@ function PhoneRuntime({
               </span>
             </button>
           </div>
-          {exploreHint && !locked && (s.date !== "2026-02-04" || (!banner && (s.variables.d5ExploreStarted === true || dayFiveSupplementReady))) && (s.date !== "2026-02-07" || dayEightHint) && (s.date !== "2026-02-08" || dayNineHint) && (lateDay < 10 || lateDayHint) && (
+          {(showRepeatHint || (exploreHint && !locked && (s.date !== "2026-02-04" || (!banner && (s.variables.d5ExploreStarted === true || dayFiveSupplementReady))) && (s.date !== "2026-02-07" || dayEightHint) && (s.date !== "2026-02-08" || dayNineHint) && (lateDay < 10 || lateDayHint))) && (
             <div
               role="status"
               style={{
@@ -1321,7 +1340,7 @@ function PhoneRuntime({
               }}
             >
               <strong style={{ fontSize: 13, fontWeight: 650 }}>提示</strong>
-              <span style={{ fontSize: 14 }}>{lateDayHint ? ({
+              <span style={{ fontSize: 14 }}>{showRepeatHint ? pendingReminder?.text : lateDayHint ? ({
                 diary: "请完成今日日记。",
                 read: "请打开 KakaoTalk，查看今天的聊天记录。",
                 chat: "请打开 KakaoTalk，给申惟发信息。",
@@ -1344,7 +1363,7 @@ function PhoneRuntime({
                 explore: "此段为自由时间，请自由探索手机中的其他软件。",
                 diary: "请完成今日日记。",
               }[daySevenHint]) : s.date === "2026-02-05" ? (s.variables.d6ExploreStarted === true ? "此段为自由时间，请自由探索手机中的其他软件。" : s.variables.d6KakaoExited === true ? "请完成今日日记" : "请打开 KakaoTalk，查看今天的聊天记录。") : s.date === "2026-02-01" ? "请探索 Instagram 内容，并在探索完成后用备忘录添加今日日记。" : s.date === "2026-02-02" && dayThreeDiaryReady ? "请打开备忘录，写下今天的日记。" : s.date === "2026-02-02" && dayThreeVideoReady ? "请打开相册，查看新加入的视频。" : s.date === "2026-02-02" && dayThreeExploreReady ? "此段为自由时间，请自由探索手机。" : s.date === "2026-02-03" && s.variables.d4ExploreStarted === true ? "此段为自由时间，请自由探索手机中的其他软件。" : dayFiveSupplementReady ? "请打开备忘录，补充今天的日记。" : dayFiveMissingSocial ? "请打开 X 或 Threads，浏览任意一条动态。" : s.date === "2026-02-04" && s.variables.d5ExploreStarted === true ? "此段为自由时间，请自由探索手机中的其他软件。" : s.date === "2026-02-03" && s.variables.d4KakaoExited === true ? "请打开备忘录，查看今日日记。" : s.date === "2026-02-03" && dayFourKktReady ? "请打开 KakaoTalk，查看申惟发来的聊天记录。" : "请自由探索手机中的其他软件。"}</span>
-              <span style={{ fontSize: 11, color: "rgba(255,255,255,.68)" }}>{lateDayHint ? ({
+              <span style={{ fontSize: 11, color: "rgba(255,255,255,.68)" }}>{showRepeatHint ? pendingReminder?.detail : lateDayHint ? ({
                 diary: "打开备忘录，添加并保存日记。",
                 read: "聊天内容已经更新，不需要回复。",
                 chat: "请点击键盘输入消息。",

@@ -1,0 +1,36 @@
+import { describe, expect, it } from "vitest";
+import type { Runtime } from "./schema";
+import { pendingStoryReminder, stepReminderClock } from "./storyReminder";
+const state=(date:string,variables:Runtime["variables"]={},ui:Runtime["ui"]={},unlocked:string[]=[])=>({date,variables,ui,unlocked} as Runtime);
+describe("two game hour story reminders",()=>{
+  it("repeats only after 120 game minutes, including midnight",()=>{
+    const first=stepReminderClock(null,"11:ig","23:30",false);
+    const early=stepReminderClock(first.clock,"11:ig","01:29",false);
+    expect(early.show).toBe(false);
+    const due=stepReminderClock(early.clock,"11:ig","01:30",false);
+    expect(due.show).toBe(true);
+    expect(stepReminderClock(due.clock,"11:ig","03:30",false).show).toBe(true);
+  });
+  it("does not stack reminders over existing hints and resets on step change",()=>{
+    const first=stepReminderClock(null,"5:social","11:00",false);
+    const blocked=stepReminderClock(first.clock,"5:social","13:00",true);
+    expect(blocked.show).toBe(false);
+    expect(stepReminderClock(blocked.clock,"5:social","13:01",false).show).toBe(true);
+    expect(stepReminderClock(blocked.clock,"5:supplement","13:01",false).show).toBe(false);
+  });
+  it("does not interrupt timed exploration, but reminds if D5 still needs a social view",()=>{
+    expect(pendingStoryReminder(state("2026-02-04",{d5ExploreStarted:true}),"玩家")).toBeNull();
+    expect(pendingStoryReminder(state("2026-02-04",{d5ExploreStarted:true,d5ExploreTimeMet:true}),"玩家")?.key).toBe("5:social");
+    expect(pendingStoryReminder(state("2026-02-10",{d11Phase:"explore"}),"玩家")).toBeNull();
+    expect(pendingStoryReminder(state("2026-02-07",{d8ExploreStartedAt:900}),"玩家")).toBeNull();
+  });
+  it("follows actual progress, including exit gates and ending reveal",()=>{
+    expect(pendingStoryReminder(state("2026-02-10",{d11Phase:"ig"}),"玩家")?.key).toBe("11:ig");
+    expect(pendingStoryReminder(state("2026-02-10",{d11Phase:"ig"},{instagram:{"storyViewed:d11-dinner-post":true}}),"玩家")?.key).toBe("11:exit-ig");
+    expect(pendingStoryReminder(state("2026-02-10",{d11Phase:"diary"},{notes:{day11DiarySaved:true}}),"玩家")?.key).toBe("11:exit-notes");
+    expect(pendingStoryReminder(state("2026-02-13",{d14Phase:"free"}),"玩家")?.key).toBe("14:free");
+    expect(pendingStoryReminder(state("2026-02-13",{d14MainFinished:true}),"玩家")?.key).toBe("14:memory");
+    expect(pendingStoryReminder(state("2026-02-13",{d14MainFinished:true,endingNotesReady:true}),"玩家")?.key).toBe("14:deleted");
+    expect(pendingStoryReminder(state("2026-02-13",{endingGameFinished:true}),"玩家")).toBeNull();
+  });
+});

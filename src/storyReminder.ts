@@ -1,0 +1,110 @@
+import type { Runtime } from "./schema";
+import { hasStoryView, hasDayFiveSocialView } from "./storyView";
+import { allEndingPostsRead, allEndingDiariesRead } from "./ending";
+
+export type StoryReminder = { key: string; text: string; detail: string };
+
+// Derive the still-pending step, never dispatch any story event.
+export function pendingStoryReminder(s: Runtime, owner: string): StoryReminder | null {
+  const v=s.variables, n=s.ui?.notes, k=s.ui?.kakao;
+  if(v.endingGameFinished===true) return null;
+  const day=["2026-01-31",...Array.from({length:13},(_,i)=>"2026-02-"+String(i+1).padStart(2,"0"))].indexOf(s.date||"")+1;
+  const has=(id:string)=>s.unlocked.includes(id);
+  const count=(key:string)=>Number(k?.[key]??0);
+  const viewed=(app:string,id:string)=>hasStoryView(s,app,id);
+  const hint=(step:string,text:string,detail=""):StoryReminder=>({key:day+":"+step,text,detail});
+  const chat=(step="chat")=>hint(step,"请打开 KakaoTalk，给申惟发信息。","请点击键盘输入消息。");
+  const readChat=()=>hint("read-chat","请打开 KakaoTalk，查看今天的聊天记录。","聊天内容已经更新，不需要回复。");
+  const diary=()=>hint("diary","请完成今日日记。","打开备忘录，添加并保存日记。");
+  const exitNotes=()=>hint("exit-notes","请退出备忘录，继续剧情。");
+  const phase=String(v["d"+day+"Phase"]||"");
+  switch(day){
+    case 1:
+      if(count("replyCount")<2)return chat();
+      if(has("d1-shared-note"))return viewed("notes","d1-shared-note")?exitNotes():hint("shared","请打开备忘录，查看共享备忘录。");
+      return null;
+    case 2:
+      if(count("replyCount")<6)return chat();
+      if(!has("d2-shiyu-reply-04"))return null;
+      if(n?.diarySaved===true)return exitNotes();
+      return v.d2InstagramExplored===true?diary():hint("ig-diary","请探索 Instagram 内容，并在探索完成后用备忘录添加今日日记。");
+    case 3:
+      if(count("replyCount")<8)return chat();
+      if(n?.day3DiarySaved===true)return exitNotes();
+      if(n?.day3DiaryReady===true)return diary();
+      if(has("d3-mango-video")&&v.d3VideoFinished!==true)return v.d3VideoWatched===true?hint("exit-photo","请退出相册，继续剧情。"):hint("video","请打开相册，查看新加入的视频。","视频播放结束后，时间会推进到晚上。");
+      return null;
+    case 4:
+      if(v.d4ExploreStarted===true||v.d4ExploreCompleted===true)return null;
+      if(v.d4KakaoExited!==true)return readChat();
+      return viewed("notes","d4-diary")?exitNotes():hint("read-diary","请打开备忘录，查看今日日记。");
+    case 5:
+      if(v.d5ExploreCompleted===true&&hasDayFiveSocialView(s))return n?.d5DiarySupplement==="脑残手机，我怎么会喜欢我的哥哥呢"?exitNotes():hint("supplement","请打开备忘录，补充今天的日记。","打开今天的日记继续填写。");
+      if(v.d5ExploreStarted===true)return v.d5ExploreTimeMet===true&&!hasDayFiveSocialView(s)?hint("social","请打开 X 或 Threads，浏览任意一条动态。","任意一个软件看到动态即可，无需看完。"):null;
+      if(v.d5NotesExited!==true)return n?.day5DiarySaved===true?exitNotes():hint("first-diary","请先完成日记。");
+      return count("d5ReplyCount")<3?chat():null;
+    case 6:
+      if(v.d6ExploreStarted===true||v.d6ExploreCompleted===true)return null;
+      if(v.d6KakaoExited===true)return n?.day6DiarySaved===true?exitNotes():diary();
+      if(has("d6-msg-09")&&count("d6ReplyCount")<2&&!has("d6-msg-15"))return chat();
+      return has("d6-msg-15")?null:readChat();
+    case 7:
+      if(n?.day7DiarySaved===true)return exitNotes();
+      if(n?.day7DiaryReady===true)return diary();
+      if(typeof v.d7ExploreStartedAt==="number")return null;
+      if(has("d7-recovery-note"))return viewed("notes","d7-recovery-note")?exitNotes():hint("recovery","请查看共享备忘录。","康复评估的注意事项已更新。");
+      return count("d7ReplyCount")<4?chat():null;
+    case 8:
+      if(k?.d8AfterDiary===true)return count("d8ReplyCount")<9?hint("report","请打开 KakaoTalk，把报告的好消息告诉申惟。","检查报告已经送到病房。"):null;
+      if(n?.day8DiarySaved===true)return exitNotes();
+      if(n?.day8DiaryReady===true)return diary();
+      if(typeof v.d8ExploreStartedAt==="number")return null;
+      return count("d8ReplyCount")<5?chat():null;
+    case 9:
+      if(typeof v.d9ExploreStartedAt==="number")return null;
+      if(v.d9ChatReady===true)return count("d9ReplyCount")<7?chat():null;
+      return n?.day9DiarySaved===true?exitNotes():diary();
+    case 10:
+      if(phase==="explore")return null;
+      if(phase==="diary")return n?.day10DiarySaved===true?exitNotes():diary();
+      return count("d10ReplyCount")<5?chat():null;
+    case 11:
+      if(phase==="explore")return null;
+      if(phase==="ig")return viewed("instagram","d11-dinner-post")?hint("exit-ig","请退出 Instagram，继续剧情。"):hint("ig","请打开 Instagram，查看动态。","浏览主页的帖子。");
+      if(phase==="diary")return n?.day11DiarySaved===true?exitNotes():diary();
+      if(phase==="chat")return count("d11ReplyCount")<3?chat():null;
+      if(phase==="final")return count("d11ReplyCount")<4?chat("final-chat"):null;
+      return readChat();
+    case 12:
+      if(phase==="explore")return null;
+      return phase==="diary"?(n?.day12DiarySaved===true?exitNotes():diary()):readChat();
+    case 13:
+      if(phase==="explore")return null;
+      if(phase==="chat")return count("d13ReplyCount")<1?chat():null;
+      return n?.day13DiarySaved===true?exitNotes():diary();
+    case 14:
+      if(v.d14MainFinished===true){
+        if(v.endingConfessionRevealed===true)return allEndingDiariesRead(s)?exitNotes():hint("confession","请继续查看备忘录的最近删除。");
+        if(v.endingNotesReady===true)return hint("deleted","请查看备忘录的最近删除。");
+        if(allEndingPostsRead(s))return hint("exit-ending-ig","请退出 Instagram，继续探索。");
+        return hint("memory","主线交互剧情已结束，请寻找"+owner+"丢失的记忆","关键线索添加于提醒事项中，可选择自行探索或快速通关");
+      }
+      if(phase==="profile")return viewed("instagram","d14-cleared-profile")?hint("exit-profile","请退出 Instagram，继续剧情。"):hint("free","此段为自由时间，请自由探索手机中的其他软件。");
+      if(phase==="free")return hint("free","此段为自由时间，请自由探索手机中的其他软件。");
+      if(phase==="failed")return count("d14ReplyCount")<6?chat("failed-chat"):null;
+      return count("d14ReplyCount")<3?chat():null;
+    default:return null;
+  }
+}
+
+export const STORY_REMINDER_MINUTES=120;
+export type ReminderClock={key:string;minute:number;elapsed:number};
+export function stepReminderClock(previous:ReminderClock|null,key:string,time:string,blocked:boolean):{clock:ReminderClock;show:boolean}{
+  const [h,m]=time.split(":").map(Number);
+  const minute=h*60+m;
+  if(!key||!previous||previous.key!==key)return {clock:{key,minute,elapsed:0},show:false};
+  const delta=(minute-previous.minute+1440)%1440;
+  const elapsed=previous.elapsed+delta;
+  const show=elapsed>=STORY_REMINDER_MINUTES&&!blocked;
+  return {clock:{key,minute,elapsed:show?0:elapsed},show};
+}
