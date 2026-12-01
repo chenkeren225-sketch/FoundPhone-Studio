@@ -206,16 +206,22 @@ try {
       let originalCount = 0;
       for (const post of account.posts) {
         let bytes;
-        if (archive?.file(post.image)) bytes = await archive.file(post.image).async("nodebuffer");
-        else {
-          for (const candidate of ["stories/unreleased/egegia5/"+post.image, post.sourceFile]) {
-            try { bytes = await readFile(candidate); break; } catch (error) { if (error.code !== "ENOENT") throw error; }
-          }
+        let numberedOriginal = false;
+        // Explicitly uploaded 01–16 images take priority over the older archive.
+        try {
+          bytes = await readFile("stories/unreleased/egegia5/" + post.image);
+          numberedOriginal = true;
+        } catch (error) { if (error.code !== "ENOENT") throw error; }
+        if (!bytes && archive?.file(post.image)) bytes = await archive.file(post.image).async("nodebuffer");
+        if (!bytes) {
+          try { bytes = await readFile(post.sourceFile); } catch (error) { if (error.code !== "ENOENT") throw error; }
         }
         let media = "";
         if (bytes) {
-          if (createHash("sha256").update(bytes).digest("hex") !== post.sha256) throw Error("小号原图校验失败："+post.sourceFile);
-          const fileName = post.id + ".jpeg";
+          const sha = createHash("sha256").update(bytes).digest("hex");
+          if (!numberedOriginal && sha !== post.sha256) throw Error("小号原图校验失败："+post.sourceFile);
+          if (numberedOriginal && (bytes[0] !== 0xff || bytes[1] !== 0xd8)) throw Error("编号原图不是有效JPEG："+post.image);
+          const fileName = post.id + "-" + sha.slice(0,12) + ".jpeg";
           await writeFile("public/photos/egegia5/"+fileName,bytes);
           media = "./photos/egegia5/"+fileName;
           originalCount++;
