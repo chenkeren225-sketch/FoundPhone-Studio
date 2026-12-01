@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { observeStoryViews, storyViewKey } from "../storyView";
 import {
   Home,
   Send,
@@ -68,6 +69,21 @@ export function ThreadsReference(p: SkinProps) {
     ],
     messages = p.items.filter((i) => i.folder === "私信"),
     activities = p.items.filter((i) => i.meta.activityType);
+  const threadScroll = useRef<HTMLDivElement>(null);
+  const onView = useRef(p.onUi);
+  onView.current = p.onUi;
+  const dayFiveViewed = p.ui?.[storyViewKey("d5-threads")] === true;
+  const viewKey = [tab, selected?.id, feed.length].join("|");
+  useEffect(() => {
+    if (p.creator || currentDay !== 5 || dayFiveViewed || !threadScroll.current) return;
+    const root = threadScroll.current;
+    let marked = false;
+    return observeStoryViews(root.querySelectorAll(".tr-post .tr-body"), () => {
+      if (marked) return;
+      marked = true;
+      onView.current?.(storyViewKey("d5-threads"), true);
+    }, root, 0.3);
+  }, [p.creator, currentDay, dayFiveViewed, viewKey]);
   const toggle = (id: string, items: string[], set: (v: string[]) => void) =>
     set(items.includes(id) ? items.filter((v) => v !== id) : [...items, id]);
   const open = (i: Item) => {
@@ -139,7 +155,7 @@ export function ThreadsReference(p: SkinProps) {
   );
   return (
     <div className="threads-reference">
-      <div className="tr-scroll">
+      <div className="tr-scroll" ref={threadScroll}>
         {selected ? (
           <>
             <header className="tr-head">

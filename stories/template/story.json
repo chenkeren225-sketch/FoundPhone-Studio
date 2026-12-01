@@ -7,7 +7,7 @@
   "phone": {
     "owner": "{{playerName}}",
     "date": "2026-01-31",
-    "time": "11:00",
+    "time": "13:00",
     "battery": 86,
     "network": "5G",
     "wallpaper": "sage",
@@ -9422,7 +9422,7 @@
         {
           "type": "time",
           "key": "",
-          "value": "11:00"
+          "value": "13:00"
         },
         {
           "type": "unlock",
@@ -9487,7 +9487,7 @@
       "once": true,
       "x": 430,
       "y": 80,
-      "delayMs": 800
+      "delayMs": 1000
     },
     {
       "id": "d1-reply-2",
@@ -9513,7 +9513,7 @@
         "d1-reply-3"
       ],
       "once": true,
-      "delayMs": 800,
+      "delayMs": 1000,
       "x": 300,
       "y": 100
     },
@@ -9541,7 +9541,7 @@
         "d1-reply-4"
       ],
       "once": true,
-      "delayMs": 800,
+      "delayMs": 1000,
       "x": 300,
       "y": 100
     },
@@ -9567,7 +9567,7 @@
       ],
       "next": [],
       "once": true,
-      "delayMs": 800,
+      "delayMs": 1000,
       "x": 300,
       "y": 100
     },
@@ -9696,7 +9696,7 @@
         "d2-reply-2"
       ],
       "once": true,
-      "delayMs": 800,
+      "delayMs": 1000,
       "x": 1040,
       "y": 250
     },
@@ -9744,7 +9744,7 @@
         "d2-reply-3"
       ],
       "once": true,
-      "delayMs": 800,
+      "delayMs": 1000,
       "x": 1040,
       "y": 300
     },
@@ -9772,7 +9772,7 @@
         "d2-reply-4"
       ],
       "once": true,
-      "delayMs": 800,
+      "delayMs": 1000,
       "x": 1040,
       "y": 360
     },
@@ -9824,7 +9824,7 @@
       ],
       "next": [],
       "once": true,
-      "delayMs": 800,
+      "delayMs": 1000,
       "x": 1780,
       "y": 420
     },
@@ -9894,7 +9894,7 @@
         "d3-kkt-03"
       ],
       "once": true,
-      "delayMs": 800,
+      "delayMs": 1000,
       "x": 1780,
       "y": 300
     },
@@ -9915,7 +9915,7 @@
       ],
       "next": [],
       "once": true,
-      "delayMs": 800,
+      "delayMs": 1000,
       "x": 1780,
       "y": 350
     },
@@ -9949,7 +9949,7 @@
         "d3-kkt-05"
       ],
       "once": true,
-      "delayMs": 800,
+      "delayMs": 1000,
       "x": 1780,
       "y": 400
     },
@@ -9978,7 +9978,7 @@
       "once": true,
       "x": 1780,
       "y": 450,
-      "delayMs": 800
+      "delayMs": 1000
     },
     {
       "id": "d3-18-unlock-video",
@@ -10062,7 +10062,7 @@
         "d3-evening-02"
       ],
       "once": true,
-      "delayMs": 800,
+      "delayMs": 1000,
       "x": 2260,
       "y": 350
     },
@@ -10085,7 +10085,7 @@
         "d3-evening-03"
       ],
       "once": true,
-      "delayMs": 800,
+      "delayMs": 1000,
       "x": 2260,
       "y": 400
     },
@@ -10111,7 +10111,7 @@
       ],
       "next": [],
       "once": true,
-      "delayMs": 800,
+      "delayMs": 1000,
       "x": 2260,
       "y": 450
     },
@@ -10899,7 +10899,7 @@
       ],
       "next": [],
       "once": true,
-      "delayMs": 850,
+      "delayMs": 1000,
       "x": 5080,
       "y": 380
     },
@@ -10938,7 +10938,7 @@
         "d7-send-ok"
       ],
       "once": true,
-      "delayMs": 850,
+      "delayMs": 1000,
       "x": 5080,
       "y": 480
     },
@@ -10961,7 +10961,7 @@
         "d7-send-tonight"
       ],
       "once": true,
-      "delayMs": 700,
+      "delayMs": 1000,
       "x": 5080,
       "y": 530
     },
@@ -10984,7 +10984,7 @@
         "d7-share-notes"
       ],
       "once": true,
-      "delayMs": 700,
+      "delayMs": 1000,
       "x": 5080,
       "y": 580
     },
@@ -11315,7 +11315,7 @@
         "d8-shiyu-send-3"
       ],
       "once": true,
-      "delayMs": 750,
+      "delayMs": 1000,
       "x": 5530,
       "y": 780
     },
@@ -11336,7 +11336,7 @@
       ],
       "next": [],
       "once": true,
-      "delayMs": 750,
+      "delayMs": 1000,
       "x": 5530,
       "y": 840
     },
@@ -11359,7 +11359,7 @@
         "d8-shiyu-send-5"
       ],
       "once": true,
-      "delayMs": 750,
+      "delayMs": 1000,
       "x": 5530,
       "y": 900
     },
@@ -11382,7 +11382,7 @@
         "d8-shiyu-send-6"
       ],
       "once": true,
-      "delayMs": 750,
+      "delayMs": 1000,
       "x": 5530,
       "y": 960
     },
@@ -11408,7 +11408,7 @@
       ],
       "next": [],
       "once": true,
-      "delayMs": 750,
+      "delayMs": 1000,
       "x": 5530,
       "y": 1020
     },
@@ -11733,7 +11733,7 @@
       ],
       "next": [],
       "once": true,
-      "delayMs": 750,
+      "delayMs": 1000,
       "x": 6020,
       "y": 900
     },
@@ -11819,7 +11819,7 @@
       ],
       "next": [],
       "once": true,
-      "delayMs": 750,
+      "delayMs": 1000,
       "x": 6020,
       "y": 1140
     },
@@ -11965,7 +11965,7 @@
       ],
       "next": [],
       "once": true,
-      "delayMs": 750,
+      "delayMs": 1000,
       "x": 6500,
       "y": 195
     },
@@ -12326,7 +12326,7 @@
       ],
       "next": [],
       "once": true,
-      "delayMs": 750,
+      "delayMs": 1000,
       "x": 6960,
       "y": 1235
     },
@@ -12392,7 +12392,7 @@
       ],
       "next": [],
       "once": true,
-      "delayMs": 750,
+      "delayMs": 1000,
       "x": 6960,
       "y": 1430
     },
@@ -12723,7 +12723,7 @@
         "d14-answer-3"
       ],
       "once": true,
-      "delayMs": 750,
+      "delayMs": 1000,
       "x": 8340,
       "y": 130
     },
@@ -12744,7 +12744,7 @@
       ],
       "next": [],
       "once": true,
-      "delayMs": 750,
+      "delayMs": 1000,
       "x": 8340,
       "y": 195
     },
@@ -13175,7 +13175,7 @@
           "target": "2"
         },
         {
-          "advanceMs": 850
+          "advanceMs": 1000
         },
         {
           "event": "read",
@@ -13186,7 +13186,7 @@
           "target": "4"
         },
         {
-          "advanceMs": 4250
+          "advanceMs": 5000
         },
         {
           "event": "read",
@@ -13243,7 +13243,7 @@
           "target": "5"
         },
         {
-          "advanceMs": 6500
+          "advanceMs": 7000
         },
         {
           "event": "read",
@@ -13270,7 +13270,7 @@
           "target": "9"
         },
         {
-          "advanceMs": 2250
+          "advanceMs": 3000
         },
         {
           "event": "read",
@@ -13325,7 +13325,7 @@
           "target": "3"
         },
         {
-          "advanceMs": 2750
+          "advanceMs": 3000
         },
         {
           "event": "d9-player-reply",
@@ -13350,7 +13350,7 @@
           "target": "7"
         },
         {
-          "advanceMs": 2750
+          "advanceMs": 3000
         },
         {
           "event": "__day10__",
@@ -13392,7 +13392,7 @@
           "target": "1"
         },
         {
-          "advanceMs": 2750
+          "advanceMs": 3000
         },
         {
           "event": "d10-player-reply",
@@ -13474,7 +13474,7 @@
           "target": "3"
         },
         {
-          "advanceMs": 2750
+          "advanceMs": 3000
         },
         {
           "event": "d11-diary-saved",
@@ -13485,7 +13485,7 @@
           "target": "4"
         },
         {
-          "advanceMs": 2750
+          "advanceMs": 3000
         },
         {
           "event": "__test_only__",
@@ -13587,7 +13587,7 @@
           "target": "1"
         },
         {
-          "advanceMs": 3500
+          "advanceMs": 4000
         },
         {
           "event": "d14-player-reply",

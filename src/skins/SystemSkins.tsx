@@ -402,6 +402,8 @@ export function NotesSkin(p: Props) {
   const [typedText, setTypedText] = useState(typeof initialDraft === "string" ? initialDraft : "");
   const openKeyboard = useContext(KeyboardContext);
   const saved = p.ui?.[savedKey] === true;
+  const photoAdded = daySevenDiary && p.ui?.day7DiaryPhotoAdded === true;
+  const diaryComplete = typedText === diaryBody && (!daySevenDiary || photoAdded);
   const instagramExplored = p.ui?.instagramExplored === true;
   const canWrite = lateDiary ? (lateDiaryDay === 13 || p.ui?.[`day${lateDiaryDay}DiaryReady`] === true) : dayNineDiary ? true : dayEightDiary ? p.ui?.day8DiaryReady === true : daySevenDiary ? p.ui?.day7DiaryReady === true : isDaySix ? p.ui?.day6DiaryReady === true : isDayFive || (!isDayFour && (isDayThree
     ? p.ui?.day3DiaryReady === true
@@ -423,11 +425,16 @@ export function NotesSkin(p: Props) {
             {typedText || <span style={{ color: "#aaa" }}>点击下方输入，开始写今天的日记……</span>}
           </div>
           {typedText.length < diaryBody.length && (
-            <button className="catalog-add" style={{ marginTop: 18, width: "100%" }} onClick={() => openKeyboard(true, diaryBody, updateDiaryDraft)}>
+            <button className="catalog-add" style={{ marginTop: 18, width: "100%" }} onClick={() => { const prefix = typedText; openKeyboard(true, diaryBody.slice(prefix.length), value => updateDiaryDraft(prefix + value)); }}>
               <FileText size={16} /> {typedText ? "继续输入日记" : "输入日记内容"}
             </button>
           )}
-          <button className="catalog-add" style={{ marginTop: 10, width: "100%", opacity: typedText.length === diaryBody.length ? 1 : .45 }} disabled={typedText.length !== diaryBody.length} onClick={() => { p.onUi?.(savedKey, true); openKeyboard(false); setWriting(false); }}>
+          {daySevenDiary && typedText === diaryBody && (photoAdded ? (
+            <img src="./photos/day7-fruit-yogurt.jpg" alt="水果捞" style={{ display: "block", width: "100%", borderRadius: 8, marginTop: 12 }} />
+          ) : (
+            <button className="catalog-add" style={{ marginTop: 12, width: "100%" }} onClick={() => { openKeyboard(false); p.onUi?.("day7DiaryPhotoAdded", true); }}>添加照片</button>
+          ))}
+          <button className="catalog-add" style={{ marginTop: 10, width: "100%", opacity: diaryComplete ? 1 : .45 }} disabled={!diaryComplete} onClick={() => { p.onUi?.(savedKey, true); openKeyboard(false); setWriting(false); }}>
             保存日记
           </button>
           <small style={{ display: "block", color: "#8e8e93", fontSize: 13, marginTop: 12 }}>使用备忘录自带键盘输入。日记内容会自动保留。</small>

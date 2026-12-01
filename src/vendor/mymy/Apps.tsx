@@ -379,6 +379,13 @@ export function MymyKakao(p: SkinProps) {
     const node = scroll.current;
     if (node) node.scrollTop = node.scrollHeight;
   }, [p.thread, messages.length]);
+  useEffect(() => {
+    const node = scroll.current;
+    if (!node || !p.thread) return;
+    const resize = new ResizeObserver(() => { node.scrollTop = node.scrollHeight; });
+    resize.observe(node);
+    return () => resize.disconnect();
+  }, [p.thread]);
   const chatViewCallbacks = useRef({ onUi: p.onUi, onRead: p.onRead });
   chatViewCallbacks.current = { onUi: p.onUi, onRead: p.onRead };
   const today = p.virtualTime?.slice(0, 10) || "";
@@ -470,7 +477,7 @@ export function MymyKakao(p: SkinProps) {
                         <span>{quoted.body}</span>
                       </span>
                     )}
-                    {m.media ? <Media item={m} /> : m.body}
+                    {m.media ? <Media item={m} /> : quoted ? <span className="kkt-quoted-answer">{m.body}</span> : m.body}
                   </button>
                   {!m.outgoing && run.last && (
                     <span className="kzt">{m.time.slice(-5)}</span>
@@ -496,7 +503,8 @@ export function MymyKakao(p: SkinProps) {
             >
               <Plus size={21} />
             </button>
-            <input
+            <textarea
+              rows={Math.max(1, Math.min(3, Math.ceil(Array.from(draft).length / 12)))}
               aria-label="KKT消息"
               placeholder={p.creator ? "输入消息" : dayEightStickerReady ? "点击笑脸发送表情包" : p.appId === "kakao" && activeReplyIndex < maxReplies ? ((daySixChatEnabled || daySevenChatEnabled || dayEightChatEnabled || dayNineChatEnabled || lateChat) ? "请继续输入" : "点击输入消息") : ""}
               value={draft}
@@ -694,7 +702,7 @@ export function MymyInstagram(p: SkinProps) {
   const igScroll = useRef<HTMLDivElement>(null);
   const igViewCallbacks = useRef({ onUi: p.onUi, onRead: p.onRead });
   igViewCallbacks.current = { onUi: p.onUi, onRead: p.onRead };
-  const igGate = currentDay === 2 ? "d2-instagram" :
+  const igGate = currentDay === 2 ? "d2-instagram" : currentDay === 5 ? "d5-instagram" :
     currentDay === 11 ? "d11-dinner-post" :
     currentDay === 14 && p.ui?.d14ProfileCleared === true ? "d14-cleared-profile" : "";
   const igGateDone = !!igGate && p.ui?.[storyViewKey(igGate)] === true;
@@ -702,7 +710,7 @@ export function MymyInstagram(p: SkinProps) {
   useEffect(() => {
     if (p.creator || !igGate || igGateDone || !igScroll.current) return;
     const root = igScroll.current;
-    const selector = igGate === "d2-instagram" ? "[data-story-ig-media]" :
+    const selector = igGate === "d2-instagram" || igGate === "d5-instagram" ? "[data-story-ig-media]" :
       igGate === "d11-dinner-post" ? '[data-story-ig-media="d11-dinner-post"]' : "[data-cleared-profile]";
     let marked = false;
     return observeStoryViews(root.querySelectorAll(selector), () => {

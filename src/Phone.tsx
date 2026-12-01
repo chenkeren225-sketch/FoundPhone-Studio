@@ -255,9 +255,11 @@ function PhoneRuntime({
   const dayThreeExploreReady = s.date === "2026-02-02" && s.unlocked.includes("d3-shiyu-05");
   const dayThreeVideoReady = s.date === "2026-02-02" && s.variables.d3VideoDay === true && s.unlocked.includes("d3-mango-video");
   const dayThreeDiaryReady = s.date === "2026-02-02" && s.ui?.notes?.day3DiaryReady === true;
-  const dayFiveSupplementReady = s.date === "2026-02-04" && s.variables.d5ExploreCompleted === true;
+  const dayFiveSupplementReady = s.date === "2026-02-04" && s.variables.d5ExploreCompleted === true && hasStoryView(s, "instagram", "d5-instagram") && hasStoryView(s, "threads", "d5-threads");
+  const dayFiveMissingSocial = s.date === "2026-02-04" && s.variables.d5ExploreTimeMet === true && !dayFiveSupplementReady && s.variables.d5ExploreStarted === true;
   const dayFourKktReady = s.date === "2026-02-03" && s.unlocked.includes("d4-shiyu-04");
   const daySixKktReady = s.date === "2026-02-05" && s.unlocked.includes("d6-msg-08") && s.variables.d6KakaoExited !== true;
+  const daySixFinalReady = s.date === "2026-02-05" && s.unlocked.includes("d6-msg-15") && s.variables.d6KakaoExited !== true;
   const daySevenHint = s.date !== "2026-02-06" ? "" :
     s.ui?.notes?.day7DiarySaved === true ? "" :
     s.ui?.notes?.day7DiaryReady === true ? "diary" :
@@ -274,11 +276,11 @@ function PhoneRuntime({
     s.ui?.notes?.day9DiarySaved === true ? "" : "diary";
   const lateDay = ["2026-02-09","2026-02-10","2026-02-11","2026-02-12","2026-02-13"].indexOf(s.date || "") + 10;
   const latePhase = String(s.variables[`d${lateDay}Phase`] || "");
-  const lateDayHint = lateDay === 10 ? (latePhase === "diary" ? "diary" : "") :
+  const lateDayHint = lateDay === 10 ? (latePhase === "diary" ? (s.ui?.notes?.day10DiarySaved === true ? "" : "diary") : Number(s.ui?.kakao?.d10ReplyCount ?? 0) === 0 ? "chat" : "") :
     lateDay === 11 ? (latePhase === "ig" ? "ig" : latePhase === "chat" || latePhase === "final" ? "chat" : latePhase === "diary" ? "diary" : !latePhase ? "read" : "") :
     lateDay === 12 ? (latePhase === "diary" ? "diary" : !latePhase ? "read" : "") :
     lateDay === 13 ? (latePhase === "chat" ? "chat" : s.ui?.notes?.day13DiarySaved === true ? "" : "diary") :
-    lateDay === 14 ? (s.variables.d14MainFinished === true ? "finish" : latePhase === "free" ? "free" : latePhase === "failed" ? "chat" : "") : "";
+    lateDay === 14 ? (s.variables.d14MainFinished === true ? "finish" : latePhase === "free" ? "free" : latePhase === "failed" ? "chat" : Number(s.ui?.kakao?.d14ReplyCount ?? 0) === 0 ? "chat" : "") : "";
   const dayFiveQuestionSent =
     s.date === "2026-02-04" &&
     Number(s.ui?.kakao?.d5ReplyCount ?? 0) >= 3 &&
@@ -349,6 +351,10 @@ function PhoneRuntime({
               ...restored,
               completed: restored.completed.filter((id) => id !== "d8-start"),
             }, "__day8__", "2026-02-07");
+          }
+          if (restored.date === "2026-02-09" && !restored.unlocked.includes("d10-intro-1") &&
+            work.nodes.some(node => node.id === "d10-start" && node.actions.some(a => a.type === "unlock" && a.key === "d10-intro-1"))) {
+            restored = dispatch(work, { ...restored, completed: restored.completed.filter(id => id !== "d10-start") }, "__day10__", "2026-02-09");
           }
           setOwn(restored);
           if (!devTestMode) setSaveMenu(true);
@@ -431,10 +437,15 @@ function PhoneRuntime({
         typeof exploreStart === "number" &&
         elapsedGameMinutes(exploreStart) >= 180;
       const dayFiveExploreStart = previous.variables.d5ExploreStartedAt;
-      const dayFiveExploreFinished =
-        dayFiveExploreActive &&
-        typeof dayFiveExploreStart === "number" &&
-        elapsedGameMinutes(dayFiveExploreStart) >= 180;
+      const dayFiveTimeMet = previous.variables.d5ExploreTimeMet === true ||
+        (dayFiveExploreActive && typeof dayFiveExploreStart === "number" && elapsedGameMinutes(dayFiveExploreStart) >= 180);
+      const dayFiveExploreFinished = dayFiveExploreActive && dayFiveTimeMet &&
+        hasStoryView(previous, "instagram", "d5-instagram") &&
+        hasStoryView(previous, "threads", "d5-threads");
+      if (dayFiveTimeMet && previous.variables.d5ExploreTimeMet !== true) {
+        next.variables = { ...next.variables, d5ExploreTimeMet: true };
+        setExploreHint(true);
+      }
       const daySixExploreStart = previous.variables.d6ExploreStartedAt;
       const daySixExploreFinished =
         daySixExploreActive &&
@@ -469,7 +480,7 @@ function PhoneRuntime({
         (next.scheduled?.length ?? 0) > 0 ||
         Math.floor((next.elapsedMs ?? 0) / 5000) !==
           Math.floor((previous.elapsedMs ?? 0) / 5000);
-      if (changed || dayFourExploreFinished || dayFiveExploreFinished || daySixExploreFinished || daySevenExploreFinished || dayEightExploreFinished || dayNineExploreFinished) update(next);
+      if (changed || (dayFiveTimeMet && previous.variables.d5ExploreTimeMet !== true) || dayFourExploreFinished || dayFiveExploreFinished || daySixExploreFinished || daySevenExploreFinished || dayEightExploreFinished || dayNineExploreFinished) update(next);
       if (dayNineExploreFinished && dayNineTransitionTimer.current === undefined) {
         darkenForNextDay("第十天");
         dayNineTransitionTimer.current = window.setTimeout(() => {
@@ -523,6 +534,7 @@ function PhoneRuntime({
       app === "notes" &&
       currentDay.date === "2026-02-04" &&
       currentDay.variables.d5ExploreCompleted === true &&
+      hasStoryView(currentDay, "instagram", "d5-instagram") && hasStoryView(currentDay, "threads", "d5-threads") &&
       currentDay.ui?.notes?.d5DiarySupplement === dayFiveSupplementText
     ) {
       setApp("");
@@ -891,7 +903,7 @@ function PhoneRuntime({
       const index = current.lastIndexOf(banner);
       if (index >= 0) dismissNotice(index);
       setBanner((visible) => visible === banner ? "" : visible);
-    }, 4500);
+    }, 7500);
     return () => window.clearTimeout(timer);
   }, [banner]);
   const restMessageSent = s.unlocked.includes("d1-shiyu-reply-04");
@@ -925,6 +937,13 @@ function PhoneRuntime({
     daySixKktHintShown.current = true;
     setExploreHint(true);
   }, [creator, locked, daySixKktReady]);
+  useEffect(() => {
+    if (creator || locked || !daySixFinalReady) return;
+    const current = runtimeRef.current;
+    const next = dispatch(work, current, "d6-kakao-exited", "");
+    update({ ...next, ui: { ...next.ui, notes: { ...next.ui?.notes, day6DiaryReady: true } } });
+    setExploreHint(true);
+  }, [creator, locked, daySixFinalReady]);
   useEffect(() => {
     if (creator || !dayFiveQuestionSent) return;
     const timer = window.setTimeout(() => {
@@ -971,9 +990,9 @@ function PhoneRuntime({
   }, [creator, locked, lateDay, latePhase, lateDayHint]);
   useEffect(() => {
     if (!exploreHint) return;
-    const timer = window.setTimeout(() => setExploreHint(false), 4500);
+    const timer = window.setTimeout(() => setExploreHint(false), 7500);
     return () => window.clearTimeout(timer);
-  }, [exploreHint, dayFiveSupplementReady, daySevenHint, dayEightHint, dayNineHint, lateDayHint, latePhase, s.variables.d6KakaoExited]);
+  }, [exploreHint, dayFiveSupplementReady, dayFiveMissingSocial, daySevenHint, dayEightHint, dayNineHint, lateDayHint, latePhase, s.variables.d6KakaoExited]);
   const resetTransientTestState = () => {
     if (dayOneExitTimer.current) window.clearTimeout(dayOneExitTimer.current);
     dayOneTransitionStarted.current = false;
@@ -1260,7 +1279,7 @@ function PhoneRuntime({
                 notes: "请查看共享备忘录。",
                 explore: "此段为自由时间，请自由探索手机中的其他软件。",
                 diary: "请完成今日日记。",
-              }[daySevenHint]) : s.date === "2026-02-05" ? (s.variables.d6ExploreStarted === true ? "此段为自由时间，请自由探索手机中的其他软件。" : s.variables.d6KakaoExited === true ? "请完成今日日记" : "请打开 KakaoTalk，查看今天的聊天记录。") : s.date === "2026-02-01" ? "请探索 Instagram 内容，并在探索完成后用备忘录添加今日日记。" : s.date === "2026-02-02" && dayThreeDiaryReady ? "请打开备忘录，写下今天的日记。" : s.date === "2026-02-02" && dayThreeVideoReady ? "请打开相册，查看新加入的视频。" : s.date === "2026-02-02" && dayThreeExploreReady ? "此段为自由时间，请自由探索手机。" : s.date === "2026-02-03" && s.variables.d4ExploreStarted === true ? "此段为自由时间，请自由探索手机中的其他软件。" : dayFiveSupplementReady ? "请打开备忘录，补充今天的日记。" : s.date === "2026-02-04" && s.variables.d5ExploreStarted === true ? "此段为自由时间，请自由探索手机中的其他软件。" : s.date === "2026-02-03" && s.variables.d4KakaoExited === true ? "请打开备忘录，查看今日日记。" : s.date === "2026-02-03" && dayFourKktReady ? "请打开 KakaoTalk，查看申惟发来的聊天记录。" : "请自由探索手机中的其他软件。"}</span>
+              }[daySevenHint]) : s.date === "2026-02-05" ? (s.variables.d6ExploreStarted === true ? "此段为自由时间，请自由探索手机中的其他软件。" : s.variables.d6KakaoExited === true ? "请完成今日日记" : "请打开 KakaoTalk，查看今天的聊天记录。") : s.date === "2026-02-01" ? "请探索 Instagram 内容，并在探索完成后用备忘录添加今日日记。" : s.date === "2026-02-02" && dayThreeDiaryReady ? "请打开备忘录，写下今天的日记。" : s.date === "2026-02-02" && dayThreeVideoReady ? "请打开相册，查看新加入的视频。" : s.date === "2026-02-02" && dayThreeExploreReady ? "此段为自由时间，请自由探索手机。" : s.date === "2026-02-03" && s.variables.d4ExploreStarted === true ? "此段为自由时间，请自由探索手机中的其他软件。" : dayFiveSupplementReady ? "请打开备忘录，补充今天的日记。" : dayFiveMissingSocial ? "请先浏览 Instagram 和 Threads 的内容。" : s.date === "2026-02-04" && s.variables.d5ExploreStarted === true ? "此段为自由时间，请自由探索手机中的其他软件。" : s.date === "2026-02-03" && s.variables.d4KakaoExited === true ? "请打开备忘录，查看今日日记。" : s.date === "2026-02-03" && dayFourKktReady ? "请打开 KakaoTalk，查看申惟发来的聊天记录。" : "请自由探索手机中的其他软件。"}</span>
               <span style={{ fontSize: 11, color: "rgba(255,255,255,.68)" }}>{lateDayHint ? ({
                 diary: "打开备忘录，添加并保存日记。",
                 read: "聊天内容已经更新，不需要回复。",
@@ -1281,7 +1300,7 @@ function PhoneRuntime({
                 notes: "康复评估的注意事项已更新。",
                 explore: "三小时后需要完成日记。",
                 diary: "打开备忘录，添加并保存日记。",
-              }[daySevenHint]) : s.date === "2026-02-05" ? (s.variables.d6ExploreStarted === true ? "三小时后手机将自动息屏。" : s.variables.d6KakaoExited === true ? "使用备忘录完成并保存日记。" : "请先查看白天的消息，晚些时候会收到新消息。") : s.date === "2026-02-02" && dayThreeDiaryReady ? "今天的记录可以保存在备忘录里。" : s.date === "2026-02-02" && dayThreeVideoReady ? "视频播放结束后，时间会推进到晚上。" : s.date === "2026-02-02" ? "18:00 会有新的内容出现。" : s.date === "2026-02-03" && s.variables.d4ExploreStarted === true ? "三小时后手机将自动息屏。" : dayFiveSupplementReady ? "打开今天的日记继续填写。" : s.date === "2026-02-04" && s.variables.d5ExploreStarted === true ? "三小时后需要补充日记。" : s.date === "2026-02-03" && s.variables.d4KakaoExited === true ? "今日日记" : s.date === "2026-02-03" && dayFourKktReady ? "聊天内容已经自动更新，不需要回复。" : "探索期间，时间将继续流逝。"}</span>
+              }[daySevenHint]) : s.date === "2026-02-05" ? (s.variables.d6ExploreStarted === true ? "三小时后手机将自动息屏。" : s.variables.d6KakaoExited === true ? "使用备忘录完成并保存日记。" : "请先查看白天的消息，晚些时候会收到新消息。") : s.date === "2026-02-02" && dayThreeDiaryReady ? "今天的记录可以保存在备忘录里。" : s.date === "2026-02-02" && dayThreeVideoReady ? "视频播放结束后，时间会推进到晚上。" : s.date === "2026-02-02" ? "18:00 会有新的内容出现。" : s.date === "2026-02-03" && s.variables.d4ExploreStarted === true ? "三小时后手机将自动息屏。" : dayFiveSupplementReady ? "打开今天的日记继续填写。" : dayFiveMissingSocial ? "两个软件的内容都看过以后，再补充日记。" : s.date === "2026-02-04" && s.variables.d5ExploreStarted === true ? "请探索 Instagram 和 Threads，三小时后需要补充日记。" : s.date === "2026-02-03" && s.variables.d4KakaoExited === true ? "今日日记" : s.date === "2026-02-03" && dayFourKktReady ? "聊天内容已经自动更新，不需要回复。" : "探索期间，时间将继续流逝。"}</span>
             </div>
           )}
           <AnimatePresence mode="wait">
@@ -1981,7 +2000,7 @@ function AppContent({
   const supplement = state.ui?.notes?.d5DiarySupplement;
   const supplementDraft = typeof supplement === "string" ? supplement : "";
   const canSupplement = !creator && app.id === "notes" && detail?.id === "d5-diary" &&
-    state.date === "2026-02-04" && state.variables.d5ExploreCompleted === true;
+    state.date === "2026-02-04" && state.variables.d5ExploreCompleted === true && hasStoryView(state, "instagram", "d5-instagram") && hasStoryView(state, "threads", "d5-threads");
   const detailView = detail ? (
     <div className="phone-content detail-content">
       {detail.password && !creator && !unlocks.includes(detail.id) ? (

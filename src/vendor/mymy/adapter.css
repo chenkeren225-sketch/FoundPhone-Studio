@@ -670,3 +670,16 @@
   font-size: .8em;
   line-height: 1.35;
 }
+
+/* Keep long scripted drafts readable and quoted replies vertically stacked. */
+.mymy-ui .kzinp textarea {
+  flex: 1 1 0; min-width: 0; max-width: 100%; resize: none;
+  border: 0; outline: none; background: transparent; color: #111;
+  font: inherit; font-size: 14.5px; line-height: 1.35;
+  white-space: pre-wrap; overflow-wrap: anywhere; padding: 3px 0;
+}
+.mymy-ui .kzinp textarea::placeholder { color: #9aa0a8; opacity: 1; }
+.mymy-ui .kzinp > button, .mymy-ui .kzinp > svg { flex-shrink: 0; }
+.mymy-ui .kzbub { display: block; min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
+.mymy-ui .kkt-quoted-message, .mymy-ui .kkt-quoted-answer { display: block; width: 100%; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.mymy-ui .kkt-quoted-message > strong, .mymy-ui .kkt-quoted-message > span { display: block; }
