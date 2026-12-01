@@ -268,8 +268,9 @@ function PhoneRuntime({
     };
   }, [creator, ready, saveMenu]);
   const s = external ?? own;
+  const isMainStory = work.id === "shiyu-phone-story-v3" || work.id.startsWith("shiyu-phone-story-v3-");
   const visibleNoticeIndexes = s.notifications.flatMap((notice, index) =>
-    work.id === "shiyu-phone-story-v3" && storyInstructionNotices.has(notice) ? [] : [index],
+    isMainStory && storyInstructionNotices.has(notice) ? [] : [index],
   );
   const visibleNotices = visibleNoticeIndexes.map((index) => s.notifications[index]);
   const noticeCount = visibleNotices.length;
@@ -1092,13 +1093,13 @@ function PhoneRuntime({
   useEffect(() => {
     // These steps previously appeared as system notifications. Other steps
     // already have their own first prompt, including both Day 4 instructions.
-    if (work.id !== "shiyu-phone-story-v3" ||
+    if (!isMainStory ||
       !["5:first-diary", "5:chat"].includes(reminderKey) ||
       initialInstructionShown.current === reminderKey) return;
     initialInstructionShown.current = reminderKey;
     setExploreHint(false);
     setRepeatHint(reminderKey);
-  }, [reminderKey, work.id]);
+  }, [reminderKey, isMainStory]);
   useEffect(() => {
     if(!repeatHint) return;
     const timer=window.setTimeout(()=>setRepeatHint(""),repeatHint === "14:memory" ? 15000 : repeatHint === "14:deleted" ? 10000 : 7500);
