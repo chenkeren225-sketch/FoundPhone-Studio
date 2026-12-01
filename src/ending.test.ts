@@ -54,7 +54,7 @@ describe("D14 ending exploration gates", () => {
       expect(recordEndingDiary(base,"instagram",ids[0])).toBe(base);
       expect(recordEndingDiary(base,"notes","d13-diary")).toBe(base);
       expect(recordEndingDiary(base,"notes",ids[0].replace(route+"-", (route==="true"?"pseudo":"true")+"-"))).toBe(base);
-      const nine=ids.slice(0,9).reduce((s,id)=>recordEndingDiary(s,"notes",id),base);
+      const nine=ids.slice(0,9).reduce<Runtime>((s,id)=>recordEndingDiary(s,"notes",id),base);
       expect(recordEndingNotesExit(nine,"notes")).toBe(nine);
       const restored=JSON.parse(JSON.stringify(nine)) as Runtime;
       const ten=recordEndingDiary(restored,"notes",ids[9]);
