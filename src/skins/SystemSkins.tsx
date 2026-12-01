@@ -242,6 +242,7 @@ export function PhotosSkin(p: Props) {
           <button className="photos-video-close" onClick={() => setExpandedVideo(null)} aria-label="退出视频">退出视频 ✕</button>
           <video
             src={safeMedia(expandedVideo.media) || undefined}
+            poster={expandedVideo.meta.poster ? safeMedia(expandedVideo.meta.poster) : undefined}
             controls
             autoPlay
             playsInline

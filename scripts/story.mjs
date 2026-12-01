@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import JSZip from "jszip";
 import { createServer } from "vite";
+import { publishStoryVideo } from "./prepare-story-videos.mjs";
 const [
   mode = "validate",
   file = process.env.STORY_FILE || "stories/template/story.json",
@@ -167,7 +168,7 @@ try {
     ]) {
       await copyFile(name, "public/photos/" + name);
     }
-    await copyFile("芒果视频.mov", "public/photos/mango-day3.mov");
+    await publishStoryVideo("芒果视频.mov", "mango-day3.mov", work.data.photos || []);
     for (const name of [
   "v1e00fgi0000d1lrukfog65l7g1s9a6g.mov",
   "v1e00fgi0000d2cnnfnog65st7iof2ug.mov",
@@ -178,7 +179,7 @@ try {
   "v2700fgi0000db9oa37og65heuu2nhs0.mov",
   "v2700fgi0000dbso6pnog65pa26tn1d0.mov"
 ]) {
-      await copyFile(name, "public/photos/" + name);
+      await publishStoryVideo(name, name, work.data.instagram || []);
     }
     const dinnerPost = work.data.instagram?.find(item => item.id === "d11-dinner-post");
     if (dinnerPost) {

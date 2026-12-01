@@ -119,6 +119,7 @@ export function Media({
   imageLoading?: "eager" | "lazy";
 }) {
   const src = safeMedia(item.media);
+  const poster = item.kind === "video" && item.meta.poster ? safeMedia(item.meta.poster) : undefined;
   return src ? (
     item.kind === "audio" ? (
       <audio className={className} controls src={src} />
@@ -130,7 +131,8 @@ export function Media({
         controlsList={disableFullscreen ? "nofullscreen noremoteplayback" : undefined}
         disablePictureInPicture={disableFullscreen}
         src={src}
-        preload={/^ig-tws-video-\d+$/.test(item.id) ? "auto" : "metadata"}
+        poster={poster}
+        preload={poster ? "none" : "metadata"}
         muted={false}
         onClick={(e) => { if (!disableFullscreen) e.stopPropagation(); }}
         onEnded={onEnded}
