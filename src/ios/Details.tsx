@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import {
   ChevronLeft,
   MoreHorizontal,
@@ -27,10 +27,12 @@ export function NativeDetail({
   app,
   item,
   back,
+  children,
 }: {
   app: string;
   item: Item;
   back: () => void;
+  children?: ReactNode;
 }) {
   const [favorite, setFavorite] = useState(item.favorite),
     [copied, setCopied] = useState(false),
@@ -146,6 +148,7 @@ export function NativeDetail({
             <time>{item.time}</time>
             <h1>{item.title}</h1>
             <RichText value={item.richText} fallback={item.body} />
+            {children}
           </div>
           <footer className="native-detail-toolbar">
             <button aria-label="返回文件夹" onClick={back}>

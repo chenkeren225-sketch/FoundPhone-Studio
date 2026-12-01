@@ -10027,11 +10027,6 @@
           "type": "variable",
           "key": "d5DiarySupplemented",
           "value": true
-        },
-        {
-          "type": "notification",
-          "key": "",
-          "value": "请打开备忘录，补充今天的日记。"
         }
       ],
       "next": [],

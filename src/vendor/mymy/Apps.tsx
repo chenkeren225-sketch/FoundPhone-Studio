@@ -42,14 +42,16 @@ function shuffleDailyVideos(items: Item[], day: number) {
   const isVideo = (item: Item) => /^ig-tws-video-\d+$/.test(item.id);
   const videos = items.filter(isVideo);
   if (videos.length < 2) return items;
-  const hash = (value: string) =>
-    Array.from(value).reduce((result, char) => Math.imul(result ^ char.charCodeAt(0), 16777619) >>> 0, 2166136261);
-  const orderForDay = (date: number) =>
-    [...videos].sort((a, b) => hash(date + ":" + a.id) - hash(date + ":" + b.id) || a.id.localeCompare(b.id));
-  let shuffled = orderForDay(day);
-  const previous = orderForDay(day - 1);
-  if (shuffled.every((item, index) => item.id === previous[index]?.id))
-    shuffled = [...shuffled.slice(1), shuffled[0]];
+  const rotation = [...videos].sort((a, b) => a.id.localeCompare(b.id));
+  const first = rotation[(day - 1) % rotation.length];
+  const rest = rotation.filter((item) => item.id !== first.id);
+  let seed = Math.imul(day, 2654435761);
+  for (let index = rest.length - 1; index > 0; index--) {
+    seed = Math.imul(seed, 1664525) + 1013904223 | 0;
+    const swap = (seed >>> 0) % (index + 1);
+    [rest[index], rest[swap]] = [rest[swap], rest[index]];
+  }
+  const shuffled = [first, ...rest];
   let videoIndex = 0;
   return items.map((item) => isVideo(item) ? shuffled[videoIndex++] : item);
 }
@@ -243,6 +245,14 @@ export function MymyKakao(p: SkinProps) {
     const node = scroll.current;
     if (node) node.scrollTop = node.scrollHeight;
   }, [p.thread, messages.length]);
+  const eveningMessageId = "d3-shiyu-evening-03";
+  const eveningMessageVisible = !p.creator && p.virtualTime?.startsWith("2026-02-02") &&
+    !!p.thread && messages.some((item) => item.id === eveningMessageId);
+  const eveningMessageRead = p.readIds?.includes(eveningMessageId);
+  const markRead = p.onRead;
+  useEffect(() => {
+    if (eveningMessageVisible && !eveningMessageRead) markRead(eveningMessageId);
+  }, [eveningMessageVisible, eveningMessageRead, markRead]);
   return (
     <div className="mymy-ui mymy-kakao" data-mymy="kakao">
       {p.thread ? (
