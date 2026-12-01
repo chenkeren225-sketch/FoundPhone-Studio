@@ -70,6 +70,15 @@ import { pendingStoryReminder, stepReminderClock, type ReminderClock } from "./s
 import { db } from "./persistence";
 import { availableTestDays, createDayTestRuntime } from "./devTestMode";
 import { endingAvailable, recordOwnerProfile, recordEndingPost, recordHiddenAccountOpened, recordIgExit, revealConfession, recordEndingDiary, recordEndingNotesExit, endingDiaryIds, preserveFinalDayNote } from "./ending";
+const storyInstructionNotices = new Set([
+  "相册：新增了一段视频，打开相册看看吧。",
+  "提示：打开 KakaoTalk，查看今天完整的聊天记录。",
+  "请观看今日日记",
+  "请先完成日记",
+  "请打开 KakaoTalk，给申惟发信息。",
+]);
+const appUnavailableHint = "目前还无法使用这个 App";
+
 export function AppIcon({
   id,
   name,
@@ -185,6 +194,7 @@ function PhoneRuntime({
   const [exploreHint, setExploreHint] = useState(false);
   const [repeatHint, setRepeatHint] = useState("");
   const reminderClock = useRef<ReminderClock | null>(null);
+  const initialInstructionShown = useRef("");
   const exploreHintShown = useRef(false);
   const noticesSeen = useRef(0);
   const [contextApp, setContextApp] = useState("");
@@ -257,10 +267,17 @@ function PhoneRuntime({
     };
   }, [creator, ready, saveMenu]);
   const s = external ?? own;
+  const visibleNoticeIndexes = s.notifications.flatMap((notice, index) =>
+    work.id === "shiyu-phone-story-v3" && storyInstructionNotices.has(notice) ? [] : [index],
+  );
+  const visibleNotices = visibleNoticeIndexes.map((index) => s.notifications[index]);
+  const noticeCount = visibleNotices.length;
+  const latestNotice = visibleNotices.at(-1) || "";
   const endingGameFinished = !creator && s.variables.endingGameFinished === true;
   const pendingReminder = !creator && !locked && !screenOff && ready && !saveMenu ? pendingStoryReminder(s,work.phone.owner) : null;
   const reminderKey = pendingReminder?.key || "";
-  const showRepeatHint = !!reminderKey && repeatHint === reminderKey && !banner && !exploreHint;
+  const showPendingHint = !!reminderKey && repeatHint === reminderKey && !exploreHint;
+  const showAppUnavailableHint = banner === appUnavailableHint && !locked && !screenOff;
   const runtimeRef = useRef(s);
   runtimeRef.current = s;
   const dayThreeExploreReady = s.date === "2026-02-02" && s.unlocked.includes("d3-shiyu-05");
@@ -292,6 +309,11 @@ function PhoneRuntime({
     lateDay === 12 ? (latePhase === "diary" ? "diary" : !latePhase ? "read" : "") :
     lateDay === 13 ? (latePhase === "chat" ? "chat" : s.ui?.notes?.day13DiarySaved === true ? "" : "diary") :
     lateDay === 14 ? (s.variables.d14MainFinished === true ? (s.variables.endingNotesReady === true ? (s.variables.endingConfessionRevealed === true ? "" : "endingNotes") : "finish") : latePhase === "free" ? "free" : latePhase === "profile" ? "" : latePhase === "failed" ? (Number(s.ui?.kakao?.d14ReplyCount ?? 0) >= 6 ? "" : "chat") : Number(s.ui?.kakao?.d14ReplyCount ?? 0) === 0 ? "chat" : "") : "";
+  const showExploreHint = exploreHint && !locked && !screenOff &&
+    (s.date !== "2026-02-04" || (s.variables.d5ExploreStarted === true || dayFiveSupplementReady)) &&
+    (s.date !== "2026-02-07" || dayEightHint) &&
+    (s.date !== "2026-02-08" || dayNineHint) &&
+    (lateDay < 10 || lateDayHint);
   const dayFiveQuestionSent =
     s.date === "2026-02-04" &&
     Number(s.ui?.kakao?.d5ReplyCount ?? 0) >= 3 &&
@@ -856,12 +878,11 @@ function PhoneRuntime({
     if (!creator && id === "notes" && runtimeRef.current.variables.d2InstagramExplored === true) {
       update({ ...runtimeRef.current, ui: { ...runtimeRef.current.ui, notes: { ...runtimeRef.current.ui?.notes, instagramExplored: true } } });
     }
-    if (!creator && id === "instagram" && (s.date || work.phone.date) === "2026-01-31") {
-      setBanner("目前还无法使用这个 App");
-      return;
-    }
-    if (!creator && s.variables[`appLocked:${id}`] === true) {
-      setBanner("目前还无法使用这个 App");
+    if (!creator && (
+      (id === "instagram" && (s.date || work.phone.date) === "2026-01-31") ||
+      s.variables[`appLocked:${id}`] === true
+    )) {
+      setBanner(appUnavailableHint);
       return;
     }
     activeAppRef.current = id;
@@ -897,13 +918,16 @@ function PhoneRuntime({
         (_, i) => i !== index,
       ),
     });
+  const dismissVisibleNotice = (index: number) => {
+    const originalIndex = visibleNoticeIndexes[index];
+    if (originalIndex !== undefined) dismissNotice(originalIndex);
+  };
   useEffect(() => {
-    const count = s.notifications.length;
-    if (!locked && app !== "kakao" && work.phone.notifications && count > noticesSeen.current) {
-      setBanner(s.notifications.at(-1) || "");
+    if (!locked && app !== "kakao" && work.phone.notifications && noticeCount > noticesSeen.current) {
+      setBanner(latestNotice);
     }
-    noticesSeen.current = count;
-  }, [s.notifications.length, locked, app, work.phone.notifications]);
+    noticesSeen.current = noticeCount;
+  }, [noticeCount, latestNotice, locked, app, work.phone.notifications]);
   useEffect(() => {
     if (!banner) return;
     const timer = window.setTimeout(() => {
@@ -1056,12 +1080,23 @@ function PhoneRuntime({
     if(next.show) setRepeatHint(reminderKey);
   }, [reminderKey,s.time,banner,exploreHint]);
   useEffect(() => {
+    // These steps previously appeared as system notifications. Other steps
+    // already have their own first prompt, including both Day 4 instructions.
+    if (work.id !== "shiyu-phone-story-v3" ||
+      !["3:video", "5:first-diary", "5:chat"].includes(reminderKey) ||
+      initialInstructionShown.current === reminderKey) return;
+    initialInstructionShown.current = reminderKey;
+    setExploreHint(false);
+    setRepeatHint(reminderKey);
+  }, [reminderKey, work.id]);
+  useEffect(() => {
     if(!repeatHint) return;
     const timer=window.setTimeout(()=>setRepeatHint(""),repeatHint === "14:memory" ? 15000 : repeatHint === "14:deleted" ? 10000 : 7500);
     return ()=>window.clearTimeout(timer);
   }, [repeatHint]);
   const resetTransientTestState = () => {
     reminderClock.current=null;
+    initialInstructionShown.current = "";
     setRepeatHint("");
     setEndingSequencePlaying(false);
     if (dayOneExitTimer.current) window.clearTimeout(dayOneExitTimer.current);
@@ -1316,7 +1351,7 @@ function PhoneRuntime({
               </span>
             </button>
           </div>
-          {(showRepeatHint || (exploreHint && !locked && (s.date !== "2026-02-04" || (!banner && (s.variables.d5ExploreStarted === true || dayFiveSupplementReady))) && (s.date !== "2026-02-07" || dayEightHint) && (s.date !== "2026-02-08" || dayNineHint) && (lateDay < 10 || lateDayHint))) && (
+          {(showAppUnavailableHint || showPendingHint || showExploreHint) && (
             <div
               role="status"
               style={{
@@ -1337,7 +1372,7 @@ function PhoneRuntime({
               }}
             >
               <strong style={{ fontSize: 13, fontWeight: 650 }}>提示</strong>
-              <span style={{ fontSize: 14 }}>{showRepeatHint ? pendingReminder?.text : lateDayHint ? ({
+              <span style={{ fontSize: 14 }}>{showAppUnavailableHint ? appUnavailableHint : showPendingHint ? pendingReminder?.text : lateDayHint ? ({
                 diary: "请完成今日日记。",
                 read: "请打开 KakaoTalk，查看今天的聊天记录。",
                 chat: "请打开 KakaoTalk，给申惟发信息。",
@@ -1360,7 +1395,7 @@ function PhoneRuntime({
                 explore: "此段为自由时间，请自由探索手机中的其他软件。",
                 diary: "请完成今日日记。",
               }[daySevenHint]) : s.date === "2026-02-05" ? (s.variables.d6ExploreStarted === true ? "此段为自由时间，请自由探索手机中的其他软件。" : s.variables.d6KakaoExited === true ? "请完成今日日记" : "请打开 KakaoTalk，查看今天的聊天记录。") : s.date === "2026-02-01" ? "请探索 Instagram 内容，并在探索完成后用备忘录添加今日日记。" : s.date === "2026-02-02" && dayThreeDiaryReady ? "请打开备忘录，写下今天的日记。" : s.date === "2026-02-02" && dayThreeVideoReady ? "请打开相册，查看新加入的视频。" : s.date === "2026-02-02" && dayThreeExploreReady ? "此段为自由时间，请自由探索手机。" : s.date === "2026-02-03" && s.variables.d4ExploreStarted === true ? "此段为自由时间，请自由探索手机中的其他软件。" : dayFiveSupplementReady ? "请打开备忘录，补充今天的日记。" : dayFiveMissingSocial ? "请打开 X 或 Threads，浏览任意一条动态。" : s.date === "2026-02-04" && s.variables.d5ExploreStarted === true ? "此段为自由时间，请自由探索手机中的其他软件。" : s.date === "2026-02-03" && s.variables.d4KakaoExited === true ? "请打开备忘录，查看今日日记。" : s.date === "2026-02-03" && dayFourKktReady ? "请打开 KakaoTalk，查看申惟发来的聊天记录。" : "请自由探索手机中的其他软件。"}</span>
-              <span style={{ fontSize: 11, color: "rgba(255,255,255,.68)" }}>{showRepeatHint ? pendingReminder?.detail : lateDayHint ? ({
+              <span style={{ fontSize: 11, color: "rgba(255,255,255,.68)" }}>{showAppUnavailableHint ? "" : showPendingHint ? pendingReminder?.detail : lateDayHint ? ({
                 diary: "打开备忘录，添加并保存日记。",
                 read: "聊天内容已经更新，不需要回复。",
                 chat: "请点击键盘输入消息。",
@@ -1394,8 +1429,8 @@ function PhoneRuntime({
                     : work
                 }
                 time={displayTime}
-                notices={s.notifications}
-                onDismiss={dismissNotice}
+                notices={visibleNotices}
+                onDismiss={dismissVisibleNotice}
                 pinOpen={pinOpen}
                 setPinOpen={setPinOpen}
                 error={pinError}
@@ -1619,16 +1654,16 @@ function PhoneRuntime({
               {panel === "notification" ? (
                 <>
                   <h2>通知中心</h2>
-                  {work.phone.notifications && s.notifications.length ? (
+                  {work.phone.notifications && noticeCount ? (
                     <SystemNotifications
-                      notices={s.notifications}
+                      notices={visibleNotices}
                       apps={work.apps}
                       onOpen={(appId) => {
                         setPanel("");
                         if (locked) beginUnlock();
                         else open(appId);
                       }}
-                      onDismiss={dismissNotice}
+                      onDismiss={dismissVisibleNotice}
                     />
                   ) : (
                     <p>没有新通知</p>
@@ -1745,7 +1780,7 @@ function PhoneRuntime({
               </div>
             </div>
           )}
-          {banner && !locked && (
+          {banner && !locked && !screenOff && !showAppUnavailableHint && !showPendingHint && !showExploreHint && (
             <button
               className="device-banner"
               onClick={() => {
@@ -2520,3 +2555,4 @@ function AppContent({
 function UsersIcon() {
   return <PhoneIcon size={17} />;
 }
+
