@@ -508,7 +508,7 @@ export function MymyKakao(p: SkinProps) {
               <textarea
                 rows={Math.max(1, Math.min(3, Math.ceil(Array.from(draft).length / 12)))}
                 aria-label="KKT消息"
-                placeholder="输入消息"
+                placeholder="请输入信息"
                 value={draft}
                 maxLength={2000}
                 onChange={(e) => setDraft(e.target.value)}
@@ -521,7 +521,7 @@ export function MymyKakao(p: SkinProps) {
                 disabled={p.appId !== "kakao" || activeReplyIndex >= maxReplies}
                 onClick={showReplyKeyboard}
               >
-                {draft || <span className="kkt-input-placeholder">{dayEightStickerReady ? "点击笑脸发送表情包" : p.appId === "kakao" && activeReplyIndex < maxReplies ? ((daySixChatEnabled || daySevenChatEnabled || dayEightChatEnabled || dayNineChatEnabled || lateChat) ? "请继续输入" : "点击输入消息") : ""}</span>}
+                {draft || <span className="kkt-input-placeholder">{dayEightStickerReady ? "点击笑脸发送表情包" : p.appId === "kakao" && activeReplyIndex < maxReplies ? "请输入信息" : ""}</span>}
               </button>
             )}
             {dayEightStickerReady ? (

@@ -204,7 +204,9 @@ function PhoneRuntime({
   const gesture = useRef({ x: 0, y: 0, time: 0, zone: "" });
   const [launchOrigin, setLaunchOrigin] = useState(screenOrigin);
 
-  const beginUnlock = () => {
+  const appAfterUnlock = useRef("");
+  const beginUnlock = (appId = "") => {
+    appAfterUnlock.current = appId;
     setPinError("");
     setQuickCamera(false);
     if (work.phone.passcode) setPinOpen(true);
@@ -900,9 +902,12 @@ function PhoneRuntime({
   const apps = installedApps.filter((a) => a.visible);
   const unlock = (pin = "") => {
     if (!work.phone.passcode || pin === work.phone.passcode) {
+      const appId = appAfterUnlock.current;
+      appAfterUnlock.current = "";
       setLocked(false);
       setPinOpen(false);
       event("password", pin);
+      if (appId) open(appId);
     } else {
       setPinError("密码不正确");
       setPinOpen(true);
@@ -1444,7 +1449,12 @@ function PhoneRuntime({
                 notices={visibleNotices}
                 onDismiss={dismissVisibleNotice}
                 pinOpen={pinOpen}
-                setPinOpen={setPinOpen}
+                onBeginUnlock={() => beginUnlock()}
+                onOpenNotice={(appId) => beginUnlock(appId === "kakao" ? appId : "")}
+                onCancelPin={() => {
+                  appAfterUnlock.current = "";
+                  setPinOpen(false);
+                }}
                 error={pinError}
                 onUnlock={unlock}
                 onLight={() => setPanel("light")}
@@ -1672,7 +1682,7 @@ function PhoneRuntime({
                       apps={work.apps}
                       onOpen={(appId) => {
                         setPanel("");
-                        if (locked) beginUnlock();
+                        if (locked) beginUnlock(appId === "kakao" ? appId : "");
                         else open(appId);
                       }}
                       onDismiss={dismissVisibleNotice}

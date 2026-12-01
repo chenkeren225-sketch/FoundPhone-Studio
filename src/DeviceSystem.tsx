@@ -64,7 +64,9 @@ export function DeviceLock({
   notices,
   onDismiss,
   pinOpen,
-  setPinOpen,
+  onBeginUnlock,
+  onOpenNotice,
+  onCancelPin,
   error,
   onUnlock,
   onCamera,
@@ -75,7 +77,9 @@ export function DeviceLock({
   notices: string[];
   onDismiss: (index: number) => void;
   pinOpen: boolean;
-  setPinOpen: (v: boolean) => void;
+  onBeginUnlock: () => void;
+  onOpenNotice: (appId: string) => void;
+  onCancelPin: () => void;
   error: string;
   onUnlock: (v: string) => void;
   onCamera: () => void;
@@ -99,7 +103,6 @@ export function DeviceLock({
       setCode("");
     }
   };
-  const open = () => (work.phone.passcode ? setPinOpen(true) : onUnlock(""));
   return (
     <motion.div
       className={"lock-screen device-lock " + (pinOpen ? "pin-open" : "")}
@@ -130,12 +133,12 @@ export function DeviceLock({
                 compact
                 notices={notices}
                 apps={work.apps}
-                onOpen={open}
+                onOpen={onOpenNotice}
                 onDismiss={onDismiss}
               />
             )}
           </div>
-          <UnlockHandle onUnlock={open} />
+          <UnlockHandle onUnlock={onBeginUnlock} />
 
           <div className="lock-tools">
             <button onClick={onLight} aria-label="手电筒">
@@ -217,10 +220,10 @@ export function DeviceLock({
             <button onClick={() => onUnlock(code)}>解锁</button>
           )}
           <div className="pin-footer">
-            <button onClick={() => setPinOpen(false)}>取消</button>
+            <button onClick={onCancelPin}>取消</button>
             <button
               aria-label="删除一位密码"
-              onClick={() => (code ? digit("⌫") : setPinOpen(false))}
+              onClick={() => (code ? digit("⌫") : onCancelPin())}
             >
               {code ? "删除" : "取消"}
             </button>
