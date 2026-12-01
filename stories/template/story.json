@@ -8119,7 +8119,10 @@
         "meta": {
           "location": "Practice room",
           "owner": "true",
-          "likedBy": "dance_with_me|momo"
+          "likedBy": "dance_with_me|momo",
+          "followersCount": "128",
+          "followingAccounts": "shinyu1107|momo.afterclass|cloudy_7am|peachroll.zip|filmby_nabi|sunday.socks|tinytoast_24|softgrain.log|latebus.diary",
+          "followingProfile": "shinyu1107"
         },
         "avatar": "./photos/ig-avatar-player.jpg"
       },

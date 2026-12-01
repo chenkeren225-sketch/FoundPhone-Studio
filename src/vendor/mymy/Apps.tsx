@@ -536,6 +536,7 @@ export function MymyInstagram(p: SkinProps) {
     [pop, setPop] = useState("");
   const [selectedProfile, setSelectedProfile] = useState("");
   const [likesSheet, setLikesSheet] = useState<Item | null>(null);
+  const [followingOpen, setFollowingOpen] = useState(false);
   const currentDate = p.virtualTime?.slice(0, 10) || "2026-01-31";
   const parsedDate = Date.parse(currentDate + "T00:00:00Z");
   const startDate = Date.UTC(2026, 0, 31);
@@ -562,6 +563,11 @@ export function MymyInstagram(p: SkinProps) {
     stories = p.items.filter((i) => i.meta.story === "true"),
     dms = p.items.filter((i) => i.folder === "私信"),
     active = stories[story - 1];
+  const ownerProfile = selectedProfile ? undefined : profilePosts.find((item) => item.meta.followingAccounts)?.meta;
+  const followingAccounts = ownerProfile?.followingAccounts?.split("|").filter(Boolean) ?? [];
+  const followingProfile = ownerProfile?.followingProfile;
+  const followingAvatar = allPosts.find((item) => item.avatar &&
+    (item.meta.profileKey || item.meta.handle || item.sender) === followingProfile)?.avatar;
   const toggle = (id: string, values: string[], set: (v: string[]) => void) =>
     set(values.includes(id) ? values.filter((v) => v !== id) : [...values, id]);
   useEffect(() => {
@@ -736,13 +742,21 @@ export function MymyInstagram(p: SkinProps) {
                     <small>帖子</small>
                   </div>
                   <div>
-                    <b>—</b>
+                    <b>{ownerProfile?.followersCount ?? "—"}</b>
                     <small>粉丝</small>
                   </div>
-                  <div>
-                    <b>—</b>
-                    <small>关注</small>
-                  </div>
+                  {followingAccounts.length ? (
+                    <button type="button" className="ig-following-count" aria-label={`查看关注列表，共 ${followingAccounts.length} 个账号`}
+                      onClick={() => setFollowingOpen(true)}>
+                      <b>{followingAccounts.length}</b>
+                      <small>关注</small>
+                    </button>
+                  ) : (
+                    <div>
+                      <b>—</b>
+                      <small>关注</small>
+                    </div>
+                  )}
                 </div>
               </div>
               <p className="pn">{selectedProfile || p.owner}</p>
@@ -808,6 +822,40 @@ export function MymyInstagram(p: SkinProps) {
           ))}
         </nav>
       </div>
+      {followingOpen && (
+        <div className="kzcs" onKeyDown={(event) => {
+          if (event.key === "Escape") setFollowingOpen(false);
+        }}>
+          <button className="kzbk" tabIndex={-1} aria-label="关闭关注列表背景" onClick={() => setFollowingOpen(false)} />
+          <section className="kzsh" role="dialog" aria-modal="true" aria-label="关注列表">
+            <div className="mymy-sheet-handle" />
+            <header>
+              <b>关注</b>
+              <button type="button" autoFocus aria-label="关闭关注列表" onClick={() => setFollowingOpen(false)}><X /></button>
+            </header>
+            <ul className="mymy-comments ig-following-list">
+              {followingAccounts.map((account) => (
+                <li key={account}>
+                  {account === followingProfile ? (
+                    <button className="ig-following-row" type="button" onClick={() => {
+                      setSelectedProfile(account);
+                      setFollowingOpen(false);
+                    }}>
+                      <Avatar name={account} src={followingAvatar} />
+                      <b>{account}</b>
+                    </button>
+                  ) : (
+                    <span className="ig-following-row">
+                      <Avatar name={account} />
+                      <b>{account}</b>
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      )}
       {likesSheet && (
         <div className="kzcs">
           <button className="kzbk" aria-label="关闭点赞列表" onClick={() => setLikesSheet(null)} />
