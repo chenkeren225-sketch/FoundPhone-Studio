@@ -1038,7 +1038,7 @@ function PhoneRuntime({
       update({ ...current, ui: { ...current.ui, notes: { ...current.ui?.notes, day3DiaryReady: true } } });
       setBanner(""); setExploreHint(true);
     } else if (current.date === "2026-02-03" && viewed("d4-shiyu-10") && current.variables.d4KakaoExited !== true) {
-      update(dispatch(work,current,"d4-kakao-exited","")); setBanner(""); setExploreHint(true);
+      update(dispatch(work,current,"d4-kakao-exited","")); setBanner("");
     } else if (current.date === "2026-02-07" && has("d8-shiyu-6") && dayEightTransitionTimer.current === undefined) {
       dayEightTransitionTimer.current = window.setTimeout(() => {
         darkenForNextDay("第九天");
@@ -1091,10 +1091,10 @@ function PhoneRuntime({
     if(next.show) setRepeatHint(reminderKey);
   }, [reminderKey,s.time,banner,exploreHint]);
   useEffect(() => {
-    // These steps previously appeared as system notifications. Other steps
-    // already have their own first prompt, including both Day 4 instructions.
+    // These steps previously appeared as system notifications. The first
+    // display and any repeat now use the same pending-step text.
     if (!isMainStory ||
-      !["5:first-diary", "5:chat"].includes(reminderKey) ||
+      !["4:read-diary", "5:first-diary", "5:chat"].includes(reminderKey) ||
       initialInstructionShown.current === reminderKey) return;
     initialInstructionShown.current = reminderKey;
     setExploreHint(false);
