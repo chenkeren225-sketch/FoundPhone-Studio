@@ -1,4 +1,5 @@
-import { readFile, writeFile, mkdir, copyFile } from "node:fs/promises";
+import { readFile, writeFile, mkdir, copyFile, access } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
 import { createServer } from "vite";
 const [
   mode = "validate",
@@ -164,11 +165,25 @@ try {
     }
     const dinnerPost = work.data.instagram?.find(item => item.id === "d11-dinner-post");
     if (dinnerPost) {
+      // Preserve full resolution: decode the HEIC to lossless PNG for all browsers.
+      let hasHeic = true;
       try {
-        await copyFile("IMG_2265.jpeg", "public/photos/d11-dinner-original.jpeg");
-        dinnerPost.media = "./photos/d11-dinner-original.jpeg";
+        await access("IMG_2265.HEIC");
       } catch (error) {
         if (error.code !== "ENOENT") throw error;
+        hasHeic = false;
+      }
+      if (hasHeic) {
+        execFileSync("heif-convert", ["IMG_2265.HEIC", "public/photos/d11-dinner-original.png"], { stdio: "inherit" });
+        await access("public/photos/d11-dinner-original.png");
+        dinnerPost.media = "./photos/d11-dinner-original.png";
+      } else {
+        try {
+          await copyFile("IMG_2265.jpeg", "public/photos/d11-dinner-original.jpeg");
+          dinnerPost.media = "./photos/d11-dinner-original.jpeg";
+        } catch (error) {
+          if (error.code !== "ENOENT") throw error;
+        }
       }
     }
     await writeFile("public/work.json", JSON.stringify(work, null, 2) + "\n");
