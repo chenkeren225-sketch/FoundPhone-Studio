@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { Runtime } from "./schema";
-import { endingAvailable, recordOwnerProfile, recordEndingPost, endingPostIds, allEndingPostsRead, recordIgExit, revealConfession, endingDiaryItems } from "./ending";
+import { makeItem, type Runtime } from "./schema";
+import { endingAvailable, recordOwnerProfile, recordEndingPost, endingPostIds, allEndingPostsRead, recordIgExit, revealConfession, endingDiaryItems, endingDiaryIds, recordEndingDiary, recordEndingNotesExit, allEndingDiariesRead, preserveFinalDayNote } from "./ending";
 const state = (finished = true) => ({date:"2026-02-13",variables:{d14MainFinished:finished,endingRoute:"pseudo"}} as unknown as Runtime);
 describe("D14 ending exploration gates", () => {
   it("does not advance before main completion or from another app",()=>{
@@ -35,6 +35,36 @@ describe("D14 ending exploration gates", () => {
     expect(revealed.variables.endingConfessionRevealed).toBe(true);
     expect(revealConfession(revealed,"notes")).toBe(revealed);
     expect(revealed.variables.endingRoute).toBe("pseudo");
+  });
+  it("keeps all previously written notes visible on Day 14 but does not reveal future notes early",()=>{
+    const final = state();
+    for(let day=2;day<=13;day++) {
+      const item=makeItem({id:"d"+day+"-diary",hidden:true});
+      expect(preserveFinalDayNote(final,item)).toBe(true);
+      expect(preserveFinalDayNote({...final,date:"2026-02-04"},item)).toBe(false);
+    }
+    expect(preserveFinalDayNote(final,makeItem({id:"ending-pseudo-2026-02-13"}))).toBe(false);
+  });
+  it("finishes only after the ten matching-route diaries have been viewed and Notes is exited",()=>{
+    for (const route of ["true","pseudo"] as const) {
+      const base = {...state(),variables:{...state().variables,endingRoute:route,endingNotesReady:true,endingConfessionRevealed:true}};
+      const ids=endingDiaryIds(base);
+      expect(ids).toHaveLength(10);
+      expect(recordEndingNotesExit(base,"notes")).toBe(base);
+      expect(recordEndingDiary(base,"instagram",ids[0])).toBe(base);
+      expect(recordEndingDiary(base,"notes","d13-diary")).toBe(base);
+      expect(recordEndingDiary(base,"notes",ids[0].replace(route+"-", (route==="true"?"pseudo":"true")+"-"))).toBe(base);
+      const nine=ids.slice(0,9).reduce((s,id)=>recordEndingDiary(s,"notes",id),base);
+      expect(recordEndingNotesExit(nine,"notes")).toBe(nine);
+      const restored=JSON.parse(JSON.stringify(nine)) as Runtime;
+      const ten=recordEndingDiary(restored,"notes",ids[9]);
+      expect(allEndingDiariesRead(ten)).toBe(true);
+      expect(ten.variables.endingGameFinished).not.toBe(true);
+      expect(recordEndingNotesExit(ten,"instagram")).toBe(ten);
+      const done=recordEndingNotesExit(ten,"notes");
+      expect(done.variables.endingGameFinished).toBe(true);
+      expect(recordEndingNotesExit(done,"notes")).toBe(done);
+    }
   });
   it("isolates the two diary branches and interpolates the player name",()=>{
     const a=endingDiaryItems("true","测试"); const b=endingDiaryItems("pseudo","测试");

@@ -1,4 +1,4 @@
-import { makeItem, type Runtime } from "./schema";
+import { makeItem, type Item, type Runtime } from "./schema";
 
 export type EndingRoute = "true" | "pseudo";
 export function endingAvailable(state: Runtime): boolean {
@@ -58,4 +58,29 @@ export function endingDiaryItems(route: EndingRoute, name: string) {
     const [year,month,day] = date.split("-");
     return makeItem({id:"ending-"+route+"-"+date,title:year+"年"+Number(month)+"月"+Number(day)+"日",body:body.replaceAll("（玩家名）",name),time:date+" 22:00",sender:"申惟",folder:"最近删除",kind:"note"});
   });
+}
+
+export function endingRouteOf(state: Runtime): EndingRoute {
+  return state.variables.endingRoute === "pseudo" ? "pseudo" : "true";
+}
+export function endingDiaryIds(state: Runtime): string[] {
+  const route = endingRouteOf(state);
+  return diaries[route].map(([date]) => "ending-" + route + "-" + date);
+}
+export function allEndingDiariesRead(state: Runtime): boolean {
+  return endingDiaryIds(state).every(id => state.variables["endingDiaryRead:" + id] === true);
+}
+export function recordEndingDiary(state: Runtime, app: string, id: string): Runtime {
+  if (!endingAvailable(state) || app !== "notes" || state.variables.endingConfessionRevealed !== true || !endingDiaryIds(state).includes(id) || state.variables["endingDiaryRead:" + id] === true) return state;
+  return {...state,variables:{...state.variables,["endingDiaryRead:"+id]:true}};
+}
+export function recordEndingNotesExit(state: Runtime, app: string): Runtime {
+  if (!endingAvailable(state) || app !== "notes" || state.variables.endingConfessionRevealed !== true || !allEndingDiariesRead(state) || state.variables.endingGameFinished === true) return state;
+  return {...state,variables:{...state.variables,endingGameFinished:true}};
+}
+// Reaching the final day implies the preceding authored notes have been completed.
+// This also repairs old final-day saves and developer checkpoints without changing earlier-day gates.
+export function preserveFinalDayNote(state: Runtime, item: Item): boolean {
+  return state.date === "2026-02-13" &&
+    (/^d(?:[2-9]|1[0-3])-diary$/.test(item.id) || ["d1-shared-note","d7-recovery-note","d14-shared-note"].includes(item.id));
 }

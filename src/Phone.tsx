@@ -68,7 +68,7 @@ import { dispatch, choose, visible, advance } from "./engine";
 import { gatedStoryNotes, hasStoryView, hasDayFiveSocialView, observeStoryViews, storyViewKey } from "./storyView";
 import { db } from "./persistence";
 import { availableTestDays, createDayTestRuntime } from "./devTestMode";
-import { endingAvailable, recordOwnerProfile, recordEndingPost, allEndingPostsRead, recordIgExit, revealConfession } from "./ending";
+import { endingAvailable, recordOwnerProfile, recordEndingPost, allEndingPostsRead, recordIgExit, revealConfession, recordEndingDiary, recordEndingNotesExit, endingDiaryIds, preserveFinalDayNote } from "./ending";
 export function AppIcon({
   id,
   name,
@@ -149,6 +149,7 @@ function PhoneRuntime({
   const [keyboardProgress, setKeyboardProgress] = useState<((text: string) => void) | undefined>();
   const [keyboardStep, setKeyboardStep] = useState(2);
   const [screenOff, setScreenOff] = useState(false);
+  const [endingSequencePlaying, setEndingSequencePlaying] = useState(false);
   const [dayTransitionLabel, setDayTransitionLabel] = useState("");
   const dayOneExitTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const dayOneTransitionStarted = useRef(false);
@@ -251,6 +252,7 @@ function PhoneRuntime({
     };
   }, [creator, ready]);
   const s = external ?? own;
+  const endingGameFinished = !creator && s.variables.endingGameFinished === true;
   const runtimeRef = useRef(s);
   runtimeRef.current = s;
   const dayThreeExploreReady = s.date === "2026-02-02" && s.unlocked.includes("d3-shiyu-05");
@@ -365,7 +367,7 @@ function PhoneRuntime({
           }
           restored = { ...restored, variables: { ...restored.variables, endingRoute: work.variables.endingRoute === "pseudo" ? "pseudo" : "true" } };
           if (restored.variables.endingNotesReady === true && !allEndingPostsRead(restored)) {
-            restored = { ...restored, variables: { ...restored.variables, endingNotesReady:false, endingNotesHintShown:false, endingConfessionRevealed:false } };
+            restored = { ...restored, variables: { ...restored.variables, endingNotesReady:false, endingNotesHintShown:false, endingConfessionRevealed:false, endingGameFinished:false } };
           }
           if (restored.date === "2026-02-04" && restored.variables.d5NotesExited !== true) {
             restored = { ...restored, notifications: restored.notifications.includes("请先完成日记") ? ["请先完成日记"] : [] };
@@ -408,7 +410,7 @@ function PhoneRuntime({
         .catch(() => setLoadError("存档失败，请检查浏览器存储权限。"));
   }, [own, creator, work.id, external, ready, testSaveKey, saveMenu]);
   useEffect(() => {
-    if (creator || !ready || screenOff) return;
+    if (creator || !ready || screenOff || endingGameFinished) return;
     let lastTickAt = Date.now();
     const interval = setInterval(() => {
       const now = Date.now();
@@ -548,7 +550,7 @@ function PhoneRuntime({
       }
     }, 200);
     return () => clearInterval(interval);
-  }, [creator, ready, app, locked, screenOff, realMsPerGameMinute, work.id, work.updatedAt]);
+  }, [creator, ready, app, locked, screenOff, endingGameFinished, realMsPerGameMinute, work.id, work.updatedAt]);
   const event = (event: string, target: string) => {
     if (!creator) {
       const next = dispatch(work, runtimeRef.current, event, target);
@@ -568,8 +570,24 @@ function PhoneRuntime({
       },
     };
   }
+  const finishOnNotesExit = (current: Runtime, previousApp: string) => {
+    if (creator) return false;
+    const finished = recordEndingNotesExit(current,previousApp);
+    if (finished === current) return false;
+    activeAppRef.current = "";
+    setKeyboard(false);
+    setPanel("");
+    setFolder("");
+    setBanner("");
+    setExploreHint(false);
+    setApp("");
+    setEndingSequencePlaying(true);
+    update(finished);
+    return true;
+  };
   const closeCurrentApp = () => {
     const currentDay = runtimeRef.current;
+    if (currentDay.variables.endingGameFinished === true || finishOnNotesExit(currentDay,app)) return;
     activeAppRef.current = "";
     const chatViewed = (id: string) => hasStoryView(currentDay, "kakao", id);
     const noteViewed = (id: string) => hasStoryView(currentDay, "notes", id);
@@ -811,6 +829,7 @@ function PhoneRuntime({
   };
   const open = (id: string) => {
     if (!work.apps.some((a) => a.id === id && a.installed)) return;
+    if (!creator && (runtimeRef.current.variables.endingGameFinished === true || (id !== "notes" && finishOnNotesExit(runtimeRef.current,activeAppRef.current)))) return;
     if (!creator && id !== "instagram" && activeAppRef.current === "instagram") {
       const current = runtimeRef.current;
       const next = recordIgExit(current,"instagram");
@@ -968,7 +987,7 @@ function PhoneRuntime({
   // Hand-written exchanges advance as soon as the last authored answer arrives.
   // Read-only scenes still require viewing the actual chat, never just opening the app.
   useEffect(() => {
-    if (creator || locked || screenOff || !ready || saveMenu) return;
+    if (creator || locked || screenOff || endingGameFinished || !ready || saveMenu) return;
     const current = runtimeRef.current;
     const has = (id: string) => current.unlocked.includes(id);
     const viewed = (id: string) => hasStoryView(current, "kakao", id);
@@ -1008,7 +1027,7 @@ function PhoneRuntime({
     } else if (lateDay === 14 && !phase && Number(current.ui?.kakao?.d14ReplyCount ?? 0) >= 3) {
       update(setLateStoryPhase(current,14,"free"));
     }
-  }, [creator, locked, screenOff, ready, saveMenu, s.date, s.unlocked, s.ui, lateDay, latePhase]);
+  }, [creator, locked, screenOff, endingGameFinished, ready, saveMenu, s.date, s.unlocked, s.ui, lateDay, latePhase]);
   useEffect(() => {
     const key = lateDay + ":" + latePhase + ":" + lateDayHint;
     if (creator || locked || saveMenu || !ready || !lateDayHint || lateDayHintShown.current === key) return;
@@ -1026,6 +1045,7 @@ function PhoneRuntime({
     return () => window.clearTimeout(timer);
   }, [exploreHint, dayFiveSupplementReady, dayFiveMissingSocial, daySevenHint, dayEightHint, dayNineHint, lateDayHint, latePhase, s.variables.d6KakaoExited]);
   const resetTransientTestState = () => {
+    setEndingSequencePlaying(false);
     if (dayOneExitTimer.current) window.clearTimeout(dayOneExitTimer.current);
     dayOneTransitionStarted.current = false;
     dayTwoTransitionStarted.current = false;
@@ -1170,6 +1190,7 @@ function PhoneRuntime({
           data-app={app}
           onDragStart={(e) => e.preventDefault()}
           onPointerDown={(e) => {
+            if (endingGameFinished) return;
             gestureConsumed.current = false;
             const button = (e.target as HTMLElement).closest<HTMLElement>(
               "[data-app-id]",
@@ -1196,6 +1217,7 @@ function PhoneRuntime({
           }}
           onPointerCancel={() => clearTimeout(pressTimer.current)}
           onPointerUp={(e) => {
+            if (endingGameFinished) return;
             clearTimeout(pressTimer.current);
             const box = e.currentTarget.getBoundingClientRect(),
               y = (e.clientY - box.top) / deviceScale,
@@ -1232,6 +1254,12 @@ function PhoneRuntime({
             }
           }}
         >
+          {endingGameFinished && (
+            <div className={"phone-final-ending" + (endingSequencePlaying ? " phone-final-ending-play" : "")} role="status" aria-label="游戏已结束">
+              {endingSequencePlaying && <div className="phone-final-quote">世界那么大，我该去哪里找你呢<br/>哥哥</div>}
+              <div className="phone-final-title">游戏已结束</div>
+            </div>
+          )}
           {screenOff && (
             <div className={`phone-screen-off${dayTransitionLabel === "第五天" ? " phone-screen-off-short" : ""}`} aria-hidden="true">
               {dayTransitionLabel && (
@@ -1377,8 +1405,8 @@ function PhoneRuntime({
                       ...item,
                       read: s.read.includes(item.id),
                       ...(item.id === "d11-dinner-post" && typeof s.ui?.instagram?.d11PostTime === "string" ? { time: s.ui.instagram.d11PostTime } : {}),
-                      ...(app === "notes" && item.id === "d5-diary" && typeof s.ui?.notes?.d5DiarySupplement === "string" && s.ui.notes.d5DiarySupplement
-                        ? { body: item.body + "\n\n" + s.ui.notes.d5DiarySupplement }
+                      ...(app === "notes" && item.id === "d5-diary" && (s.ui?.notes?.d5DiarySupplement || s.date === "2026-02-13")
+                        ? { body: item.body + "\n\n" + (typeof s.ui?.notes?.d5DiarySupplement === "string" && s.ui.notes.d5DiarySupplement ? s.ui.notes.d5DiarySupplement : dayFiveSupplementText) }
                         : {}),
                     })),
                     ...(s.messages[app] ?? []).map((item) => ({
@@ -1404,6 +1432,10 @@ function PhoneRuntime({
                     }
                     if (key === "endingPostRead") {
                       if (typeof value === "string") { const next = recordEndingPost(current,app,value); if (next !== current) update(next); }
+                      return;
+                    }
+                    if (key === "endingDiaryRead") {
+                      if (typeof value === "string") { const next = recordEndingDiary(current,app,value); if (next !== current) update(next); }
                       return;
                     }
                     if (key === "endingRecentlyDeletedOpened") {
@@ -1994,8 +2026,8 @@ function AppContent({
   const [likes, setLikes] = useState<string[]>([]);
   const openKeyboard = useContext(KeyboardContext);
   const shown = items
-    .filter((i) => creator || visible(i, state))
-    .filter((i) => !(app.id === "notes" && i.id === "d3-diary" && state.ui?.notes?.day3DiarySaved !== true))
+    .filter((i) => creator || visible(i, state) || (app.id === "notes" && preserveFinalDayNote(state,i)))
+    .filter((i) => !(app.id === "notes" && i.id === "d3-diary" && state.ui?.notes?.day3DiarySaved !== true && state.date !== "2026-02-13"))
     .filter((i) =>
       (i.title + i.body + i.sender).toLowerCase().includes(q.toLowerCase()),
     );
@@ -2019,6 +2051,15 @@ function AppContent({
       noteViewCallbacks.current.onRead(viewedNoteId);
     }, null, 0.25);
   }, [viewedNoteId, noteAlreadyViewed]);
+  const endingDiaryId = !creator && app.id === "notes" && detail && state.variables.endingConfessionRevealed === true && endingDiaryIds(state).includes(detail.id) ? detail.id : "";
+  const endingDiaryAlreadyRead = !!endingDiaryId && state.variables["endingDiaryRead:"+endingDiaryId] === true;
+  useEffect(() => {
+    if (!endingDiaryId || endingDiaryAlreadyRead) return;
+    const paper = document.querySelector(".native-detail-notes .native-note-paper");
+    const end = paper?.querySelector("[data-ending-diary-end]");
+    if (!paper || !end) return;
+    return observeStoryViews([end], () => noteViewCallbacks.current.onUi?.("endingDiaryRead",endingDiaryId), paper, 0.95);
+  }, [endingDiaryId,endingDiaryAlreadyRead]);
   const read = (i: Item) => {
     if (creator) {
       onEdit(i);
@@ -2166,6 +2207,7 @@ function AppContent({
                   {supplementDraft ? "继续补充日记" : "补充日记"}
                 </button>
               )}
+              {endingDiaryId && <span data-ending-diary-end="true" aria-hidden="true" style={{display:"block",height:8}}/>}
             </NativeDetail>
           ) : (
             <>
