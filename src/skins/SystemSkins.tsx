@@ -1,4 +1,6 @@
 import { endingDiaryItems } from "../ending";
+import { useDiaryEnd } from "../diaryScroll";
+import { useDelayedHint } from "../hintTiming";
 export { WeatherSkin, HealthSkin } from "./CalibratedSystemApps";
 import { AudioPlayer, useTrack } from "../audio";
 import { useSkinState } from "../skinState";
@@ -409,6 +411,8 @@ export function NotesSkin(p: Props) {
   const canWrite = lateDiary ? (lateDiaryDay === 13 || p.ui?.[`day${lateDiaryDay}DiaryReady`] === true) : dayNineDiary ? true : dayEightDiary ? p.ui?.day8DiaryReady === true : daySevenDiary ? p.ui?.day7DiaryReady === true : isDaySix ? p.ui?.day6DiaryReady === true : isDayFive || (!isDayFour && (isDayThree
     ? p.ui?.day3DiaryReady === true
     : instagramExplored && p.virtualTime?.startsWith("2026-02-01") === true));
+  const showAddDiaryHint = useDelayedHint(!saved && canWrite && !writing ? draftKey : "");
+  const diaryEnd = useDiaryEnd(writing && !!typedText, typedText, ".notes-diary-scroll");
   const updateDiaryDraft = (value: string) => { setTypedText(value); p.onUi?.(draftKey, value); };
   const endingReady = p.ui?.endingNotesReady === true;
   const deleted = endingReady && p.ui?.endingConfessionRevealed === true ? endingDiaryItems(p.ui?.endingRoute === "pseudo" ? "pseudo" : "true", p.owner || "机主") : [];
@@ -418,14 +422,15 @@ export function NotesSkin(p: Props) {
   return (
     <div className="catalog-skin native-notes">
       <Header p={p}>
-        {writing && <button onClick={() => setWriting(false)}>取消</button>}
+        {writing && <button onClick={() => { openKeyboard(false); setWriting(false); }}>取消</button>}
       </Header>
       {writing ? (
-        <div className="catalog-scroll" style={{ padding: 20 }}>
+        <div className="catalog-scroll notes-diary-scroll">
           <div style={{ color: "#8e8e93", fontSize: 14, marginBottom: 12 }}>新建备忘录 · {lateDiary ? `2026年2月${lateDiaryDay-1}日` : dayNineDiary ? "2026年2月8日" : dayEightDiary ? "2026年2月7日" : daySevenDiary ? "2026年2月6日" : isDaySix ? "2026年2月5日" : isDayFive ? "2026年2月4日" : isDayFour ? "2026年2月3日" : isDayThree ? "2026年2月2日" : "2026年2月1日"}</div>
           <h2 style={{ fontSize: 20, margin: "0 0 14px" }}>{lateDiary ? `2月${lateDiaryDay-1}日 日记` : dayNineDiary ? "2月8日 日记" : dayEightDiary ? "2月7日 日记" : daySevenDiary ? "2月6日 日记" : isDaySix ? "2月5日 日记" : isDayFive ? "2月4日 日记" : isDayFour ? "2月3日 日记" : isDayThree ? "2月2日 日记" : "2月1日 日记"}</h2>
-          <div style={{ minHeight: 330, whiteSpace: "pre-wrap", lineHeight: 1.7, fontSize: 14, color: "#222" }}>
+          <div className="notes-diary-body">
             {typedText || <span style={{ color: "#aaa" }}>点击下方输入，开始写今天的日记……</span>}
+            <span ref={diaryEnd} className="notes-draft-end" aria-hidden="true" />
           </div>
           {typedText.length < diaryBody.length && (
             <button className="catalog-add" style={{ marginTop: 18, width: "100%" }} onClick={() => { const prefix = typedText; openKeyboard(true, diaryBody.slice(prefix.length), value => updateDiaryDraft(prefix + value)); }}>
@@ -444,7 +449,7 @@ export function NotesSkin(p: Props) {
         </div>
       ) : (
         <>
-          {!saved && canWrite && (
+          {showAddDiaryHint && (
             <div className="notes-add-guide notes-add-toast" role="status">请点击添加备忘录</div>
           )}
           <div className="catalog-scroll">
