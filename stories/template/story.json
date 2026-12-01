@@ -992,7 +992,14 @@
         },
         {
           "id": "d10-intro-1",
-          "body": "我跟爸妈说了。也跟他们说了你现在挺好的，叫他们别着急。",
+          "body": "我跟爸妈说了你出车祸的事情了。",
+          "time": "2026-02-09 15:00",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d10-intro-2",
+          "body": "也跟他们说了你现在挺好的，叫他们别着急。",
           "time": "2026-02-09 15:00",
           "senderId": "shiyu",
           "hidden": true
@@ -11689,7 +11696,7 @@
       ],
       "next": [],
       "once": true,
-      "delayMs": 2000,
+      "delayMs": 1000,
       "x": 6020,
       "y": 780
     },
@@ -11712,7 +11719,7 @@
         "d9-shiyu-send-3"
       ],
       "once": true,
-      "delayMs": 2000,
+      "delayMs": 1000,
       "x": 6020,
       "y": 840
     },
@@ -11754,7 +11761,7 @@
       ],
       "next": [],
       "once": true,
-      "delayMs": 2000,
+      "delayMs": 1000,
       "x": 6020,
       "y": 960
     },
@@ -11775,7 +11782,7 @@
       ],
       "next": [],
       "once": true,
-      "delayMs": 2000,
+      "delayMs": 1000,
       "x": 6020,
       "y": 1020
     },
@@ -11798,7 +11805,7 @@
         "d9-shiyu-send-7"
       ],
       "once": true,
-      "delayMs": 2000,
+      "delayMs": 1000,
       "x": 6020,
       "y": 1080
     },
@@ -11858,7 +11865,9 @@
           "value": "KakaoTalk:申惟发来了消息"
         }
       ],
-      "next": [],
+      "next": [
+        "d10-intro-next"
+      ],
       "once": true,
       "x": 6020,
       "y": 1240
@@ -11944,7 +11953,7 @@
         "d10-answer-2"
       ],
       "once": true,
-      "delayMs": 2000,
+      "delayMs": 1000,
       "x": 6500,
       "y": 130
     },
@@ -12008,7 +12017,7 @@
       ],
       "next": [],
       "once": true,
-      "delayMs": 2000,
+      "delayMs": 1000,
       "x": 6500,
       "y": 325
     },
@@ -12051,7 +12060,7 @@
       ],
       "next": [],
       "once": true,
-      "delayMs": 2000,
+      "delayMs": 1000,
       "x": 6500,
       "y": 455
     },
@@ -12114,7 +12123,7 @@
       ],
       "next": [],
       "once": true,
-      "delayMs": 2000,
+      "delayMs": 1000,
       "x": 6500,
       "y": 650
     },
@@ -12217,7 +12226,7 @@
       ],
       "next": [],
       "once": true,
-      "delayMs": 2000,
+      "delayMs": 1000,
       "x": 6960,
       "y": 910
     },
@@ -12260,7 +12269,7 @@
       ],
       "next": [],
       "once": true,
-      "delayMs": 2000,
+      "delayMs": 1000,
       "x": 6960,
       "y": 1040
     },
@@ -12305,7 +12314,7 @@
         "d11-answer-4"
       ],
       "once": true,
-      "delayMs": 2000,
+      "delayMs": 1000,
       "x": 6960,
       "y": 1170
     },
@@ -12371,7 +12380,7 @@
         "d11-answer-6"
       ],
       "once": true,
-      "delayMs": 2000,
+      "delayMs": 1000,
       "x": 6960,
       "y": 1365
     },
@@ -12610,7 +12619,7 @@
       ],
       "next": [],
       "once": true,
-      "delayMs": 2000,
+      "delayMs": 1000,
       "x": 7880,
       "y": 1820
     },
@@ -12700,7 +12709,7 @@
         "d14-answer-2"
       ],
       "once": true,
-      "delayMs": 2000,
+      "delayMs": 1000,
       "x": 8340,
       "y": 65
     },
@@ -12781,6 +12790,11 @@
           "type": "unlock",
           "key": "d14-player-3",
           "value": true
+        },
+        {
+          "type": "variable",
+          "key": "d14Phase",
+          "value": "free"
         }
       ],
       "next": [],
@@ -12990,6 +13004,27 @@
       "once": true,
       "x": 8340,
       "y": 975
+    },
+    {
+      "id": "d10-intro-next",
+      "label": "第十天 · 第二条消息",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d10-intro-2",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "delayMs": 1000,
+      "x": 6150,
+      "y": 1290
     }
   ],
   "tests": [
@@ -13388,6 +13423,9 @@
           "target": "2026-02-09"
         },
         {
+          "advanceMs": 1000
+        },
+        {
           "event": "d10-player-reply",
           "target": "1"
         },
@@ -13441,7 +13479,8 @@
         "d10-player-4",
         "d10-player-5",
         "d10-shiyu-5",
-        "d10-diary"
+        "d10-diary",
+        "d10-intro-2"
       ]
     },
     {

@@ -150,10 +150,10 @@ export function MymyKakao(p: SkinProps) {
   const lateIndex = Number(p.ui?.[`d${lateChatDay}ReplyCount`] ?? 0);
   const latePhase = p.ui?.[`d${lateChatDay}Phase`];
   const hasAnswer = (i: number) => p.items.some(item => item.id === `d${lateChatDay}-shiyu-${i}`);
-  const lateMax = lateChatDay === 10 ? (lateIndex === 0 ? 1 : lateIndex === 1 ? (hasAnswer(2) ? 2 : 1) : lateIndex === 2 ? (hasAnswer(3) ? 3 : 2) : lateIndex === 3 ? (hasAnswer(4) ? 5 : 3) : 5) :
+  const lateMax = lateChatDay === 10 ? (latePhase === "diary" || latePhase === "explore" ? 0 : lateIndex === 0 ? (p.items.some(item => item.id === "d10-intro-2") ? 1 : 0) : lateIndex === 1 ? (hasAnswer(2) ? 2 : 1) : lateIndex === 2 ? (hasAnswer(3) ? 3 : 2) : lateIndex === 3 ? (hasAnswer(4) ? 5 : 3) : 5) :
     lateChatDay === 11 ? (latePhase === "chat" ? (lateIndex === 0 ? 1 : lateIndex === 1 ? (hasAnswer(1) ? 2 : 1) : lateIndex === 2 ? (hasAnswer(2) ? 3 : 2) : 3) : latePhase === "final" ? 4 : 0) :
     lateChatDay === 13 ? (latePhase === "chat" ? 1 : 0) :
-    lateChatDay === 14 ? (latePhase === "failed" ? 6 : latePhase === "free" ? 3 : lateIndex === 0 ? 1 : hasAnswer(3) ? 3 : 1) : 0;
+    lateChatDay === 14 ? (latePhase === "failed" ? 6 : latePhase === "free" || latePhase === "profile" ? 3 : lateIndex === 0 ? 1 : hasAnswer(3) ? 3 : 1) : 0;
   const activeReplyIndex = lateChat ? lateIndex : dayNineChatEnabled ? dayNineReplyIndex : dayEightChatEnabled ? dayEightReplyIndex : daySevenChatEnabled ? daySevenReplyIndex : daySixChatEnabled ? daySixReplyIndex
     : dayFiveChatEnabled ? dayFiveReplyIndex : replyIndex;
   const maxReplies = lateChat ? lateMax : dayNineChatEnabled ? dayNineMaxReplies : dayEightChatEnabled ? (p.ui?.d8AfterDiary === true ? 8 : 5)
@@ -269,8 +269,8 @@ export function MymyKakao(p: SkinProps) {
   };
   const showReplyKeyboard = () => {
     if (p.creator || p.appId !== "kakao" || activeReplyIndex >= maxReplies || draft === fixedReply) return;
-    setDraft("");
-    openKeyboard(true, fixedReply, setDraft);
+    const prefix = fixedReply.startsWith(draft) ? draft : "";
+    openKeyboard(true, fixedReply.slice(prefix.length), value => setDraft(prefix + value));
   };
   const replyTime = typeof p.ui?.replyTime === "string" ? p.ui.replyTime : "";
   const day2ReplyTime = typeof p.ui?.day2ReplyTime === "string" ? p.ui.day2ReplyTime : "";
@@ -672,13 +672,13 @@ export function MymyInstagram(p: SkinProps) {
     ? Math.max(1, Math.floor((parsedDate - startDate) / 86400000) + 1)
     : 1;
   const allPosts = p.items.filter((i) => i.folder !== "私信" && i.meta.story !== "true" &&
-    !(p.ui?.d14ProfileCleared === true && (i.meta.profileKey || i.meta.handle || i.sender) === "shinyu1107"));
+    !(p.ui?.d14ProfileCleared === true && [i.meta.profileKey,i.meta.handle,i.sender].some(value => value === "shinyu1107" || value === "shinyu1109")));
   useEffect(() => {
     if (p.ui?.d14ProfileCleared === true) {
       setSelectedProfile("shinyu1107");
       setTab("个人主页");
     }
-  }, []);
+  }, [p.ui?.d14ProfileCleared]);
 
   const unlockedPosts = allPosts.filter((i) => Number(i.meta.unlockDay || 1) <= currentDay);
   // The player's complete posting history is always visible; only external accounts unlock by day.

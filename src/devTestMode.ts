@@ -41,7 +41,7 @@ function unlockSocialPostsThrough(work: Work, state: Runtime, day: number) {
   const next = structuredClone(state);
   for (const item of Object.values(work.data).flat()) {
     const unlockDay = Number(item.meta.unlockDay);
-    if (unlockDay > 0 && unlockDay <= day && !next.unlocked.includes(item.id))
+    if (item.id !== "d11-dinner-post" && unlockDay > 0 && unlockDay <= day && !next.unlocked.includes(item.id))
       next.unlocked.push(item.id);
   }
   return next;

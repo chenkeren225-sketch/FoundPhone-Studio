@@ -276,11 +276,11 @@ function PhoneRuntime({
     s.ui?.notes?.day9DiarySaved === true ? "" : "diary";
   const lateDay = ["2026-02-09","2026-02-10","2026-02-11","2026-02-12","2026-02-13"].indexOf(s.date || "") + 10;
   const latePhase = String(s.variables[`d${lateDay}Phase`] || "");
-  const lateDayHint = lateDay === 10 ? (latePhase === "diary" ? (s.ui?.notes?.day10DiarySaved === true ? "" : "diary") : Number(s.ui?.kakao?.d10ReplyCount ?? 0) === 0 ? "chat" : "") :
+  const lateDayHint = lateDay >= 10 && lateDay <= 13 && latePhase === "explore" ? "timedExplore" : lateDay === 10 ? (latePhase === "diary" ? (s.ui?.notes?.day10DiarySaved === true ? "" : "diary") : Number(s.ui?.kakao?.d10ReplyCount ?? 0) === 0 ? "chat" : "") :
     lateDay === 11 ? (latePhase === "ig" ? "ig" : latePhase === "chat" || latePhase === "final" ? "chat" : latePhase === "diary" ? "diary" : !latePhase ? "read" : "") :
     lateDay === 12 ? (latePhase === "diary" ? "diary" : !latePhase ? "read" : "") :
     lateDay === 13 ? (latePhase === "chat" ? "chat" : s.ui?.notes?.day13DiarySaved === true ? "" : "diary") :
-    lateDay === 14 ? (s.variables.d14MainFinished === true ? "finish" : latePhase === "free" ? "free" : latePhase === "failed" ? "chat" : Number(s.ui?.kakao?.d14ReplyCount ?? 0) === 0 ? "chat" : "") : "";
+    lateDay === 14 ? (s.variables.d14MainFinished === true ? "finish" : latePhase === "free" || latePhase === "profile" ? "free" : latePhase === "failed" ? (Number(s.ui?.kakao?.d14ReplyCount ?? 0) >= 6 ? "" : "chat") : Number(s.ui?.kakao?.d14ReplyCount ?? 0) === 0 ? "chat" : "") : "";
   const dayFiveQuestionSent =
     s.date === "2026-02-04" &&
     Number(s.ui?.kakao?.d5ReplyCount ?? 0) >= 3 &&
@@ -356,6 +356,12 @@ function PhoneRuntime({
             work.nodes.some(node => node.id === "d10-start" && node.actions.some(a => a.type === "unlock" && a.key === "d10-intro-1"))) {
             restored = dispatch(work, { ...restored, completed: restored.completed.filter(id => id !== "d10-start") }, "__day10__", "2026-02-09");
           }
+          if (restored.date === "2026-02-09" && restored.unlocked.includes("d10-intro-1") && !restored.unlocked.includes("d10-intro-2")) {
+            restored = { ...restored, unlocked: [...restored.unlocked,"d10-intro-2"] };
+          }
+          if (restored.date === "2026-02-13" && Number(restored.ui?.kakao?.d14ReplyCount ?? 0) >= 3 && !restored.variables.d14Phase) {
+            restored = setLateStoryPhase(restored,14,"free");
+          }
           setOwn(restored);
           if (!devTestMode) setSaveMenu(true);
         }
@@ -412,7 +418,10 @@ function PhoneRuntime({
         typeof dayEightExploreStart === "number" && previous.ui?.notes?.day8DiaryReady !== true;
       const dayNineExploreStart = previous.variables.d9ExploreStartedAt;
       const dayNineExploreActive = previous.date === "2026-02-08" && typeof dayNineExploreStart === "number";
-      if (locked && !dayFourExploreActive && !dayFiveExploreActive && !daySixExploreActive && !daySevenExploreActive && !dayEightExploreActive && !dayNineExploreActive) return;
+      const lateExploreDay = ["2026-02-09","2026-02-10","2026-02-11","2026-02-12"].indexOf(previous.date || "") + 10;
+      const lateExploreStart = previous.variables[`d${lateExploreDay}ExploreStartedAt`];
+      const lateExploreActive = lateExploreDay >= 10 && previous.variables[`d${lateExploreDay}Phase`] === "explore" && typeof lateExploreStart === "number";
+      if (locked && !dayFourExploreActive && !dayFiveExploreActive && !daySixExploreActive && !daySevenExploreActive && !dayEightExploreActive && !dayNineExploreActive && !lateExploreActive) return;
       const next = advance(work, previous, elapsed, realMsPerGameMinute);
       if (app === "kakao") next.notifications = previous.notifications;
       const gameMinute = (state: Runtime) => {
@@ -481,6 +490,18 @@ function PhoneRuntime({
         Math.floor((next.elapsedMs ?? 0) / 5000) !==
           Math.floor((previous.elapsedMs ?? 0) / 5000);
       if (changed || (dayFiveTimeMet && previous.variables.d5ExploreTimeMet !== true) || dayFourExploreFinished || dayFiveExploreFinished || daySixExploreFinished || daySevenExploreFinished || dayEightExploreFinished || dayNineExploreFinished) update(next);
+      if (lateExploreActive && typeof lateExploreStart === "number" && elapsedGameMinutes(lateExploreStart) >= 120 && lateDayTimer.current === undefined) {
+        const nextDay = lateExploreDay + 1;
+        const date = "2026-02-" + String(nextDay - 1).padStart(2,"0");
+        const labels: Record<number,string> = {11:"第十一天",12:"第十二天",13:"第十三天",14:"第十四天"};
+        darkenForNextDay(labels[nextDay]);
+        lateDayTimer.current = window.setTimeout(() => {
+          update(dispatch(work, { ...runtimeRef.current, notifications: [] }, `__day${nextDay}__`, date));
+          lateDayTimer.current = undefined;
+          setScreenOff(false);
+          setDayTransitionLabel("");
+        }, 3000);
+      }
       if (dayNineExploreFinished && dayNineTransitionTimer.current === undefined) {
         darkenForNextDay("第十天");
         dayNineTransitionTimer.current = window.setTimeout(() => {
@@ -525,6 +546,18 @@ function PhoneRuntime({
       update(next);
     }
   };
+  function setLateStoryPhase(state: Runtime, day: number, phase: string): Runtime {
+    const [hour, minute] = state.time.split(":").map(Number);
+    return {
+      ...state,
+      variables: { ...state.variables, [`d${day}Phase`]: phase,
+        ...(phase === "explore" ? { [`d${day}ExploreStartedAt`]: hour * 60 + minute } : {}) },
+      ui: { ...state.ui,
+        notes: { ...state.ui?.notes, [`day${day}DiaryReady`]: phase === "diary" },
+        kakao: { ...state.ui?.kakao, [`d${day}Phase`]: phase },
+      },
+    };
+  }
   const closeCurrentApp = () => {
     const currentDay = runtimeRef.current;
     activeAppRef.current = "";
@@ -563,43 +596,16 @@ function PhoneRuntime({
       setApp("");
       setKeyboard(false);
       const phase = String(currentDay.variables[`d${lateDate}Phase`] || "");
-      const changePhase = (value: string) => update({
-        ...currentDay,
-        variables: { ...currentDay.variables, [`d${lateDate}Phase`]: value },
-        ui: { ...currentDay.ui,
-          notes: { ...currentDay.ui?.notes, [`day${lateDate}DiaryReady`]: value === "diary" },
-          kakao: { ...currentDay.ui?.kakao, [`d${lateDate}Phase`]: value },
-        },
-      });
-      const nextDay = (day: number, date: string, label: string) => {
-        if (lateDayTimer.current !== undefined) return;
-        lateDayTimer.current = window.setTimeout(() => {
-          darkenForNextDay(label);
-          lateDayTimer.current = window.setTimeout(() => {
-            update(dispatch(work, { ...runtimeRef.current, notifications: [] }, `__day${day}__`, date));
-            lateDayTimer.current = undefined;
-            setScreenOff(false);
-            setDayTransitionLabel("");
-          }, 3000);
-        }, 3000);
-      };
-      if (lateDate === 10) {
-        if (app === "kakao" && !phase && chatViewed("d10-shiyu-5")) changePhase("diary");
-        else if (app === "notes" && currentDay.ui?.notes?.day10DiarySaved === true) nextDay(11,"2026-02-10","第十一天");
-      } else if (lateDate === 11) {
-        if (app === "kakao" && !phase && chatViewed("d11-intro-1") && chatViewed("d11-intro-2")) changePhase("ig");
-        else if (app === "instagram" && phase === "ig" && hasStoryView(currentDay, "instagram", "d11-dinner-post")) changePhase("chat");
-        else if (app === "kakao" && phase === "chat" && chatViewed("d11-shiyu-4")) changePhase("diary");
-        else if (app === "notes" && phase === "diary" && currentDay.ui?.notes?.day11DiarySaved === true) changePhase("final");
-        else if (app === "kakao" && phase === "final" && chatViewed("d11-shiyu-6")) nextDay(12,"2026-02-11","第十二天");
-      } else if (lateDate === 12) {
-        if (app === "kakao" && !phase && chatViewed("d12-intro-14")) changePhase("diary");
-        else if (app === "notes" && currentDay.ui?.notes?.day12DiarySaved === true) nextDay(13,"2026-02-12","第十三天");
-      } else if (lateDate === 13) {
-        if (app === "notes" && currentDay.ui?.notes?.day13DiarySaved === true && !phase) changePhase("chat");
-        else if (app === "kakao" && chatViewed("d13-shiyu-1")) nextDay(14,"2026-02-13","第十四天");
-      } else if (lateDate === 14 && app === "instagram" && phase === "free" && hasStoryView(currentDay, "instagram", "d14-cleared-profile")) {
-        changePhase("failed");
+      if (app === "notes" && (lateDate === 10 || lateDate === 12) && phase === "diary" && currentDay.ui?.notes?.[`day${lateDate}DiarySaved`] === true) {
+        update(setLateStoryPhase(currentDay, lateDate, "explore"));
+      } else if (app === "instagram" && lateDate === 11 && phase === "ig" && hasStoryView(currentDay, "instagram", "d11-dinner-post")) {
+        update(setLateStoryPhase(currentDay, 11, "chat"));
+      } else if (app === "notes" && lateDate === 11 && phase === "diary" && currentDay.ui?.notes?.day11DiarySaved === true) {
+        update(setLateStoryPhase(currentDay, 11, "final"));
+      } else if (app === "notes" && lateDate === 13 && !phase && currentDay.ui?.notes?.day13DiarySaved === true) {
+        update(setLateStoryPhase(currentDay, 13, "chat"));
+      } else if (app === "instagram" && lateDate === 14 && (phase === "free" || phase === "profile") && hasStoryView(currentDay, "instagram", "d14-cleared-profile")) {
+        update(setLateStoryPhase(currentDay, 14, "failed"));
       }
       return;
     }
@@ -609,35 +615,13 @@ function PhoneRuntime({
         if (app === "notes" && currentDay.ui?.notes?.day9DiarySaved === true && currentDay.variables.d9ChatReady !== true) {
           const next = dispatch(work, currentDay, "d9-notes-exited", "");
           update({ ...next, ui: { ...next.ui, kakao: { ...next.ui?.kakao, d9AfterDiary: true } } });
-        } else if (app === "kakao" && chatViewed("d9-shiyu-7") && typeof currentDay.variables.d9ExploreStartedAt !== "number") {
-          const [hour, minute] = currentDay.time.split(":").map(Number);
-          update({ ...currentDay, variables: { ...currentDay.variables, d9ExploreStartedAt: hour * 60 + minute } });
         }
       }
       return;
     }
     if (!creator && currentDay.date === "2026-02-07") {
       setApp("");
-      if (app === "kakao" && chatViewed("d8-shiyu-6")) {
-        if (dayEightTransitionTimer.current !== undefined) return;
-        dayEightTransitionTimer.current = window.setTimeout(() => {
-          darkenForNextDay("第九天");
-          dayEightTransitionTimer.current = window.setTimeout(() => {
-            update(dispatch(work, { ...runtimeRef.current, notifications: [] }, "__day9__", "2026-02-08"));
-            dayEightTransitionTimer.current = undefined;
-            setScreenOff(false);
-            setDayTransitionLabel("");
-          }, 3000);
-        }, 3000);
-      } else if (app === "kakao" && chatViewed("d8-shiyu-3") &&
-        typeof currentDay.variables.d8ExploreStartedAt !== "number"
-      ) {
-        const [hour, minute] = currentDay.time.split(":").map(Number);
-        update({
-          ...currentDay,
-          variables: { ...currentDay.variables, d8ExploreStartedAt: hour * 60 + minute },
-        });
-      } else if (app === "notes" && currentDay.ui?.notes?.day8DiarySaved === true && currentDay.ui?.kakao?.d8AfterDiary !== true) {
+      if (app === "notes" && currentDay.ui?.notes?.day8DiarySaved === true && currentDay.ui?.kakao?.d8AfterDiary !== true) {
         update({
           ...currentDay,
           ui: { ...currentDay.ui, kakao: { ...currentDay.ui?.kakao, d8AfterDiary: true } },
@@ -718,11 +702,6 @@ function PhoneRuntime({
       currentDay.variables.d3VideoWatched === true &&
       currentDay.unlocked.includes("d3-mango-video") &&
       currentDay.variables.d3VideoFinished !== true;
-    const finishedDayFourKakao =
-      app === "kakao" &&
-      runtimeRef.current.date === "2026-02-03" &&
-      chatViewed("d4-shiyu-10") &&
-      runtimeRef.current.variables.d4KakaoExited !== true;
     const finishedDayFourNotes =
       app === "notes" &&
       runtimeRef.current.date === "2026-02-03" &&
@@ -736,25 +715,8 @@ function PhoneRuntime({
       runtimeRef.current.ui?.notes?.day5DiarySaved === true &&
       runtimeRef.current.variables.d5NotesExited !== true;
     setApp("");
-    if (
-      app === "kakao" &&
-      currentDay.date === "2026-02-02" &&
-      chatViewed("d3-shiyu-evening-03") &&
-      currentDay.ui?.notes?.day3DiaryReady !== true
-    ) {
-      update({
-        ...currentDay,
-        ui: { ...currentDay.ui, notes: { ...currentDay.ui?.notes, day3DiaryReady: true } },
-      });
-      setBanner("");
-      setExploreHint(true);
-    }
     if (finishedDayThreePhotos) {
       event("__d3-album-exited__", "d3-mango-video");
-    }
-    if (finishedDayFourKakao) {
-      event("d4-kakao-exited", "");
-      window.setTimeout(() => setExploreHint(true), 500);
     }
     if (finishedDayFourNotes) {
       const current = runtimeRef.current;
@@ -836,13 +798,14 @@ function PhoneRuntime({
     if (!work.apps.some((a) => a.id === id && a.installed)) return;
     if (!creator && id === "instagram") {
       const current = runtimeRef.current;
-      if (current.date === "2026-02-10" && current.variables.d11Phase === "ig" && !current.unlocked.includes("d11-dinner-post")) {
+      if (current.date === "2026-02-10" && current.variables.d11Phase === "ig" && typeof current.ui?.instagram?.d11PostTime !== "string") {
         const next = dispatch(work, current, "d11-ig-open", "");
         update({ ...next, ui: { ...next.ui, instagram: { ...next.ui?.instagram, mymyTab: "主页", d11PostTime: current.date + " " + current.time } } });
       }
-      if (current.date === "2026-02-13" && current.variables.d14Phase === "free") {
-        update({ ...current, variables: { ...current.variables, d14ProfileCleared: true },
-          ui: { ...current.ui, instagram: { ...current.ui?.instagram, d14ProfileCleared: true, mymyTab: "个人主页" } } });
+      if (current.date === "2026-02-13" && ["free","profile"].includes(String(current.variables.d14Phase))) {
+        const next = setLateStoryPhase(current,14,"profile");
+        update({ ...next, variables: { ...next.variables, d14ProfileCleared: true },
+          ui: { ...next.ui, instagram: { ...next.ui?.instagram, d14ProfileCleared: true, mymyTab: "个人主页" } } });
       }
     }
     if (!creator && id === "notes" && runtimeRef.current.variables.d2InstagramExplored === true) {
@@ -981,6 +944,50 @@ function PhoneRuntime({
     setBanner("");
     setExploreHint(true);
   }, [creator, locked, dayNineHint]);
+  // Hand-written exchanges advance as soon as the last authored answer arrives.
+  // Read-only scenes still require viewing the actual chat, never just opening the app.
+  useEffect(() => {
+    if (creator || locked || screenOff || !ready || saveMenu) return;
+    const current = runtimeRef.current;
+    const has = (id: string) => current.unlocked.includes(id);
+    const viewed = (id: string) => hasStoryView(current, "kakao", id);
+    const [hour, minute] = current.time.split(":").map(Number);
+    const now = hour * 60 + minute;
+    const phase = String(current.variables[`d${lateDay}Phase`] || "");
+    if (current.date === "2026-02-02" && has("d3-shiyu-evening-03") && current.ui?.notes?.day3DiaryReady !== true) {
+      update({ ...current, ui: { ...current.ui, notes: { ...current.ui?.notes, day3DiaryReady: true } } });
+      setBanner(""); setExploreHint(true);
+    } else if (current.date === "2026-02-03" && viewed("d4-shiyu-10") && current.variables.d4KakaoExited !== true) {
+      update(dispatch(work,current,"d4-kakao-exited","")); setBanner(""); setExploreHint(true);
+    } else if (current.date === "2026-02-07" && has("d8-shiyu-6") && dayEightTransitionTimer.current === undefined) {
+      dayEightTransitionTimer.current = window.setTimeout(() => {
+        darkenForNextDay("第九天");
+        dayEightTransitionTimer.current = window.setTimeout(() => {
+          update(dispatch(work, { ...runtimeRef.current, notifications: [] }, "__day9__", "2026-02-08"));
+          dayEightTransitionTimer.current = undefined;
+          setScreenOff(false); setDayTransitionLabel("");
+        },3000);
+      },3000);
+    } else if (current.date === "2026-02-07" && has("d8-shiyu-3") && typeof current.variables.d8ExploreStartedAt !== "number") {
+      update({ ...current, variables: { ...current.variables, d8ExploreStartedAt: now } });
+    } else if (current.date === "2026-02-08" && has("d9-shiyu-7") && typeof current.variables.d9ExploreStartedAt !== "number") {
+      update({ ...current, variables: { ...current.variables, d9ExploreStartedAt: now } });
+    } else if (lateDay === 10 && !phase && has("d10-shiyu-5")) {
+      update(setLateStoryPhase(current,10,"diary"));
+    } else if (lateDay === 11 && !phase && viewed("d11-intro-1") && viewed("d11-intro-2")) {
+      update(setLateStoryPhase(current,11,"ig"));
+    } else if (lateDay === 11 && phase === "chat" && has("d11-shiyu-4")) {
+      update(setLateStoryPhase(current,11,"diary"));
+    } else if (lateDay === 11 && phase === "final" && has("d11-shiyu-6")) {
+      update(setLateStoryPhase(current,11,"explore"));
+    } else if (lateDay === 12 && !phase && viewed("d12-intro-14")) {
+      update(setLateStoryPhase(current,12,"diary"));
+    } else if (lateDay === 13 && phase === "chat" && has("d13-shiyu-1")) {
+      update(setLateStoryPhase(current,13,"explore"));
+    } else if (lateDay === 14 && !phase && Number(current.ui?.kakao?.d14ReplyCount ?? 0) >= 3) {
+      update(setLateStoryPhase(current,14,"free"));
+    }
+  }, [creator, locked, screenOff, ready, saveMenu, s.date, s.unlocked, s.ui, lateDay, latePhase]);
   useEffect(() => {
     const key = lateDay + ":" + latePhase + ":" + lateDayHint;
     if (creator || locked || !lateDayHint || lateDayHintShown.current === key) return;
@@ -1265,6 +1272,7 @@ function PhoneRuntime({
                 chat: "请打开 KakaoTalk，给申惟发信息。",
                 ig: "请打开 Instagram，查看动态。",
                 free: "此段为自由时间，请自由探索手机中的其他软件。",
+                timedExplore: "此段为自由时间，请自由探索手机中的其他软件。",
                 finish: "主线交互剧情已结束，请寻找" + work.phone.owner + "丢失的记忆",
               }[lateDayHint]) : dayNineHint ? ({
                 diary: "请完成今日日记。",
@@ -1286,6 +1294,7 @@ function PhoneRuntime({
                 chat: "请点击键盘输入消息。",
                 ig: "浏览主页的帖子。",
                 free: "",
+                timedExplore: "两小时后手机将自动息屏。",
                 finish: "",
               }[lateDayHint]) : dayNineHint ? ({
                 diary: "打开备忘录，添加并保存日记。",
@@ -1405,8 +1414,7 @@ function PhoneRuntime({
                       event(`d${day}-player-reply`, String(value));
                       if (day === 14 && Number(value) === 3) {
                         const state = runtimeRef.current;
-                        update({ ...state, variables: { ...state.variables, d14Phase: "free" },
-                          ui: { ...state.ui, kakao: { ...state.ui?.kakao, d14Phase: "free" } } });
+                        update(setLateStoryPhase(state,14,"free"));
                       }
                     }
                     if (app === "kakao" && key === "d9ReplyCount") {
