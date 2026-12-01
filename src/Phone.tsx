@@ -249,7 +249,7 @@ function PhoneRuntime({
   const dayThreeDiaryReady = s.date === "2026-02-02" && s.ui?.notes?.day3DiaryReady === true;
   const dayFiveSupplementReady = s.date === "2026-02-04" && s.variables.d5ExploreCompleted === true;
   const dayFourKktReady = s.date === "2026-02-03" && s.unlocked.includes("d4-shiyu-04");
-  const daySixKktReady = s.date === "2026-02-05" && s.unlocked.includes("d6-msg-15") && s.variables.d6KakaoExited !== true;
+  const daySixKktReady = s.date === "2026-02-05" && s.unlocked.includes("d6-msg-08") && s.variables.d6KakaoExited !== true;
   const daySevenHint = s.date !== "2026-02-06" ? "" :
     s.ui?.notes?.day7DiarySaved === true ? "" :
     s.ui?.notes?.day7DiaryReady === true ? "diary" :
@@ -276,9 +276,25 @@ function PhoneRuntime({
         if (!active) return;
         if (saved && (
           saved.state.revision === work.updatedAt ||
-          (work.updatedAt === 18 && saved.state.revision === 17 && work.nodes.some((node) => node.id === "d7-share-notes"))
+          (work.updatedAt === 19 && [17, 18].includes(saved.state.revision) &&
+            work.nodes.some((node) => node.id === "d6-evening-message"))
         )) {
           let restored = { ...saved.state, revision: work.updatedAt };
+          if (saved.state.revision < 19 && restored.date === "2026-02-05" &&
+            !restored.read.includes("d6-diary") && restored.ui?.notes?.day6DiarySaved !== true &&
+            work.nodes.some((node) => node.id === "d6-evening-message")
+          ) {
+            const replayIds = ["d6-msg-09", "d6-msg-10", "d6-msg-11", "d6-msg-12", "d6-msg-13", "d6-msg-14", "d6-msg-15"];
+            restored = dispatch(work, {
+              ...restored,
+              unlocked: restored.unlocked.filter((id) => !replayIds.includes(id)),
+              read: restored.read.filter((id) => !replayIds.includes(id)),
+              completed: restored.completed.filter((id) => !["d6-start", "d6-kakao-exited"].includes(id)),
+              notifications: [],
+              variables: { ...restored.variables, d6KakaoExited: false },
+              ui: { ...restored.ui, notes: { ...restored.ui?.notes, day6DiaryReady: false } },
+            }, "__day6__", "2026-02-05");
+          }
           if (restored.date === "2026-02-06" && !restored.unlocked.includes("d7-msg-01") &&
             work.nodes.some((node) => node.id === "d7-share-notes")
           ) {
@@ -472,7 +488,7 @@ function PhoneRuntime({
           dayFiveTransitionTimer.current = window.setTimeout(() => {
             const current = runtimeRef.current;
             const nextDay = dispatch(work, { ...current, notifications: [] }, "__day6__", "2026-02-05");
-            update({ ...nextDay, date: "2026-02-05", time: "21:30", clockRemainderMs: 0 });
+            update(nextDay);
             dayFiveTransitionTimer.current = undefined;
             setScreenOff(false);
             setDayTransitionLabel("");
@@ -517,28 +533,28 @@ function PhoneRuntime({
     }
     if (currentDay.date === "2026-02-05") {
       setApp("");
-      if (currentDay.date === "2026-02-05") {
-        if (app === "kakao" && currentDay.variables.d6KakaoExited !== true) {
-          const next = dispatch(work, currentDay, "d6-kakao-exited", "");
-          update({ ...next, ui: { ...next.ui, notes: { ...next.ui?.notes, day6DiaryReady: true } } });
-          setExploreHint(true);
-        } else if (
-          app === "notes" &&
-          currentDay.ui?.notes?.day6DiarySaved === true &&
-          currentDay.variables.d6KakaoExited === true &&
-          currentDay.variables.d6ExploreStarted !== true &&
-          currentDay.variables.d6ExploreCompleted !== true
-        ) {
-          update({
-            ...currentDay,
-            variables: {
-              ...currentDay.variables,
-              d6ExploreStarted: true,
-              d6ExploreStartedAt: Number(currentDay.time.slice(0, 2)) * 60 + Number(currentDay.time.slice(3, 5)),
-            },
-          });
-          setExploreHint(true);
-        }
+      if (app === "kakao" && currentDay.unlocked.includes("d6-msg-15") &&
+        currentDay.variables.d6KakaoExited !== true
+      ) {
+        const next = dispatch(work, currentDay, "d6-kakao-exited", "");
+        update({ ...next, ui: { ...next.ui, notes: { ...next.ui?.notes, day6DiaryReady: true } } });
+        setExploreHint(true);
+      } else if (
+        app === "notes" &&
+        currentDay.ui?.notes?.day6DiarySaved === true &&
+        currentDay.variables.d6KakaoExited === true &&
+        currentDay.variables.d6ExploreStarted !== true &&
+        currentDay.variables.d6ExploreCompleted !== true
+      ) {
+        update({
+          ...currentDay,
+          variables: {
+            ...currentDay.variables,
+            d6ExploreStarted: true,
+            d6ExploreStartedAt: Number(currentDay.time.slice(0, 2)) * 60 + Number(currentDay.time.slice(3, 5)),
+          },
+        });
+        setExploreHint(true);
       }
       return;
     }
@@ -809,7 +825,7 @@ function PhoneRuntime({
     if (!exploreHint) return;
     const timer = window.setTimeout(() => setExploreHint(false), 4500);
     return () => window.clearTimeout(timer);
-  }, [exploreHint, dayFiveSupplementReady, daySevenHint]);
+  }, [exploreHint, dayFiveSupplementReady, daySevenHint, s.variables.d6KakaoExited]);
   const resetTransientTestState = () => {
     if (dayOneExitTimer.current) window.clearTimeout(dayOneExitTimer.current);
     dayOneNoteRead.current = false;
@@ -1009,9 +1025,9 @@ function PhoneRuntime({
           }}
         >
           {screenOff && (
-            <div className="phone-screen-off" aria-hidden="true">
+            <div className={`phone-screen-off${dayTransitionLabel === "第五天" ? " phone-screen-off-short" : ""}`} aria-hidden="true">
               {dayTransitionLabel && (
-                <span className={`phone-day-title${dayTransitionLabel === "第五天" ? " phone-day-title-short" : ""}`}>
+                <span className="phone-day-title">
                   {dayTransitionLabel}
                 </span>
               )}
@@ -1076,7 +1092,7 @@ function PhoneRuntime({
                 notes: "康复评估的注意事项已更新。",
                 explore: "三小时后需要完成日记。",
                 diary: "打开备忘录，添加并保存日记。",
-              }[daySevenHint]) : s.date === "2026-02-05" ? (s.variables.d6ExploreStarted === true ? "三小时后手机将自动息屏。" : s.variables.d6KakaoExited === true ? "使用备忘录完成并保存日记。" : "聊天内容已经自动更新，不需要回复。") : s.date === "2026-02-02" && dayThreeDiaryReady ? "今天的记录可以保存在备忘录里。" : s.date === "2026-02-02" && dayThreeVideoReady ? "视频播放结束后，时间会推进到晚上。" : s.date === "2026-02-02" ? "18:00 会有新的内容出现。" : s.date === "2026-02-03" && s.variables.d4ExploreStarted === true ? "三小时后手机将自动息屏。" : dayFiveSupplementReady ? "打开今天的日记继续填写。" : s.date === "2026-02-04" && s.variables.d5ExploreStarted === true ? "三小时后需要补充日记。" : s.date === "2026-02-03" && s.variables.d4KakaoExited === true ? "今日日记" : s.date === "2026-02-03" && dayFourKktReady ? "聊天内容已经自动更新，不需要回复。" : "探索期间，时间将继续流逝。"}</span>
+              }[daySevenHint]) : s.date === "2026-02-05" ? (s.variables.d6ExploreStarted === true ? "三小时后手机将自动息屏。" : s.variables.d6KakaoExited === true ? "使用备忘录完成并保存日记。" : "请先查看白天的消息，晚些时候会收到新消息。") : s.date === "2026-02-02" && dayThreeDiaryReady ? "今天的记录可以保存在备忘录里。" : s.date === "2026-02-02" && dayThreeVideoReady ? "视频播放结束后，时间会推进到晚上。" : s.date === "2026-02-02" ? "18:00 会有新的内容出现。" : s.date === "2026-02-03" && s.variables.d4ExploreStarted === true ? "三小时后手机将自动息屏。" : dayFiveSupplementReady ? "打开今天的日记继续填写。" : s.date === "2026-02-04" && s.variables.d5ExploreStarted === true ? "三小时后需要补充日记。" : s.date === "2026-02-03" && s.variables.d4KakaoExited === true ? "今日日记" : s.date === "2026-02-03" && dayFourKktReady ? "聊天内容已经自动更新，不需要回复。" : "探索期间，时间将继续流逝。"}</span>
             </div>
           )}
           <AnimatePresence mode="wait">
@@ -1160,6 +1176,9 @@ function PhoneRuntime({
                     if (app === "notes" && key === "day7DiarySaved" && value === true) {
                       event("d7-diary-saved", "");
                       setExploreHint(false);
+                    }
+                    if (app === "kakao" && key === "d6ReplyCount" && (value === 1 || value === 2)) {
+                      event("d6-player-reply", String(value));
                     }
                     if (app === "kakao" && key === "d7ReplyCount" && (value === 2 || value === 4)) {
                       event("d7-player-reply", String(value));

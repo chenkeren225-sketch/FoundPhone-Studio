@@ -1325,7 +1325,24 @@
   grid-auto-rows: 99px;
 }
 
-.phone-screen-off{position:absolute;inset:0;z-index:10000;background:#000;pointer-events:none;}
+.phone-screen-off {
+  --screen-off-duration: 3s;
+  position: absolute;
+  inset: 0;
+  z-index: 10000;
+  background: #000;
+  pointer-events: auto;
+  animation: phone-screen-off-fade var(--screen-off-duration) ease both;
+}
+
+.phone-screen-off-short {
+  --screen-off-duration: 1.8s;
+}
+
+@keyframes phone-screen-off-fade {
+  0% { opacity: 0; }
+  15%, 100% { opacity: 1; }
+}
 
 
 .phone-day-title {
@@ -1338,19 +1355,16 @@
   font-size: 22px;
   font-weight: 500;
   letter-spacing: .24em;
-  animation: phone-day-title-fade 3s ease both;
-}
-
-.phone-day-title-short {
-  animation-duration: 1.8s;
+  animation: phone-day-title-fade var(--screen-off-duration) ease both;
 }
 
 @keyframes phone-day-title-fade {
   0% { opacity: 0; transform: translateY(4px); }
-  26%, 72% { opacity: 1; transform: translateY(0); }
-  100% { opacity: 0; }
+  10% { opacity: 0; transform: translateY(4px); }
+  33%, 65% { opacity: 1; transform: translateY(0); }
+  91%, 100% { opacity: 0; transform: translateY(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .phone-day-title { animation: none; }
+  .phone-screen-off, .phone-day-title { animation: none; }
 }

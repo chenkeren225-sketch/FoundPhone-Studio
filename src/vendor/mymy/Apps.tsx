@@ -114,18 +114,27 @@ export function MymyKakao(p: SkinProps) {
   const dayFiveReplies = ["我们之前有一起去过环球影城吗？", "我们之前关系很好吗？", "？"];
   const dayFiveFirstReplyReady = p.items.some((item) => item.id === "d5-shiyu-01");
   const dayFiveFinalReplyReady = p.items.some((item) => item.id === "d5-shiyu-04");
+  const daySixChatEnabled = p.virtualTime?.startsWith("2026-02-05") === true;
+  const daySixReplyIndex = Number(p.ui?.d6ReplyCount ?? 0);
+  const daySixReplies = ["你之前一直对我这么好吗？", "不是说我们之前关系一般吗？"];
+  const daySixEveningStarted = p.items.some((item) => item.id === "d6-msg-09");
+  const daySixFirstAnswered = p.items.some((item) => item.id === "d6-msg-13");
+  const daySixFinalAnswered = p.items.some((item) => item.id === "d6-msg-15");
   const daySevenChatEnabled = p.virtualTime?.startsWith("2026-02-06") === true;
   const daySevenReplyIndex = Number(p.ui?.d7ReplyCount ?? 0);
   const daySevenReplies = ["太好了TT", "这一个星期我都快无聊死了", "还好有哥哥^^", "我想吃水果捞"];
   const daySevenFirstMessagesReady = p.items.some((item) => item.id === "d7-msg-04");
   const daySevenStickerReady = p.items.some((item) => item.id === "d7-sticker");
-  const activeReplyIndex = daySevenChatEnabled ? daySevenReplyIndex : dayFiveChatEnabled ? dayFiveReplyIndex : replyIndex;
-  const daySixOrEightReadOnly = /^2026-02-0[57]/.test(p.virtualTime ?? "");
+  const activeReplyIndex = daySevenChatEnabled ? daySevenReplyIndex : daySixChatEnabled ? daySixReplyIndex
+    : dayFiveChatEnabled ? dayFiveReplyIndex : replyIndex;
+  const dayEightReadOnly = p.virtualTime?.startsWith("2026-02-07") === true;
   const maxReplies = daySevenChatEnabled ? (!daySevenFirstMessagesReady ? 0 : daySevenStickerReady ? 4 : 2)
-    : daySixOrEightReadOnly ? 0 : dayFiveChatEnabled
+    : daySixChatEnabled ? (daySixFinalAnswered || !daySixEveningStarted ? 0 : daySixFirstAnswered ? 2 : 1)
+    : dayEightReadOnly ? 0 : dayFiveChatEnabled
     ? dayFiveReplyIndex === 0 ? 1 : dayFiveReplyIndex === 1 ? (dayFiveFirstReplyReady ? 2 : 1) : dayFiveReplyIndex === 2 ? (dayFiveFinalReplyReady ? 3 : 2) : 3
     : dayThreeReplyEnabled ? 8 : dayTwoReplyEnabled ? 6 : 2;
   const fixedReply = (daySevenChatEnabled ? daySevenReplies[daySevenReplyIndex]
+    : daySixChatEnabled ? daySixReplies[daySixReplyIndex]
     : dayFiveChatEnabled ? dayFiveReplies[dayFiveReplyIndex] : scriptedReplies[replyIndex]) || "";
   const submitReply = () => {
     if (p.creator) {
@@ -135,6 +144,16 @@ export function MymyKakao(p: SkinProps) {
       return;
     }
     if (p.appId !== "kakao" || activeReplyIndex >= maxReplies || draft !== fixedReply) return;
+    if (daySixChatEnabled) {
+      const firstSent = p.ui?.d6FirstSentTime;
+      const firstAnswerMinute = typeof firstSent === "string" ? clockMinutes(firstSent.slice(-5)) + 1 : 0;
+      const minute = Math.max(clockMinutes(p.virtualTime?.slice(-5) || "21:00"), firstAnswerMinute);
+      p.onUi?.(daySixReplyIndex === 0 ? "d6FirstSentTime" : "d6SecondSentTime", clockStamp("2026-02-05 21:00", minute));
+      p.onUi?.("d6ReplyCount", daySixReplyIndex + 1);
+      setDraft("");
+      openKeyboard(false);
+      return;
+    }
     const activeDate = daySevenChatEnabled ? "2026-02-06" : dayFiveChatEnabled ? "2026-02-04" : dayThreeReplyEnabled ? "2026-02-02" : dayTwoReplyEnabled ? "2026-02-01" : "2026-01-31";
     if (dayFiveChatEnabled) {
       const now = clockMinutes(p.virtualTime || "11:00");
@@ -203,6 +222,14 @@ export function MymyKakao(p: SkinProps) {
   const list = grouped(p.items),
     messages = [
       ...p.items.filter((i) => i.title === p.thread && i.meta.threadOnly !== "true").map((item) => {
+        if ((item.id === "d6-msg-12" || item.id === "d6-msg-13") && typeof p.ui?.d6FirstSentTime === "string") {
+          const sent = p.ui.d6FirstSentTime;
+          return { ...item, time: item.id === "d6-msg-12" ? sent : clockStamp(sent, clockMinutes(sent.slice(-5)) + 1) };
+        }
+        if ((item.id === "d6-msg-14" || item.id === "d6-msg-15") && typeof p.ui?.d6SecondSentTime === "string") {
+          const sent = p.ui.d6SecondSentTime;
+          return { ...item, time: item.id === "d6-msg-14" ? sent : clockStamp(sent, clockMinutes(sent.slice(-5)) + 5) };
+        }
         if (item.id === "d7-sticker" && typeof p.ui?.d7StickerAfter === "string")
           return { ...item, time: clockStamp(p.ui.d7StickerAfter, clockMinutes(p.ui.d7StickerAfter.slice(-5)) + 1) };
         const daySevenFinal = /^d7-final-([1-3])$/.exec(item.id);
@@ -353,7 +380,7 @@ export function MymyKakao(p: SkinProps) {
             </button>
             <input
               aria-label="KKT消息"
-              placeholder={p.creator ? "输入消息" : p.appId === "kakao" && activeReplyIndex < maxReplies ? (daySevenChatEnabled ? "请继续输入" : "点击输入消息") : ""}
+              placeholder={p.creator ? "输入消息" : p.appId === "kakao" && activeReplyIndex < maxReplies ? ((daySixChatEnabled || daySevenChatEnabled) ? "请继续输入" : "点击输入消息") : ""}
               value={draft}
               maxLength={2000}
               readOnly={!p.creator}
