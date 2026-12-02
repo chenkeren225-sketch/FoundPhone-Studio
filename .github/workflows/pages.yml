@@ -50,3 +50,4 @@ jobs:
 # Keep this workflow file tracked so a contents-API push can trigger a Pages build.
 # Rebuild D9 Coupang shopping and departure scenes.
 # Rebuild revised exploration timing and pinned Coupang layout.
+# Deploy restored D9 chat, repeated checkout, and repaired D12 transition.
