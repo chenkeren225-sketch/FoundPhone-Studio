@@ -49,3 +49,4 @@ jobs:
 # Trigger Pages build after repository Pages activation.
 # Keep this workflow file tracked so a contents-API push can trigger a Pages build.
 # Rebuild D9 Coupang shopping and departure scenes.
+# Rebuild revised exploration timing and pinned Coupang layout.
