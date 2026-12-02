@@ -11689,11 +11689,6 @@
           "value": true
         },
         {
-          "type": "time",
-          "key": "",
-          "value": "15:00"
-        },
-        {
           "type": "unlock",
           "key": "d9-shiyu-1",
           "value": true

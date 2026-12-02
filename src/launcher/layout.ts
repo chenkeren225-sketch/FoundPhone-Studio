@@ -131,6 +131,25 @@ function alignSocialAppsWithInstagram(layout: DeviceLayout) {
     ...layout.order.filter((id) => !socialIds.includes(id)),
   ];
 }
+// Keep Coupang on the first Home Screen, without relocating the existing social row.
+function pinCoupang(layout: DeviceLayout) {
+  const app=layout.apps.find(a=>a.id==="coupang");
+  if(!app)return;
+  Object.assign(app,{installed:true,visible:true,dock:false,folder:""});
+  delete layout.positions.coupang;
+  const baseline={...layout,apps:layout.apps.filter(a=>a.id!=="coupang")};
+  const page=packHome(homeEntries(baseline),baseline.positions)[0]||[];
+  const occupied=new Set<number>();
+  for(const cell of page)for(let y=cell.y;y<cell.y+cell.h;y++)for(let x=cell.x;x<cell.x+cell.w;x++)occupied.add(y*4+x);
+  let slot=Array.from({length:24},(_,i)=>i).find(i=>!occupied.has(i));
+  if(slot===undefined){
+    const candidate=[...page].reverse().find(c=>c.entry.kind==="app"&&!["instagram","twitter","threads","kakao","notes","calendar","photos"].includes(c.entry.key));
+    if(candidate){slot=candidate.y*4+candidate.x;delete layout.positions[candidate.entry.key];}
+  }
+  if(slot!==undefined)layout.positions.coupang={page:0,x:slot%4,y:Math.floor(slot/4)};
+  layout.order=["coupang",...layout.order.filter(id=>id!=="coupang")];
+}
+
 export function defaultLayout(input: Work): DeviceLayout {
   const w = ensureAppStore(input);
   const layout: DeviceLayout = {
@@ -149,7 +168,7 @@ export function defaultLayout(input: Work): DeviceLayout {
     cleared: [],
     positions: {},
   };
-  if (isShiyuStory(w.id)) alignSocialAppsWithInstagram(layout);
+  if (isShiyuStory(w.id)) {alignSocialAppsWithInstagram(layout);pinCoupang(layout);}
   return layout;
 }
 export function validateLayout(raw: unknown, input: Work) {
@@ -180,6 +199,7 @@ export function validateLayout(raw: unknown, input: Work) {
       }
     }
     alignSocialAppsWithInstagram(layout);
+    pinCoupang(layout);
   }
   if (w.id === "ui-test-phone-v2" && layout.previewLayoutRevision < 1) {
     const visibleApps = ["wechat", "douyin"];
@@ -250,6 +270,7 @@ export function useDeviceLayout(authored: Work, creator = false) {
         old.workId === base.id ? old : defaultLayout(base),
       );
       fn(next);
+      if(isShiyuStory(base.id))pinCoupang(next);
       return next;
     });
   const work = useMemo(() => {

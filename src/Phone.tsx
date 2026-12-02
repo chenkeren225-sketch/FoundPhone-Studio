@@ -3,6 +3,7 @@ import { DepartureCall, RainScene, storyDateDay, dischargeChecklist, checklistCh
 import "./departureExtras.css";
 import { CoupangShop, validCart } from "./CoupangShop";
 import "./coupang.css";
+import { gameMinuteMs, protectsDayTransition, explorationTimeMet, DAY10_CALL_MINUTES } from "./storyTiming";
 import { useDiaryEnd } from "./diaryScroll";
 import { HINT_DELAY_MS, useDelayedHint } from "./hintTiming";
 import { SocialDetail, socialDetailApps } from "./skins/SocialDetails";
@@ -332,6 +333,7 @@ function PhoneRuntime({
     typeof s.variables.d7ExploreStartedAt === "number" ? "explore" :
     s.unlocked.includes("d7-recovery-note") ? "notes" : "";
   const dayEightHint = s.date !== "2026-02-07" ? "" :
+    typeof s.variables.d8FinalExploreStartedAt === "number" ? "finalExplore" :
     s.ui?.kakao?.d8AfterDiary === true ? (Number(s.ui.kakao.d8ReplyCount ?? 0) < 9 ? "second" : "") :
     s.ui?.notes?.day8DiaryReady === true ? (s.ui.notes.day8DiarySaved === true ? "" : "diary") :
     typeof s.variables.d8ExploreStartedAt === "number" ? "explore" :
@@ -369,6 +371,7 @@ function PhoneRuntime({
                 explore: "此段为自由时间，请自由探索手机中的其他软件。",
               }[dayNineHint]) : dayEightHint ? ({
                 first: "请打开 KakaoTalk，给申惟发信息。",
+                finalExplore: "此段为自由时间，请自由探索手机中的其他软件。",
                 explore: "此段为自由时间，请自由探索手机中的其他软件。",
                 diary: "请完成今日日记。",
                 second: "请打开 KakaoTalk，把报告的好消息告诉申惟。",
@@ -383,15 +386,16 @@ function PhoneRuntime({
                 chat: "请点击键盘输入消息。",
                 ig: "浏览主页的帖子。",
                 free: "",
-                timedExplore: "两小时后手机将自动息屏。",
+                timedExplore: "两小时后，退出当前软件即可进入下一天。",
                 finish: "可以自己翻翻手机，也可以先看看提醒事项。",
                 endingNotes: "试着查看备忘录中的「最近删除」吧。",
               }[lateDayHint]) : dayNineHint ? ({
                 diary: "打开备忘录，添加并保存日记。",
                 chat: "请点击键盘输入消息。",
-                explore: "两小时后手机将自动息屏。",
+                explore: "两小时后，退出当前软件即可进入下一天。",
               }[dayNineHint]) : dayEightHint ? ({
                 first: "去给哥哥报个平安吧。",
+                finalExplore: "两小时后，退出当前软件即可进入下一天。",
                 explore: "一个半小时后需要完成日记。",
                 diary: "打开备忘录，添加并保存日记。",
                 second: "检查报告已经送到病房。",
@@ -399,7 +403,7 @@ function PhoneRuntime({
                 notes: "康复评估的注意事项已更新。",
                 explore: "三小时后需要完成日记。",
                 diary: "打开备忘录，添加并保存日记。",
-              }[daySevenHint]) : s.date === "2026-02-05" ? (s.variables.d6ExploreStarted === true ? "三小时后手机将自动息屏。" : s.variables.d6KakaoExited === true ? "使用备忘录完成并保存日记。" : "请先查看白天的消息，晚些时候会收到新消息。") : s.date === "2026-02-02" && dayThreeDiaryReady ? "今天的记录可以保存在备忘录里。" : s.date === "2026-02-02" && dayThreeVideoReady ? "" : s.date === "2026-02-02" ? "18:00 会有新的内容出现。" : s.date === "2026-02-03" && s.variables.d4ExploreStarted === true ? "三小时后手机将自动息屏。" : dayFiveSupplementReady ? "打开今天的日记继续填写。" : dayFiveMissingSocial ? "任意一个软件看到动态即可，无需看完。" : s.date === "2026-02-04" && s.variables.d5ExploreStarted === true ? "请探索 X 或 Threads，三小时后需要补充日记。" : s.date === "2026-02-03" && s.variables.d4KakaoExited === true ? "今日日记" : s.date === "2026-02-03" && dayFourKktReady ? "聊天内容已经自动更新，不需要回复。" : "探索期间，时间将继续流逝。";
+              }[daySevenHint]) : s.date === "2026-02-05" ? (s.variables.d6ExploreStarted === true ? "三小时后，退出当前软件即可进入下一天。" : s.variables.d6KakaoExited === true ? "使用备忘录完成并保存日记。" : "请先查看白天的消息，晚些时候会收到新消息。") : s.date === "2026-02-02" && dayThreeDiaryReady ? "今天的记录可以保存在备忘录里。" : s.date === "2026-02-02" && dayThreeVideoReady ? "" : s.date === "2026-02-02" ? "18:00 会有新的内容出现。" : s.date === "2026-02-03" && s.variables.d4ExploreStarted === true ? "三小时后，退出当前软件即可进入下一天。" : dayFiveSupplementReady ? "打开今天的日记继续填写。" : dayFiveMissingSocial ? "任意一个软件看到动态即可，无需看完。" : s.date === "2026-02-04" && s.variables.d5ExploreStarted === true ? "请探索 X 或 Threads，三小时后需要补充日记。" : s.date === "2026-02-03" && s.variables.d4KakaoExited === true ? "今日日记" : s.date === "2026-02-03" && dayFourKktReady ? "聊天内容已经自动更新，不需要回复。" : "探索期间，时间将继续流逝。";
   const hintSource = showAppUnavailableHint ? "app" : showPendingHint ? reminderKey : showExploreHint ? "story" : "";
   const showHintCard = useDelayedHint(hintSource ? JSON.stringify([s.date, hintSource, hintText, hintDetail, latePhase]) : "");
   const dayFiveQuestionSent =
@@ -407,8 +411,9 @@ function PhoneRuntime({
     Number(s.ui?.kakao?.d5ReplyCount ?? 0) >= 3 &&
     s.variables.d5ExploreStarted !== true &&
     s.variables.d5ExploreCompleted !== true;
-  // KakaoTalk and Notes run at 1 game minute per real second; other pages run at 5.
-  const realMsPerGameMinute = app === "kakao" || app === "notes" ? 1000 : 200;
+  const realMsPerGameMinute = gameMinuteMs(extrasEnabled ? departureDay : 0,app);
+  const transitionProtected = protectsDayTransition(app,keyboard);
+  const explorationWaitingForExit = extrasEnabled && transitionProtected && (s.variables[`d${departureDay}ExploreTimeMet`]===true || departureDay===8 && s.variables.d8FinalExploreTimeMet===true) && !["ringing","missed","talk"].includes(callPhase) && !rainPhase;
   const update = (next: Runtime) => {
     runtimeRef.current = next;
     setOwn(next);
@@ -494,7 +499,7 @@ function PhoneRuntime({
             const cleanKakao=Object.fromEntries(Object.entries(restored.ui?.kakao||{}).filter(([key])=>!/^d9(?:Sent-|ReplyCount)/.test(key)));
             const variables={...restored.variables,d9ShoppingVersion:1};
             delete (variables as Record<string,string|number|boolean>).d9ExploreStartedAt;
-            restored=dispatch(work,{...restored,variables,ui:{...restored.ui,kakao:{...cleanKakao,d9AfterDiary:true,d9ReplyCount:0}},unlocked:restored.unlocked.filter(id=>!isD9Chat(id)),read:restored.read.filter(id=>!isD9Chat(id)),completed:restored.completed.filter(id=>!isD9Chat(id)&&id!=="d9-notes-exited"),scheduled:restored.scheduled?.filter(entry=>!isD9Chat(entry.nodeId)),notifications:[]},"d9-notes-exited","");
+            restored=dispatch(work,{...restored,variables,ui:{...restored.ui,kakao:{...cleanKakao,d9AfterDiary:true,d9ReplyCount:0,d9IntroTime:restored.date+" "+restored.time}},unlocked:restored.unlocked.filter(id=>!isD9Chat(id)),read:restored.read.filter(id=>!isD9Chat(id)),completed:restored.completed.filter(id=>!isD9Chat(id)&&id!=="d9-notes-exited"),scheduled:restored.scheduled?.filter(entry=>!isD9Chat(entry.nodeId)),notifications:[]},"d9-notes-exited","");
           }
           setOwn(restored);
           if (!devTestMode) setSaveMenu(true);
@@ -550,13 +555,15 @@ function PhoneRuntime({
       const dayEightExploreStart = previous.variables.d8ExploreStartedAt;
       const dayEightExploreActive = previous.date === "2026-02-07" &&
         typeof dayEightExploreStart === "number" && previous.ui?.notes?.day8DiaryReady !== true;
+      const dayEightFinalExploreStart = previous.variables.d8FinalExploreStartedAt;
+      const dayEightFinalExploreActive = previous.date === "2026-02-07" && typeof dayEightFinalExploreStart === "number";
       const dayNineExploreStart = previous.variables.d9ExploreStartedAt;
       const dayNineExploreActive = previous.date === "2026-02-08" && typeof dayNineExploreStart === "number";
       const lateExploreDay = ["2026-02-09","2026-02-10","2026-02-11","2026-02-12"].indexOf(previous.date || "") + 10;
       const lateExploreStart = previous.variables[`d${lateExploreDay}ExploreStartedAt`];
       const lateExploreActive = lateExploreDay >= 10 && previous.variables[`d${lateExploreDay}Phase`] === "explore" && typeof lateExploreStart === "number";
-      if (locked && !dayFourExploreActive && !dayFiveExploreActive && !daySixExploreActive && !daySevenExploreActive && !dayEightExploreActive && !dayNineExploreActive && !lateExploreActive) return;
-      if (isMainStory && (["ringing","talk"].includes(String(previous.variables.departureCall)) && previous.date === "2026-02-09" || ["night","music","playing"].includes(String(previous.variables.departureRain)) && previous.date === "2026-02-11")) return;
+      if (locked && !dayFourExploreActive && !dayFiveExploreActive && !daySixExploreActive && !daySevenExploreActive && !dayEightExploreActive && !dayEightFinalExploreActive && !dayNineExploreActive && !lateExploreActive) return;
+      if (isMainStory && (["ringing","missed","talk"].includes(String(previous.variables.departureCall)) && previous.date === "2026-02-09" || ["night","music","playing"].includes(String(previous.variables.departureRain)) && previous.date === "2026-02-11")) return;
       const next = advance(work, previous, elapsed, realMsPerGameMinute);
       if (app === "kakao") next.notifications = previous.notifications;
       const gameMinute = (state: Runtime) => {
@@ -566,7 +573,20 @@ function PhoneRuntime({
       const nextGameMinute = gameMinute(next);
       const elapsedGameMinutes = (startedAt: number) =>
         (nextGameMinute - startedAt + 1440) % 1440;
-      const dayNineExploreFinished = dayNineExploreActive && elapsedGameMinutes(dayNineExploreStart) >= 120;
+      const dayEightFinalTimeMet = dayEightFinalExploreActive && explorationTimeMet(dayEightFinalExploreStart,nextGameMinute,previous.variables.d8FinalExploreTimeMet);
+      const dayNineTimeMet = dayNineExploreActive && explorationTimeMet(dayNineExploreStart,nextGameMinute,previous.variables.d9ExploreTimeMet);
+      const lateTimeMet = lateExploreActive && explorationTimeMet(lateExploreStart,nextGameMinute,previous.variables[`d${lateExploreDay}ExploreTimeMet`]);
+      const dayFourTimeMet = dayFourExploreActive && explorationTimeMet(previous.variables.d4ExploreStartedAt,nextGameMinute,previous.variables.d4ExploreTimeMet,180);
+      const daySixTimeMet = daySixExploreActive && explorationTimeMet(previous.variables.d6ExploreStartedAt,nextGameMinute,previous.variables.d6ExploreTimeMet,180);
+      const mayTransition = !protectsDayTransition(activeAppRef.current,keyboard);
+      const dayNineExploreFinished = dayNineTimeMet && mayTransition;
+      const newlyMet:Record<string,boolean>={};
+      if(dayEightFinalTimeMet&&previous.variables.d8FinalExploreTimeMet!==true)newlyMet.d8FinalExploreTimeMet=true;
+      if(dayNineTimeMet&&previous.variables.d9ExploreTimeMet!==true)newlyMet.d9ExploreTimeMet=true;
+      if(lateTimeMet&&previous.variables[`d${lateExploreDay}ExploreTimeMet`]!==true)newlyMet[`d${lateExploreDay}ExploreTimeMet`]=true;
+      if(dayFourTimeMet&&previous.variables.d4ExploreTimeMet!==true)newlyMet.d4ExploreTimeMet=true;
+      if(daySixTimeMet&&previous.variables.d6ExploreTimeMet!==true)newlyMet.d6ExploreTimeMet=true;
+      if(Object.keys(newlyMet).length)next.variables={...next.variables,...newlyMet};
       const dayEightExploreFinished = dayEightExploreActive && elapsedGameMinutes(dayEightExploreStart) >= 90;
       if (dayEightExploreFinished) {
         next.ui = { ...next.ui, notes: { ...next.ui?.notes, day8DiaryReady: true } };
@@ -575,11 +595,7 @@ function PhoneRuntime({
       if (daySevenExploreFinished) {
         next.ui = { ...next.ui, notes: { ...next.ui?.notes, day7DiaryReady: true } };
       }
-      const exploreStart = previous.variables.d4ExploreStartedAt;
-      const dayFourExploreFinished =
-        dayFourExploreActive &&
-        typeof exploreStart === "number" &&
-        elapsedGameMinutes(exploreStart) >= 180;
+      const dayFourExploreFinished = dayFourTimeMet && mayTransition;
       const dayFiveExploreStart = previous.variables.d5ExploreStartedAt;
       const dayFiveTimeMet = previous.variables.d5ExploreTimeMet === true ||
         (dayFiveExploreActive && typeof dayFiveExploreStart === "number" && elapsedGameMinutes(dayFiveExploreStart) >= 180);
@@ -589,11 +605,7 @@ function PhoneRuntime({
         next.variables = { ...next.variables, d5ExploreTimeMet: true };
         setExploreHint(true);
       }
-      const daySixExploreStart = previous.variables.d6ExploreStartedAt;
-      const daySixExploreFinished =
-        daySixExploreActive &&
-        typeof daySixExploreStart === "number" &&
-        elapsedGameMinutes(daySixExploreStart) >= 180;
+      const daySixExploreFinished = daySixTimeMet && mayTransition;
       if (daySixExploreFinished) {
         next.variables = {
           ...next.variables,
@@ -623,12 +635,12 @@ function PhoneRuntime({
         (next.scheduled?.length ?? 0) > 0 ||
         Math.floor((next.elapsedMs ?? 0) / 5000) !==
           Math.floor((previous.elapsedMs ?? 0) / 5000);
-      if (changed || (dayFiveTimeMet && previous.variables.d5ExploreTimeMet !== true) || dayFourExploreFinished || dayFiveExploreFinished || daySixExploreFinished || daySevenExploreFinished || dayEightExploreFinished || dayNineExploreFinished) update(next);
-      if (isMainStory && lateExploreActive && lateExploreDay === 10 && typeof lateExploreStart === "number" && elapsedSince(lateExploreStart,nextGameMinute) >= 30 && !previous.variables.departureCall) {
+      if (changed || Object.keys(newlyMet).length>0 || (dayFiveTimeMet && previous.variables.d5ExploreTimeMet !== true) || dayFourExploreFinished || dayFiveExploreFinished || daySixExploreFinished || daySevenExploreFinished || dayEightExploreFinished || dayNineExploreFinished) update(next);
+      if (isMainStory && lateExploreActive && lateExploreDay === 10 && typeof lateExploreStart === "number" && elapsedSince(lateExploreStart,nextGameMinute) >= DAY10_CALL_MINUTES && !previous.variables.departureCall) {
         update({...next,variables:{...next.variables,departureCall:"ringing",departureCallTime:next.time}});
         setKeyboard(false); setExploreHint(false); setBanner(""); return;
       }
-      if (lateExploreActive && typeof lateExploreStart === "number" && elapsedGameMinutes(lateExploreStart) >= 120 && lateDayTimer.current === undefined && (!isMainStory || lateExploreDay !== 10 || previous.variables.departureCall === "done")) {
+      if (lateTimeMet && mayTransition && lateDayTimer.current === undefined && (!isMainStory || lateExploreDay !== 10 || previous.variables.departureCall === "done")) {
         if(isMainStory && lateExploreDay===12 && !previous.variables.departureRain){
           setScreenOff(true); setDayTransitionLabel(""); setKeyboard(false); setApp(""); setPanel(""); setFolder(""); setExploreHint(false); setBanner("");
           lateDayTimer.current=window.setTimeout(()=>{
@@ -647,6 +659,13 @@ function PhoneRuntime({
           setScreenOff(false);
           setDayTransitionLabel("");
         }, 3000);
+      }
+      if (dayEightFinalTimeMet && mayTransition && dayEightTransitionTimer.current===undefined) {
+        darkenForNextDay("第九天");
+        dayEightTransitionTimer.current=window.setTimeout(()=>{
+          update(dispatch(work,{...runtimeRef.current,notifications:[]},"__day9__","2026-02-08"));
+          dayEightTransitionTimer.current=undefined;setScreenOff(false);setDayTransitionLabel("");
+        },3000);
       }
       if (dayNineExploreFinished && dayNineTransitionTimer.current === undefined) {
         darkenForNextDay("第十天");
@@ -687,7 +706,7 @@ function PhoneRuntime({
       }
     }, 200);
     return () => clearInterval(interval);
-  }, [creator, ready, app, locked, screenOff, endingGameFinished, realMsPerGameMinute, work.id, work.updatedAt]);
+  }, [creator, ready, app, locked, screenOff, endingGameFinished, realMsPerGameMinute, keyboard, work.id, work.updatedAt]);
   const event = (event: string, target: string) => {
     if (!creator) {
       const next = dispatch(work, runtimeRef.current, event, target);
@@ -784,7 +803,7 @@ function PhoneRuntime({
       if (currentDay.date === "2026-02-08") {
         if (app === "notes" && currentDay.ui?.notes?.day9DiarySaved === true && currentDay.variables.d9ChatReady !== true) {
           const next = dispatch(work, currentDay, "d9-notes-exited", "");
-          update({ ...next, variables:{...next.variables,d9ShoppingVersion:1}, ui: { ...next.ui, kakao: { ...next.ui?.kakao, d9AfterDiary: true } } });
+          update({ ...next, variables:{...next.variables,d9ShoppingVersion:1}, ui: { ...next.ui, kakao: { ...next.ui?.kakao, d9AfterDiary: true,d9IntroTime:next.date+" "+next.time } } });
         }
       }
       return;
@@ -1144,15 +1163,9 @@ function PhoneRuntime({
       setBanner(""); setExploreHint(true);
     } else if (current.date === "2026-02-03" && viewed("d4-shiyu-10") && app !== "kakao" && activeAppRef.current !== "kakao" && current.variables.d4KakaoExited !== true) {
       update(dispatch(work,current,"d4-kakao-exited","")); setBanner("");
-    } else if (current.date === "2026-02-07" && has("d8-shiyu-6") && (!isMainStory || (current.ui?.calendar?.dischargeSaved === true && app !== "calendar")) && dayEightTransitionTimer.current === undefined) {
-      dayEightTransitionTimer.current = window.setTimeout(() => {
-        darkenForNextDay("第九天");
-        dayEightTransitionTimer.current = window.setTimeout(() => {
-          update(dispatch(work, { ...runtimeRef.current, notifications: [] }, "__day9__", "2026-02-08"));
-          dayEightTransitionTimer.current = undefined;
-          setScreenOff(false); setDayTransitionLabel("");
-        },3000);
-      },3000);
+    } else if (current.date === "2026-02-07" && has("d8-shiyu-6") && (!isMainStory || current.ui?.calendar?.dischargeSaved === true) && app !== "calendar" && typeof current.variables.d8FinalExploreStartedAt!=="number") {
+      update({...current,variables:{...current.variables,d8FinalExploreStartedAt:now}});
+      setExploreHint(true);
     } else if (current.date === "2026-02-07" && has("d8-shiyu-3") && typeof current.variables.d8ExploreStartedAt !== "number") {
       update({ ...current, variables: { ...current.variables, d8ExploreStartedAt: now } });
     } else if (current.date === "2026-02-08" && has("d9-shiyu-7") && typeof current.variables.d9ExploreStartedAt !== "number") {
@@ -1507,6 +1520,7 @@ function PhoneRuntime({
               </span>
             </button>
           </div>
+          {explorationWaitingForExit && !locked && !screenOff && <div className="departure-prompt" role="status" style={{pointerEvents:"none"}}>自由探索时间已结束，退出当前软件后进入下一天。</div>}
           {shoppingPending && !locked && !screenOff && app!=="coupang" && <button className="departure-prompt" onClick={()=>open("coupang")}>请打开 Coupang，挑选出院当天的衣服</button>}
           {calendarPending && !locked && !screenOff && app !== "calendar" && app !== "kakao" && <button className="departure-prompt" onClick={()=>open("calendar")}>请打开日历，添加出院日程</button>}
           {callPhase==="missed" && !locked && !screenOff && app!=="phone" && <button className="departure-prompt" onClick={()=>open("phone")}>电话 · 1个未接来电　点击回拨</button>}

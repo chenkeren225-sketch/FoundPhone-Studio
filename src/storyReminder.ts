@@ -56,6 +56,7 @@ export function pendingStoryReminder(s: Runtime, owner: string): StoryReminder |
       if(has("d7-recovery-note"))return viewed("notes","d7-recovery-note")?exitNotes():hint("recovery","请查看共享备忘录。","康复评估的注意事项已更新。");
       return count("d7ReplyCount")<4?chat():null;
     case 8:
+      if(typeof v.d8FinalExploreStartedAt==="number")return null;
       if(has("d8-shiyu-6")&&s.ui?.calendar?.dischargeSaved!==true)return hint("calendar","请打开日历，添加出院日程。");
       if(k?.d8AfterDiary===true)return count("d8ReplyCount")<9?hint("report","请打开 KakaoTalk，把报告的好消息告诉申惟。","检查报告已经送到病房。"):null;
       if(n?.day8DiarySaved===true)return exitNotes();
