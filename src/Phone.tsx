@@ -1,6 +1,8 @@
 import { StatusGlyph } from "./ios/StatusGlyph";
 import { DepartureCall, RainScene, storyDateDay, dischargeChecklist, checklistChecked, elapsedSince } from "./departureExtras";
 import "./departureExtras.css";
+import { CoupangShop, validCart } from "./CoupangShop";
+import "./coupang.css";
 import { useDiaryEnd } from "./diaryScroll";
 import { HINT_DELAY_MS, useDelayedHint } from "./hintTiming";
 import { SocialDetail, socialDetailApps } from "./skins/SocialDetails";
@@ -303,6 +305,7 @@ function PhoneRuntime({
   const departureDay = storyDateDay(s.date);
   const callPhase = extrasEnabled && departureDay === 10 ? String(s.variables.departureCall || "") : "";
   const rainPhase = extrasEnabled && departureDay === 12 ? String(s.variables.departureRain || "") : "";
+  const shoppingPending = extrasEnabled && departureDay===9 && s.unlocked.includes("d9-shiyu-4") && validCart(s.ui?.coupang?.order).length===0;
   const calendarPending = extrasEnabled && departureDay === 8 && s.unlocked.includes("d8-shiyu-6") && s.ui?.calendar?.dischargeSaved !== true;
   const pendingReminder = !creator && !locked && !screenOff && ready && !saveMenu ? pendingStoryReminder(s,work.phone.owner) : null;
   const reminderKey = pendingReminder?.key || "";
@@ -1207,7 +1210,7 @@ function PhoneRuntime({
     if(!extrasEnabled||!ready||saveMenu||locked||screenOff)return;
     if(departureDay===13 && s.variables.departureTomorrowNotified!==true){
       const current=runtimeRef.current;
-      update({...current,variables:{...current.variables,departureTomorrowNotified:true},notifications:[...current.notifications,"日历：距离出院还有1天","共享备忘录已更新"]});
+      update({...current,variables:{...current.variables,departureTomorrowNotified:true},notifications:[...current.notifications,...(validCart(current.ui?.coupang?.order).length?["Coupang:您的订单已送达"]:[]),"日历：距离出院还有1天","共享备忘录已更新"]});
     }else if(departureDay===9 && s.variables.d9ExploreStartedAt!==undefined && s.variables.departureChecklistNotified!==true){
       const current=runtimeRef.current;
       update({...current,variables:{...current.variables,departureChecklistNotified:true},notifications:[...current.notifications,"共享备忘录：出院前要做的事"]});
@@ -1495,6 +1498,7 @@ function PhoneRuntime({
               </span>
             </button>
           </div>
+          {shoppingPending && !locked && !screenOff && app!=="coupang" && <button className="departure-prompt" onClick={()=>open("coupang")}>请打开 Coupang，挑选出院当天的衣服</button>}
           {calendarPending && !locked && !screenOff && app !== "calendar" && app !== "kakao" && <button className="departure-prompt" onClick={()=>open("calendar")}>请打开日历，添加出院日程</button>}
           {callPhase==="missed" && !locked && !screenOff && app!=="phone" && <button className="departure-prompt" onClick={()=>open("phone")}>电话 · 1个未接来电　点击回拨</button>}
           {rainPhase==="music" && !screenOff && !locked && app!=="music" && <button className="departure-prompt" onClick={()=>open("music")}>请打开音乐软件，播放睡前歌单</button>}
@@ -1556,7 +1560,13 @@ function PhoneRuntime({
                 creator={creator}
                 origin={launchOrigin}
               >
-                <AppContent
+                {app==="coupang" && extrasEnabled ? <CoupangShop state={s} onBack={closeCurrentApp} onCart={ids=>{
+                  const current=runtimeRef.current;update({...current,ui:{...current.ui,coupang:{...current.ui?.coupang,cart:validCart(ids)}}});
+                }} onOrder={ids=>{
+                  const current=runtimeRef.current;const order=validCart(ids);
+                  if(!order.length||validCart(current.ui?.coupang?.order).length||current.date!=="2026-02-08"||!current.unlocked.includes("d9-shiyu-4"))return;
+                  update(dispatch(work,{...current,ui:{...current.ui,coupang:{...current.ui?.coupang,cart:[],order}}},"d9-order-paid",""));
+                }}/> : <AppContent
                   app={plugin}
                   name={
                     work.apps.find((a) => a.id === app)?.name ?? plugin.name
@@ -1688,7 +1698,7 @@ function PhoneRuntime({
                     }
                   }}
                   work={work}
-                />
+                />}
               </AppWindow>
             ) : (
               <HomeLauncher

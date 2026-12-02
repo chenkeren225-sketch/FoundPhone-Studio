@@ -7,7 +7,7 @@ export const dischargeChecklist = [
   {text:"问医生回家以后有什么注意事项",day:10,automatic:false},
   {text:"确认出院时间",day:11,automatic:true},
   {text:"收拾衣服和充电器",day:12,automatic:false},
-  {text:"整理出院当天的衣服",day:13,automatic:false},
+  {text:"拿上新买的衣服",day:13,automatic:false},
   {text:"回家吃饭",day:14,automatic:false},
 ] as const;
 export const rainLines = [

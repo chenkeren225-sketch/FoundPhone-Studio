@@ -1,0 +1,24 @@
+import { useState } from "react";
+import { ChevronLeft, Search, ShoppingCart, UserRound, Home, Minus, CheckCircle2 } from "lucide-react";
+import type { Runtime } from "./schema";
+export const coupangGoods = [["奶油白针织开衫","软糯细针织，宽松版型，奶油白",34900],["浅蓝色直筒牛仔裤","高腰直筒，水洗浅蓝",39900],["深灰色连帽卫衣","加绒宽松，落肩设计",29900],["黑色阔腿休闲裤","垂坠面料，弹力腰围",25900],["燕麦色圆领毛衣","柔软混纺，罗纹袖口",32900],["藏蓝色短款羽绒服","轻便保暖，短款",79900],["白色长袖打底衫","亲肤棉质，合身版型",15900],["灰色百褶半身裙","中长款，冬季厚面料",35900],["浅粉色拉链针织外套","柔和粉色，双向拉链",38900],["米色羊羔绒外套","宽松舒适，立领保暖",59900]] as const;
+export const validCart=(value:unknown):string[]=>Array.isArray(value)?[...new Set(value.filter((x):x is string=>typeof x==="string"&&/^\d$/.test(x)&&Number(x)<coupangGoods.length))]:[];
+const won=(n:number)=>n.toLocaleString("ko-KR")+"원";
+export function CoupangShop({state,onBack,onCart,onOrder}:{state:Runtime;onBack:()=>void;onCart:(ids:string[])=>void;onOrder:(ids:string[])=>void}){
+ const [tab,setTab]=useState<"home"|"cart"|"checkout"|"orders">("home");
+ const [q,setQ]=useState("");
+ const cart=validCart(state.ui?.coupang?.cart), ordered=validCart(state.ui?.coupang?.order);
+ const paid=ordered.length>0, delivered=paid&&(state.date||"")>="2026-02-12";
+ const unlocked=(state.date||"")>="2026-02-08"&&(state.unlocked.includes("d9-shiyu-4")||paid);
+ const total=(ids:string[])=>ids.reduce((sum,id)=>sum+coupangGoods[Number(id)][2],0);
+ const add=(id:string)=>{if(unlocked&&!paid&&!cart.includes(id))onCart([...cart,id]);};
+ return <div className="catalog-skin coupang-shop">
+  <header className="cp-head"><button onClick={onBack} aria-label="返回"><ChevronLeft/></button><strong aria-label="Coupang">{["c","o","u","p","a","n","g"].map((l,i)=><span key={i} style={{color:["#b36d30","#e73531","#f3aa21","#6ca845","#3d9fca","#377ec6","#7a5941"][i]}}>{l}</span>)}</strong><button onClick={()=>setTab("cart")} aria-label="购物车"><ShoppingCart size={22}/>{cart.length>0&&<b>{cart.length}</b>}</button></header>
+  <div className="catalog-scroll cp-scroll">
+   {tab==="home"&&<><label className="cp-search"><Search size={18}/><input value={q} onChange={e=>setQ(e.target.value)} placeholder="쿠팡에서 검색 · 搜索商品"/></label><h2>出院穿搭 · 冬季女装</h2><p className="cp-sub">精选衣物　预计 2月12日送达</p>{!unlocked?<p>商品暂未开放</p>:coupangGoods.map(([name,desc,price],i)=>({name,desc,price,id:String(i)})).filter(g=>(g.name+g.desc).includes(q)).map(g=><article className="cp-product" key={g.id}><strong>{g.name}</strong><small>{g.desc}</small><b>{won(g.price)}</b><small className="cp-delivery">2月12日（周四）预计送达</small><button disabled={paid||cart.includes(g.id)} onClick={()=>add(g.id)}>{paid?"订单已完成":cart.includes(g.id)?"已加入购物车":"장바구니 담기 · 加入购物车"}</button></article>)}</>}
+   {tab==="cart"&&<><h2>장바구니 · 购物车</h2>{cart.length===0?<p>购物车是空的</p>:cart.map(id=><article className="cp-product" key={id}><strong>{coupangGoods[Number(id)][0]}</strong><b>{won(coupangGoods[Number(id)][2])}</b><span>数量 1 <button aria-label="移除商品" onClick={()=>onCart(cart.filter(x=>x!==id))}><Minus size={16}/></button></span></article>)}<p>商品合计 <b>{won(total(cart))}</b></p><button className="cp-primary" disabled={!unlocked||paid||!cart.length} onClick={()=>setTab("checkout")}>주문하기 · 结算</button></>}
+   {tab==="checkout"&&<><h2>주문 / 결제 · 订单 / 结算</h2><article className="cp-product"><strong>收货地点</strong><small>住院病房 · 由收件人签收</small><strong>预计送达：2026年2月12日</strong></article>{cart.map(id=><article className="cp-product" key={id}>{coupangGoods[Number(id)][0]}<b>{won(coupangGoods[Number(id)][2])}</b></article>)}<p>合计 {won(total(cart))}</p><p>支付方式：他人代付</p><button className="cp-primary" disabled={!unlocked||paid||!cart.length} onClick={()=>{onOrder(cart);setTab("orders");}}>确认订单</button><small>游戏内模拟订单，不产生真实支付。</small></>}
+   {tab==="orders"&&<><h2>주문목록 / 배송조회</h2><p>我的订单 · 物流查询</p>{paid?<><article className="cp-product"><CheckCircle2 color="#168848"/><strong>已由他人代付</strong><small>订单日期：2026年2月8日</small><strong className="cp-delivery">{delivered?"配送完成 · 已签收":"支付完成 · 待配送"}</strong><small>{delivered?"2026年2月12日 已送达":"预计 2026年2月12日 送达"}</small></article>{ordered.map(id=><article className="cp-product" key={id}><strong>{coupangGoods[Number(id)][0]}</strong><small>{coupangGoods[Number(id)][1]}</small><b>{won(coupangGoods[Number(id)][2])}</b></article>)}<p>订单合计：{won(total(ordered))}</p><p>实付：0원（他人代付）</p></>:<p>暂无订单</p>}</>}
+  </div><nav className="cp-tabs"><button onClick={()=>setTab("home")}><Home size={21}/>首页</button><button onClick={()=>setTab("orders")}><UserRound size={21}/>我的订单</button><button onClick={()=>setTab("cart")}><ShoppingCart size={21}/>购物车 {cart.length||""}</button></nav>
+ </div>;
+}

@@ -11,7 +11,7 @@ export const storyChatOrder: Record<number,string[]> = {
   6: ["d6-msg-01","d6-msg-02","d6-msg-03","d6-msg-04","d6-msg-05","d6-msg-06","d6-msg-07","d6-msg-08","d6-msg-09","d6-msg-10","d6-msg-11","d6-msg-12","d6-msg-13","d6-msg-14","d6-msg-15"],
   7: ["d7-msg-01","d7-msg-02","d7-msg-03","d7-msg-04","local:1","local:2","d7-sticker","local:3","local:4","d7-final-1","d7-final-2","d7-final-3"],
   8: ["d8-player-1","d8-player-2","d8-player-3","d8-player-4","d8-player-5","d8-shiyu-1","d8-shiyu-2","d8-shiyu-3","d8-player-6","d8-player-7","d8-player-8","d8-player-9","d8-shiyu-4","d8-shiyu-5","d8-shiyu-6"],
-  9: ["d9-player-1","d9-player-2","d9-shiyu-1","d9-player-3","d9-shiyu-2","d9-shiyu-3","d9-player-4","d9-shiyu-4","d9-player-5","d9-shiyu-5","d9-player-6","d9-player-7","d9-shiyu-6","d9-shiyu-7"],
+  9: ["d9-shiyu-1","d9-player-1","d9-shiyu-2","d9-shiyu-3","d9-player-2","d9-player-3","d9-shiyu-4","d9-shiyu-5","d9-shiyu-6","d9-player-4","d9-shiyu-7"],
   10: ["d10-intro-1","d10-intro-2","d10-player-1","d10-shiyu-1","d10-shiyu-2","d10-player-2","d10-shiyu-3","d10-player-3","d10-shiyu-4","d10-player-4","d10-player-5","d10-shiyu-5"],
   11: ["d11-intro-1","d11-intro-2","d11-player-1","d11-shiyu-1","d11-player-2","d11-shiyu-2","d11-player-3","d11-shiyu-3","d11-shiyu-4","d11-player-4","d11-shiyu-5","d11-shiyu-6"],
   12: ["d12-intro-1","d12-intro-2","d12-intro-3","d12-intro-4","d12-intro-5","d12-intro-6","d12-intro-7","d12-intro-8","d12-intro-9","d12-intro-10","d12-intro-11","d12-intro-12","d12-intro-13","d12-intro-14"],

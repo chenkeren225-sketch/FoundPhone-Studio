@@ -34,6 +34,7 @@ const native = new Set([
   "bilibili",
   "alipay",
   "taobao",
+  "coupang",
   "netease",
   "delivery",
   "forum",
@@ -55,6 +56,7 @@ const native = new Set([
 /** Code-drawn artwork; no extracted Apple bitmap, SF Symbol or font is embedded. */
 function DrawnArtwork({ id, date }: { id: string; date?: string }) {
   const uid = useId().replaceAll(":", "");
+  if (id==="coupang") return <svg className="app-artwork" viewBox="0 0 64 64"><rect width="64" height="64" fill="white"/><text x="32" y="36" textAnchor="middle" fontSize="12" fontWeight="800" fontFamily="sans-serif">{["c","o","u","p","a","n","g"].map((l,i)=><tspan key={i} fill={["#b36d30","#e73531","#f3aa21","#6ca845","#3d9fca","#377ec6","#7a5941"][i]}>{l}</tspan>)}</text></svg>;
   if (detailedIcons.has(id)) return <DetailedArtwork id={id} />;
   if (!native.has(id)) {
     const Icon = getApp(id).icon;
