@@ -105,7 +105,7 @@ export function PhoneSkin(p: Props) {
         ) : (
           <>
             <SearchBox value={q} set={setQ} />
-            {tab==="最近通话" && Number(p.ui?.departureDay||0)>=10 && ["missed","talk","done"].includes(String(p.ui?.departureCall)) && <><button className="call-row missed" onClick={()=>p.onUi?.("departureCallback",true)}><Phone size={17}/><span><strong>哥哥</strong><small>未接来电{p.ui?.departureCall==="missed"?" · 点击回拨":""}</small></span><time>{String(p.ui?.departureCallTime||"")}</time></button>{p.ui?.departureCall==="done"&&<div className="call-row"><Phone size={17}/><span><strong>哥哥</strong><small>通话已结束</small></span><time>{String(p.ui?.departureCallEnd||"")}</time></div>}</>}
+            {tab==="最近通话" && Number(p.ui?.departureDay||0)>=10 && ["missed","talk","done"].includes(String(p.ui?.departureCall)) && <>{p.ui?.departureCallWasMissed===true&&<button className="call-row missed" onClick={()=>p.onUi?.("departureCallback",true)}><Phone size={17}/><span><strong>哥哥</strong><small>未接来电{p.ui?.departureCall==="missed"?" · 点击回拨":""}</small></span><time>{String(p.ui?.departureCallTime||"")}</time></button>}{p.ui?.departureCall==="done"&&<div className="call-row"><Phone size={17}/><span><strong>哥哥</strong><small>通话已结束</small></span><time>{String(p.ui?.departureCallEnd||"")}</time></div>}</>}
             {list.map((i) => (
               <button
                 className={`call-row ${meta(i, "status") === "未接" ? "missed" : ""}`}
@@ -838,7 +838,7 @@ export function MusicSkin(p: Props) {
       <Header p={p} />
       <div className="catalog-scroll">
         <h1>{tab}</h1>
-        {sleepAvailable&&<section style={{padding:"14px 0"}}><h2>睡前歌单</h2><small>音频素材待补充</small>{["夜雨","晚安","静夜","好梦"].map((title,index)=><button key={title} className="music-track" onClick={()=>{setSleepTrack(index);p.onUi?.("departurePlay",true);}}><small>{sleepTrack===index?"▶":index+1}</small><span><strong>{title}</strong><small>{sleepTrack===index?"播放中":"睡前歌单"}</small></span><Music size={18}/></button>)}</section>}
+        {sleepAvailable&&<section style={{padding:"14px 0"}}><h2>睡前歌单</h2>{!Array.isArray(p.ui?.departurePlaylist)||!p.ui.departurePlaylist.some(Boolean)?<small>音频素材待补充</small>:null}{["夜雨","晚安","静夜","好梦"].map((title,index)=><button key={title} className="music-track" onClick={()=>{setSleepTrack(index);p.onUi?.("departurePlay",true);}}><small>{sleepTrack===index?"▶":index+1}</small><span><strong>{title}</strong><small>{sleepTrack===index?"播放中":"睡前歌单"}</small></span><Music size={18}/></button>)}{sleepTrack>=0&&Array.isArray(p.ui?.departurePlaylist)&&safeMedia(p.ui.departurePlaylist[sleepTrack]||"")&&<audio key={sleepTrack} autoPlay controls src={safeMedia(p.ui.departurePlaylist[sleepTrack])}/>}</section>}
         {tab === "歌单" ? (
           <div className="music-albums">
             {groupItems(items, "我的音乐").map((g) => (

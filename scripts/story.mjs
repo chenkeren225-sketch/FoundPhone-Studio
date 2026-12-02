@@ -267,6 +267,13 @@ try {
         record[field] = published[record[field]];
       }
     }
+    for (const [key,stem] of [["departureCallVoice","departure-call"],...[1,2,3,4].map(i=>["departureTrack"+i,"departure-track-"+i])]) {
+      for (const ext of ["mp3","wav","ogg"]) {
+        const name=stem+"."+ext;
+        try { await copyFile(name,"public/photos/"+name); work.variables[key]="./photos/"+name; break; }
+        catch(error) { if(error.code!=="ENOENT")throw error; }
+      }
+    }
     await writeFile("public/work.json", JSON.stringify(work, null, 2) + "\n");
     const blank = compileStory(
       JSON.parse(await readFile("stories/blank/story.json", "utf8")),

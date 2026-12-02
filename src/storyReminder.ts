@@ -120,6 +120,9 @@ export function isWorkingOnReminder(key: string, app: string): boolean {
     case "deleted":
     case "confession":
       return app === "notes";
+    case "calendar": return app==="calendar";
+    case "callback": return app==="phone";
+    case "music": return app==="music";
     case "video":
       return app === "photos";
     case "ig":

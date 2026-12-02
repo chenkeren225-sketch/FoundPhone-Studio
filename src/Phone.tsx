@@ -1214,24 +1214,24 @@ function PhoneRuntime({
     }
   },[extrasEnabled,ready,saveMenu,locked,screenOff,departureDay,s.variables.departureTomorrowNotified,s.variables.departureChecklistNotified,s.variables.d9ExploreStartedAt]);
   useEffect(()=>{
-    if(!extrasEnabled||!ready||saveMenu||screenOff||rainPhase!=="playing")return;
+    if(!extrasEnabled||!ready||saveMenu||screenOff||!["playing","done"].includes(rainPhase))return;
     const timer=window.setTimeout(()=>{
       const current=runtimeRef.current;
-      if(current.date!=="2026-02-11"||current.variables.departureRain!=="playing")return;
+      if(current.date!=="2026-02-11"||!["playing","done"].includes(String(current.variables.departureRain)))return;
       update({...current,variables:{...current.variables,departureRain:"done"}});
       darkenForNextDay("第十三天");
       lateDayTimer.current=window.setTimeout(()=>{
         update(dispatch(work,{...runtimeRef.current,notifications:[]},"__day13__","2026-02-12"));
         lateDayTimer.current=undefined;setScreenOff(false);setDayTransitionLabel("");
       },3000);
-    },15000);
+    },rainPhase==="done"?0:15000);
     return()=>window.clearTimeout(timer);
   },[extrasEnabled,ready,saveMenu,screenOff,rainPhase]);
   const setDepartureCall = (phase:string) => {
     const current=runtimeRef.current;
     if(current.date!=="2026-02-09")return;
     const notifications=phase==="missed"?[...current.notifications,"电话：1个未接来电"]:current.notifications;
-    update({...current,notifications,variables:{...current.variables,departureCall:phase,...(phase==="done"?{departureCallEnd:current.time}:{})}});
+    update({...current,notifications,variables:{...current.variables,departureCall:phase,...(phase==="missed"?{departureCallWasMissed:true}:{}),...(phase==="talk"?{departureCallAnsweredAt:current.time}:{}),...(phase==="done"?{departureCallEnd:current.time}:{})}});
     if(phase==="done"){setApp("");activeAppRef.current="";setKeyboard(false);}
   };
   const resetTransientTestState = () => {
@@ -1497,6 +1497,7 @@ function PhoneRuntime({
           </div>
           {calendarPending && !locked && !screenOff && app !== "calendar" && app !== "kakao" && <button className="departure-prompt" onClick={()=>open("calendar")}>请打开日历，添加出院日程</button>}
           {callPhase==="missed" && !locked && !screenOff && app!=="phone" && <button className="departure-prompt" onClick={()=>open("phone")}>电话 · 1个未接来电　点击回拨</button>}
+          {rainPhase==="music" && !screenOff && !locked && app!=="music" && <button className="departure-prompt" onClick={()=>open("music")}>请打开音乐软件，播放睡前歌单</button>}
           {showHintCard && (
             <div
               role="status"
@@ -1819,7 +1820,7 @@ function PhoneRuntime({
               </button>
             </div>
           )}
-          {!screenOff && (callPhase==="ringing"||callPhase==="talk") && <DepartureCall key={callPhase} phase={callPhase} voice={typeof s.variables.departureCallVoice==="string"?safeMedia(s.variables.departureCallVoice):undefined} onMissed={()=>setDepartureCall("missed")} onAnswer={()=>setDepartureCall("talk")} onDone={()=>setDepartureCall("done")}/>}
+          {!screenOff && (callPhase==="ringing"||callPhase==="talk") && <DepartureCall key={callPhase} phase={callPhase} voice={typeof work.variables.departureCallVoice==="string"?safeMedia(work.variables.departureCallVoice):undefined} onMissed={()=>setDepartureCall("missed")} onAnswer={()=>setDepartureCall("talk")} onDone={()=>setDepartureCall("done")}/>}
           {!screenOff && rainPhase==="night" && <RainScene onContinue={()=>{
             const current=runtimeRef.current;
             update({...current,variables:{...current.variables,departureRain:"music"}});
@@ -2342,7 +2343,7 @@ function AppContent({
               appId={app.id}
               owner={work.phone.owner}
               virtualTime={`${state.date || work.phone.date} ${state.time}`}
-              ui={{ ...state.ui?.[app.id], ...(departureEnabled ? {departureDay,departureCalendarReady:departureDay>8||departureDay===8&&state.unlocked.includes("d8-shiyu-6"),departureCall:String(state.variables.departureCall||""),departureCallTime:String(state.variables.departureCallTime||""),departureCallEnd:String(state.variables.departureCallEnd||""),departureRain:String(state.variables.departureRain||"")} : {}), ...(app.id === "instagram" || app.id === "notes" ? {
+              ui={{ ...state.ui?.[app.id], ...(departureEnabled ? {departureDay,departureCalendarReady:departureDay>8||departureDay===8&&state.unlocked.includes("d8-shiyu-6"),departureCall:String(state.variables.departureCall||""),departureCallTime:String(state.variables.departureCallTime||""),departureCallWasMissed:state.variables.departureCallWasMissed===true,departureCallEnd:String(state.variables.departureCallEnd||""),departureRain:String(state.variables.departureRain||""),departurePlaylist:[1,2,3,4].map(i=>String(work.variables["departureTrack"+i]||""))} : {}), ...(app.id === "instagram" || app.id === "notes" ? {
                 endingAvailable: endingAvailable(state),
                 endingOwnProfileViewed: state.variables.endingOwnProfileViewed === true,
                 endingPostsRead: Object.keys(state.variables).filter(key=>key.startsWith("endingRead:") && state.variables[key] === true).map(key=>key.slice("endingRead:".length)),
@@ -2379,7 +2380,7 @@ function AppContent({
           ) : nativeDetailApps.has(app.id) &&
             (!detail.password || unlocks.includes(detail.id)) ? (
             <NativeDetail app={app.id} item={shown.find((item) => item.id === detail.id) ?? detail} back={back}>
-              {detail.id==="departure-checklist" && <div style={{display:"grid",gap:14,padding:"12px 0"}}>{dischargeChecklist.map((item,index)=><label key={item.text} style={{display:"flex",alignItems:"center",gap:12,fontSize:16,opacity:checklistChecked(state,index)?.65:1}}><input type="checkbox" checked={checklistChecked(state,index)} disabled={item.automatic||index===5||departureDay<item.day} onChange={e=>onUi?.("dischargeCheck"+index,e.target.checked)}/><span style={{textDecoration:checklistChecked(state,index)?"line-through":"none"}}>{item.text}</span></label>)}</div>}
+              {detail.id==="departure-checklist" && <div style={{display:"grid",gap:14,padding:"12px 0"}}>{dischargeChecklist.map((item,index)=><label key={item.text} style={{display:"flex",alignItems:"center",gap:12,fontSize:16,opacity:checklistChecked(state,index) ? .65 : 1}}><input type="checkbox" checked={checklistChecked(state,index)} disabled={item.automatic||index===5||departureDay<item.day} onChange={e=>onUi?.("dischargeCheck"+index,e.target.checked)}/><span style={{textDecoration:checklistChecked(state,index)?"line-through":"none"}}>{item.text}</span></label>)}</div>}
               {canSupplement && <span ref={supplementEnd} className="notes-draft-end" aria-hidden="true" />}
               {canSupplement && supplementDraft !== dayFiveSupplementText && (
                 <button
