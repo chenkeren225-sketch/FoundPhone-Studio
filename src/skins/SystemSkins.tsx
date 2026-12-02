@@ -1,4 +1,5 @@
 import { endingDiaryItems } from "../ending";
+import { dischargeTitle } from "../departureExtras";
 import { useDiaryEnd } from "../diaryScroll";
 import { useDelayedHint } from "../hintTiming";
 export { WeatherSkin, HealthSkin } from "./CalibratedSystemApps";
@@ -104,6 +105,7 @@ export function PhoneSkin(p: Props) {
         ) : (
           <>
             <SearchBox value={q} set={setQ} />
+            {tab==="最近通话" && Number(p.ui?.departureDay||0)>=10 && ["missed","talk","done"].includes(String(p.ui?.departureCall)) && <><button className="call-row missed" onClick={()=>p.onUi?.("departureCallback",true)}><Phone size={17}/><span><strong>哥哥</strong><small>未接来电{p.ui?.departureCall==="missed"?" · 点击回拨":""}</small></span><time>{String(p.ui?.departureCallTime||"")}</time></button>{p.ui?.departureCall==="done"&&<div className="call-row"><Phone size={17}/><span><strong>哥哥</strong><small>通话已结束</small></span><time>{String(p.ui?.departureCallEnd||"")}</time></div>}</>}
             {list.map((i) => (
               <button
                 className={`call-row ${meta(i, "status") === "未接" ? "missed" : ""}`}
@@ -503,9 +505,14 @@ export function NotesSkin(p: Props) {
 }
 
 export function CalendarSkin(p: Props) {
-  const [month, setMonth] = useState(8),
+  const departure = p.ui?.departureCalendarReady === true;
+  const [month, setMonth] = useState(departure?1:8),
     [year, setYear] = useState(2026),
-    [day, setDay] = useState(1);
+    [day, setDay] = useState(departure?13:1);
+  const openKeyboard=useContext(KeyboardContext);
+  const [draft,setDraft]=useState(String(p.ui?.dischargeDraft||""));
+  const saved=p.ui?.dischargeSaved===true;
+  const departureSelected=departure&&year===2026&&month===1&&day===13;
   const prefix = `${year}-${String(month + 1).padStart(2, "0")}`;
   const list = p.items.filter((i) =>
     i.time.startsWith(`${prefix}-${String(day).padStart(2, "0")}`),
@@ -547,11 +554,11 @@ export function CalendarSkin(p: Props) {
               onClick={() => setDay(i + 1)}
             >
               {i + 1}
-              {p.items.some((x) =>
+              {(p.items.some((x) =>
                 x.time.startsWith(
                   `${prefix}-${String(i + 1).padStart(2, "0")}`,
                 ),
-              ) && <i />}
+              ) || (departure&&saved&&year===2026&&month===1&&i===12)) && <i />}
             </button>
           ))}
         </div>
@@ -571,7 +578,9 @@ export function CalendarSkin(p: Props) {
             </div>
           </button>
         ))}
-        <Empty items={list} label="当天没有日程" />
+        {departure && <div style={{margin:"12px 0",color:"#e54d4d",fontWeight:600}}>距离出院还有 {Math.max(0,14-Number(p.ui?.departureDay||0))} 天</div>}
+        {departureSelected && (saved?<div className="calendar-event"><time>全天</time><div><strong>{dischargeTitle}</strong><p>终于可以回家了！ · 共享日程</p></div></div>:<div style={{display:"grid",gap:10}}><button className="catalog-add" onClick={()=>{openKeyboard(true,dischargeTitle.slice(draft.length),v=>{const next=draft+v;setDraft(next);p.onUi?.("dischargeDraft",next);});}}>{draft||"添加出院日程"}</button><button className="catalog-add" disabled={draft!==dischargeTitle} onClick={()=>{openKeyboard(false);p.onUi?.("dischargeSaved",true);}}>保存日程</button></div>)}
+        {!departureSelected&&<Empty items={list} label="当天没有日程" />}
         <Add p={p} label="添加日程" />
       </div>
     </div>
@@ -822,11 +831,14 @@ export function FilesSkin(p: Props) {
 export function MusicSkin(p: Props) {
   const { tab, setTab, items } = useContent(p, "资料库");
   const [song, setSong] = useTrack(p, items);
+  const [sleepTrack,setSleepTrack]=useState(-1);
+  const sleepAvailable=Number(p.ui?.departureDay||0)>=12&&["music","playing","done"].includes(String(p.ui?.departureRain));
   return (
     <div className="catalog-skin native-music">
       <Header p={p} />
       <div className="catalog-scroll">
         <h1>{tab}</h1>
+        {sleepAvailable&&<section style={{padding:"14px 0"}}><h2>睡前歌单</h2><small>音频素材待补充</small>{["夜雨","晚安","静夜","好梦"].map((title,index)=><button key={title} className="music-track" onClick={()=>{setSleepTrack(index);p.onUi?.("departurePlay",true);}}><small>{sleepTrack===index?"▶":index+1}</small><span><strong>{title}</strong><small>{sleepTrack===index?"播放中":"睡前歌单"}</small></span><Music size={18}/></button>)}</section>}
         {tab === "歌单" ? (
           <div className="music-albums">
             {groupItems(items, "我的音乐").map((g) => (

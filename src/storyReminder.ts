@@ -56,6 +56,7 @@ export function pendingStoryReminder(s: Runtime, owner: string): StoryReminder |
       if(has("d7-recovery-note"))return viewed("notes","d7-recovery-note")?exitNotes():hint("recovery","请查看共享备忘录。","康复评估的注意事项已更新。");
       return count("d7ReplyCount")<4?chat():null;
     case 8:
+      if(has("d8-shiyu-6")&&s.ui?.calendar?.dischargeSaved!==true)return hint("calendar","请打开日历，添加出院日程。");
       if(k?.d8AfterDiary===true)return count("d8ReplyCount")<9?hint("report","请打开 KakaoTalk，把报告的好消息告诉申惟。","检查报告已经送到病房。"):null;
       if(n?.day8DiarySaved===true)return exitNotes();
       if(n?.day8DiaryReady===true)return diary();
@@ -66,6 +67,7 @@ export function pendingStoryReminder(s: Runtime, owner: string): StoryReminder |
       if(v.d9ChatReady===true)return count("d9ReplyCount")<7?chat():null;
       return n?.day9DiarySaved===true?exitNotes():diary();
     case 10:
+      if(v.departureCall==="missed")return hint("callback","请打开电话，回拨未接来电。");
       if(phase==="explore")return null;
       if(phase==="diary")return n?.day10DiarySaved===true?exitNotes():diary();
       return count("d10ReplyCount")<5?chat():null;
@@ -77,6 +79,8 @@ export function pendingStoryReminder(s: Runtime, owner: string): StoryReminder |
       if(phase==="final")return count("d11ReplyCount")<4?chat("final-chat"):null;
       return readChat();
     case 12:
+      if(v.departureRain==="music")return hint("music","请打开音乐软件，播放睡前歌单。");
+      if(v.departureRain==="night"||v.departureRain==="playing")return null;
       if(phase==="explore")return null;
       return phase==="diary"?(n?.day12DiarySaved===true?exitNotes():diary()):readChat();
     case 13:

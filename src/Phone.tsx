@@ -1,4 +1,6 @@
 import { StatusGlyph } from "./ios/StatusGlyph";
+import { DepartureCall, RainScene, storyDateDay, dischargeChecklist, checklistChecked, elapsedSince } from "./departureExtras";
+import "./departureExtras.css";
 import { useDiaryEnd } from "./diaryScroll";
 import { HINT_DELAY_MS, useDelayedHint } from "./hintTiming";
 import { SocialDetail, socialDetailApps } from "./skins/SocialDetails";
@@ -60,6 +62,7 @@ import {
 import { getApp, type AppPlugin } from "./registry";
 import {
   initialRuntime,
+  makeItem,
   safeMedia,
   type Work,
   type Item,
@@ -296,6 +299,11 @@ function PhoneRuntime({
   const noticeCount = visibleNotices.length;
   const latestNotice = visibleNotices.at(-1) || "";
   const endingGameFinished = !creator && s.variables.endingGameFinished === true;
+  const extrasEnabled = isMainStory && !creator;
+  const departureDay = storyDateDay(s.date);
+  const callPhase = extrasEnabled && departureDay === 10 ? String(s.variables.departureCall || "") : "";
+  const rainPhase = extrasEnabled && departureDay === 12 ? String(s.variables.departureRain || "") : "";
+  const calendarPending = extrasEnabled && departureDay === 8 && s.unlocked.includes("d8-shiyu-6") && s.ui?.calendar?.dischargeSaved !== true;
   const pendingReminder = !creator && !locked && !screenOff && ready && !saveMenu ? pendingStoryReminder(s,work.phone.owner) : null;
   const reminderKey = pendingReminder?.key || "";
   const workingOnReminder = isWorkingOnReminder(reminderKey, app) ||
@@ -536,6 +544,7 @@ function PhoneRuntime({
       const lateExploreStart = previous.variables[`d${lateExploreDay}ExploreStartedAt`];
       const lateExploreActive = lateExploreDay >= 10 && previous.variables[`d${lateExploreDay}Phase`] === "explore" && typeof lateExploreStart === "number";
       if (locked && !dayFourExploreActive && !dayFiveExploreActive && !daySixExploreActive && !daySevenExploreActive && !dayEightExploreActive && !dayNineExploreActive && !lateExploreActive) return;
+      if (isMainStory && (["ringing","talk"].includes(String(previous.variables.departureCall)) && previous.date === "2026-02-09" || ["night","music","playing"].includes(String(previous.variables.departureRain)) && previous.date === "2026-02-11")) return;
       const next = advance(work, previous, elapsed, realMsPerGameMinute);
       if (app === "kakao") next.notifications = previous.notifications;
       const gameMinute = (state: Runtime) => {
@@ -603,7 +612,19 @@ function PhoneRuntime({
         Math.floor((next.elapsedMs ?? 0) / 5000) !==
           Math.floor((previous.elapsedMs ?? 0) / 5000);
       if (changed || (dayFiveTimeMet && previous.variables.d5ExploreTimeMet !== true) || dayFourExploreFinished || dayFiveExploreFinished || daySixExploreFinished || daySevenExploreFinished || dayEightExploreFinished || dayNineExploreFinished) update(next);
-      if (lateExploreActive && typeof lateExploreStart === "number" && elapsedGameMinutes(lateExploreStart) >= 120 && lateDayTimer.current === undefined) {
+      if (isMainStory && lateExploreActive && lateExploreDay === 10 && typeof lateExploreStart === "number" && elapsedSince(lateExploreStart,nextGameMinute) >= 30 && !previous.variables.departureCall) {
+        update({...next,variables:{...next.variables,departureCall:"ringing",departureCallTime:next.time}});
+        setKeyboard(false); setExploreHint(false); setBanner(""); return;
+      }
+      if (lateExploreActive && typeof lateExploreStart === "number" && elapsedGameMinutes(lateExploreStart) >= 120 && lateDayTimer.current === undefined && (!isMainStory || lateExploreDay !== 10 || previous.variables.departureCall === "done")) {
+        if(isMainStory && lateExploreDay===12 && !previous.variables.departureRain){
+          setScreenOff(true); setDayTransitionLabel(""); setKeyboard(false); setApp(""); setPanel(""); setFolder(""); setExploreHint(false); setBanner("");
+          lateDayTimer.current=window.setTimeout(()=>{
+            const current=runtimeRef.current;
+            update({...setLateStoryPhase(current,12,"night"),time:"00:47",clockRemainderMs:0,variables:{...current.variables,d12Phase:"night",departureRain:"night"}});
+            lateDayTimer.current=undefined;setLocked(false);setScreenOff(false);
+          },3000);return;
+        }
         const nextDay = lateExploreDay + 1;
         const date = "2026-02-" + String(nextDay - 1).padStart(2,"0");
         const labels: Record<number,string> = {11:"第十一天",12:"第十二天",13:"第十三天",14:"第十四天"};
@@ -1111,7 +1132,7 @@ function PhoneRuntime({
       setBanner(""); setExploreHint(true);
     } else if (current.date === "2026-02-03" && viewed("d4-shiyu-10") && app !== "kakao" && activeAppRef.current !== "kakao" && current.variables.d4KakaoExited !== true) {
       update(dispatch(work,current,"d4-kakao-exited","")); setBanner("");
-    } else if (current.date === "2026-02-07" && has("d8-shiyu-6") && dayEightTransitionTimer.current === undefined) {
+    } else if (current.date === "2026-02-07" && has("d8-shiyu-6") && (!isMainStory || (current.ui?.calendar?.dischargeSaved === true && app !== "calendar")) && dayEightTransitionTimer.current === undefined) {
       dayEightTransitionTimer.current = window.setTimeout(() => {
         darkenForNextDay("第九天");
         dayEightTransitionTimer.current = window.setTimeout(() => {
@@ -1181,6 +1202,38 @@ function PhoneRuntime({
     const timer=window.setTimeout(()=>setRepeatHint(""), HINT_DELAY_MS + (repeatHint === "14:memory" ? 15000 : repeatHint === "14:deleted" ? 10000 : 7500));
     return ()=>window.clearTimeout(timer);
   }, [repeatHint]);
+  // Additional scenes are saved separately from the original main-story phases.
+  useEffect(()=>{
+    if(!extrasEnabled||!ready||saveMenu||locked||screenOff)return;
+    if(departureDay===13 && s.variables.departureTomorrowNotified!==true){
+      const current=runtimeRef.current;
+      update({...current,variables:{...current.variables,departureTomorrowNotified:true},notifications:[...current.notifications,"日历：距离出院还有1天","共享备忘录已更新"]});
+    }else if(departureDay===9 && s.variables.d9ExploreStartedAt!==undefined && s.variables.departureChecklistNotified!==true){
+      const current=runtimeRef.current;
+      update({...current,variables:{...current.variables,departureChecklistNotified:true},notifications:[...current.notifications,"共享备忘录：出院前要做的事"]});
+    }
+  },[extrasEnabled,ready,saveMenu,locked,screenOff,departureDay,s.variables.departureTomorrowNotified,s.variables.departureChecklistNotified,s.variables.d9ExploreStartedAt]);
+  useEffect(()=>{
+    if(!extrasEnabled||!ready||saveMenu||screenOff||rainPhase!=="playing")return;
+    const timer=window.setTimeout(()=>{
+      const current=runtimeRef.current;
+      if(current.date!=="2026-02-11"||current.variables.departureRain!=="playing")return;
+      update({...current,variables:{...current.variables,departureRain:"done"}});
+      darkenForNextDay("第十三天");
+      lateDayTimer.current=window.setTimeout(()=>{
+        update(dispatch(work,{...runtimeRef.current,notifications:[]},"__day13__","2026-02-12"));
+        lateDayTimer.current=undefined;setScreenOff(false);setDayTransitionLabel("");
+      },3000);
+    },15000);
+    return()=>window.clearTimeout(timer);
+  },[extrasEnabled,ready,saveMenu,screenOff,rainPhase]);
+  const setDepartureCall = (phase:string) => {
+    const current=runtimeRef.current;
+    if(current.date!=="2026-02-09")return;
+    const notifications=phase==="missed"?[...current.notifications,"电话：1个未接来电"]:current.notifications;
+    update({...current,notifications,variables:{...current.variables,departureCall:phase,...(phase==="done"?{departureCallEnd:current.time}:{})}});
+    if(phase==="done"){setApp("");activeAppRef.current="";setKeyboard(false);}
+  };
   const resetTransientTestState = () => {
     reminderClock.current=null;
     initialInstructionShown.current = "";
@@ -1442,6 +1495,8 @@ function PhoneRuntime({
               </span>
             </button>
           </div>
+          {calendarPending && !locked && !screenOff && app !== "calendar" && app !== "kakao" && <button className="departure-prompt" onClick={()=>open("calendar")}>请打开日历，添加出院日程</button>}
+          {callPhase==="missed" && !locked && !screenOff && app!=="phone" && <button className="departure-prompt" onClick={()=>open("phone")}>电话 · 1个未接来电　点击回拨</button>}
           {showHintCard && (
             <div
               role="status"
@@ -1531,6 +1586,8 @@ function PhoneRuntime({
                   onUi={(key, value) => {
                     if ((key.startsWith("storyViewed:") || key.startsWith("ending")) && activeAppRef.current !== app) return;
                     const current = runtimeRef.current;
+                    if (extrasEnabled && app==="phone" && key==="departureCallback" && value===true && current.variables.departureCall==="missed") {setDepartureCall("talk");return;}
+                    if (extrasEnabled && app==="music" && key==="departurePlay" && value===true && current.variables.departureRain==="music") {update({...current,variables:{...current.variables,departureRain:"playing"}});return;}
                     if (key === "endingOwnProfileViewed") {
                       if (value === true) { const next = recordOwnerProfile(current,app); if (next !== current) update(next); }
                       return;
@@ -1762,6 +1819,12 @@ function PhoneRuntime({
               </button>
             </div>
           )}
+          {!screenOff && (callPhase==="ringing"||callPhase==="talk") && <DepartureCall key={callPhase} phase={callPhase} voice={typeof s.variables.departureCallVoice==="string"?safeMedia(s.variables.departureCallVoice):undefined} onMissed={()=>setDepartureCall("missed")} onAnswer={()=>setDepartureCall("talk")} onDone={()=>setDepartureCall("done")}/>}
+          {!screenOff && rainPhase==="night" && <RainScene onContinue={()=>{
+            const current=runtimeRef.current;
+            update({...current,variables:{...current.variables,departureRain:"music"}});
+            open("music");
+          }}/>}
           {!creator && s.incomingCall && (
             <div className="incoming-call-screen">
               <small>
@@ -2139,7 +2202,10 @@ function AppContent({
   const [likes, setLikes] = useState<string[]>([]);
   const [editingSupplement, setEditingSupplement] = useState(false);
   const openKeyboard = useContext(KeyboardContext);
-  const shown = items
+  const departureEnabled = !creator && (work.id==="shiyu-phone-story-v3"||work.id.startsWith("shiyu-phone-story-v3-"));
+  const departureDay = storyDateDay(state.date);
+  const departureNote = departureEnabled && app.id==="notes" && departureDay>=9 && (departureDay>9 || state.variables.d9ExploreStartedAt!==undefined) ? [makeItem({id:"departure-checklist",title:"出院前要做的事",body:"共同编辑 · 2位参与者",time:"2026-02-08 20:00",sender:"哥哥",kind:"note",folder:"共享备忘录"})] : [];
+  const shown = [...items,...departureNote]
     .filter((i) => creator || visible(i, state) || (app.id === "notes" && preserveFinalDayNote(state,i)))
     .filter((i) => !(app.id === "notes" && i.id === "d3-diary" && state.ui?.notes?.day3DiarySaved !== true && state.date !== "2026-02-13"))
     .filter((i) =>
@@ -2276,7 +2342,7 @@ function AppContent({
               appId={app.id}
               owner={work.phone.owner}
               virtualTime={`${state.date || work.phone.date} ${state.time}`}
-              ui={{ ...state.ui?.[app.id], ...(app.id === "instagram" || app.id === "notes" ? {
+              ui={{ ...state.ui?.[app.id], ...(departureEnabled ? {departureDay,departureCalendarReady:departureDay>8||departureDay===8&&state.unlocked.includes("d8-shiyu-6"),departureCall:String(state.variables.departureCall||""),departureCallTime:String(state.variables.departureCallTime||""),departureCallEnd:String(state.variables.departureCallEnd||""),departureRain:String(state.variables.departureRain||"")} : {}), ...(app.id === "instagram" || app.id === "notes" ? {
                 endingAvailable: endingAvailable(state),
                 endingOwnProfileViewed: state.variables.endingOwnProfileViewed === true,
                 endingPostsRead: Object.keys(state.variables).filter(key=>key.startsWith("endingRead:") && state.variables[key] === true).map(key=>key.slice("endingRead:".length)),
@@ -2313,6 +2379,7 @@ function AppContent({
           ) : nativeDetailApps.has(app.id) &&
             (!detail.password || unlocks.includes(detail.id)) ? (
             <NativeDetail app={app.id} item={shown.find((item) => item.id === detail.id) ?? detail} back={back}>
+              {detail.id==="departure-checklist" && <div style={{display:"grid",gap:14,padding:"12px 0"}}>{dischargeChecklist.map((item,index)=><label key={item.text} style={{display:"flex",alignItems:"center",gap:12,fontSize:16,opacity:checklistChecked(state,index)?.65:1}}><input type="checkbox" checked={checklistChecked(state,index)} disabled={item.automatic||index===5||departureDay<item.day} onChange={e=>onUi?.("dischargeCheck"+index,e.target.checked)}/><span style={{textDecoration:checklistChecked(state,index)?"line-through":"none"}}>{item.text}</span></label>)}</div>}
               {canSupplement && <span ref={supplementEnd} className="notes-draft-end" aria-hidden="true" />}
               {canSupplement && supplementDraft !== dayFiveSupplementText && (
                 <button
