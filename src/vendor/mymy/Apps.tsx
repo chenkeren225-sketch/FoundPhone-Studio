@@ -294,7 +294,8 @@ export function MymyKakao(p: SkinProps) {
         }
         const dayNineAnswer = /^d9-shiyu-([1-7])$/.exec(item.id);
         if (dayNineAnswer) {
-          const anchor = p.ui?.[`d9Sent-${[0,1,1,3,0,0,4][Number(dayNineAnswer[1]) - 1]}`];
+          const number=Number(dayNineAnswer[1]);
+          const anchor = number===5||number===6?p.ui?.d9OrderTime:p.ui?.[`d9Sent-${[0,1,1,3,0,0,4][number - 1]}`];
           if (typeof anchor === "string") return { ...item, time: clockStamp(anchor, clockMinutes(anchor.slice(-5)) + 1) };
         }
         if (item.id.startsWith("d8-player-")) {

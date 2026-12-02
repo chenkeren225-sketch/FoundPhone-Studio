@@ -32,10 +32,8 @@ export function DepartureCall({phase,onMissed,onAnswer,onDone,voice}:{phase:stri
     if(phase==="ringing"){const t=window.setTimeout(onMissed,4000);return()=>window.clearTimeout(t);}
     if(phase==="talk"){const t=window.setInterval(()=>setLine(n=>Math.min(n+1,callLines.length)),2200);return()=>window.clearInterval(t);}
   // Callbacks refer to the latest runtime via refs in the parent.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   },[phase]);
   useEffect(()=>{if(phase==="talk"&&line===callLines.length)onDone();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   },[phase,line]);
   return <div className="incoming-call-screen" style={{zIndex:180}}>
     <small>{phase==="ringing"?"来电":"正在通话"} · 作品内模拟</small>

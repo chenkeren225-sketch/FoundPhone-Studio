@@ -64,7 +64,7 @@ export function pendingStoryReminder(s: Runtime, owner: string): StoryReminder |
       return count("d8ReplyCount")<5?chat():null;
     case 9:
       if(typeof v.d9ExploreStartedAt==="number")return null;
-      if(has("d9-shiyu-4")&&!Array.isArray(s.ui?.coupang?.order))return hint("shop","请打开 Coupang，挑选出院当天的衣服。");
+      if(has("d9-shiyu-4")&&(!Array.isArray(s.ui?.coupang?.order)||s.ui.coupang.order.length===0))return hint("shop","请打开 Coupang，挑选出院当天的衣服。");
       if(v.d9ChatReady===true)return count("d9ReplyCount")<4?chat():null;
       return n?.day9DiarySaved===true?exitNotes():diary();
     case 10:

@@ -487,6 +487,15 @@ function PhoneRuntime({
           if (restored.date === "2026-02-04" && restored.variables.d5NotesExited !== true) {
             restored = { ...restored, notifications: restored.notifications.includes("请先完成日记") ? ["请先完成日记"] : [] };
           }
+          // The D9 script changed; replay only that day's conversation for older D9 saves.
+          if (restored.date === "2026-02-08" && restored.variables.d9ChatReady === true &&
+              restored.variables.d9ShoppingVersion !== 1 && work.nodes.some(node=>node.id==="d9-order-paid")) {
+            const isD9Chat=(id:string)=>/^d9-(?:player-|shiyu-)/.test(id);
+            const cleanKakao=Object.fromEntries(Object.entries(restored.ui?.kakao||{}).filter(([key])=>!/^d9(?:Sent-|ReplyCount)/.test(key)));
+            const variables={...restored.variables,d9ShoppingVersion:1};
+            delete (variables as Record<string,string|number|boolean>).d9ExploreStartedAt;
+            restored=dispatch(work,{...restored,variables,ui:{...restored.ui,kakao:{...cleanKakao,d9AfterDiary:true,d9ReplyCount:0}},unlocked:restored.unlocked.filter(id=>!isD9Chat(id)),read:restored.read.filter(id=>!isD9Chat(id)),completed:restored.completed.filter(id=>!isD9Chat(id)&&id!=="d9-notes-exited"),scheduled:restored.scheduled?.filter(entry=>!isD9Chat(entry.nodeId)),notifications:[]},"d9-notes-exited","");
+          }
           setOwn(restored);
           if (!devTestMode) setSaveMenu(true);
         }
@@ -775,7 +784,7 @@ function PhoneRuntime({
       if (currentDay.date === "2026-02-08") {
         if (app === "notes" && currentDay.ui?.notes?.day9DiarySaved === true && currentDay.variables.d9ChatReady !== true) {
           const next = dispatch(work, currentDay, "d9-notes-exited", "");
-          update({ ...next, ui: { ...next.ui, kakao: { ...next.ui?.kakao, d9AfterDiary: true } } });
+          update({ ...next, variables:{...next.variables,d9ShoppingVersion:1}, ui: { ...next.ui, kakao: { ...next.ui?.kakao, d9AfterDiary: true } } });
         }
       }
       return;
@@ -1540,7 +1549,7 @@ function PhoneRuntime({
                 onDismiss={dismissVisibleNotice}
                 pinOpen={pinOpen}
                 onBeginUnlock={() => beginUnlock()}
-                onOpenNotice={(appId) => beginUnlock(appId === "kakao" ? appId : "")}
+                onOpenNotice={(appId) => beginUnlock(["kakao","coupang","phone","calendar","music","notes"].includes(appId) ? appId : "")}
                 onCancelPin={() => {
                   appAfterUnlock.current = "";
                   setPinOpen(false);
@@ -1565,7 +1574,7 @@ function PhoneRuntime({
                 }} onOrder={ids=>{
                   const current=runtimeRef.current;const order=validCart(ids);
                   if(!order.length||validCart(current.ui?.coupang?.order).length||current.date!=="2026-02-08"||!current.unlocked.includes("d9-shiyu-4"))return;
-                  update(dispatch(work,{...current,ui:{...current.ui,coupang:{...current.ui?.coupang,cart:[],order}}},"d9-order-paid",""));
+                  update(dispatch(work,{...current,ui:{...current.ui,kakao:{...current.ui?.kakao,d9OrderTime:current.date+" "+current.time},coupang:{...current.ui?.coupang,cart:[],order}}},"d9-order-paid",""));
                 }}/> : <AppContent
                   app={plugin}
                   name={

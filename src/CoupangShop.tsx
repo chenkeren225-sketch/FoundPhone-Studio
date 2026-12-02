@@ -5,7 +5,7 @@ export const coupangGoods = [["奶油白针织开衫","软糯细针织，宽松�
 export const validCart=(value:unknown):string[]=>Array.isArray(value)?[...new Set(value.filter((x):x is string=>typeof x==="string"&&/^\d$/.test(x)&&Number(x)<coupangGoods.length))]:[];
 const won=(n:number)=>n.toLocaleString("ko-KR")+"원";
 export function CoupangShop({state,onBack,onCart,onOrder}:{state:Runtime;onBack:()=>void;onCart:(ids:string[])=>void;onOrder:(ids:string[])=>void}){
- const [tab,setTab]=useState<"home"|"cart"|"checkout"|"orders">("home");
+ const [tab,setTab]=useState<"home"|"cart"|"checkout"|"orders">(()=>validCart(state.ui?.coupang?.order).length?"orders":"home");
  const [q,setQ]=useState("");
  const cart=validCart(state.ui?.coupang?.cart), ordered=validCart(state.ui?.coupang?.order);
  const paid=ordered.length>0, delivered=paid&&(state.date||"")>="2026-02-12";
