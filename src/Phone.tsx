@@ -76,7 +76,7 @@ import { dispatch, choose, visible, advance } from "./engine";
 import { gatedStoryNotes, hasStoryView, hasDayFiveSocialView, observeStoryViews, storyViewKey } from "./storyView";
 import { isWorkingOnReminder, pendingStoryReminder, stepReminderClock, type ReminderClock } from "./storyReminder";
 import { db } from "./persistence";
-import { availableTestDays, createDayTestRuntime } from "./devTestMode";
+import { availableTestDays, createDayTestRuntime, completeDeveloperHistory } from "./devTestMode";
 import { endingAvailable, recordOwnerProfile, recordEndingPost, recordHiddenAccountOpened, recordIgExit, revealConfession, recordEndingDiary, recordEndingNotesExit, endingDiaryIds, preserveFinalDayNote } from "./ending";
 const storyInstructionNotices = new Set([
   "相册：新增了一段视频，打开相册看看吧。",
@@ -315,7 +315,7 @@ function PhoneRuntime({
     (app === "photos" && s.date === "2026-02-02" &&
       s.unlocked.includes("d3-mango-video") && s.variables.d3VideoWatched !== true);
   const hasKakaoNotice = visibleNotices.some(n=>/^KakaoTalk[:：]/.test(n));
-  const suppressChatHint = !app && hasKakaoNotice && /:(?:chat|read-chat|final-chat|report|failed-chat)$/.test(reminderKey);
+  const suppressChatHint = (app==="kakao"||!app&&hasKakaoNotice) && /:(?:chat|read-chat|final-chat|report|failed-chat)$/.test(reminderKey);
   const showPendingHint = !suppressChatHint && !!reminderKey && repeatHint === reminderKey && !exploreHint && !workingOnReminder;
   const showAppUnavailableHint = banner === appUnavailableHint && !locked && !screenOff;
   const runtimeRef = useRef(s);
@@ -351,7 +351,7 @@ function PhoneRuntime({
     lateDay === 12 ? (latePhase === "diary" ? "diary" : !latePhase ? "read" : "") :
     lateDay === 13 ? (latePhase === "chat" ? "chat" : s.ui?.notes?.day13DiarySaved === true ? "" : "diary") :
     lateDay === 14 ? (s.variables.d14MainFinished === true ? (s.variables.endingNotesReady === true ? (s.variables.endingConfessionRevealed === true ? "" : "endingNotes") : "finish") : latePhase === "free" ? "free" : latePhase === "profile" ? "" : latePhase === "failed" ? (Number(s.ui?.kakao?.d14ReplyCount ?? 0) >= 6 ? "" : "chat") : Number(s.ui?.kakao?.d14ReplyCount ?? 0) === 0 ? "chat" : "") : "";
-  const showExploreHint = exploreHint && !locked && !screenOff && !(hasKakaoNotice && !app && (lateDayHint==="chat" || lateDayHint==="read" || dayNineHint==="chat" || dayEightHint==="first" || dayEightHint==="second" || reminderKey.endsWith(":chat") || reminderKey.endsWith(":read-chat"))) &&
+  const showExploreHint = exploreHint && !locked && !screenOff && !((app==="kakao"||hasKakaoNotice&&!app) && (lateDayHint==="chat" || lateDayHint==="read" || dayNineHint==="chat" || dayEightHint==="first" || dayEightHint==="second" || reminderKey.endsWith(":chat") || reminderKey.endsWith(":read-chat"))) &&
     (!dayThreeVideoReady || (app !== "photos" && app !== "kakao")) &&
     (!dayThreeDiaryReady || (app !== "notes" && app !== "kakao" && s.ui?.notes?.day3DiarySaved !== true)) &&
     (s.date !== "2026-02-04" || (s.variables.d5ExploreStarted === true || dayFiveSupplementReady)) &&
@@ -503,6 +503,11 @@ function PhoneRuntime({
             delete (variables as Record<string,string|number|boolean>).d9ExploreStartedAt;
             delete (variables as Record<string,string|number|boolean>).d9ExploreTimeMet;
             restored=dispatch(work,{...restored,variables,ui:{...restored.ui,kakao:{...cleanKakao,d9AfterDiary:true,d9ReplyCount:0,d9IntroTime:restored.date+" "+restored.time}},unlocked:restored.unlocked.filter(id=>!isD9Chat(id)),read:restored.read.filter(id=>!isD9Chat(id)),completed:restored.completed.filter(id=>!isD9Chat(id)&&id!=="d9-notes-exited"&&id!=="d9-order-paid"),scheduled:restored.scheduled?.filter(entry=>!isD9Chat(entry.nodeId)),notifications:[]},"d9-notes-exited","");
+          }
+          if(devTestMode)restored=completeDeveloperHistory(work,restored,testDay);
+          if(restored.date==="2026-02-11"&&["night","music","playing","done"].includes(String(restored.variables.departureRain))&&!restored.unlocked.includes("d12-night-1")){
+            const rain=String(restored.variables.departureRain);
+            restored={...restored,unlocked:[...new Set([...restored.unlocked,...Array.from({length:rain==="night"?2:9},(_,i)=>"d12-night-"+(i+1))])],notifications:rain==="night"?["KakaoTalk:睡了吗","KakaoTalk:外面打雷了"]:restored.notifications};
           }
           setOwn(restored);
           if (!devTestMode) setSaveMenu(true);
@@ -785,7 +790,7 @@ function PhoneRuntime({
       const phase = String(currentDay.variables[`d${lateDate}Phase`] || "");
       if (app === "notes" && (lateDate === 10 || lateDate === 12) && phase === "diary" && currentDay.ui?.notes?.[`day${lateDate}DiarySaved`] === true) {
         update(setLateStoryPhase(currentDay, lateDate, "explore"));
-      } else if (app==="kakao" && lateDate===12 && phase==="night" && currentDay.unlocked.includes("d12-night-9")) {
+      } else if (app==="kakao" && lateDate===12 && phase==="night" && currentDay.variables.departureRain==="night" && currentDay.unlocked.includes("d12-night-9")) {
         update({...setLateStoryPhase(currentDay,12,"night"),variables:{...currentDay.variables,departureRain:"music",d12Phase:"night"}});
         setExploreHint(false);
       } else if (app === "instagram" && lateDate === 11 && phase === "ig" && hasStoryView(currentDay, "instagram", "d11-dinner-post")) {
@@ -1030,7 +1035,7 @@ function PhoneRuntime({
     onOpen?.(id);
     event("openApp", id);
   };
-  const extraHint: {text:string;detail?:string;action?:()=>void}|null = rainPhase==="done"&&app ? {text:"晚安，退出当前软件后进入下一天。",detail:"点击返回桌面",action:closeCurrentApp} : explorationWaitingForExit ? {text:"自由探索时间已结束，退出当前软件后进入下一天。"} : shoppingPending&&app!=="coupang"&&app!=="kakao" ? {text:"请打开 Coupang，挑选出院当天的衣服。",action:()=>open("coupang")} : calendarPending&&app!=="calendar"&&app!=="kakao" ? {text:"请打开日历，添加出院日程。",action:()=>open("calendar")} : callPhase==="missed"&&app!=="phone" ? {text:"电话 · 1个未接来电，点击回拨。",action:()=>open("phone")} : rainPhase==="night"&&app!=="kakao"&&!hasKakaoNotice ? {text:"请打开 KakaoTalk，查看新消息。",action:()=>open("kakao")} : rainPhase==="music"&&app!=="music" ? {text:"请打开音乐软件，播放睡前歌单。",action:()=>open("music")} : null;
+  const extraHint: {text:string;detail?:string;action?:()=>void}|null = rainPhase==="done"&&app ? {text:"晚安，退出当前软件后进入下一天。",detail:"点击返回桌面",action:()=>{closeCurrentApp();setKeyboard(false);setPanel("");}} : explorationWaitingForExit ? {text:"自由探索时间已结束，退出当前软件后进入下一天。"} : shoppingPending&&app!=="coupang"&&app!=="kakao" ? {text:"请打开 Coupang，挑选出院当天的衣服。",action:()=>open("coupang")} : calendarPending&&app!=="calendar"&&app!=="kakao" ? {text:"请打开日历，添加出院日程。",action:()=>open("calendar")} : callPhase==="missed"&&app!=="phone" ? {text:"电话 · 1个未接来电，点击回拨。",action:()=>open("phone")} : rainPhase==="night"&&app!=="kakao"&&!hasKakaoNotice ? {text:"请打开 KakaoTalk，查看新消息。",action:()=>open("kakao")} : rainPhase==="music"&&app!=="music" ? {text:"请打开音乐软件，播放睡前歌单。",action:()=>open("music")} : null;
   const installedApps = work.apps.filter((a) => a.installed);
   const apps = installedApps.filter((a) => a.visible);
   const unlock = (pin = "") => {
@@ -1182,9 +1187,9 @@ function PhoneRuntime({
       update(setLateStoryPhase(current,10,"diary"));
     } else if (lateDay === 11 && !phase && viewed("d11-intro-1") && viewed("d11-intro-2") && app!=="kakao" && activeAppRef.current!=="kakao") {
       update(setLateStoryPhase(current,11,"ig"));
-    } else if (lateDay === 11 && phase === "chat" && has("d11-shiyu-4") && app!=="kakao" && activeAppRef.current!=="kakao") {
+    } else if (lateDay === 11 && phase === "chat" && viewed("d11-shiyu-4") && app!=="kakao" && activeAppRef.current!=="kakao") {
       update(setLateStoryPhase(current,11,"diary"));
-    } else if (lateDay === 11 && phase === "final" && has("d11-shiyu-6") && app!=="kakao" && activeAppRef.current!=="kakao") {
+    } else if (lateDay === 11 && phase === "final" && viewed("d11-shiyu-6") && app!=="kakao" && activeAppRef.current!=="kakao") {
       update(setLateStoryPhase(current,11,"explore"));
     } else if (lateDay === 12 && !phase && viewed("d12-intro-14") && app!=="kakao" && activeAppRef.current!=="kakao") {
       update(setLateStoryPhase(current,12,"diary"));
@@ -1202,9 +1207,9 @@ function PhoneRuntime({
     if (persistedHint && current.variables[persistedHint] === true) return;
     lateDayHintShown.current = key;
     if (persistedHint) update({ ...current, variables: { ...current.variables, [persistedHint]: true } });
-    setBanner("");
+    if(!(hasKakaoNotice&&(lateDayHint==="chat"||lateDayHint==="read")))setBanner("");
     setExploreHint(true);
-  }, [creator, locked, ready, saveMenu, lateDay, latePhase, lateDayHint]);
+  }, [creator, locked, ready, saveMenu, lateDay, latePhase, lateDayHint,hasKakaoNotice]);
   useEffect(() => {
     if (!exploreHint) return;
     const timer = window.setTimeout(() => setExploreHint(false), HINT_DELAY_MS + (lateDayHint === "finish" ? 15000 : lateDayHint === "endingNotes" ? 10000 : 7500));

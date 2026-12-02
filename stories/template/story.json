@@ -11972,6 +11972,11 @@
           "type": "unlock",
           "key": "d10-shiyu-1",
           "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:说了啊。她都要换衣服出门了。"
         }
       ],
       "next": [
@@ -11995,6 +12000,11 @@
           "type": "unlock",
           "key": "d10-shiyu-2",
           "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:我劝住了。出院那天他们来接你回家。"
         }
       ],
       "next": [],
@@ -12038,6 +12048,11 @@
           "type": "unlock",
           "key": "d10-shiyu-3",
           "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:肯定会啊"
         }
       ],
       "next": [],
@@ -12081,6 +12096,11 @@
           "type": "unlock",
           "key": "d10-shiyu-4",
           "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:那就告诉她你恢复的很好"
         }
       ],
       "next": [],
@@ -12144,6 +12164,11 @@
           "type": "unlock",
           "key": "d10-shiyu-5",
           "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:嗯，还好"
         }
       ],
       "next": [],
@@ -12185,6 +12210,11 @@
           "type": "unlock",
           "key": "d11-intro-2",
           "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:申惟发来了2条消息"
         }
       ],
       "next": [],
@@ -12247,6 +12277,11 @@
           "type": "unlock",
           "key": "d11-shiyu-1",
           "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:应酬啦"
         }
       ],
       "next": [],
@@ -12290,6 +12325,11 @@
           "type": "unlock",
           "key": "d11-shiyu-2",
           "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:{{playerName}}因为我不去找你生气了吗？"
         }
       ],
       "next": [],
@@ -12333,6 +12373,11 @@
           "type": "unlock",
           "key": "d11-shiyu-3",
           "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:乖乖休息"
         }
       ],
       "next": [
@@ -12356,6 +12401,11 @@
           "type": "unlock",
           "key": "d11-shiyu-4",
           "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:我保证明天一早就去找你"
         }
       ],
       "next": [],
@@ -12399,6 +12449,11 @@
           "type": "unlock",
           "key": "d11-shiyu-5",
           "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:嗯"
         }
       ],
       "next": [
@@ -12422,6 +12477,11 @@
           "type": "unlock",
           "key": "d11-shiyu-6",
           "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:喜欢的"
         }
       ],
       "next": [],
@@ -12523,6 +12583,11 @@
           "type": "unlock",
           "key": "d12-intro-14",
           "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:申惟发来了14条消息"
         }
       ],
       "next": [],
@@ -12640,6 +12705,11 @@
           "type": "unlock",
           "key": "d13-shiyu-1",
           "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:好啊。"
         }
       ],
       "next": [],
@@ -12728,6 +12798,11 @@
           "type": "unlock",
           "key": "d14-shiyu-1",
           "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:嗯"
         }
       ],
       "next": [
@@ -12751,6 +12826,11 @@
           "type": "unlock",
           "key": "d14-shiyu-2",
           "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:我们{{playerName}}也可以照顾好自己，对不对？"
         }
       ],
       "next": [
@@ -12774,6 +12854,11 @@
           "type": "unlock",
           "key": "d14-shiyu-3",
           "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:不用担心哥哥。等事情处理完，哥哥就去找你。"
         }
       ],
       "next": [],
@@ -13337,6 +13422,11 @@
           "type": "unlock",
           "key": "d9-shiyu-1",
           "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:怎么突然问这个？"
         }
       ],
       "next": [],
@@ -13358,6 +13448,11 @@
           "type": "unlock",
           "key": "d9-shiyu-2",
           "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:没什么区别"
         }
       ],
       "next": [
@@ -13381,6 +13476,11 @@
           "type": "unlock",
           "key": "d9-shiyu-3",
           "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:以前也挺有脾气的"
         }
       ],
       "next": [],
@@ -13402,6 +13502,11 @@
           "type": "unlock",
           "key": "d9-shiyu-4",
           "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:生气了就不理人"
         }
       ],
       "next": [],
@@ -13423,6 +13528,11 @@
           "type": "unlock",
           "key": "d9-shiyu-5",
           "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:还能是谁啊ㅋㅋ"
         }
       ],
       "next": [],
@@ -13444,6 +13554,11 @@
           "type": "unlock",
           "key": "d9-shiyu-6",
           "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:嗯"
         }
       ],
       "next": [
@@ -13467,6 +13582,11 @@
           "type": "unlock",
           "key": "d9-shiyu-7",
           "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:以后也会过得很好的"
         }
       ],
       "next": [
@@ -13576,6 +13696,11 @@
           "type": "unlock",
           "key": "d9-shop-shiyu-2",
           "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:那套衣服不能穿了"
         }
       ],
       "next": [
@@ -13599,6 +13724,11 @@
           "type": "unlock",
           "key": "d9-shop-shiyu-3",
           "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:给你挑几件新的吧"
         }
       ],
       "next": [],
@@ -13620,6 +13750,11 @@
           "type": "unlock",
           "key": "d9-shop-shiyu-4",
           "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:不然呢ㅋㅋㅋ去选吧"
         }
       ],
       "next": [],
@@ -13669,6 +13804,11 @@
           "type": "unlock",
           "key": "d9-shop-shiyu-6",
           "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:过两天应该就到了"
         }
       ],
       "next": [],
@@ -13690,6 +13830,11 @@
           "type": "unlock",
           "key": "d9-shop-shiyu-7",
           "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:嗯 我知道"
         }
       ],
       "next": [],

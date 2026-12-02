@@ -453,7 +453,7 @@ export function NotesSkin(p: Props) {
       ) : (
         <>
           {showAddDiaryHint && (
-            <div className="notes-add-guide notes-add-toast" role="status">请点击添加备忘录</div>
+            <div className="notes-add-guide notes-add-toast unified-notes-hint" role="status"><strong>提示</strong><span>请点击添加备忘录</span></div>
           )}
           <div className="catalog-scroll">
             <button className="notes-back" onClick={() => setFolder(null)}>

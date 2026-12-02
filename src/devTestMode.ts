@@ -96,11 +96,16 @@ export function createDayTestRuntime(work: Work, day: number): Runtime {
   }
 
   state = unlockSocialPostsThrough(work, state, targetDay);
+  return completeDeveloperHistory(work,state,targetDay);
+}
+
+export function completeDeveloperHistory(work:Work,state:Runtime,targetDay:number):Runtime {
+  state=structuredClone(state);
   if(targetDay>=2){
     const notes=work.data.notes||[];
     for(const item of notes){const match=/^d(\d+)-(diary|recovery-note|shared-note)$/.exec(item.id);if(match&&Number(match[1])<targetDay&&!state.unlocked.includes(item.id))state.unlocked.push(item.id);}
     const saved:Record<string,boolean>={};for(let n=3;n<targetDay;n++)saved[`day${n}DiarySaved`]=true;
-    state={...state,ui:{...state.ui,notes:{...state.ui?.notes,...saved,...(targetDay>2?{diarySaved:true}:{})}},notifications:targetDay===8?[]:state.notifications};
+    state={...state,ui:{...state.ui,notes:{...state.ui?.notes,...saved,...(targetDay>2?{diarySaved:true}:{})}},notifications:targetDay===8&&!state.unlocked.includes("d8-shiyu-1")?[]:state.notifications};
   }
   return state;
 }

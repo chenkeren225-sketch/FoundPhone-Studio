@@ -82,7 +82,8 @@ export function pendingStoryReminder(s: Runtime, owner: string): StoryReminder |
       return readChat();
     case 12:
       if(v.departureRain==="music")return hint("music","请打开音乐软件，播放睡前歌单。");
-      if(v.departureRain==="night"||v.departureRain==="playing"||v.departureRain==="done")return null;
+      if(v.departureRain==="night")return hint("read-chat","请打开 KakaoTalk，查看新消息。");
+      if(v.departureRain==="playing"||v.departureRain==="done")return null;
       if(phase==="explore")return null;
       return phase==="diary"?(n?.day12DiarySaved===true?exitNotes():diary()):readChat();
     case 13:
