@@ -1527,7 +1527,7 @@ function PhoneRuntime({
           {explorationWaitingForExit && !locked && !screenOff && <div className="departure-prompt" role="status" style={{pointerEvents:"none"}}>自由探索时间已结束，退出当前软件后进入下一天。</div>}
           {shoppingPending && !locked && !screenOff && app!=="coupang" && <button className="departure-prompt" onClick={()=>open("coupang")}>请打开 Coupang，挑选出院当天的衣服</button>}
           {calendarPending && !locked && !screenOff && app !== "calendar" && app !== "kakao" && <button className="departure-prompt" onClick={()=>open("calendar")}>请打开日历，添加出院日程</button>}
-          {callPhase==="missed" && !locked && !screenOff && app!=="phone" && <button className="departure-prompt" onClick={()=>open("phone")}>电话 · 1个未接来电　点击回拨</button>}
+          {callPhase==="missed" && !locked && !screenOff && app!=="phone" && <button className="departure-prompt" onClick={()=>open("phone")}>电话 · 1个未接来电 点击回拨</button>}
           {rainPhase==="music" && !screenOff && !locked && app!=="music" && <button className="departure-prompt" onClick={()=>open("music")}>请打开音乐软件，播放睡前歌单</button>}
           {showHintCard && (
             <div
