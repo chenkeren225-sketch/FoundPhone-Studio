@@ -65,7 +65,7 @@ export function pendingStoryReminder(s: Runtime, owner: string): StoryReminder |
       return count("d8ReplyCount")<5?chat():null;
     case 9:
       if(typeof v.d9ExploreStartedAt==="number")return null;
-      if(has("d9-shop-shiyu-4")&&v.d9ShopPaid!==true)return hint("shop","请打开 Coupang，挑选出院当天的衣服。");
+      if(has("d9-shop-shiyu-4")&&v.d9ShopPaid!==true)return v.coupangInstalled===true||Array.isArray(s.ui?.coupang?.order)&&s.ui.coupang.order.length>0?hint("shop","请打开 Coupang，挑选出院当天的衣服。"):hint("store","请打开 App Store，下载 Coupang。");
       if(v.d9ChatReady===true)return count("d9ReplyCount")<11?chat():null;
       return n?.day9DiarySaved===true?exitNotes():diary();
     case 10:
@@ -123,6 +123,7 @@ export function isWorkingOnReminder(key: string, app: string): boolean {
     case "deleted":
     case "confession":
       return app === "notes";
+    case "store": return app==="appstore";
     case "shop": return app==="coupang";
     case "calendar": return app==="calendar";
     case "callback": return app==="phone";

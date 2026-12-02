@@ -2,7 +2,7 @@
 export const DAY_EXPLORATION_MINUTES=120;
 export const DAY10_CALL_MINUTES=30;
 const carefulApps=new Set(["kakao","notes","calendar","coupang"]);
-const protectedApps=new Set(["kakao","notes","calendar","coupang","phone","music","instagram","photos","twitter","threads","reminders"]);
+const protectedApps=new Set(["kakao","notes","calendar","coupang","phone","music","instagram","photos","twitter","threads","reminders","delivery","appstore"]);
 export function gameMinuteMs(day:number,app:string):number {
   return (day>=8?carefulApps.has(app):app==="kakao"||app==="notes")?1000:day>=8?333:200;
 }

@@ -11,7 +11,7 @@ export function CoupangShop({state,onBack,onCart,onOrder}:{state:Pick<Runtime,"d
  const cart=validCart(state.ui?.coupang?.cart), ordered=validCart(state.ui?.coupang?.order);
  const history=Array.isArray(state.ui?.coupang?.orderHistory)?state.ui.coupang.orderHistory.flatMap(value=>{try{const item=JSON.parse(value);return [{ids:validCart(item.ids),date:String(item.date||"2026-02-08")}];}catch{return [];}}):ordered.length?[{ids:ordered,date:"2026-02-08"}]:[];
  const paid=ordered.length>0, delivered=paid&&(state.date||"")>="2026-02-12";
- const unlocked=(state.date||"")>="2026-02-08"&&(state.unlocked.includes("d9-shop-shiyu-4")||paid);
+ const unlocked=(state.date||"")>="2026-02-08"&&(state.unlocked.includes("d9-shop-shiyu-4")||paid||(state.date||"")>"2026-02-08");
  const [paidToast,setPaidToast]=useState(false);
  const total=(ids:string[])=>ids.reduce((sum,id)=>sum+coupangGoods[Number(id)][2],0);
  const add=(id:string)=>{if(!cart.includes(id))onCart([...cart,id]);};

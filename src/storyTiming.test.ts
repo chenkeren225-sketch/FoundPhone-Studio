@@ -5,6 +5,8 @@ describe("story exploration timing",()=>{
   expect(gameMinuteMs(7,"")).toBe(200);
   expect(gameMinuteMs(8,"")).toBe(333);
   expect(gameMinuteMs(9,"coupang")).toBe(1000);
+  expect(gameMinuteMs(7,"delivery")).toBe(200);
+  expect(gameMinuteMs(9,"delivery")).toBe(333);
   expect(gameMinuteMs(8,"calendar")).toBe(1000);
   expect(gameMinuteMs(13,"notes")).toBe(1000);
  });

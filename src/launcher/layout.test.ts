@@ -8,6 +8,7 @@ import {
   packHome,
   homeEntries,
   moveHome,
+  storyStoreLayout,
 } from "./layout";
 const work = () => compileStory(blank).work;
 describe("device layout", () => {
@@ -118,14 +119,17 @@ it("migrates preview folders once while preserving custom folders and widgets", 
   ).toBe("作者新建文件夹");
 });
 
-it("pins Coupang on the first story Home Screen even after restoring a hidden icon", async()=>{
-  const template=await import("../../stories/template/story.json");
-  const w=compileStory(template.default).work;
-  const l=defaultLayout(w);
-  expect(packHome(homeEntries(l),l.positions)[0].some(c=>c.entry.key==="coupang")).toBe(true);
-  const app=l.apps.find(a=>a.id==="coupang")!;
-  app.installed=false;app.visible=false;app.folder="隐藏";
-  const restored=validateLayout(l,w);
-  expect(restored.apps.find(a=>a.id==="coupang")).toMatchObject({installed:true,visible:true,dock:false,folder:""});
-  expect(packHome(homeEntries(restored),restored.positions)[0].some(c=>c.entry.key==="coupang")).toBe(true);
+it("shows food and a restricted store on day one, then pins Coupang only after installation",async()=>{
+ const template=await import("../../stories/template/story.json");
+ const w=compileStory(template.default).work;
+ const l=defaultLayout(w);
+ expect(l.apps.find(a=>a.id==="coupang")).toMatchObject({installed:false,visible:false});
+ expect(l.apps.find(a=>a.id==="delivery")).toMatchObject({installed:true,visible:true});
+ expect(l.apps.find(a=>a.id==="appstore")).toMatchObject({installed:true,visible:true});
+ l.apps.find(a=>a.id==="coupang")!.installed=true;
+ const restored=validateLayout(l,w);
+ expect(restored.apps.find(a=>a.id==="coupang")?.installed).toBe(false);
+ const installed=storyStoreLayout(restored,true);
+ expect(packHome(homeEntries(installed),installed.positions)[0].some(c=>c.entry.key==="coupang")).toBe(true);
+ expect(storyStoreLayout(installed,false).apps.find(a=>a.id==="coupang")?.installed).toBe(false);
 });

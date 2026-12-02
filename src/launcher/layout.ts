@@ -55,7 +55,7 @@ export function ensureAppStore(work: Work): Work {
     ...work,
     apps: apps.map((a) =>
       a.id === "appstore"
-        ? { ...a, installed: false, visible: false, dock: false, folder: "" }
+        ? { ...a, name:"App Store", installed: true, visible: true, dock: false, folder: "" }
         : a,
     ),
   };
@@ -150,6 +150,24 @@ function pinCoupang(layout: DeviceLayout) {
   layout.order=["coupang",...layout.order.filter(id=>id!=="coupang")];
 }
 
+function resetStoryStore(layout:DeviceLayout){
+  for(const id of ["appstore","delivery","coupang"]){
+    const app=layout.apps.find(a=>a.id===id);
+    if(!app)continue;
+    const visible=id!=="coupang";
+    Object.assign(app,{installed:visible,visible,dock:false,folder:"",...(id==="appstore"?{name:"App Store"}:id==="delivery"?{name:"外卖民族"}:{})});
+    if(id==="coupang")delete layout.positions[id];
+  }
+  layout.order=layout.order.filter(id=>!["appstore","delivery","coupang"].includes(id));
+  layout.order.push("delivery","appstore");
+}
+// The runtime's saved installation flag, not the shared launcher layout, controls the icon.
+export function storyStoreLayout(base:DeviceLayout,installed:boolean):DeviceLayout{
+  const layout=structuredClone(base);
+  resetStoryStore(layout);
+  if(installed)pinCoupang(layout);
+  return layout;
+}
 export function defaultLayout(input: Work): DeviceLayout {
   const w = ensureAppStore(input);
   const layout: DeviceLayout = {
@@ -157,7 +175,7 @@ export function defaultLayout(input: Work): DeviceLayout {
     workId: w.id,
     previewLayoutRevision: w.id === "ui-test-phone-v2" ? 1 : 0,
     apps: structuredClone(w.apps).map((a) =>
-      isShiyuStory(w.id) && ["appstore", "xiaohongshu", "rednote", "red_note", "xhs"].includes(a.id)
+      isShiyuStory(w.id) && ["xiaohongshu", "rednote", "red_note", "xhs"].includes(a.id)
         ? { ...a, installed: false, visible: false, folder: "", dock: false }
         : isShiyuStory(w.id) && ["twitter", "threads"].includes(a.id)
           ? { ...a, installed: true, visible: true, folder: "", dock: false }
@@ -168,7 +186,7 @@ export function defaultLayout(input: Work): DeviceLayout {
     cleared: [],
     positions: {},
   };
-  if (isShiyuStory(w.id)) {alignSocialAppsWithInstagram(layout);pinCoupang(layout);}
+  if (isShiyuStory(w.id)) {alignSocialAppsWithInstagram(layout);resetStoryStore(layout);}
   return layout;
 }
 export function validateLayout(raw: unknown, input: Work) {
@@ -189,7 +207,7 @@ export function validateLayout(raw: unknown, input: Work) {
     ...w.apps.filter((a) => !layout.apps.some((b) => b.id === a.id)),
   );
   if (isShiyuStory(w.id)) {
-    for (const id of ["appstore", "xiaohongshu", "rednote", "red_note", "xhs"]) {
+    for (const id of ["xiaohongshu", "rednote", "red_note", "xhs"]) {
       const unwanted = layout.apps.find((a) => a.id === id);
       if (unwanted) {
         unwanted.installed = false;
@@ -199,7 +217,7 @@ export function validateLayout(raw: unknown, input: Work) {
       }
     }
     alignSocialAppsWithInstagram(layout);
-    pinCoupang(layout);
+    resetStoryStore(layout);
   }
   if (w.id === "ui-test-phone-v2" && layout.previewLayoutRevision < 1) {
     const visibleApps = ["wechat", "douyin"];
@@ -270,7 +288,7 @@ export function useDeviceLayout(authored: Work, creator = false) {
         old.workId === base.id ? old : defaultLayout(base),
       );
       fn(next);
-      if(isShiyuStory(base.id))pinCoupang(next);
+      if(isShiyuStory(base.id))resetStoryStore(next);
       return next;
     });
   const work = useMemo(() => {

@@ -17,9 +17,9 @@
   "installedApps": [
     {
       "id": "appstore",
-      "name": "appstore",
-      "installed": false,
-      "visible": false,
+      "name": "App Store",
+      "installed": true,
+      "visible": true,
       "dock": false,
       "folder": "",
       "icon": ""
@@ -243,6 +243,15 @@
     {
       "id": "coupang",
       "name": "Coupang",
+      "installed": false,
+      "visible": false,
+      "dock": false,
+      "folder": "",
+      "icon": ""
+    },
+    {
+      "id": "delivery",
+      "name": "外卖民族",
       "installed": true,
       "visible": true,
       "dock": false,

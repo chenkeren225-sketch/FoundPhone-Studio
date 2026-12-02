@@ -9,7 +9,9 @@ import { HINT_DELAY_MS, useDelayedHint } from "./hintTiming";
 import { SocialDetail, socialDetailApps } from "./skins/SocialDetails";
 import { NativeCalculator } from "./ios/Calculator";
 import { HomeLauncher } from "./launcher/HomeLauncher";
-import { useDeviceLayout } from "./launcher/layout";
+import { useDeviceLayout, storyStoreLayout } from "./launcher/layout";
+import { FoodDelivery, StoryStore, foodCart, foodOrders, tickFoodOrders } from "./StoryFood";
+import "./storyFood.css";
 import "./launcher/launcher.css";
 import { NativeDetail, nativeDetailApps } from "./ios/Details";
 import "./ios/details.css";
@@ -306,6 +308,9 @@ function PhoneRuntime({
   const departureDay = storyDateDay(s.date);
   const callPhase = extrasEnabled && departureDay === 10 ? String(s.variables.departureCall || "") : "";
   const rainPhase = extrasEnabled && departureDay === 12 ? String(s.variables.departureRain || "") : "";
+  const storeAvailable = extrasEnabled && (s.unlocked.includes("d9-shop-shiyu-4")||departureDay>9);
+  const coupangInstalled = extrasEnabled && (s.variables.coupangInstalled===true||validCart(s.ui?.coupang?.order).length>0||departureDay>9);
+  const storyLayout = useMemo(()=>extrasEnabled?storyStoreLayout(deviceLayout.layout,coupangInstalled):deviceLayout.layout,[extrasEnabled,deviceLayout.layout,coupangInstalled]);
   const shoppingPending = extrasEnabled && departureDay===9 && s.unlocked.includes("d9-shop-shiyu-4") && s.variables.d9ShopPaid!==true;
   const calendarPending = extrasEnabled && departureDay === 8 && s.unlocked.includes("d8-shiyu-6") && s.ui?.calendar?.dischargeSaved !== true;
   const pendingReminder = !creator && !locked && !screenOff && ready && !saveMenu ? pendingStoryReminder(s,work.phone.owner) : null;
@@ -572,13 +577,14 @@ function PhoneRuntime({
       const lateExploreActive = lateExploreDay >= 10 && previous.variables[`d${lateExploreDay}Phase`] === "explore" && typeof lateExploreStart === "number";
       if (locked && !dayFourExploreActive && !dayFiveExploreActive && !daySixExploreActive && !daySevenExploreActive && !dayEightExploreActive && !dayEightFinalExploreActive && !dayNineExploreActive && !lateExploreActive) return;
       if (isMainStory && (["ringing","missed","talk"].includes(String(previous.variables.departureCall)) && previous.date === "2026-02-09" || ["night","music","playing","done"].includes(String(previous.variables.departureRain)) && previous.date === "2026-02-11")) return;
-      const next = advance(work, previous, elapsed, realMsPerGameMinute);
+      let next = advance(work, previous, elapsed, realMsPerGameMinute);
       if (app === "kakao") next.notifications = previous.notifications;
       const gameMinute = (state: Runtime) => {
         const [hour, minute] = state.time.split(":").map(Number);
         return hour * 60 + minute;
       };
       const nextGameMinute = gameMinute(next);
+      if(isMainStory)next=tickFoodOrders(next,(nextGameMinute-gameMinute(previous)+1440)%1440);
       const elapsedGameMinutes = (startedAt: number) =>
         (nextGameMinute - startedAt + 1440) % 1440;
       const dayEightFinalTimeMet = dayEightFinalExploreActive && explorationTimeMet(dayEightFinalExploreStart,nextGameMinute,previous.variables.d8FinalExploreTimeMet);
@@ -995,7 +1001,7 @@ function PhoneRuntime({
       if (!recent.includes(id) && id !== app) appSnapshots.current.delete(id);
   };
   const open = (id: string) => {
-    if (!work.apps.some((a) => a.id === id && a.installed)) return;
+    if (!storyLayout.apps.some((a) => a.id === id && a.installed)) return;
     if (!creator && (runtimeRef.current.variables.endingGameFinished === true || (id !== "notes" && finishOnNotesExit(runtimeRef.current,activeAppRef.current)))) return;
     if (!creator && id !== "instagram" && activeAppRef.current === "instagram") {
       const current = runtimeRef.current;
@@ -1035,8 +1041,8 @@ function PhoneRuntime({
     onOpen?.(id);
     event("openApp", id);
   };
-  const extraHint: {text:string;detail?:string;action?:()=>void}|null = rainPhase==="done"&&app ? {text:"晚安，退出当前软件后进入下一天。",detail:"点击返回桌面",action:()=>{closeCurrentApp();setKeyboard(false);setPanel("");}} : explorationWaitingForExit ? {text:"自由探索时间已结束，退出当前软件后进入下一天。"} : shoppingPending&&app!=="coupang"&&app!=="kakao" ? {text:"请打开 Coupang，挑选出院当天的衣服。",action:()=>open("coupang")} : calendarPending&&app!=="calendar"&&app!=="kakao" ? {text:"请打开日历，添加出院日程。",action:()=>open("calendar")} : callPhase==="missed"&&app!=="phone" ? {text:"电话 · 1个未接来电，点击回拨。",action:()=>open("phone")} : rainPhase==="night"&&app!=="kakao"&&!hasKakaoNotice ? {text:"请打开 KakaoTalk，查看新消息。",action:()=>open("kakao")} : rainPhase==="music"&&app!=="music" ? {text:"请打开音乐软件，播放睡前歌单。",action:()=>open("music")} : null;
-  const installedApps = work.apps.filter((a) => a.installed);
+  const extraHint: {text:string;detail?:string;action?:()=>void}|null = rainPhase==="done"&&app ? {text:"晚安，退出当前软件后进入下一天。",detail:"点击返回桌面",action:()=>{closeCurrentApp();setKeyboard(false);setPanel("");}} : explorationWaitingForExit ? {text:"自由探索时间已结束，退出当前软件后进入下一天。"} : shoppingPending&&!coupangInstalled&&app!=="appstore"&&app!=="kakao" ? {text:"请打开 App Store，下载 Coupang。",action:()=>open("appstore")} : shoppingPending&&coupangInstalled&&app!=="coupang"&&app!=="kakao"&&app!=="appstore" ? {text:"请打开 Coupang，挑选出院当天的衣服。",action:()=>open("coupang")} : calendarPending&&app!=="calendar"&&app!=="kakao" ? {text:"请打开日历，添加出院日程。",action:()=>open("calendar")} : callPhase==="missed"&&app!=="phone" ? {text:"电话 · 1个未接来电，点击回拨。",action:()=>open("phone")} : rainPhase==="night"&&app!=="kakao"&&!hasKakaoNotice ? {text:"请打开 KakaoTalk，查看新消息。",action:()=>open("kakao")} : rainPhase==="music"&&app!=="music" ? {text:"请打开音乐软件，播放睡前歌单。",action:()=>open("music")} : null;
+  const installedApps = storyLayout.apps.filter((a) => a.installed);
   const apps = installedApps.filter((a) => a.visible);
   const unlock = (pin = "") => {
     if (!work.phone.passcode || pin === work.phone.passcode) {
@@ -1052,8 +1058,8 @@ function PhoneRuntime({
     }
   };
   useEffect(() => {
-    if (app && !work.apps.some((a) => a.id === app && a.installed)) setApp("");
-  }, [app, work.apps]);
+    if (app && !storyLayout.apps.some((a) => a.id === app && a.installed)) setApp("");
+  }, [app, storyLayout.apps]);
   const displayTime = creator ? work.phone.time : s.time || work.phone.time;
   const plugin = getApp(app);
   const dismissNotice = (index: number) =>
@@ -1584,7 +1590,7 @@ function PhoneRuntime({
                 onDismiss={dismissVisibleNotice}
                 pinOpen={pinOpen}
                 onBeginUnlock={() => beginUnlock()}
-                onOpenNotice={(appId) => beginUnlock(["kakao","coupang","phone","calendar","music","notes"].includes(appId) ? appId : "")}
+                onOpenNotice={(appId) => beginUnlock(["kakao","coupang","delivery","phone","calendar","music","notes"].includes(appId) ? appId : "")}
                 onCancelPin={() => {
                   appAfterUnlock.current = "";
                   setPinOpen(false);
@@ -1597,18 +1603,18 @@ function PhoneRuntime({
                   open("camera");
                 }}
               />
-            ) : app && app !== "appstore" ? (
+            ) : app && (app !== "appstore"||extrasEnabled) ? (
               <AppWindow
                 key={app}
                 className={`app-screen engine-${plugin.engine} skin-${app}`}
                 creator={creator}
                 origin={launchOrigin}
               >
-                {app==="coupang" && extrasEnabled ? <CoupangShop state={s} onBack={closeCurrentApp} onCart={ids=>{
+                {app==="appstore"&&extrasEnabled ? <StoryStore available={storeAvailable} installed={coupangInstalled} onBack={closeCurrentApp} onInstall={()=>{const current=runtimeRef.current;if(!current.unlocked.includes("d9-shop-shiyu-4"))return;update({...current,variables:{...current.variables,coupangInstalled:true}});}} onOpen={()=>open("coupang")}/> : app==="delivery"&&extrasEnabled ? <FoodDelivery state={s} onBack={closeCurrentApp} onCart={ids=>{const current=runtimeRef.current;update({...current,ui:{...current.ui,delivery:{...current.ui?.delivery,cart:foodCart(ids)}}});}} onOrder={ids=>{const current=runtimeRef.current;const items=foodCart(ids);if(!items.length)return;const orders=foodOrders(current.ui?.delivery?.orders);const order={id:"food-"+(orders.length+1),items,date:current.date||work.phone.date,time:current.time,remaining:35};update({...current,ui:{...current.ui,delivery:{...current.ui?.delivery,cart:[],orders:[...orders,order].map(o=>JSON.stringify(o))}}});}}/> : app==="coupang" && extrasEnabled ? <CoupangShop state={s} onBack={closeCurrentApp} onCart={ids=>{
                   const current=runtimeRef.current;update({...current,ui:{...current.ui,coupang:{...current.ui?.coupang,cart:validCart(ids)}}});
                 }} onOrder={ids=>{
                   const current=runtimeRef.current;const order=validCart(ids);
-                  if(!order.length||!current.unlocked.includes("d9-shop-shiyu-4"))return;
+                  if(!order.length||(!current.unlocked.includes("d9-shop-shiyu-4")&&storyDateDay(current.date)<=9))return;
                   const prior=validCart(current.ui?.coupang?.order);
                   const history=Array.isArray(current.ui?.coupang?.orderHistory)?current.ui.coupang.orderHistory:prior.length?[JSON.stringify({ids:prior,date:"2026-02-08"})]:[];
                   const first=current.variables.d9ShopPaid!==true&&current.date==="2026-02-08";
@@ -1753,10 +1759,10 @@ function PhoneRuntime({
                 key={
                   "home-" + homeRequest + (app === "appstore" ? "store" : "")
                 }
-                storeOpen={app === "appstore"}
+                storeOpen={!extrasEnabled&&app === "appstore"}
                 closeStore={() => setApp("")}
                 work={work}
-                layout={deviceLayout.layout}
+                layout={storyLayout}
                 change={deviceLayout.change}
                 importLayout={deviceLayout.importLayout}
                 error={deviceLayout.error}
