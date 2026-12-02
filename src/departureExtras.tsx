@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Phone, PhoneOff, MicOff, Volume2, Grid3X3, UserRound } from "lucide-react";
 import type { Runtime } from "./schema";
 export const dischargeDate = "2026-02-13";
 export const dischargeTitle = "出院啦！！！";
@@ -26,7 +27,7 @@ export function checklistChecked(state:Runtime,index:number):boolean {
   return item.automatic || state.ui?.notes?.["dischargeCheck"+index]===true;
 }
 export function elapsedSince(start:number,minute:number){return (minute-start+1440)%1440;}
-export function DepartureCall({phase,onMissed,onAnswer,onDone,voice}:{phase:string;onMissed:()=>void;onAnswer:()=>void;onDone:()=>void;voice?:string}) {
+export function DepartureCall({phase,onMissed,onDone,voice}:{phase:string;onMissed:()=>void;onDone:()=>void;voice?:string}) {
   const [line,setLine]=useState(0);
   useEffect(()=>{
     if(phase==="ringing"){const t=window.setTimeout(onMissed,4000);return()=>window.clearTimeout(t);}
@@ -35,21 +36,11 @@ export function DepartureCall({phase,onMissed,onAnswer,onDone,voice}:{phase:stri
   },[phase]);
   useEffect(()=>{if(phase==="talk"&&line===callLines.length)onDone();
   },[phase,line]);
-  return <div className="incoming-call-screen" style={{zIndex:180}}>
-    <small>{phase==="ringing"?"来电":"正在通话"} · 作品内模拟</small>
-    <div className="incoming-avatar">哥</div><h2>哥哥</h2>
-    {phase==="talk"&&<><small>00:{String(Math.min(15,line*2)).padStart(2,"0")}</small>
-      {voice&&<audio src={voice} autoPlay/>}
-      <p style={{minHeight:70,textAlign:"center",padding:"0 20px",fontSize:18}}>{callLines[Math.min(line,callLines.length-1)][0]}：{callLines[Math.min(line,callLines.length-1)][1]}</p></>}
-    <div className="incoming-actions"><button className="decline-call" onClick={phase==="ringing"?onMissed:onDone}>{phase==="ringing"?"拒接":"挂断"}</button>{phase==="ringing"&&<button className="accept-call" onClick={onAnswer}>接听</button>}</div>
-  </div>;
-}
-export function RainScene({onContinue}:{onContinue:()=>void}) {
-  const [index,setIndex]=useState(0);
-  useEffect(()=>{const t=window.setInterval(()=>setIndex(n=>Math.min(n+1,rainLines.length-1)),1400);return()=>window.clearInterval(t);},[]);
-  return <div className="incoming-call-screen" style={{zIndex:180,background:"linear-gradient(160deg,#131e30,#080d17)",color:"white",padding:"55px 24px",justifyContent:"flex-start"}}>
-    <small>00:47 · 窗外下着雨</small><h2>深夜</h2>
-    <div style={{width:"100%",maxHeight:"55%",overflowY:"auto",display:"flex",flexDirection:"column",gap:8}}>{rainLines.slice(0,index+1).map(([who,body],i)=><div key={i} style={{alignSelf:who==="我"?"flex-end":"flex-start",background:who==="我"?"#fbe34d":"#344356",color:who==="我"?"#222":"#fff",borderRadius:12,padding:"9px 12px",maxWidth:"90%"}}>{body}</div>)}</div>
-    {index===rainLines.length-1&&<button className="catalog-add" style={{marginTop:20}} onClick={onContinue}>打开音乐软件</button>}
+  return <div className="incoming-call-screen departure-call-screen">
+    <small>{phase==="ringing"?"来电":"正在通话"}</small>
+    <div className="departure-call-avatar"><img src="./photos/ig-avatar-shinyu.jpg" alt="" /></div><h2>申惟</h2>
+    <small>{phase==="ringing"?"手机":("00:"+String(Math.min(15,line*2)).padStart(2,"0"))}</small>
+    {phase==="talk"&&<>{voice&&<audio src={voice} autoPlay/>}<p className="departure-call-caption">{callLines[Math.min(line,callLines.length-1)][0]}：{callLines[Math.min(line,callLines.length-1)][1]}</p><div className="departure-call-controls">{[[MicOff,"静音"],[Grid3X3,"键盘"],[Volume2,"扬声器"],[UserRound,"联系人"]].map(([Icon,label])=>{const C=Icon as typeof Phone;return <span key={String(label)}><i><C size={25}/></i><small>{String(label)}</small></span>;})}</div></>}
+    <div className="departure-call-bottom">{phase==="ringing"?<><button className="departure-call-red" onClick={onMissed}><PhoneOff size={30}/></button><small>拒接</small><span className="departure-call-ring-note">对方正在呼叫…</span></>:<><button className="departure-call-red" onClick={onDone}><PhoneOff size={30}/></button><small>挂断</small></>}</div>
   </div>;
 }

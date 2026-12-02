@@ -105,7 +105,7 @@ export function PhoneSkin(p: Props) {
         ) : (
           <>
             <SearchBox value={q} set={setQ} />
-            {tab==="最近通话" && Number(p.ui?.departureDay||0)>=10 && ["missed","talk","done"].includes(String(p.ui?.departureCall)) && <>{p.ui?.departureCallWasMissed===true&&<button className="call-row missed" onClick={()=>p.onUi?.("departureCallback",true)}><Phone size={17}/><span><strong>哥哥</strong><small>未接来电{p.ui?.departureCall==="missed"?" · 点击回拨":""}</small></span><time>{String(p.ui?.departureCallTime||"")}</time></button>}{p.ui?.departureCall==="done"&&<div className="call-row"><Phone size={17}/><span><strong>哥哥</strong><small>通话已结束</small></span><time>{String(p.ui?.departureCallEnd||"")}</time></div>}</>}
+            {tab==="最近通话" && Number(p.ui?.departureDay||0)>=10 && ["missed","talk","done"].includes(String(p.ui?.departureCall)) && <>{p.ui?.departureCallWasMissed===true&&<button className="call-row missed" onClick={()=>p.onUi?.("departureCallback",true)}><Phone size={17}/><span><strong>申惟</strong><small>未接来电{p.ui?.departureCall==="missed"?" · 点击回拨":""}</small></span><time>{String(p.ui?.departureCallTime||"")}</time></button>}{p.ui?.departureCall==="done"&&<div className="call-row"><Phone size={17}/><span><strong>申惟</strong><small>通话已结束</small></span><time>{String(p.ui?.departureCallEnd||"")}</time></div>}</>}
             {list.map((i) => (
               <button
                 className={`call-row ${meta(i, "status") === "未接" ? "missed" : ""}`}

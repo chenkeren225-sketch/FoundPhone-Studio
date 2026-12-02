@@ -137,12 +137,18 @@ export function MymyKakao(p: SkinProps) {
   const dayEightStickerReady = !p.creator && dayEightChatEnabled && dayEightReplyIndex === 8 && p.ui?.d8AfterDiary === true;
   const dayNineChatEnabled = p.virtualTime?.startsWith("2026-02-08") === true;
   const dayNineReplyIndex = Number(p.ui?.d9ReplyCount ?? 0);
-  const dayNineReplies = ["穿来医院的时候那套不就好了","哇","哥哥买单吗","哥哥全世界第一好"];
+  const dayNineReplies = ["申惟","我失忆之前和现在区别大吗","好奇啊","比如呢？","那最后都是谁先道歉的","ㅋㅋㅋㅋㅋㅋ","那我以前过得还挺好的嘛","穿来医院的时候那套不就好了","哇","哥哥买单吗","哥哥全世界第一好"];
   const dayNineAnswerReady = (i: number) => p.items.some((item) => item.id === "d9-shiyu-" + i);
+  const shopAnswerReady = (i:number)=>p.items.some(item=>item.id==="d9-shop-shiyu-"+i);
   const dayNineMaxReplies = p.ui?.d9AfterDiary !== true ? 0 :
-    dayNineReplyIndex === 0 ? (dayNineAnswerReady(1) ? 1 : 0) :
-    dayNineReplyIndex < 3 ? (dayNineAnswerReady(3) ? 3 : 1) :
-    dayNineReplyIndex === 3 ? (dayNineAnswerReady(6) ? 4 : 3) : 4;
+    dayNineReplyIndex < 2 ? 2 :
+    dayNineReplyIndex === 2 ? (dayNineAnswerReady(1) ? 3 : 2) :
+    dayNineReplyIndex === 3 ? (dayNineAnswerReady(3) ? 4 : 3) :
+    dayNineReplyIndex === 4 ? (dayNineAnswerReady(4) ? 5 : 4) :
+    dayNineReplyIndex < 7 ? (dayNineAnswerReady(5) ? 7 : 5) :
+    dayNineReplyIndex === 7 ? (shopAnswerReady(1) ? 8 : 7) :
+    dayNineReplyIndex < 10 ? (shopAnswerReady(3) ? 10 : 8) :
+    dayNineReplyIndex === 10 ? (shopAnswerReady(6) ? 11 : 10) : 11;
   const lateChatDay = ["2026-02-09","2026-02-10","2026-02-11","2026-02-12","2026-02-13"].indexOf(p.virtualTime?.slice(0,10) || "") + 10;
   const lateChat = lateChatDay >= 10;
   const lateReplies: Record<number,string[]> = {"10":["妈妈没说现在就要来吧？","可是我现在这样，妈妈看见了不会哭吧","啊啊啊我最受不了她哭了","好吧","还好我没有把爸爸妈妈也忘掉"],"11":["原来有事是要陪人吃饭啊","跟我解释干什么，吃饭就吃饭呗","我有什么好生气的？","哥哥，难道我以前喜欢你吗？"],"12":[],"13":["对了，等我出院了，我也给哥哥做顿饭吧。这几天都是你给我带吃的。"],"14":["那你不跟我一起回家啊","好吧","知道啦","哥哥，你的ig主页怎么清空了","？","怎么回事？"]};
@@ -294,10 +300,13 @@ export function MymyKakao(p: SkinProps) {
         }
         const dayNineAnswer = /^d9-shiyu-([1-7])$/.exec(item.id);
         if (dayNineAnswer) {
-          const number=Number(dayNineAnswer[1]);
-          const anchor = number===1?p.ui?.d9IntroTime:number===5||number===6?p.ui?.d9OrderTime:p.ui?.[`d9Sent-${[0,1,1,3,0,0,4][number - 1]}`];
-          if (typeof anchor === "string") return { ...item, time: clockStamp(anchor, clockMinutes(anchor.slice(-5)) + (number===1?0:1)) };
+          const anchor=p.ui?.[`d9Sent-${[2,3,3,4,5,7,7][Number(dayNineAnswer[1])-1]}`];
+          if (typeof anchor === "string") return { ...item, time: clockStamp(anchor, clockMinutes(anchor.slice(-5)) + 1) };
         }
+        const shopPlayer=/^d9-shop-player-(\d+)$/.exec(item.id);
+        if(shopPlayer){const stamp=p.ui?.[`d9Sent-${7+Number(shopPlayer[1])}`];if(typeof stamp==="string")return {...item,time:stamp};}
+        const shopAnswer=/^d9-shop-shiyu-(\d+)$/.exec(item.id);
+        if(shopAnswer){const i=Number(shopAnswer[1]);const stamp=i===5||i===6?p.ui?.d9OrderTime:p.ui?.[`d9Sent-${[7,8,8,10,0,0,11][i-1]}`];if(typeof stamp==="string")return {...item,time:clockStamp(stamp,clockMinutes(stamp.slice(-5))+1)};}
         if (item.id.startsWith("d8-player-")) {
           const stamp = p.ui?.[`d8Sent-${item.id.slice(10)}`];
           if (typeof stamp === "string") return { ...item, time: stamp };
@@ -394,10 +403,10 @@ export function MymyKakao(p: SkinProps) {
     "2026-02-03": ["d4-shiyu-10"],
     "2026-02-05": ["d6-msg-15"],
     "2026-02-07": ["d8-shiyu-3","d8-shiyu-6"],
-    "2026-02-08": ["d9-shiyu-7"],
+    "2026-02-08": ["d9-shiyu-7","d9-shop-shiyu-7"],
     "2026-02-09": ["d10-shiyu-5"],
     "2026-02-10": ["d11-intro-1","d11-intro-2","d11-shiyu-4","d11-shiyu-6"],
-    "2026-02-11": ["d12-intro-14"],
+    "2026-02-11": ["d12-intro-14","d12-night-9"],
     "2026-02-12": ["d13-shiyu-1"],
   };
   const pendingChatViews = (requiredChatViews[today] || [])

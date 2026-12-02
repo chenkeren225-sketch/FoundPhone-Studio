@@ -65,8 +65,8 @@ export function pendingStoryReminder(s: Runtime, owner: string): StoryReminder |
       return count("d8ReplyCount")<5?chat():null;
     case 9:
       if(typeof v.d9ExploreStartedAt==="number")return null;
-      if(has("d9-shiyu-4")&&(!Array.isArray(s.ui?.coupang?.order)||s.ui.coupang.order.length===0))return hint("shop","请打开 Coupang，挑选出院当天的衣服。");
-      if(v.d9ChatReady===true)return count("d9ReplyCount")<4?chat():null;
+      if(has("d9-shop-shiyu-4")&&v.d9ShopPaid!==true)return hint("shop","请打开 Coupang，挑选出院当天的衣服。");
+      if(v.d9ChatReady===true)return count("d9ReplyCount")<11?chat():null;
       return n?.day9DiarySaved===true?exitNotes():diary();
     case 10:
       if(v.departureCall==="missed")return hint("callback","请打开电话，回拨未接来电。");
@@ -82,7 +82,7 @@ export function pendingStoryReminder(s: Runtime, owner: string): StoryReminder |
       return readChat();
     case 12:
       if(v.departureRain==="music")return hint("music","请打开音乐软件，播放睡前歌单。");
-      if(v.departureRain==="night"||v.departureRain==="playing")return null;
+      if(v.departureRain==="night"||v.departureRain==="playing"||v.departureRain==="done")return null;
       if(phase==="explore")return null;
       return phase==="diary"?(n?.day12DiarySaved===true?exitNotes():diary()):readChat();
     case 13:

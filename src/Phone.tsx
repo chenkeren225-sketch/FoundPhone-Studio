@@ -1,5 +1,5 @@
 import { StatusGlyph } from "./ios/StatusGlyph";
-import { DepartureCall, RainScene, storyDateDay, dischargeChecklist, checklistChecked, elapsedSince } from "./departureExtras";
+import { DepartureCall, storyDateDay, dischargeChecklist, checklistChecked, elapsedSince } from "./departureExtras";
 import "./departureExtras.css";
 import { CoupangShop, validCart } from "./CoupangShop";
 import "./coupang.css";
@@ -296,7 +296,7 @@ function PhoneRuntime({
   const s = external ?? own;
   const isMainStory = work.id === "shiyu-phone-story-v3" || work.id.startsWith("shiyu-phone-story-v3-");
   const visibleNoticeIndexes = s.notifications.flatMap((notice, index) =>
-    isMainStory && storyInstructionNotices.has(notice) ? [] : [index],
+    isMainStory && (storyInstructionNotices.has(notice) || (s.date==="2026-02-07" && !s.unlocked.includes("d8-shiyu-1") && /^KakaoTalk[:：]/.test(notice))) ? [] : [index],
   );
   const visibleNotices = visibleNoticeIndexes.map((index) => s.notifications[index]);
   const noticeCount = visibleNotices.length;
@@ -306,7 +306,7 @@ function PhoneRuntime({
   const departureDay = storyDateDay(s.date);
   const callPhase = extrasEnabled && departureDay === 10 ? String(s.variables.departureCall || "") : "";
   const rainPhase = extrasEnabled && departureDay === 12 ? String(s.variables.departureRain || "") : "";
-  const shoppingPending = extrasEnabled && departureDay===9 && s.unlocked.includes("d9-shiyu-4") && validCart(s.ui?.coupang?.order).length===0;
+  const shoppingPending = extrasEnabled && departureDay===9 && s.unlocked.includes("d9-shop-shiyu-4") && s.variables.d9ShopPaid!==true;
   const calendarPending = extrasEnabled && departureDay === 8 && s.unlocked.includes("d8-shiyu-6") && s.ui?.calendar?.dischargeSaved !== true;
   const pendingReminder = !creator && !locked && !screenOff && ready && !saveMenu ? pendingStoryReminder(s,work.phone.owner) : null;
   const reminderKey = pendingReminder?.key || "";
@@ -314,7 +314,9 @@ function PhoneRuntime({
     (app === "kakao" && ["3:diary", "4:read-diary"].includes(reminderKey)) ||
     (app === "photos" && s.date === "2026-02-02" &&
       s.unlocked.includes("d3-mango-video") && s.variables.d3VideoWatched !== true);
-  const showPendingHint = !!reminderKey && repeatHint === reminderKey && !exploreHint && !workingOnReminder;
+  const hasKakaoNotice = visibleNotices.some(n=>/^KakaoTalk[:：]/.test(n));
+  const suppressChatHint = !app && hasKakaoNotice && /:(?:chat|read-chat|final-chat|report|failed-chat)$/.test(reminderKey);
+  const showPendingHint = !suppressChatHint && !!reminderKey && repeatHint === reminderKey && !exploreHint && !workingOnReminder;
   const showAppUnavailableHint = banner === appUnavailableHint && !locked && !screenOff;
   const runtimeRef = useRef(s);
   runtimeRef.current = s;
@@ -349,7 +351,7 @@ function PhoneRuntime({
     lateDay === 12 ? (latePhase === "diary" ? "diary" : !latePhase ? "read" : "") :
     lateDay === 13 ? (latePhase === "chat" ? "chat" : s.ui?.notes?.day13DiarySaved === true ? "" : "diary") :
     lateDay === 14 ? (s.variables.d14MainFinished === true ? (s.variables.endingNotesReady === true ? (s.variables.endingConfessionRevealed === true ? "" : "endingNotes") : "finish") : latePhase === "free" ? "free" : latePhase === "profile" ? "" : latePhase === "failed" ? (Number(s.ui?.kakao?.d14ReplyCount ?? 0) >= 6 ? "" : "chat") : Number(s.ui?.kakao?.d14ReplyCount ?? 0) === 0 ? "chat" : "") : "";
-  const showExploreHint = exploreHint && !locked && !screenOff &&
+  const showExploreHint = exploreHint && !locked && !screenOff && !(hasKakaoNotice && !app && (lateDayHint==="chat" || lateDayHint==="read" || dayNineHint==="chat" || dayEightHint==="first" || dayEightHint==="second" || reminderKey.endsWith(":chat") || reminderKey.endsWith(":read-chat"))) &&
     (!dayThreeVideoReady || (app !== "photos" && app !== "kakao")) &&
     (!dayThreeDiaryReady || (app !== "notes" && app !== "kakao" && s.ui?.notes?.day3DiarySaved !== true)) &&
     (s.date !== "2026-02-04" || (s.variables.d5ExploreStarted === true || dayFiveSupplementReady)) &&
@@ -494,12 +496,13 @@ function PhoneRuntime({
           }
           // The D9 script changed; replay only that day's conversation for older D9 saves.
           if (restored.date === "2026-02-08" && restored.variables.d9ChatReady === true &&
-              restored.variables.d9ShoppingVersion !== 1 && work.nodes.some(node=>node.id==="d9-order-paid")) {
-            const isD9Chat=(id:string)=>/^d9-(?:player-|shiyu-)/.test(id);
+              restored.variables.d9ShoppingVersion !== 2 && work.nodes.some(node=>node.id==="d9-order-paid")) {
+            const isD9Chat=(id:string)=>/^d9-(?:shop-|player-|shiyu-)/.test(id);
             const cleanKakao=Object.fromEntries(Object.entries(restored.ui?.kakao||{}).filter(([key])=>!/^d9(?:Sent-|ReplyCount)/.test(key)));
-            const variables={...restored.variables,d9ShoppingVersion:1};
+            const variables={...restored.variables,d9ShoppingVersion:2};
             delete (variables as Record<string,string|number|boolean>).d9ExploreStartedAt;
-            restored=dispatch(work,{...restored,variables,ui:{...restored.ui,kakao:{...cleanKakao,d9AfterDiary:true,d9ReplyCount:0,d9IntroTime:restored.date+" "+restored.time}},unlocked:restored.unlocked.filter(id=>!isD9Chat(id)),read:restored.read.filter(id=>!isD9Chat(id)),completed:restored.completed.filter(id=>!isD9Chat(id)&&id!=="d9-notes-exited"),scheduled:restored.scheduled?.filter(entry=>!isD9Chat(entry.nodeId)),notifications:[]},"d9-notes-exited","");
+            delete (variables as Record<string,string|number|boolean>).d9ExploreTimeMet;
+            restored=dispatch(work,{...restored,variables,ui:{...restored.ui,kakao:{...cleanKakao,d9AfterDiary:true,d9ReplyCount:0,d9IntroTime:restored.date+" "+restored.time}},unlocked:restored.unlocked.filter(id=>!isD9Chat(id)),read:restored.read.filter(id=>!isD9Chat(id)),completed:restored.completed.filter(id=>!isD9Chat(id)&&id!=="d9-notes-exited"&&id!=="d9-order-paid"),scheduled:restored.scheduled?.filter(entry=>!isD9Chat(entry.nodeId)),notifications:[]},"d9-notes-exited","");
           }
           setOwn(restored);
           if (!devTestMode) setSaveMenu(true);
@@ -645,7 +648,7 @@ function PhoneRuntime({
           setScreenOff(true); setDayTransitionLabel(""); setKeyboard(false); setApp(""); setPanel(""); setFolder(""); setExploreHint(false); setBanner("");
           lateDayTimer.current=window.setTimeout(()=>{
             const current=runtimeRef.current;
-            update({...setLateStoryPhase(current,12,"night"),time:"00:47",clockRemainderMs:0,variables:{...current.variables,d12Phase:"night",departureRain:"night"}});
+            update({...setLateStoryPhase(current,12,"night"),time:"00:47",clockRemainderMs:0,unlocked:[...new Set([...current.unlocked,"d12-night-1","d12-night-2"])],notifications:["KakaoTalk:睡了吗","KakaoTalk:外面打雷了"],variables:{...current.variables,d12Phase:"night",departureRain:"night"}});
             lateDayTimer.current=undefined;setLocked(false);setScreenOff(false);
           },3000);return;
         }
@@ -782,6 +785,9 @@ function PhoneRuntime({
       const phase = String(currentDay.variables[`d${lateDate}Phase`] || "");
       if (app === "notes" && (lateDate === 10 || lateDate === 12) && phase === "diary" && currentDay.ui?.notes?.[`day${lateDate}DiarySaved`] === true) {
         update(setLateStoryPhase(currentDay, lateDate, "explore"));
+      } else if (app==="kakao" && lateDate===12 && phase==="night" && currentDay.unlocked.includes("d12-night-9")) {
+        update({...setLateStoryPhase(currentDay,12,"night"),variables:{...currentDay.variables,departureRain:"music",d12Phase:"night"}});
+        setExploreHint(false);
       } else if (app === "instagram" && lateDate === 11 && phase === "ig" && hasStoryView(currentDay, "instagram", "d11-dinner-post")) {
         update(setLateStoryPhase(currentDay, 11, "chat"));
       } else if (app === "notes" && lateDate === 11 && phase === "diary" && currentDay.ui?.notes?.day11DiarySaved === true) {
@@ -803,7 +809,7 @@ function PhoneRuntime({
       if (currentDay.date === "2026-02-08") {
         if (app === "notes" && currentDay.ui?.notes?.day9DiarySaved === true && currentDay.variables.d9ChatReady !== true) {
           const next = dispatch(work, currentDay, "d9-notes-exited", "");
-          update({ ...next, variables:{...next.variables,d9ShoppingVersion:1}, ui: { ...next.ui, kakao: { ...next.ui?.kakao, d9AfterDiary: true,d9IntroTime:next.date+" "+next.time } } });
+          update({ ...next, variables:{...next.variables,d9ShoppingVersion:2}, ui: { ...next.ui, kakao: { ...next.ui?.kakao, d9AfterDiary: true,d9IntroTime:next.date+" "+next.time } } });
         }
       }
       return;
@@ -1014,6 +1020,7 @@ function PhoneRuntime({
       setBanner(appUnavailableHint);
       return;
     }
+    if(id==="kakao"&&!creator){const current=runtimeRef.current;update({...current,notifications:current.notifications.filter(n=>!/^KakaoTalk[:：]/.test(n))});setBanner("");}
     activeAppRef.current = id;
     setApp(id);
     setKeyboard(false);
@@ -1023,6 +1030,7 @@ function PhoneRuntime({
     onOpen?.(id);
     event("openApp", id);
   };
+  const extraHint: {text:string;detail?:string;action?:()=>void}|null = rainPhase==="done"&&app ? {text:"晚安，退出当前软件后进入下一天。",detail:"点击返回桌面",action:closeCurrentApp} : explorationWaitingForExit ? {text:"自由探索时间已结束，退出当前软件后进入下一天。"} : shoppingPending&&app!=="coupang"&&app!=="kakao" ? {text:"请打开 Coupang，挑选出院当天的衣服。",action:()=>open("coupang")} : calendarPending&&app!=="calendar"&&app!=="kakao" ? {text:"请打开日历，添加出院日程。",action:()=>open("calendar")} : callPhase==="missed"&&app!=="phone" ? {text:"电话 · 1个未接来电，点击回拨。",action:()=>open("phone")} : rainPhase==="night"&&app!=="kakao"&&!hasKakaoNotice ? {text:"请打开 KakaoTalk，查看新消息。",action:()=>open("kakao")} : rainPhase==="music"&&app!=="music" ? {text:"请打开音乐软件，播放睡前歌单。",action:()=>open("music")} : null;
   const installedApps = work.apps.filter((a) => a.installed);
   const apps = installedApps.filter((a) => a.visible);
   const unlock = (pin = "") => {
@@ -1168,17 +1176,17 @@ function PhoneRuntime({
       setExploreHint(true);
     } else if (current.date === "2026-02-07" && has("d8-shiyu-3") && typeof current.variables.d8ExploreStartedAt !== "number") {
       update({ ...current, variables: { ...current.variables, d8ExploreStartedAt: now } });
-    } else if (current.date === "2026-02-08" && has("d9-shiyu-7") && typeof current.variables.d9ExploreStartedAt !== "number") {
+    } else if (current.date === "2026-02-08" && has("d9-shop-shiyu-7") && app!=="kakao" && typeof current.variables.d9ExploreStartedAt !== "number") {
       update({ ...current, variables: { ...current.variables, d9ExploreStartedAt: now } });
     } else if (lateDay === 10 && !phase && has("d10-shiyu-5")) {
       update(setLateStoryPhase(current,10,"diary"));
-    } else if (lateDay === 11 && !phase && viewed("d11-intro-1") && viewed("d11-intro-2")) {
+    } else if (lateDay === 11 && !phase && viewed("d11-intro-1") && viewed("d11-intro-2") && app!=="kakao" && activeAppRef.current!=="kakao") {
       update(setLateStoryPhase(current,11,"ig"));
-    } else if (lateDay === 11 && phase === "chat" && has("d11-shiyu-4")) {
+    } else if (lateDay === 11 && phase === "chat" && has("d11-shiyu-4") && app!=="kakao" && activeAppRef.current!=="kakao") {
       update(setLateStoryPhase(current,11,"diary"));
-    } else if (lateDay === 11 && phase === "final" && has("d11-shiyu-6")) {
+    } else if (lateDay === 11 && phase === "final" && has("d11-shiyu-6") && app!=="kakao" && activeAppRef.current!=="kakao") {
       update(setLateStoryPhase(current,11,"explore"));
-    } else if (lateDay === 12 && !phase && viewed("d12-intro-14")) {
+    } else if (lateDay === 12 && !phase && viewed("d12-intro-14") && app!=="kakao" && activeAppRef.current!=="kakao") {
       update(setLateStoryPhase(current,12,"diary"));
     } else if (lateDay === 13 && phase === "chat" && has("d13-shiyu-1")) {
       update(setLateStoryPhase(current,13,"explore"));
@@ -1239,6 +1247,14 @@ function PhoneRuntime({
     }
   },[extrasEnabled,ready,saveMenu,locked,screenOff,departureDay,s.variables.departureTomorrowNotified,s.variables.departureChecklistNotified,s.variables.d9ExploreStartedAt]);
   useEffect(()=>{
+    if(!extrasEnabled||!ready||saveMenu||screenOff||rainPhase!=="night"||app!=="kakao")return;
+    const current=runtimeRef.current;
+    const nextId=Array.from({length:9},(_,i)=>"d12-night-"+(i+1)).find(id=>!current.unlocked.includes(id));
+    if(!nextId)return;
+    const timer=window.setTimeout(()=>{const latest=runtimeRef.current;if(latest.variables.departureRain==="night")update({...latest,unlocked:[...new Set([...latest.unlocked,nextId])]});},1250);
+    return()=>window.clearTimeout(timer);
+  },[extrasEnabled,ready,saveMenu,screenOff,rainPhase,app,s.unlocked]);
+  useEffect(()=>{
     if(!extrasEnabled||!ready||saveMenu||screenOff||rainPhase!=="playing")return;
     const timer=window.setTimeout(()=>{
       const current=runtimeRef.current;
@@ -1248,7 +1264,7 @@ function PhoneRuntime({
     return()=>window.clearTimeout(timer);
   },[extrasEnabled,ready,saveMenu,screenOff,rainPhase]);
   useEffect(()=>{
-    if(!extrasEnabled||!ready||saveMenu||screenOff||rainPhase!=="done"||protectsDayTransition(activeAppRef.current,keyboard)||lateDayTimer.current!==undefined)return;
+    if(!extrasEnabled||!ready||saveMenu||screenOff||rainPhase!=="done"||app||lateDayTimer.current!==undefined)return;
     darkenForNextDay("第十三天");
     lateDayTimer.current=window.setTimeout(()=>{
       update(dispatch(work,{...runtimeRef.current,notifications:[]},"__day13__","2026-02-12"));
@@ -1523,13 +1539,7 @@ function PhoneRuntime({
               </span>
             </button>
           </div>
-          {rainPhase==="done" && transitionProtected && !locked && !screenOff && <div className="departure-prompt" role="status" style={{pointerEvents:"none"}}>晚安，退出当前软件后进入下一天。</div>}
-          {explorationWaitingForExit && !locked && !screenOff && <div className="departure-prompt" role="status" style={{pointerEvents:"none"}}>自由探索时间已结束，退出当前软件后进入下一天。</div>}
-          {shoppingPending && !locked && !screenOff && app!=="coupang" && <button className="departure-prompt" onClick={()=>open("coupang")}>请打开 Coupang，挑选出院当天的衣服</button>}
-          {calendarPending && !locked && !screenOff && app !== "calendar" && app !== "kakao" && <button className="departure-prompt" onClick={()=>open("calendar")}>请打开日历，添加出院日程</button>}
-          {callPhase==="missed" && !locked && !screenOff && app!=="phone" && <button className="departure-prompt" onClick={()=>open("phone")}>电话 · 1个未接来电 点击回拨</button>}
-          {rainPhase==="music" && !screenOff && !locked && app!=="music" && <button className="departure-prompt" onClick={()=>open("music")}>请打开音乐软件，播放睡前歌单</button>}
-          {showHintCard && (
+          {(extraHint || showHintCard) && !locked && !screenOff && (
             <div
               role="status"
               style={{
@@ -1546,12 +1556,14 @@ function PhoneRuntime({
                 background: "rgba(24, 24, 26, 0.76)",
                 color: "#fff",
                 boxShadow: "0 8px 28px rgba(0,0,0,.22)",
-                pointerEvents: "none",
+                pointerEvents: extraHint ? "auto" : "none",
+                cursor: extraHint?.action ? "pointer" : "default",
               }}
+              onClick={extraHint?.action}
             >
               <strong style={{ fontSize: 13, fontWeight: 650 }}>提示</strong>
-              <span style={{ fontSize: 14 }}>{hintText}</span>
-              <span style={{ fontSize: 11, color: "rgba(255,255,255,.68)" }}>{hintDetail}</span>
+              <span style={{ fontSize: 14 }}>{extraHint?.text || hintText}</span>
+              <span style={{ fontSize: 11, color: "rgba(255,255,255,.68)" }}>{extraHint?.detail || (extraHint ? "" : hintDetail)}</span>
             </div>
           )}
           <AnimatePresence mode="wait">
@@ -1591,8 +1603,12 @@ function PhoneRuntime({
                   const current=runtimeRef.current;update({...current,ui:{...current.ui,coupang:{...current.ui?.coupang,cart:validCart(ids)}}});
                 }} onOrder={ids=>{
                   const current=runtimeRef.current;const order=validCart(ids);
-                  if(!order.length||validCart(current.ui?.coupang?.order).length||current.date!=="2026-02-08"||!current.unlocked.includes("d9-shiyu-4"))return;
-                  update(dispatch(work,{...current,ui:{...current.ui,kakao:{...current.ui?.kakao,d9OrderTime:current.date+" "+current.time},coupang:{...current.ui?.coupang,cart:[],order}}},"d9-order-paid",""));
+                  if(!order.length||!current.unlocked.includes("d9-shop-shiyu-4"))return;
+                  const prior=validCart(current.ui?.coupang?.order);
+                  const history=Array.isArray(current.ui?.coupang?.orderHistory)?current.ui.coupang.orderHistory:prior.length?[JSON.stringify({ids:prior,date:"2026-02-08"})]:[];
+                  const first=current.variables.d9ShopPaid!==true&&current.date==="2026-02-08";
+                  const next={...current,variables:{...current.variables,d9ShopPaid:true},ui:{...current.ui,kakao:{...current.ui?.kakao,...(first?{d9OrderTime:current.date+" "+current.time}:{})},coupang:{...current.ui?.coupang,cart:[],order:[...new Set([...prior,...order])],orderHistory:[...history,JSON.stringify({ids:order,date:current.date})]}}};
+                  update(first?dispatch(work,next,"d9-order-paid",""):{...next,notifications:[...next.notifications,"Coupang:订单支付成功 · 已由他人代付"]});
                 }}/> : <AppContent
                   app={plugin}
                   name={
@@ -1857,12 +1873,7 @@ function PhoneRuntime({
               </button>
             </div>
           )}
-          {!screenOff && (callPhase==="ringing"||callPhase==="talk") && <DepartureCall key={callPhase} phase={callPhase} voice={typeof work.variables.departureCallVoice==="string"?safeMedia(work.variables.departureCallVoice):undefined} onMissed={()=>setDepartureCall("missed")} onAnswer={()=>setDepartureCall("talk")} onDone={()=>setDepartureCall("done")}/>}
-          {!screenOff && rainPhase==="night" && <RainScene onContinue={()=>{
-            const current=runtimeRef.current;
-            update({...current,variables:{...current.variables,departureRain:"music"}});
-            open("music");
-          }}/>}
+          {!screenOff && (callPhase==="ringing"||callPhase==="talk") && <DepartureCall key={callPhase} phase={callPhase} voice={typeof work.variables.departureCallVoice==="string"?safeMedia(work.variables.departureCallVoice):undefined} onMissed={()=>setDepartureCall("missed")}  onDone={()=>setDepartureCall("done")}/>}
           {!creator && s.incomingCall && (
             <div className="incoming-call-screen">
               <small>
@@ -1933,7 +1944,7 @@ function PhoneRuntime({
               </div>
             </div>
           )}
-          {banner && !locked && !screenOff && !showAppUnavailableHint && !showPendingHint && !showExploreHint && (
+          {banner && !locked && !screenOff && !showAppUnavailableHint && !showPendingHint && !showExploreHint && !extraHint && (
             <button
               className="device-banner"
               onClick={() => {
