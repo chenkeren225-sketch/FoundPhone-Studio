@@ -11,9 +11,9 @@ import {
 } from "./layout";
 const work = () => compileStory(blank).work;
 describe("device layout", () => {
-  it("keeps all 47 apps and only defaults installed", () => {
+  it("keeps all 50 apps and only defaults installed", () => {
     const l = defaultLayout(work());
-    expect(l.apps).toHaveLength(49);
+    expect(l.apps).toHaveLength(50);
     expect(l.apps.filter((a) => a.installed)).toHaveLength(7);
   });
   it("packs different widget sizes and pages without overlap", () => {
@@ -116,4 +116,16 @@ it("migrates preview folders once while preserving custom folders and widgets", 
   expect(
     validateLayout(migrated, w).apps.find((a) => a.id === "wechat")!.folder,
   ).toBe("作者新建文件夹");
+});
+
+it("pins Coupang on the first story Home Screen even after restoring a hidden icon", async()=>{
+  const template=await import("../../stories/template/story.json");
+  const w=compileStory(template.default).work;
+  const l=defaultLayout(w);
+  expect(packHome(homeEntries(l),l.positions)[0].some(c=>c.entry.key==="coupang")).toBe(true);
+  const app=l.apps.find(a=>a.id==="coupang")!;
+  app.installed=false;app.visible=false;app.folder="隐藏";
+  const restored=validateLayout(l,w);
+  expect(restored.apps.find(a=>a.id==="coupang")).toMatchObject({installed:true,visible:true,dock:false,folder:""});
+  expect(packHome(homeEntries(restored),restored.positions)[0].some(c=>c.entry.key==="coupang")).toBe(true);
 });

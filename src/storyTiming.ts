@@ -4,7 +4,7 @@ export const DAY10_CALL_MINUTES=30;
 const carefulApps=new Set(["kakao","notes","calendar","coupang"]);
 const protectedApps=new Set(["kakao","notes","calendar","coupang","phone","music","instagram","photos","twitter","threads","reminders"]);
 export function gameMinuteMs(day:number,app:string):number {
-  return (day>=8?carefulApps.has(app):app==="kakao"||app==="notes")?1000:day>=8?1000/3:200;
+  return (day>=8?carefulApps.has(app):app==="kakao"||app==="notes")?1000:day>=8?333:200;
 }
 export function protectsDayTransition(app:string,keyboard=false):boolean {
   return keyboard||protectedApps.has(app);
