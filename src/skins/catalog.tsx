@@ -55,5 +55,6 @@ export const catalogSkins = {
   netflix: skin(media, "NetflixSkin"),
   alipay: skin(commerce, "AlipaySkin"),
   taobao: skin(commerce, "TaobaoSkin"),
+  coupang: skin(() => import("../CoupangShop"), "CoupangSkin"),
   delivery: skin(commerce, "DeliverySkin"),
 };

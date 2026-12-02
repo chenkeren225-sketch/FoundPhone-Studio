@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { ChevronLeft, Search, ShoppingCart, UserRound, Home, Minus, CheckCircle2 } from "lucide-react";
 import type { Runtime } from "./schema";
+import type { SkinProps } from "./AppSkins";
 export const coupangGoods = [["奶油白针织开衫","软糯细针织，宽松版型，奶油白",34900],["浅蓝色直筒牛仔裤","高腰直筒，水洗浅蓝",39900],["深灰色连帽卫衣","加绒宽松，落肩设计",29900],["黑色阔腿休闲裤","垂坠面料，弹力腰围",25900],["燕麦色圆领毛衣","柔软混纺，罗纹袖口",32900],["藏蓝色短款羽绒服","轻便保暖，短款",79900],["白色长袖打底衫","亲肤棉质，合身版型",15900],["灰色百褶半身裙","中长款，冬季厚面料",35900],["浅粉色拉链针织外套","柔和粉色，双向拉链",38900],["米色羊羔绒外套","宽松舒适，立领保暖",59900]] as const;
 export const validCart=(value:unknown):string[]=>Array.isArray(value)?[...new Set(value.filter((x):x is string=>typeof x==="string"&&/^\d$/.test(x)&&Number(x)<coupangGoods.length))]:[];
 const won=(n:number)=>n.toLocaleString("ko-KR")+"원";
-export function CoupangShop({state,onBack,onCart,onOrder}:{state:Runtime;onBack:()=>void;onCart:(ids:string[])=>void;onOrder:(ids:string[])=>void}){
+export function CoupangShop({state,onBack,onCart,onOrder}:{state:Pick<Runtime,"date"|"ui"|"unlocked">;onBack:()=>void;onCart:(ids:string[])=>void;onOrder:(ids:string[])=>void}){
  const [tab,setTab]=useState<"home"|"cart"|"checkout"|"orders">(()=>validCart(state.ui?.coupang?.order).length?"orders":"home");
  const [q,setQ]=useState("");
  const cart=validCart(state.ui?.coupang?.cart), ordered=validCart(state.ui?.coupang?.order);
@@ -21,4 +22,13 @@ export function CoupangShop({state,onBack,onCart,onOrder}:{state:Runtime;onBack:
    {tab==="orders"&&<><h2>주문목록 / 배송조회</h2><p>我的订单 · 物流查询</p>{paid?<><article className="cp-product"><CheckCircle2 color="#168848"/><strong>已由他人代付</strong><small>订单日期：2026年2月8日</small><strong className="cp-delivery">{delivered?"配送完成 · 已签收":"支付完成 · 待配送"}</strong><small>{delivered?"2026年2月12日 已送达":"预计 2026年2月12日 送达"}</small></article>{ordered.map(id=><article className="cp-product" key={id}><strong>{coupangGoods[Number(id)][0]}</strong><small>{coupangGoods[Number(id)][1]}</small><b>{won(coupangGoods[Number(id)][2])}</b></article>)}<p>订单合计：{won(total(ordered))}</p><p>实付：0원（他人代付）</p></>:<p>暂无订单</p>}</>}
   </div><nav className="cp-tabs"><button onClick={()=>setTab("home")}><Home size={21}/>首页</button><button onClick={()=>setTab("orders")}><UserRound size={21}/>我的订单</button><button onClick={()=>setTab("cart")}><ShoppingCart size={21}/>购物车 {cart.length||""}</button></nav>
  </div>;
+}
+
+// Catalog fallback for authored works and the editor. The main story uses the
+// same shop with its runtime callbacks to trigger the scripted checkout event.
+export function CoupangSkin(p: SkinProps) {
+  const [local,setLocal]=useState<{cart:string[];order:string[]}>({cart:[],order:[]});
+  const cart=p.onUi?validCart(p.ui?.cart):local.cart;
+  const order=p.onUi?validCart(p.ui?.order):local.order;
+  return <CoupangShop state={{date:p.virtualTime?.slice(0,10)||"2026-02-08",ui:{coupang:{cart,order}},unlocked:["d9-shiyu-4"]}} onBack={p.onBack} onCart={ids=>{if(p.onUi)p.onUi("cart",ids);else setLocal(old=>({...old,cart:ids}));}} onOrder={ids=>{if(p.onUi){p.onUi("cart",[]);p.onUi("order",ids);}else setLocal({cart:[],order:ids});}}/>;
 }
