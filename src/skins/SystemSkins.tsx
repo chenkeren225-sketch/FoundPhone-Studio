@@ -1,7 +1,6 @@
 import { endingDiaryCount, endingDiaryItems } from "../ending";
 import { dischargeTitle } from "../departureExtras";
 import { useDiaryEnd } from "../diaryScroll";
-import { useDelayedHint } from "../hintTiming";
 export { WeatherSkin, HealthSkin } from "./CalibratedSystemApps";
 import { AudioPlayer, useTrack } from "../audio";
 import { useSkinState } from "../skinState";
@@ -414,7 +413,6 @@ export function NotesSkin(p: Props) {
   const canWrite = lateDiary ? (p.ui?.[`day${lateDiaryDay}DiaryReady`] === true) : dayNineDiary ? true : dayEightDiary ? p.ui?.day8DiaryReady === true : daySevenDiary ? p.ui?.day7DiaryReady === true : isDaySix ? p.ui?.day6DiaryReady === true : isDayFour ? p.ui?.day4DiaryReady === true : isDayFive || (isDayThree
     ? p.ui?.day3DiaryReady === true
     : instagramExplored && p.virtualTime?.startsWith("2026-02-01") === true);
-  const showAddDiaryHint = useDelayedHint(!saved && canWrite && !writing ? draftKey : "");
   const diaryEnd = useDiaryEnd(writing && !!typedText, typedText, ".notes-diary-scroll");
   const updateDiaryDraft = (value: string) => { setTypedText(value); p.onUi?.(draftKey, value); };
   const endingReady = p.ui?.endingNotesReady === true;
@@ -452,9 +450,6 @@ export function NotesSkin(p: Props) {
         </div>
       ) : (
         <>
-          {showAddDiaryHint && (
-            <div className="notes-add-guide notes-add-toast unified-notes-hint" role="status"><strong>提示</strong><span>请点击添加备忘录</span></div>
-          )}
           <div className="catalog-scroll">
             <button className="notes-back" onClick={() => setFolder(null)}>
               <Folder size={17} />

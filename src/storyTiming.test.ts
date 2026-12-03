@@ -3,6 +3,8 @@ import { gameMinuteMs,protectsDayTransition,explorationTimeMet,DAY10_CALL_MINUTE
 describe("story exploration timing",()=>{
  it("preserves D1–D7 and slows D8 onward",()=>{
   expect(gameMinuteMs(7,"")).toBe(200);
+  expect(gameMinuteMs(2,"",true)).toBe(333);
+  expect(gameMinuteMs(2,"kakao",true)).toBe(1000);
   expect(gameMinuteMs(8,"")).toBe(333);
   expect(gameMinuteMs(9,"coupang")).toBe(1000);
   expect(gameMinuteMs(7,"delivery")).toBe(200);

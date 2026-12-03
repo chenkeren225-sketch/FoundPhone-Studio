@@ -174,7 +174,7 @@ export function MymyKakao(p: SkinProps) {
   const activeReplyIndex = d2ExtraActive ? d2ExtraIndex : lateChat ? lateIndex : dayNineChatEnabled ? dayNineReplyIndex : dayEightChatEnabled ? dayEightReplyIndex : daySevenChatEnabled ? daySevenReplyIndex : daySixChatEnabled ? daySixReplyIndex
     : dayFourChatEnabled ? dayFourReplyIndex : dayFiveChatEnabled ? dayFiveReplyIndex : replyIndex;
   const maxReplies = d2ExtraActive ? d2ExtraMax : lateChat ? lateMax : dayNineChatEnabled ? dayNineMaxReplies : dayEightChatEnabled ? (p.ui?.d8AfterDiary === true ? 8 : 5)
-    : daySevenChatEnabled ? (!daySevenFirstMessagesReady ? 0 : daySevenStickerReady ? 4 : 2)
+    : daySevenChatEnabled ? (!daySevenFirstMessagesReady ? 0 : daySevenStickerReady ? (daySevenReplyIndex<3?3:p.items.some(item=>item.id==="d7-middle-2")?4:3) : 2)
     : daySixChatEnabled ? (daySixFinalAnswered || (daySixReplyIndex >= 5 && !daySixEveningStarted) ? daySixReplyIndex : daySixCanReply ? daySixReplyIndex+1 : daySixReplyIndex)
     : dayFourChatEnabled ? dayFourMaxReplies : dayFiveChatEnabled
     ? dayFiveReplyIndex === 0 ? 1 : dayFiveReplyIndex < 3 ? (dayFiveFirstReplyReady ? 3 : 1) : dayFiveReplyIndex === 3 ? (dayFiveFinalReplyReady ? 4 : 3) : 4
@@ -279,6 +279,7 @@ export function MymyKakao(p: SkinProps) {
     setSent([...sent, JSON.stringify([p.thread, fixedReply, sentTime])]);
     if (daySevenChatEnabled) {
       if (daySevenReplyIndex === 1) p.onUi?.("d7StickerAfter", sentTime);
+      if (daySevenReplyIndex === 2) p.onUi?.("d7MiddleAfter", sentTime);
       if (daySevenReplyIndex === 3) p.onUi?.("d7FinalAfter", sentTime);
       p.onUi?.("d7ReplyCount", daySevenReplyIndex + 1);
       setDraft("");
@@ -350,6 +351,8 @@ export function MymyKakao(p: SkinProps) {
         if(gi>=0){const stamp=p.ui?.[`d6Sent-${gi+1}`];if(typeof stamp==="string"){const offset=groups[gi].indexOf(item.id);return {...item,time:offset===0?stamp:clockStamp(stamp,clockMinutes(stamp.slice(-5))+(item.id==="d6-msg-15"?5:offset))};}}
         if (item.id === "d7-sticker" && typeof p.ui?.d7StickerAfter === "string")
           return { ...item, time: clockStamp(p.ui.d7StickerAfter, clockMinutes(p.ui.d7StickerAfter.slice(-5)) + 1) };
+        const middle=/^d7-middle-([12])$/.exec(item.id);
+        if(middle&&typeof p.ui?.d7MiddleAfter==="string")return {...item,time:clockStamp(p.ui.d7MiddleAfter,clockMinutes(p.ui.d7MiddleAfter.slice(-5))+Number(middle[1]))};
         const daySevenFinal = /^d7-final-([1-3])$/.exec(item.id);
         if (daySevenFinal && typeof p.ui?.d7FinalAfter === "string")
           return { ...item, time: clockStamp(p.ui.d7FinalAfter, clockMinutes(p.ui.d7FinalAfter.slice(-5)) + 1) };
@@ -474,7 +477,7 @@ export function MymyKakao(p: SkinProps) {
               return (
                 <div key={m.id} style={{ display: "contents" }}>
                   {(i === 0 || messages[i - 1].time.slice(0, 10) !== m.time.slice(0, 10) ||
-                    storyChatGap(messages[i - 1], m, clockMinutes(m.time.slice(-5)) - clockMinutes(messages[i - 1].time.slice(-5))) >= 60) && (
+                    m.id.startsWith("d2-afternoon-") || storyChatGap(messages[i - 1], m, clockMinutes(m.time.slice(-5)) - clockMinutes(messages[i - 1].time.slice(-5))) >= 60) && (
                     <div style={{ textAlign: "center", color: "#999", fontSize: 11, margin: "14px 0", padding: "5px 12px", borderRadius: 14, background: "rgba(0,0,0,.045)", width: "fit-content", marginLeft: "auto", marginRight: "auto" }}>
                       {i === 0 || messages[i - 1].time.slice(0, 10) !== m.time.slice(0, 10) ? m.time.slice(0, 10) : "— " + m.time.slice(-5) + " —"}
                     </div>
@@ -776,7 +779,7 @@ export function MymyInstagram(p: SkinProps) {
       marked = true;
       igViewCallbacks.current.onUi?.(storyViewKey(igGate), true);
       if (igGate === "d11-dinner-post") igViewCallbacks.current.onRead(igGate);
-    }, root, 0.3);
+    }, root, 0.3, igGate==="d2-instagram"?5000:650);
   }, [p.creator, igGate, igGateDone, igRenderKey]);
   // Visiting the hidden profile or its full posts starts an independent 30-second gate.
   const hiddenAccountActive = endingAvailable && (selected?.meta.endingAccount === "true" || (!selected && tab === "个人主页" && selectedProfile === "egegia5"));
@@ -1253,7 +1256,7 @@ export function MymyX(p: SkinProps) {
       if (marked) return;
       marked = true;
       xOnView.current?.(storyViewKey("d5-x"), true);
-    }, root, 0.01, 0);
+    }, root, 0.4, 2000);
   }, [p.creator,currentDay,dayFiveXViewed,xViewKey]);
   const isLiked = (id: string) =>
     typeof p.ui?.["liked-" + id] === "boolean"

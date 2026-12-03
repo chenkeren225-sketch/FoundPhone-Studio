@@ -82,7 +82,7 @@ export function ThreadsReference(p: SkinProps) {
       if (marked) return;
       marked = true;
       onView.current?.(storyViewKey("d5-threads"), true);
-    }, root, 0.01, 0);
+    }, root, 0.4, 2000);
   }, [p.creator, currentDay, dayFiveViewed, viewKey]);
   const toggle = (id: string, items: string[], set: (v: string[]) => void) =>
     set(items.includes(id) ? items.filter((v) => v !== id) : [...items, id]);

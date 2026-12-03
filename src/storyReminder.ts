@@ -1,5 +1,5 @@
 import type { Runtime } from "./schema";
-import { hasStoryView } from "./storyView";
+import { hasStoryView, hasDayFiveSocialView } from "./storyView";
 import { allEndingDiariesRead } from "./ending";
 
 export type StoryReminder = { key: string; text: string; detail: string };
@@ -49,7 +49,7 @@ export function pendingStoryReminder(s: Runtime, owner: string): StoryReminder |
     case 5:
       if(v.d5SupplementExited===true||v.d5CallPhase)return null;
       if(v.d5ExploreCompleted===true)return n?.d5DiarySupplement==="大胆申惟居然敢不回信息，那好啊那就不要说话了反正之前关系一般。\n手机推送到底在抽什么风，我怎么会喜欢我哥哥呢"?exitNotes():hint("supplement","请打开备忘录，补充今天的日记。","打开今天的日记继续填写。");
-      if(v.d5ExploreStarted===true)return null;
+      if(v.d5ExploreStarted===true)return v.d5ExploreTimeMet===true&&!hasDayFiveSocialView(s)?hint("social","请打开 X 或 Threads，浏览任意一条动态。"):null;
       if(v.d5NotesExited!==true)return n?.day5DiarySaved===true?exitNotes():hint("first-diary","请先完成日记。");
       return count("d5ReplyCount")<4?chat():null;
     case 6:
