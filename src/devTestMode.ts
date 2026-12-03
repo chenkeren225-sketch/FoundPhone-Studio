@@ -87,7 +87,12 @@ export function createDayTestRuntime(work: Work, day: number): Runtime {
   }
 
   if (targetDay >= 5) {
-    state = dispatch(work, state, "openApp", "kakao");
+    for(let i=1;i<=2;i++){state=dispatch(work,state,"d4-player-reply",String(i));state=advance(work,state,2500);}
+    state=dispatch(work,state,"d4-evening","");
+    for(let i=3;i<=6;i++)state=dispatch(work,state,"d4-player-reply",String(i));
+    state=advance(work,state,6000);
+    state=dispatch(work,state,"d4-player-reply","7");state=advance(work,state,4000);
+    state=dispatch(work,state,"d4-kakao-exited","");state=dispatch(work,state,"d4-diary-saved","");
     state = setUi(work, state, "notes", "day4DiarySaved", true);
   }
 

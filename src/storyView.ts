@@ -9,7 +9,7 @@ export const hasStoryView = (state: Runtime, app: string, id: string) =>
 export const hasDayFiveSocialView = (state: Runtime) =>
   hasStoryView(state, "twitter", "d5-x") || hasStoryView(state, "threads", "d5-threads");
 
-export const gatedStoryNotes = new Set(["d1-shared-note", "d4-diary", "d7-recovery-note"]);
+export const gatedStoryNotes = new Set(["d1-shared-note", "d7-recovery-note"]);
 
 // Only count content that is actually on screen for a short continuous interval.
 // Cancellation on unmount/scroll-out prevents accidental app launches from progressing the story.

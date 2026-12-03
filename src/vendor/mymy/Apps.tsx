@@ -111,6 +111,11 @@ export function MymyKakao(p: SkinProps) {
   const replyIndex = Number(p.ui?.replyCount ?? 0);
   const dayTwoReplyEnabled = p.items.some((item) => item.id === "d2-shiyu-01");
   const dayThreeReplyEnabled = p.items.some((item) => item.id === "d3-shiyu-01");
+  const dayFourChatEnabled = p.virtualTime?.startsWith("2026-02-03") === true;
+  const dayFourReplyIndex=Number(p.ui?.d4ReplyCount??0);
+  const dayFourReplies=["哥哥今天几点过来呀","是有什么事情吗","？？","韩贞仙？","你真去买了？","我只是随口一提","明天一整天都不过来吗？"];
+  const d4Has=(id:string)=>p.items.some(item=>item.id===id);
+  const dayFourMaxReplies=dayFourReplyIndex===0?1:dayFourReplyIndex===1?(d4Has("d4-shiyu-01")?2:1):dayFourReplyIndex<6?(d4Has("d4-shiyu-photo")?6:2):dayFourReplyIndex===6?(d4Has("d4-shiyu-06")?7:6):7;
   const dayFiveChatEnabled = p.virtualTime?.startsWith("2026-02-04") === true;
   const dayFiveReplyIndex = Number(p.ui?.d5ReplyCount ?? 0);
   const dayFiveReplies = ["我们之前有一起去过环球影城吗？", "我们之前关系很好吗？", "？"];
@@ -160,16 +165,16 @@ export function MymyKakao(p: SkinProps) {
     lateChatDay === 13 ? (latePhase === "chat" ? 1 : 0) :
     lateChatDay === 14 ? (latePhase === "failed" ? 6 : latePhase === "free" || latePhase === "profile" ? 3 : lateIndex === 0 ? 1 : hasAnswer(3) ? 3 : 1) : 0;
   const activeReplyIndex = lateChat ? lateIndex : dayNineChatEnabled ? dayNineReplyIndex : dayEightChatEnabled ? dayEightReplyIndex : daySevenChatEnabled ? daySevenReplyIndex : daySixChatEnabled ? daySixReplyIndex
-    : dayFiveChatEnabled ? dayFiveReplyIndex : replyIndex;
+    : dayFourChatEnabled ? dayFourReplyIndex : dayFiveChatEnabled ? dayFiveReplyIndex : replyIndex;
   const maxReplies = lateChat ? lateMax : dayNineChatEnabled ? dayNineMaxReplies : dayEightChatEnabled ? (p.ui?.d8AfterDiary === true ? 8 : 5)
     : daySevenChatEnabled ? (!daySevenFirstMessagesReady ? 0 : daySevenStickerReady ? 4 : 2)
     : daySixChatEnabled ? (daySixFinalAnswered || !daySixEveningStarted ? 0 : daySixFirstAnswered ? 2 : 1)
-    : dayFiveChatEnabled
+    : dayFourChatEnabled ? dayFourMaxReplies : dayFiveChatEnabled
     ? dayFiveReplyIndex === 0 ? 1 : dayFiveReplyIndex === 1 ? (dayFiveFirstReplyReady ? 2 : 1) : dayFiveReplyIndex === 2 ? (dayFiveFinalReplyReady ? 3 : 2) : 3
     : dayThreeReplyEnabled ? 8 : dayTwoReplyEnabled ? 6 : 2;
   const fixedReply = (lateChat ? lateReplies[lateChatDay]?.[lateIndex] : dayNineChatEnabled ? dayNineReplies[dayNineReplyIndex] : dayEightChatEnabled ? dayEightReplies[dayEightReplyIndex] : daySevenChatEnabled ? daySevenReplies[daySevenReplyIndex]
     : daySixChatEnabled ? daySixReplies[daySixReplyIndex]
-    : dayFiveChatEnabled ? dayFiveReplies[dayFiveReplyIndex] : scriptedReplies[replyIndex]) || "";
+    : dayFourChatEnabled ? dayFourReplies[dayFourReplyIndex] : dayFiveChatEnabled ? dayFiveReplies[dayFiveReplyIndex] : scriptedReplies[replyIndex]) || "";
   const sendDayEight = () => {
     const reply = dayEightReplyIndex + 1;
     p.onUi?.(`d8Sent-${reply}`, p.virtualTime || "2026-02-07 15:00");
@@ -204,6 +209,12 @@ export function MymyKakao(p: SkinProps) {
     if (dayEightChatEnabled) {
       sendDayEight();
       return;
+    }
+    if (dayFourChatEnabled) {
+      const reply=dayFourReplyIndex+1;
+      p.onUi?.(`d4Sent-${reply}`,p.virtualTime||"2026-02-03 13:00");
+      p.onUi?.("d4ReplyCount",reply);
+      setDraft("");openKeyboard(false);return;
     }
     if (daySixChatEnabled) {
       const firstSent = p.ui?.d6FirstSentTime;
@@ -283,6 +294,12 @@ export function MymyKakao(p: SkinProps) {
   const list = grouped(p.items),
     messages = orderStoryChat([
       ...p.items.filter((i) => i.title === p.thread && i.meta.threadOnly !== "true").map((item) => {
+        const d4Players=["d4-player-01","d4-player-03","d4-player-04","d4-player-05","d4-player-06","d4-player-07","d4-player-08"];
+        const d4Index=d4Players.indexOf(item.id);
+        if(d4Index>=0&&typeof p.ui?.[`d4Sent-${d4Index+1}`]==="string")return {...item,time:String(p.ui?.[`d4Sent-${d4Index+1}`])};
+        const d4Anchors:Record<string,number>={"d4-shiyu-01":1,"d4-shiyu-02":2,"d4-shiyu-03":6,"d4-shiyu-04":6,"d4-shiyu-05":6,"d4-shiyu-06":6,"d4-shiyu-08":7,"d4-shiyu-10":7};
+        const d4Stamp=p.ui?.[`d4Sent-${d4Anchors[item.id]}`];
+        if(typeof d4Stamp==="string")return {...item,time:clockStamp(d4Stamp,clockMinutes(d4Stamp.slice(-5))+1)};
         const latePlayer = /^d(1[0134])-player-(\d+)$/.exec(item.id);
         if (latePlayer) {
           const stamp = p.ui?.[`d${latePlayer[1]}Sent-${latePlayer[2]}`];
@@ -400,7 +417,7 @@ export function MymyKakao(p: SkinProps) {
   const today = p.virtualTime?.slice(0, 10) || "";
   const requiredChatViews: Record<string, string[]> = {
     "2026-02-02": ["d3-shiyu-evening-03"],
-    "2026-02-03": ["d4-shiyu-10"],
+    "2026-02-03": ["d4-shiyu-02","d4-shiyu-10"],
     "2026-02-05": ["d6-msg-15"],
     "2026-02-07": ["d8-shiyu-3","d8-shiyu-6"],
     "2026-02-08": ["d9-shiyu-7","d9-shop-shiyu-7"],

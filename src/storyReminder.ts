@@ -36,9 +36,10 @@ export function pendingStoryReminder(s: Runtime, owner: string): StoryReminder |
       if(has("d3-shiyu-evening-03")&&!viewed("kakao","d3-shiyu-evening-03"))return readChat();
       return null;
     case 4:
-      if(v.d4ExploreStarted===true||v.d4ExploreCompleted===true)return null;
-      if(v.d4KakaoExited!==true)return viewed("kakao","d4-shiyu-10")?null:readChat();
-      return viewed("notes","d4-diary")?exitNotes():hint("read-diary","请打开备忘录，查看今日日记。");
+      if(v.d4KakaoExited===true)return n?.day4DiarySaved===true?exitNotes():diary();
+      if(v.d4ExploreStarted===true)return null;
+      if(has("d4-shiyu-10")||has("d4-shiyu-02")&&!has("d4-shiyu-photo"))return null;
+      return chat();
     case 5:
       if(v.d5ExploreCompleted===true&&hasDayFiveSocialView(s))return n?.d5DiarySupplement==="脑残手机，我怎么会喜欢我的哥哥呢"?exitNotes():hint("supplement","请打开备忘录，补充今天的日记。","打开今天的日记继续填写。");
       if(v.d5ExploreStarted===true)return v.d5ExploreTimeMet===true&&!hasDayFiveSocialView(s)?hint("social","请打开 X 或 Threads，浏览任意一条动态。","任意一个软件看到动态即可，无需看完。"):null;

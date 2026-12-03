@@ -434,36 +434,29 @@
         },
         {
           "id": "d4-player-01",
-          "body": "哥哥，我起床了",
-          "time": "2026-02-03 12:00",
-          "senderId": "owner",
-          "hidden": true
-        },
-        {
-          "id": "d4-player-02",
-          "body": "你今天要过来吗",
-          "time": "2026-02-03 12:00",
+          "body": "哥哥今天几点过来呀",
+          "time": "2026-02-03 13:00",
           "senderId": "owner",
           "hidden": true
         },
         {
           "id": "d4-shiyu-01",
           "body": "今天可能要晚一点",
-          "time": "2026-02-03 12:01",
+          "time": "2026-02-03 13:01",
           "senderId": "shiyu",
           "hidden": true
         },
         {
           "id": "d4-player-03",
           "body": "是有什么事情吗",
-          "time": "2026-02-03 12:02",
+          "time": "2026-02-03 13:02",
           "senderId": "owner",
           "hidden": true
         },
         {
           "id": "d4-shiyu-02",
           "body": "秘密",
-          "time": "2026-02-03 12:03",
+          "time": "2026-02-03 13:03",
           "senderId": "shiyu",
           "hidden": true
         },
@@ -487,91 +480,70 @@
         {
           "id": "d4-player-05",
           "body": "韩贞仙？",
-          "time": "2026-02-03 20:01",
+          "time": "2026-02-03 20:02",
           "senderId": "owner",
           "hidden": true
         },
         {
           "id": "d4-player-06",
           "body": "你真去买了？",
-          "time": "2026-02-03 20:02",
+          "time": "2026-02-03 20:03",
           "senderId": "owner",
           "hidden": true
         },
         {
           "id": "d4-player-07",
           "body": "我只是随口一提",
-          "time": "2026-02-03 20:03",
+          "time": "2026-02-03 20:04",
           "senderId": "owner",
           "hidden": true
         },
         {
           "id": "d4-shiyu-03",
           "body": "路过",
-          "time": "2026-02-03 20:04",
+          "time": "2026-02-03 20:05",
           "senderId": "shiyu",
           "hidden": true
         },
         {
           "id": "d4-shiyu-04",
           "body": "顺便买的",
-          "time": "2026-02-03 20:05",
+          "time": "2026-02-03 20:06",
           "senderId": "shiyu",
           "hidden": true
         },
         {
           "id": "d4-shiyu-05",
-          "body": "吃完甜的就好好睡觉吧",
-          "time": "2026-02-03 22:00",
+          "body": "明天有事不能过来",
+          "time": "2026-02-03 20:07",
           "senderId": "shiyu",
           "hidden": true
         },
         {
           "id": "d4-shiyu-06",
-          "body": "对了",
-          "time": "2026-02-03 22:01",
-          "senderId": "shiyu",
-          "hidden": true
-        },
-        {
-          "id": "d4-shiyu-07",
-          "body": "明天真的有事不能过来",
-          "time": "2026-02-03 22:02",
+          "body": "就想着今天先给你买了",
+          "time": "2026-02-03 20:08",
           "senderId": "shiyu",
           "hidden": true
         },
         {
           "id": "d4-player-08",
-          "body": "好吧",
-          "time": "2026-02-03 22:03",
-          "senderId": "owner",
-          "hidden": true
-        },
-        {
-          "id": "d4-player-09",
-          "body": "知道了",
-          "time": "2026-02-03 22:04",
+          "body": "明天一整天都不过来吗？",
+          "time": "2026-02-03 20:09",
           "senderId": "owner",
           "hidden": true
         },
         {
           "id": "d4-shiyu-08",
           "body": "嗯",
-          "time": "2026-02-03 22:05",
-          "senderId": "shiyu",
-          "hidden": true
-        },
-        {
-          "id": "d4-shiyu-09",
-          "body": "早点睡",
-          "time": "2026-02-03 22:06",
+          "time": "2026-02-03 20:10",
           "senderId": "shiyu",
           "hidden": true
         },
         {
           "id": "d4-shiyu-10",
-          "body": "晚安",
-          "time": "2026-02-03 22:07",
+          "body": "今天多陪你一会吧",
+          "time": "2026-02-03 20:11",
           "senderId": "shiyu",
           "hidden": true
         },
@@ -1659,8 +1631,8 @@
       {
         "id": "d4-diary",
         "title": "2月3日 日记",
-        "body": "虽然没有记忆，但好像比想象中的更加熟悉和依赖申惟…还是因为在医院太无聊了？也有可能…好想出院呀…不过明天申惟说他要加班不能来找我了，好吧",
-        "time": "2026-02-03 22:10",
+        "body": "前两天在网上刷到韩贞仙随口提了一句，申惟居然真的去买了，我看网上都说那家店至少要排队两个小时呢。\n虽然没有记忆，但和申惟相处起来也没有觉得别扭和尴尬，甚至希望他能快点下班…还是因为在医院太无聊了？也有可能…\n好想出院呀…\n不过明天申惟说他要加班不能来找我了…",
+        "time": "2026-02-03 20:20",
         "sender": "{{playerName}}",
         "kind": "note",
         "folder": "日记",
@@ -10479,7 +10451,7 @@
     },
     {
       "id": "d4-start-messages",
-      "label": "第四天 · 22:00 申惟发来消息",
+      "label": "第四天 · 13:00 玩家主动发消息",
       "type": "event",
       "event": "__day4__",
       "target": "2026-02-03",
@@ -10492,6 +10464,11 @@
           "value": 4
         },
         {
+          "type": "variable",
+          "key": "d4InteractionVersion",
+          "value": 2
+        },
+        {
           "type": "date",
           "key": "",
           "value": "2026-02-03"
@@ -10499,112 +10476,7 @@
         {
           "type": "time",
           "key": "",
-          "value": "22:00"
-        },
-        {
-          "type": "unlock",
-          "key": "d4-player-01",
-          "value": true
-        },
-        {
-          "type": "unlock",
-          "key": "d4-player-02",
-          "value": true
-        },
-        {
-          "type": "unlock",
-          "key": "d4-shiyu-01",
-          "value": true
-        },
-        {
-          "type": "unlock",
-          "key": "d4-player-03",
-          "value": true
-        },
-        {
-          "type": "unlock",
-          "key": "d4-shiyu-02",
-          "value": true
-        },
-        {
-          "type": "unlock",
-          "key": "d4-shiyu-photo",
-          "value": true
-        },
-        {
-          "type": "unlock",
-          "key": "d4-player-04",
-          "value": true
-        },
-        {
-          "type": "unlock",
-          "key": "d4-player-05",
-          "value": true
-        },
-        {
-          "type": "unlock",
-          "key": "d4-player-06",
-          "value": true
-        },
-        {
-          "type": "unlock",
-          "key": "d4-player-07",
-          "value": true
-        },
-        {
-          "type": "unlock",
-          "key": "d4-shiyu-03",
-          "value": true
-        },
-        {
-          "type": "unlock",
-          "key": "d4-shiyu-04",
-          "value": true
-        },
-        {
-          "type": "unlock",
-          "key": "d4-shiyu-05",
-          "value": true
-        },
-        {
-          "type": "unlock",
-          "key": "d4-shiyu-06",
-          "value": true
-        },
-        {
-          "type": "unlock",
-          "key": "d4-shiyu-07",
-          "value": true
-        },
-        {
-          "type": "unlock",
-          "key": "d4-player-08",
-          "value": true
-        },
-        {
-          "type": "unlock",
-          "key": "d4-player-09",
-          "value": true
-        },
-        {
-          "type": "unlock",
-          "key": "d4-shiyu-08",
-          "value": true
-        },
-        {
-          "type": "unlock",
-          "key": "d4-shiyu-09",
-          "value": true
-        },
-        {
-          "type": "unlock",
-          "key": "d4-shiyu-10",
-          "value": true
-        },
-        {
-          "type": "notification",
-          "key": "",
-          "value": "提示：打开 KakaoTalk，查看今天完整的聊天记录。"
+          "value": "13:00"
         }
       ],
       "next": [],
@@ -10634,7 +10506,7 @@
     },
     {
       "id": "d4-kakao-exited",
-      "label": "第四天 · 玩家退出KakaoTalk后解锁成品日记",
+      "label": "第四天 · 晚间聊天结束后准备日记",
       "type": "event",
       "event": "d4-kakao-exited",
       "target": "",
@@ -10645,16 +10517,6 @@
           "type": "variable",
           "key": "d4KakaoExited",
           "value": true
-        },
-        {
-          "type": "unlock",
-          "key": "d4-diary",
-          "value": true
-        },
-        {
-          "type": "notification",
-          "key": "",
-          "value": "请观看今日日记"
         }
       ],
       "next": [],
@@ -13877,6 +13739,395 @@
       "x": 6020,
       "y": 300,
       "delayMs": 2500
+    },
+    {
+      "id": "d4-player-send-1",
+      "label": "d4-player-send-1",
+      "type": "event",
+      "event": "d4-player-reply",
+      "target": "1",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d4-player-01",
+          "value": true
+        }
+      ],
+      "next": [
+        "d4-answer-1-1"
+      ],
+      "once": true,
+      "x": 2500,
+      "y": 300
+    },
+    {
+      "id": "d4-answer-1-1",
+      "label": "d4-answer-1-1",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d4-shiyu-01",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 2500,
+      "y": 300,
+      "delayMs": 2000
+    },
+    {
+      "id": "d4-player-send-2",
+      "label": "d4-player-send-2",
+      "type": "event",
+      "event": "d4-player-reply",
+      "target": "2",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d4-player-03",
+          "value": true
+        }
+      ],
+      "next": [
+        "d4-answer-2-1"
+      ],
+      "once": true,
+      "x": 2500,
+      "y": 300
+    },
+    {
+      "id": "d4-answer-2-1",
+      "label": "d4-answer-2-1",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d4-shiyu-02",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 2500,
+      "y": 300,
+      "delayMs": 2000
+    },
+    {
+      "id": "d4-player-send-3",
+      "label": "d4-player-send-3",
+      "type": "event",
+      "event": "d4-player-reply",
+      "target": "3",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d4-player-04",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 2500,
+      "y": 300
+    },
+    {
+      "id": "d4-player-send-4",
+      "label": "d4-player-send-4",
+      "type": "event",
+      "event": "d4-player-reply",
+      "target": "4",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d4-player-05",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 2500,
+      "y": 300
+    },
+    {
+      "id": "d4-player-send-5",
+      "label": "d4-player-send-5",
+      "type": "event",
+      "event": "d4-player-reply",
+      "target": "5",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d4-player-06",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 2500,
+      "y": 300
+    },
+    {
+      "id": "d4-player-send-6",
+      "label": "d4-player-send-6",
+      "type": "event",
+      "event": "d4-player-reply",
+      "target": "6",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d4-player-07",
+          "value": true
+        }
+      ],
+      "next": [
+        "d4-answer-6-1"
+      ],
+      "once": true,
+      "x": 2500,
+      "y": 300
+    },
+    {
+      "id": "d4-answer-6-1",
+      "label": "d4-answer-6-1",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d4-shiyu-03",
+          "value": true
+        }
+      ],
+      "next": [
+        "d4-answer-6-2"
+      ],
+      "once": true,
+      "x": 2500,
+      "y": 300,
+      "delayMs": 2000
+    },
+    {
+      "id": "d4-answer-6-2",
+      "label": "d4-answer-6-2",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d4-shiyu-04",
+          "value": true
+        }
+      ],
+      "next": [
+        "d4-answer-6-3"
+      ],
+      "once": true,
+      "x": 2500,
+      "y": 300,
+      "delayMs": 1000
+    },
+    {
+      "id": "d4-answer-6-3",
+      "label": "d4-answer-6-3",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d4-shiyu-05",
+          "value": true
+        }
+      ],
+      "next": [
+        "d4-answer-6-4"
+      ],
+      "once": true,
+      "x": 2500,
+      "y": 300,
+      "delayMs": 1000
+    },
+    {
+      "id": "d4-answer-6-4",
+      "label": "d4-answer-6-4",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d4-shiyu-06",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 2500,
+      "y": 300,
+      "delayMs": 1000
+    },
+    {
+      "id": "d4-player-send-7",
+      "label": "d4-player-send-7",
+      "type": "event",
+      "event": "d4-player-reply",
+      "target": "7",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d4-player-08",
+          "value": true
+        }
+      ],
+      "next": [
+        "d4-answer-7-1"
+      ],
+      "once": true,
+      "x": 2500,
+      "y": 300
+    },
+    {
+      "id": "d4-answer-7-1",
+      "label": "d4-answer-7-1",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d4-shiyu-08",
+          "value": true
+        }
+      ],
+      "next": [
+        "d4-answer-7-2"
+      ],
+      "once": true,
+      "x": 2500,
+      "y": 300,
+      "delayMs": 2000
+    },
+    {
+      "id": "d4-answer-7-2",
+      "label": "d4-answer-7-2",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d4-shiyu-10",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 2500,
+      "y": 300,
+      "delayMs": 1000
+    },
+    {
+      "id": "d4-evening-photo",
+      "label": "d4-evening-photo",
+      "type": "event",
+      "event": "d4-evening",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "variable",
+          "key": "d4ExploreStarted",
+          "value": false
+        },
+        {
+          "type": "variable",
+          "key": "d4ExploreCompleted",
+          "value": true
+        },
+        {
+          "type": "variable",
+          "key": "d4ExploreTimeMet",
+          "value": false
+        },
+        {
+          "type": "time",
+          "key": "",
+          "value": "20:00"
+        },
+        {
+          "type": "unlock",
+          "key": "d4-shiyu-photo",
+          "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:发来了一张照片"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 2500,
+      "y": 300
+    },
+    {
+      "id": "d4-diary-saved",
+      "label": "d4-diary-saved",
+      "type": "event",
+      "event": "d4-diary-saved",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d4-diary",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 2500,
+      "y": 300
     }
   ],
   "tests": [
@@ -13955,14 +14206,62 @@
       ]
     },
     {
-      "name": "DAY 04 · 退出KakaoTalk后解锁成品日记",
+      "name": "DAY 04 · 两轮互动、照片与保存日记",
       "steps": [
         {
           "event": "__day4__",
           "target": "2026-02-03"
         },
         {
+          "event": "d4-player-reply",
+          "target": "1"
+        },
+        {
+          "advanceMs": 2000
+        },
+        {
+          "event": "d4-player-reply",
+          "target": "2"
+        },
+        {
+          "advanceMs": 2000
+        },
+        {
+          "event": "d4-evening",
+          "target": ""
+        },
+        {
+          "event": "d4-player-reply",
+          "target": "3"
+        },
+        {
+          "event": "d4-player-reply",
+          "target": "4"
+        },
+        {
+          "event": "d4-player-reply",
+          "target": "5"
+        },
+        {
+          "event": "d4-player-reply",
+          "target": "6"
+        },
+        {
+          "advanceMs": 5000
+        },
+        {
+          "event": "d4-player-reply",
+          "target": "7"
+        },
+        {
+          "advanceMs": 3000
+        },
+        {
           "event": "d4-kakao-exited",
+          "target": ""
+        },
+        {
+          "event": "d4-diary-saved",
           "target": ""
         },
         {
@@ -13971,6 +14270,22 @@
         }
       ],
       "expectUnlocked": [
+        "d4-player-01",
+        "d4-shiyu-01",
+        "d4-player-03",
+        "d4-shiyu-02",
+        "d4-shiyu-photo",
+        "d4-player-04",
+        "d4-player-05",
+        "d4-player-06",
+        "d4-player-07",
+        "d4-shiyu-03",
+        "d4-shiyu-04",
+        "d4-shiyu-05",
+        "d4-shiyu-06",
+        "d4-player-08",
+        "d4-shiyu-08",
+        "d4-shiyu-10",
         "d4-diary"
       ],
       "ending": "DAY 04 校验完成"

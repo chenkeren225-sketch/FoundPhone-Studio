@@ -388,7 +388,7 @@ export function NotesSkin(p: Props) {
   const dayThreeDiaryBody = "今天申惟下班以后又过来了，还给我带了芒果蛋糕。\n\n我们一起吃了蛋糕，味道真的很好。他说我以前也很喜欢吃这个，心情不好的时候吃一点就会开心起来。\n\n感觉申惟好像记得很多我自己都不知道的事情。明明我已经完全不记得他了，但他跟我说话的时候又很自然，好像我们一直都是这样相处的。\n\n还有一件很好笑的事情，申惟说我一直叫他申惟，没大没小的，要叫哥哥才行。好吧，看在每天都有好吃的份上，就勉强叫你哥哥吧 (ง˙∇˙)ว";
   const isDayFour = p.virtualTime?.startsWith("2026-02-03") === true;
   const isDayFive = p.virtualTime?.startsWith("2026-02-04") === true;
-  const dayFourDiaryBody = "虽然没有记忆，但好像比想象中的更加熟悉和依赖申惟…还是因为在医院太无聊了？也有可能…好想出院呀…不过明天申惟说他要加班不能来找我了，好吧";
+  const dayFourDiaryBody = "前两天在网上刷到韩贞仙随口提了一句，申惟居然真的去买了，我看网上都说那家店至少要排队两个小时呢。\n虽然没有记忆，但和申惟相处起来也没有觉得别扭和尴尬，甚至希望他能快点下班…还是因为在医院太无聊了？也有可能…\n好想出院呀…\n不过明天申惟说他要加班不能来找我了…";
   const dayFiveDiaryBody = "昨晚做了一个很恐怖的梦…\n\n梦里和申惟一起去了环球影城，好像还是夏天去的，他穿的是一件衬衣，我穿的什么记不清了。\n\n只记得我们一直牵着手，玩了好几个项目。最后我走累了，我们就坐在了路边的长椅上。我居然还主动抱住他，一直往他怀里钻…\n\n更恐怖的是，申惟低头亲了我…\n\n我对哥哥怎么会有这样的想法呢，那可是亲生哥哥啊…这也太奇怪了";
   const isDaySix = p.virtualTime?.startsWith("2026-02-05") === true;
   const daySixDiaryBody = "申惟申惟申惟！！！你你你你！！！呀呀呀呀！！！\n明明是他先不回我信息的还好意思说我没礼貌！\n不是说之前关系一般吗还说什么一直都是这样对我好，前后矛盾的撒谎精！讨厌讨厌讨厌…\n而且该死的还总是想起那个梦…{{playerName}}，你清醒一点啊！\n算了，大人有大量不和他计较，明天还要点菜呢…".replace("{{playerName}}", p.owner || "机主");
@@ -411,9 +411,9 @@ export function NotesSkin(p: Props) {
   const photoAdded = daySevenDiary && p.ui?.day7DiaryPhotoAdded === true;
   const diaryComplete = typedText === diaryBody && (!daySevenDiary || photoAdded);
   const instagramExplored = p.ui?.instagramExplored === true;
-  const canWrite = lateDiary ? (lateDiaryDay === 13 || p.ui?.[`day${lateDiaryDay}DiaryReady`] === true) : dayNineDiary ? true : dayEightDiary ? p.ui?.day8DiaryReady === true : daySevenDiary ? p.ui?.day7DiaryReady === true : isDaySix ? p.ui?.day6DiaryReady === true : isDayFive || (!isDayFour && (isDayThree
+  const canWrite = lateDiary ? (lateDiaryDay === 13 || p.ui?.[`day${lateDiaryDay}DiaryReady`] === true) : dayNineDiary ? true : dayEightDiary ? p.ui?.day8DiaryReady === true : daySevenDiary ? p.ui?.day7DiaryReady === true : isDaySix ? p.ui?.day6DiaryReady === true : isDayFour ? p.ui?.day4DiaryReady === true : isDayFive || (isDayThree
     ? p.ui?.day3DiaryReady === true
-    : instagramExplored && p.virtualTime?.startsWith("2026-02-01") === true));
+    : instagramExplored && p.virtualTime?.startsWith("2026-02-01") === true);
   const showAddDiaryHint = useDelayedHint(!saved && canWrite && !writing ? draftKey : "");
   const diaryEnd = useDiaryEnd(writing && !!typedText, typedText, ".notes-diary-scroll");
   const updateDiaryDraft = (value: string) => { setTypedText(value); p.onUi?.(draftKey, value); };

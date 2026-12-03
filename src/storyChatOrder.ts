@@ -6,7 +6,7 @@ export const storyChatOrder: Record<number,string[]> = {
   1: ["d1-shiyu-01","d1-shiyu-02","d1-shiyu-03","d1-shiyu-04","local:1","local:2","d1-shiyu-reply-01","d1-shiyu-reply-02","d1-shiyu-reply-03","d1-shiyu-reply-04","d1-shared-note-message"],
   2: ["d2-shiyu-01","local:1","local:2","local:3","local:4","d2-shiyu-reply-01","d2-shiyu-reply-02","d2-shiyu-reply-03","d2-shiyu-reply-04"],
   3: ["d3-shiyu-01","d3-shiyu-02","d3-shiyu-03","local:1","local:2","d3-shiyu-04","d3-shiyu-05","d3-shiyu-evening-01","d3-shiyu-evening-02","d3-shiyu-evening-03"],
-  4: ["d4-player-01","d4-player-02","d4-shiyu-01","d4-player-03","d4-shiyu-02","d4-shiyu-photo","d4-player-04","d4-player-05","d4-player-06","d4-player-07","d4-shiyu-03","d4-shiyu-04","d4-shiyu-05","d4-shiyu-06","d4-shiyu-07","d4-player-08","d4-player-09","d4-shiyu-08","d4-shiyu-09","d4-shiyu-10"],
+  4: ["d4-player-01","d4-shiyu-01","d4-player-03","d4-shiyu-02","d4-shiyu-photo","d4-player-04","d4-player-05","d4-player-06","d4-player-07","d4-shiyu-03","d4-shiyu-04","d4-shiyu-05","d4-shiyu-06","d4-player-08","d4-shiyu-08","d4-shiyu-10"],
   5: ["local:1","d5-shiyu-01","local:2","d5-shiyu-03","d5-shiyu-withdrawn","d5-shiyu-04","d5-player-04"],
   6: ["d6-msg-01","d6-msg-02","d6-msg-03","d6-msg-04","d6-msg-05","d6-msg-06","d6-msg-07","d6-msg-08","d6-msg-09","d6-msg-10","d6-msg-11","d6-msg-12","d6-msg-13","d6-msg-14","d6-msg-15"],
   7: ["d7-msg-01","d7-msg-02","d7-msg-03","d7-msg-04","local:1","local:2","d7-sticker","local:3","local:4","d7-final-1","d7-final-2","d7-final-3"],
