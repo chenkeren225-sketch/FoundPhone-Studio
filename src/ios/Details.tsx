@@ -146,8 +146,19 @@ export function NativeDetail({
         <>
           <div className="native-detail-scroll native-note-paper">
             <time>{item.time}</time>
-            <h1>{item.title}</h1>
-            <RichText value={item.richText} fallback={item.body} />
+            {item.id.startsWith("ending-") ? (
+              <>
+                <h1 style={{fontSize:22,lineHeight:1.4,fontWeight:600,margin:"0 0 16px"}}>{item.title}</h1>
+                <div style={{fontSize:16,lineHeight:1.7,fontWeight:400,overflowWrap:"anywhere",whiteSpace:"normal"}}>
+                  {item.body.split(/\n+/).filter(Boolean).map((paragraph,index)=><p key={index} style={{fontSize:"inherit",lineHeight:"inherit",fontWeight:"inherit",margin:"0 0 12px"}}>{paragraph}</p>)}
+                </div>
+              </>
+            ) : (
+              <>
+                <h1>{item.title}</h1>
+                <RichText value={item.richText} fallback={item.body} />
+              </>
+            )}
             {media && (
               <img src={media} alt={item.meta.mediaAlt || item.title} loading="lazy"
                 style={{ display: "block", maxWidth: "100%", height: "auto", marginTop: 16, borderRadius: 8 }}

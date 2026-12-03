@@ -40,35 +40,35 @@ describe("D14 ending exploration gates", () => {
     }
     expect(preserveFinalDayNote(final,makeItem({id:"ending-pseudo-2026-02-13"}))).toBe(false);
   });
-  it("finishes only after the ten matching-route diaries have been viewed and Notes is exited",()=>{
+  it("finishes only after all matching-route diaries have been viewed and Notes is exited",()=>{
     for (const route of ["true","pseudo"] as const) {
       const base = {...state(),variables:{...state().variables,endingRoute:route,endingNotesReady:true,endingConfessionRevealed:true}};
       const ids=endingDiaryIds(base);
-      expect(ids).toHaveLength(10);
+      expect(ids).toHaveLength(9);
       expect(recordEndingNotesExit(base,"notes")).toBe(base);
       expect(recordEndingDiary(base,"instagram",ids[0])).toBe(base);
       expect(recordEndingDiary(base,"notes","d13-diary")).toBe(base);
       expect(recordEndingDiary(base,"notes",ids[0].replace(route+"-", (route==="true"?"pseudo":"true")+"-"))).toBe(base);
-      const nine=ids.slice(0,9).reduce<Runtime>((s,id)=>recordEndingDiary(s,"notes",id),base);
-      expect(recordEndingNotesExit(nine,"notes")).toBe(nine);
-      const restored=JSON.parse(JSON.stringify(nine)) as Runtime;
-      const ten=recordEndingDiary(restored,"notes",ids[9]);
-      expect(allEndingDiariesRead(ten)).toBe(true);
-      expect(ten.variables.endingGameFinished).not.toBe(true);
-      expect(recordEndingNotesExit(ten,"instagram")).toBe(ten);
-      const done=recordEndingNotesExit(ten,"notes");
+      const eight=ids.slice(0,-1).reduce<Runtime>((s,id)=>recordEndingDiary(s,"notes",id),base);
+      expect(recordEndingNotesExit(eight,"notes")).toBe(eight);
+      const restored=JSON.parse(JSON.stringify(eight)) as Runtime;
+      const nine=recordEndingDiary(restored,"notes",ids[ids.length-1]);
+      expect(allEndingDiariesRead(nine)).toBe(true);
+      expect(nine.variables.endingGameFinished).not.toBe(true);
+      expect(recordEndingNotesExit(nine,"instagram")).toBe(nine);
+      const done=recordEndingNotesExit(nine,"notes");
       expect(done.variables.endingGameFinished).toBe(true);
       expect(recordEndingNotesExit(done,"notes")).toBe(done);
     }
   });
   it("isolates the two diary branches and interpolates the player name",()=>{
     const a=endingDiaryItems("true","测试"); const b=endingDiaryItems("pseudo","测试");
-    expect(a).toHaveLength(10); expect(b).toHaveLength(10);
-    expect(a[0].time).toContain("2026-01-30");
-    expect(b[0].time).toContain("2025-12-30");
+    expect(a).toHaveLength(9); expect(b).toHaveLength(9);
+    expect(a[0].time).toContain("2025-12-25");
+    expect(b[0].time).toContain("2025-12-25");
     expect(a.some(x=>x.body.includes("私生子"))).toBe(false);
     expect(b.some(x=>x.body.includes("私生子"))).toBe(true);
-    expect(a[0].body).toContain("测试");
+    expect(a.find(x=>x.time.startsWith("2026-01-30"))?.body).toContain("测试");
     expect(a.at(-1)?.body.endsWith("再见。对不起。我爱你。")).toBe(true);
     expect(b.at(-1)?.body.endsWith("我爱你，对不起，离开我吧。")).toBe(true);
   });

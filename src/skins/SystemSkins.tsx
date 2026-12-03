@@ -1,4 +1,4 @@
-import { endingDiaryItems } from "../ending";
+import { endingDiaryCount, endingDiaryItems } from "../ending";
 import { dischargeTitle } from "../departureExtras";
 import { useDiaryEnd } from "../diaryScroll";
 import { useDelayedHint } from "../hintTiming";
@@ -472,7 +472,7 @@ export function NotesSkin(p: Props) {
                   </button>
                 ))}
                 {p.ui?.endingAvailable === true && <button type="button" onClick={() => { setFolder("最近删除"); setQ(""); if (endingReady) p.onUi?.("endingRecentlyDeletedOpened",true); }}>
-                  <Folder size={17}/> 最近删除 <small>{endingReady ? 10 : 0}</small>
+                  <Folder size={17}/> 最近删除 <small>{endingReady ? endingDiaryCount(p.ui?.endingRoute === "pseudo" ? "pseudo" : "true") : 0}</small>
                 </button>}
               </div>
             )}
