@@ -18,10 +18,10 @@ describe("authored KKT order, all fourteen days",()=>{
   });
   it("preserves D8 two-stage chat and D5 withdrawal order",()=>{
     expect(storyChatOrder[8].slice(4,9)).toEqual(["d8-player-5","d8-shiyu-1","d8-shiyu-2","d8-shiyu-3","d8-player-6"]);
-    expect(storyChatOrder[5]).toEqual(["local:1","d5-shiyu-01","local:2","d5-shiyu-03","d5-shiyu-withdrawn","d5-shiyu-04","d5-player-04"]);
+    expect(storyChatOrder[5]).toEqual(["local:1","d5-shiyu-01","d5-shiyu-02","local:2","local:3","d5-shiyu-03","d5-shiyu-withdrawn","d5-shiyu-04","d5-player-04"]);
   });
   it("orders legacy D5 player IDs in their authored slots",()=>{
-    const expected=storyChatOrder[5].map(id=>id==="local:1"?"d5-player-01":id==="local:2"?"d5-player-02":id);
+    const expected=storyChatOrder[5].map(id=>id==="local:1"?"d5-player-01":id==="local:2"?"d5-player-then":id==="local:3"?"d5-player-02":id);
     const items=expected.map(id=>({id,time:"2026-02-04 11:00"}));
     expect(orderStoryChat([...items].reverse()).map(x=>x.id)).toEqual(expected);
   });

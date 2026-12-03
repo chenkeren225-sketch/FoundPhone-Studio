@@ -7,8 +7,8 @@ export const storyChatOrder: Record<number,string[]> = {
   2: ["d2-shiyu-01","local:1","local:2","local:3","local:4","d2-shiyu-reply-01","d2-shiyu-reply-02","d2-shiyu-reply-03","d2-shiyu-reply-04"],
   3: ["d3-shiyu-01","d3-shiyu-02","d3-shiyu-03","local:1","local:2","d3-shiyu-04","d3-shiyu-05","d3-shiyu-evening-01","d3-shiyu-evening-02","d3-shiyu-evening-03"],
   4: ["d4-player-01","d4-shiyu-01","d4-player-03","d4-shiyu-02","d4-shiyu-photo","d4-player-04","d4-player-05","d4-player-06","d4-player-07","d4-shiyu-03","d4-shiyu-04","d4-shiyu-05","d4-shiyu-06","d4-player-08","d4-shiyu-08","d4-shiyu-10"],
-  5: ["local:1","d5-shiyu-01","local:2","d5-shiyu-03","d5-shiyu-withdrawn","d5-shiyu-04","d5-player-04"],
-  6: ["d6-msg-01","d6-msg-02","d6-msg-03","d6-msg-04","d6-msg-05","d6-msg-06","d6-msg-07","d6-msg-08","d6-msg-09","d6-msg-10","d6-msg-11","d6-msg-12","d6-msg-13","d6-msg-14","d6-msg-15"],
+  5: ["local:1","d5-shiyu-01","d5-shiyu-02","local:2","local:3","d5-shiyu-03","d5-shiyu-withdrawn","d5-shiyu-04","d5-player-04"],
+  6: ["d6-msg-01","d6-msg-02","d6-msg-03","d6-msg-04","d6-msg-05","d6-msg-06","d6-msg-07","d6-msg-07a","d6-msg-07b","d6-msg-07c","d6-msg-07d","d6-msg-07e","d6-msg-07f","d6-msg-07g","d6-msg-08","d6-msg-09","d6-msg-10","d6-msg-11","d6-msg-11a","d6-msg-11b","d6-msg-12","d6-msg-13","d6-msg-14","d6-msg-15"],
   7: ["d7-msg-01","d7-msg-02","d7-msg-03","d7-msg-04","local:1","local:2","d7-sticker","local:3","local:4","d7-final-1","d7-final-2","d7-final-3"],
   8: ["d8-player-1","d8-player-2","d8-player-3","d8-player-4","d8-player-5","d8-shiyu-1","d8-shiyu-2","d8-shiyu-3","d8-player-6","d8-player-7","d8-player-8","d8-player-9","d8-shiyu-4","d8-shiyu-5","d8-shiyu-6"],
   9: ["d9-player-1","d9-player-2","d9-shiyu-1","d9-player-3","d9-shiyu-2","d9-shiyu-3","d9-player-4","d9-shiyu-4","d9-player-5","d9-shiyu-5","d9-player-6","d9-player-7","d9-shiyu-6","d9-shiyu-7","d9-shop-shiyu-1","d9-shop-player-1","d9-shop-shiyu-2","d9-shop-shiyu-3","d9-shop-player-2","d9-shop-player-3","d9-shop-shiyu-4","d9-shop-shiyu-5","d9-shop-shiyu-6","d9-shop-player-4","d9-shop-shiyu-7"],
@@ -30,7 +30,7 @@ for(const [day,ids] of Object.entries(storyChatOrder)) {
   ids.forEach((id,index)=>{if(!id.startsWith("local:"))rank.set(id,{day:Number(day),index});});
 }
 // Older saves can use the pre-authored D5 player IDs instead of local keyboard IDs.
-for (const [id,slot] of [["d5-player-01","local:1"],["d5-player-02","local:2"]]) {
+for (const [id,slot] of [["d5-player-01","local:1"],["d5-player-then","local:2"],["d5-player-02","local:3"]]) {
   rank.set(id,{day:5,index:storyChatOrder[5].indexOf(slot)});
 }
 export function orderStoryChat<T extends ChatItem>(items:T[]):T[] {

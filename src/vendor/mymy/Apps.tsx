@@ -118,14 +118,15 @@ export function MymyKakao(p: SkinProps) {
   const dayFourMaxReplies=dayFourReplyIndex===0?1:dayFourReplyIndex===1?(d4Has("d4-shiyu-01")?2:1):dayFourReplyIndex<6?(d4Has("d4-shiyu-photo")?6:2):dayFourReplyIndex===6?(d4Has("d4-shiyu-06")?7:6):7;
   const dayFiveChatEnabled = p.virtualTime?.startsWith("2026-02-04") === true;
   const dayFiveReplyIndex = Number(p.ui?.d5ReplyCount ?? 0);
-  const dayFiveReplies = ["我们之前有一起去过环球影城吗？", "我们之前关系很好吗？", "？"];
-  const dayFiveFirstReplyReady = p.items.some((item) => item.id === "d5-shiyu-01");
+  const dayFiveReplies = ["我们之前有一起去过环球影城吗？", "那", "我们之前关系很好吗？", "？"];
+  const dayFiveFirstReplyReady = p.items.some((item) => item.id === "d5-shiyu-02");
   const dayFiveFinalReplyReady = p.items.some((item) => item.id === "d5-shiyu-04");
   const daySixChatEnabled = p.virtualTime?.startsWith("2026-02-05") === true;
   const daySixReplyIndex = Number(p.ui?.d6ReplyCount ?? 0);
-  const daySixReplies = ["你之前一直对我这么好吗？", "不是说我们之前关系一般吗？"];
+  const daySixReplies = ["不知道","今天不用来了","我自己一个人呆着也挺好的","哦","随便你","到家了跟我说一声","你之前一直对我这么好吗？","不是说我们之前关系一般吗？"];
   const daySixEveningStarted = p.items.some((item) => item.id === "d6-msg-09");
-  const daySixFirstAnswered = p.items.some((item) => item.id === "d6-msg-13");
+  const daySixAnswerIds = ["d6-msg-02","d6-msg-04","d6-msg-06","d6-msg-07b","d6-msg-07e","d6-msg-11","d6-msg-11b","d6-msg-13"];
+  const daySixCanReply = daySixReplyIndex < daySixAnswerIds.length && p.items.some(item=>item.id===daySixAnswerIds[daySixReplyIndex]);
   const daySixFinalAnswered = p.items.some((item) => item.id === "d6-msg-15");
   const daySevenChatEnabled = p.virtualTime?.startsWith("2026-02-06") === true;
   const daySevenReplyIndex = Number(p.ui?.d7ReplyCount ?? 0);
@@ -168,9 +169,9 @@ export function MymyKakao(p: SkinProps) {
     : dayFourChatEnabled ? dayFourReplyIndex : dayFiveChatEnabled ? dayFiveReplyIndex : replyIndex;
   const maxReplies = lateChat ? lateMax : dayNineChatEnabled ? dayNineMaxReplies : dayEightChatEnabled ? (p.ui?.d8AfterDiary === true ? 8 : 5)
     : daySevenChatEnabled ? (!daySevenFirstMessagesReady ? 0 : daySevenStickerReady ? 4 : 2)
-    : daySixChatEnabled ? (daySixFinalAnswered || !daySixEveningStarted ? 0 : daySixFirstAnswered ? 2 : 1)
+    : daySixChatEnabled ? (daySixFinalAnswered || (daySixReplyIndex >= 5 && !daySixEveningStarted) ? daySixReplyIndex : daySixCanReply ? daySixReplyIndex+1 : daySixReplyIndex)
     : dayFourChatEnabled ? dayFourMaxReplies : dayFiveChatEnabled
-    ? dayFiveReplyIndex === 0 ? 1 : dayFiveReplyIndex === 1 ? (dayFiveFirstReplyReady ? 2 : 1) : dayFiveReplyIndex === 2 ? (dayFiveFinalReplyReady ? 3 : 2) : 3
+    ? dayFiveReplyIndex === 0 ? 1 : dayFiveReplyIndex < 3 ? (dayFiveFirstReplyReady ? 3 : 1) : dayFiveReplyIndex === 3 ? (dayFiveFinalReplyReady ? 4 : 3) : 4
     : dayThreeReplyEnabled ? 8 : dayTwoReplyEnabled ? 6 : 2;
   const fixedReply = (lateChat ? lateReplies[lateChatDay]?.[lateIndex] : dayNineChatEnabled ? dayNineReplies[dayNineReplyIndex] : dayEightChatEnabled ? dayEightReplies[dayEightReplyIndex] : daySevenChatEnabled ? daySevenReplies[daySevenReplyIndex]
     : daySixChatEnabled ? daySixReplies[daySixReplyIndex]
@@ -217,10 +218,7 @@ export function MymyKakao(p: SkinProps) {
       setDraft("");openKeyboard(false);return;
     }
     if (daySixChatEnabled) {
-      const firstSent = p.ui?.d6FirstSentTime;
-      const firstAnswerMinute = typeof firstSent === "string" ? clockMinutes(firstSent.slice(-5)) + 1 : 0;
-      const minute = Math.max(clockMinutes(p.virtualTime?.slice(-5) || "21:00"), firstAnswerMinute);
-      p.onUi?.(daySixReplyIndex === 0 ? "d6FirstSentTime" : "d6SecondSentTime", clockStamp("2026-02-05 21:00", minute));
+      p.onUi?.(`d6Sent-${daySixReplyIndex+1}`, p.virtualTime || "2026-02-05 11:00");
       p.onUi?.("d6ReplyCount", daySixReplyIndex + 1);
       setDraft("");
       openKeyboard(false);
@@ -237,16 +235,16 @@ export function MymyKakao(p: SkinProps) {
             : latest;
         } catch { return latest; }
       }, 0);
-      const offsets = [10, 13, 17];
-      const sentMinute = Math.max(now, 11 * 60 + offsets[dayFiveReplyIndex], previousDayFiveSent + 1);
+      const offsets = [10, 13, 14, 17];
+      const sentMinute = Math.max(now, 15 * 60 + offsets[dayFiveReplyIndex], previousDayFiveSent + 1);
       const sentTime = clockStamp(activeDate + " 11:00", sentMinute);
-      if (dayFiveReplyIndex === 2) {
+      if (dayFiveReplyIndex === 3) {
         p.onUi?.("d5ThirdSentTime", sentTime);
       } else {
         setSent([...sent, JSON.stringify([p.thread, fixedReply, sentTime])]);
-        p.onUi?.(dayFiveReplyIndex === 0 ? "d5FirstSentTime" : "d5SecondSentTime", sentTime);
+        if (dayFiveReplyIndex !== 1) p.onUi?.(dayFiveReplyIndex === 0 ? "d5FirstSentTime" : "d5SecondSentTime", sentTime);
       }
-      p.onUi?.("d5ReplyCount", Math.min(3, dayFiveReplyIndex + 1));
+      p.onUi?.("d5ReplyCount", Math.min(4, dayFiveReplyIndex + 1));
       setDraft("");
       openKeyboard(false);
       return;
@@ -335,21 +333,16 @@ export function MymyKakao(p: SkinProps) {
           if (typeof anchor === "string")
             return { ...item, time: clockStamp(anchor, clockMinutes(anchor.slice(-5)) + (index <= 3 ? 5 : 1)) };
         }
-        if ((item.id === "d6-msg-12" || item.id === "d6-msg-13") && typeof p.ui?.d6FirstSentTime === "string") {
-          const sent = p.ui.d6FirstSentTime;
-          return { ...item, time: item.id === "d6-msg-12" ? sent : clockStamp(sent, clockMinutes(sent.slice(-5)) + 1) };
-        }
-        if ((item.id === "d6-msg-14" || item.id === "d6-msg-15") && typeof p.ui?.d6SecondSentTime === "string") {
-          const sent = p.ui.d6SecondSentTime;
-          return { ...item, time: item.id === "d6-msg-14" ? sent : clockStamp(sent, clockMinutes(sent.slice(-5)) + 5) };
-        }
+        const groups = [["d6-msg-03","d6-msg-04"],["d6-msg-05","d6-msg-06"],["d6-msg-07","d6-msg-07a","d6-msg-07b"],["d6-msg-07c","d6-msg-07d","d6-msg-07e"],["d6-msg-07f","d6-msg-07g","d6-msg-08"],["d6-msg-11a","d6-msg-11b"],["d6-msg-12","d6-msg-13"],["d6-msg-14","d6-msg-15"]];
+        const gi=groups.findIndex(g=>g.includes(item.id));
+        if(gi>=0){const stamp=p.ui?.[`d6Sent-${gi+1}`];if(typeof stamp==="string"){const offset=groups[gi].indexOf(item.id);return {...item,time:offset===0?stamp:clockStamp(stamp,clockMinutes(stamp.slice(-5))+(item.id==="d6-msg-15"?5:offset))};}}
         if (item.id === "d7-sticker" && typeof p.ui?.d7StickerAfter === "string")
           return { ...item, time: clockStamp(p.ui.d7StickerAfter, clockMinutes(p.ui.d7StickerAfter.slice(-5)) + 1) };
         const daySevenFinal = /^d7-final-([1-3])$/.exec(item.id);
         if (daySevenFinal && typeof p.ui?.d7FinalAfter === "string")
           return { ...item, time: clockStamp(p.ui.d7FinalAfter, clockMinutes(p.ui.d7FinalAfter.slice(-5)) + 1) };
-        if (item.id === "d5-shiyu-01" && typeof p.ui?.d5FirstSentTime === "string")
-          return { ...item, time: clockStamp(p.ui.d5FirstSentTime, clockMinutes(p.ui.d5FirstSentTime.slice(-5)) + 1) };
+        if (["d5-shiyu-01","d5-shiyu-02"].includes(item.id) && typeof p.ui?.d5FirstSentTime === "string")
+          return { ...item, time: clockStamp(p.ui.d5FirstSentTime, clockMinutes(p.ui.d5FirstSentTime.slice(-5)) + (item.id==="d5-shiyu-02"?2:1)) };
         if (item.id === "d5-shiyu-03" && typeof p.ui?.d5SecondSentTime === "string")
           return { ...item, time: clockStamp(p.ui.d5SecondSentTime, clockMinutes(p.ui.d5SecondSentTime.slice(-5)) + 1) };
         if (item.id === "d5-shiyu-withdrawn" && typeof p.ui?.d5SecondSentTime === "string")

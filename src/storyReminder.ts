@@ -1,5 +1,5 @@
 import type { Runtime } from "./schema";
-import { hasStoryView, hasDayFiveSocialView } from "./storyView";
+import { hasStoryView } from "./storyView";
 import { allEndingDiariesRead } from "./ending";
 
 export type StoryReminder = { key: string; text: string; detail: string };
@@ -41,15 +41,17 @@ export function pendingStoryReminder(s: Runtime, owner: string): StoryReminder |
       if(has("d4-shiyu-10")||has("d4-shiyu-02")&&!has("d4-shiyu-photo"))return null;
       return chat();
     case 5:
-      if(v.d5ExploreCompleted===true&&hasDayFiveSocialView(s))return n?.d5DiarySupplement==="脑残手机，我怎么会喜欢我的哥哥呢"?exitNotes():hint("supplement","请打开备忘录，补充今天的日记。","打开今天的日记继续填写。");
-      if(v.d5ExploreStarted===true)return v.d5ExploreTimeMet===true&&!hasDayFiveSocialView(s)?hint("social","请打开 X 或 Threads，浏览任意一条动态。","任意一个软件看到动态即可，无需看完。"):null;
+      if(v.d5SupplementExited===true||v.d5CallPhase)return null;
+      if(v.d5ExploreCompleted===true)return n?.d5DiarySupplement==="大胆申惟居然敢不回信息，那好啊那就不要说话了反正之前关系一般。\n手机推送到底在抽什么风，我怎么会喜欢我哥哥呢"?exitNotes():hint("supplement","请打开备忘录，补充今天的日记。","打开今天的日记继续填写。");
+      if(v.d5ExploreStarted===true)return null;
       if(v.d5NotesExited!==true)return n?.day5DiarySaved===true?exitNotes():hint("first-diary","请先完成日记。");
-      return count("d5ReplyCount")<3?chat():null;
+      return count("d5ReplyCount")<4?chat():null;
     case 6:
-      if(v.d6ExploreStarted===true||v.d6ExploreCompleted===true)return null;
+      if(v.d6ExploreCompleted===true||v.d6MorningExplore===true||v.d6MorningVisitPending===true)return null;
       if(v.d6KakaoExited===true)return n?.day6DiarySaved===true?exitNotes():diary();
-      if(has("d6-msg-09")&&count("d6ReplyCount")<2&&!has("d6-msg-15"))return chat();
-      return has("d6-msg-15")?null:readChat();
+      if(has("d6-msg-15"))return null;
+      if(v.d6MorningVisitDone===true&&count("d6ReplyCount")<8)return hint("evening","哥哥已经回家了，给他发信息关心一下吧","请点击键盘输入消息。");
+      return has("d6-msg-08")?null:chat();
     case 7:
       if(n?.day7DiarySaved===true)return exitNotes();
       if(n?.day7DiaryReady===true)return diary();
@@ -110,6 +112,7 @@ export function isWorkingOnReminder(key: string, app: string): boolean {
   const step = key.split(":")[1];
   switch (step) {
     case "chat":
+    case "evening":
     case "final-chat":
     case "failed-chat":
     case "read-chat":

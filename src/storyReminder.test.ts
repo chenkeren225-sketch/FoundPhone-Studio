@@ -18,9 +18,9 @@ describe("two game hour story reminders",()=>{
     expect(stepReminderClock(blocked.clock,"5:social","13:01",false).show).toBe(true);
     expect(stepReminderClock(blocked.clock,"5:supplement","13:01",false).show).toBe(false);
   });
-  it("does not interrupt timed exploration, but reminds if D5 still needs a social view",()=>{
+  it("does not interrupt timed exploration or require a social view",()=>{
     expect(pendingStoryReminder(state("2026-02-04",{d5ExploreStarted:true}),"玩家")).toBeNull();
-    expect(pendingStoryReminder(state("2026-02-04",{d5ExploreStarted:true,d5ExploreTimeMet:true}),"玩家")?.key).toBe("5:social");
+    expect(pendingStoryReminder(state("2026-02-04",{d5ExploreStarted:true,d5ExploreTimeMet:true}),"玩家")).toBeNull();
     expect(pendingStoryReminder(state("2026-02-10",{d11Phase:"explore"}),"玩家")).toBeNull();
     expect(pendingStoryReminder(state("2026-02-07",{d8ExploreStartedAt:900}),"玩家")).toBeNull();
   });

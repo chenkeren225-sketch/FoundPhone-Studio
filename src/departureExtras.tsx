@@ -44,3 +44,11 @@ export function DepartureCall({phase,onMissed,onDone,voice}:{phase:string;onMiss
     <div className="departure-call-bottom">{phase==="ringing"?<><button className="departure-call-red" onClick={onMissed}><PhoneOff size={30}/></button><small>拒接</small><span className="departure-call-ring-note">对方正在呼叫…</span></>:<><button className="departure-call-red" onClick={onDone}><PhoneOff size={30}/></button><small>挂断</small></>}</div>
   </div>;
 }
+
+const dayFiveLines = [["我","干嘛？"],["哥哥","还在生气吗？"],["我","没有啊"],["哥哥","ㅋㅋㅋ语气怎么这样"],["我","你不是很忙吗"],["哥哥","再忙也得听听你的声音吧"],["",""],["哥哥","吃饭了吗？"],["我","嗯，早就吃过了"],["哥哥","嗯"],["哥哥","那好好休息"],["哥哥","明天见"]] as const;
+export function DayFiveCall({phase,onAnswer,onDone}:{phase:string;onAnswer:()=>void;onDone:()=>void}) {
+  const [line,setLine]=useState(0);
+  useEffect(()=>{if(phase!=="talk")return;const t=window.setTimeout(()=>{if(line>=dayFiveLines.length-1)onDone();else setLine(v=>v+1)},line===6?2000:line===5?2500:1450);return()=>window.clearTimeout(t);},[phase,line,onDone]);
+  const caption=dayFiveLines[line];
+  return <div className="incoming-call-screen departure-call-screen"><small>{phase==="ringing"?"来电":"正在通话"}</small><div className="departure-call-avatar"><img src="./photos/ig-avatar-shinyu.jpg" alt=""/></div><h2>申惟</h2><small>{phase==="ringing"?"手机":"00:"+String(Math.min(59,line*2)).padStart(2,"0")}</small>{phase==="talk"&&<p className="departure-call-caption">{caption[0]&&caption[0]+"："+caption[1]}</p>}<div className="departure-call-bottom">{phase==="ringing"?<><button className="departure-call-red" style={{background:"#34c759"}} onClick={onAnswer}><Phone size={30}/></button><small>接听</small></>:<><button className="departure-call-red" onClick={onDone}><PhoneOff size={30}/></button><small>挂断</small></>}</div></div>;
+}

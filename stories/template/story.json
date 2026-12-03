@@ -550,35 +550,49 @@
         {
           "id": "d5-player-01",
           "body": "我们之前有一起去过环球影城吗？",
-          "time": "2026-02-04 11:10",
+          "time": "2026-02-04 15:10",
           "senderId": "owner",
           "hidden": true
         },
         {
           "id": "d5-shiyu-01",
-          "body": "没有，一直很忙，没有去。",
-          "time": "2026-02-04 11:11",
+          "body": "没有，我工作一直很忙",
+          "time": "2026-02-04 15:11",
           "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d5-shiyu-02",
+          "body": "你有提过，但没时间去",
+          "time": "2026-02-04 15:12",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d5-player-then",
+          "body": "那",
+          "time": "2026-02-04 15:13",
+          "senderId": "owner",
           "hidden": true
         },
         {
           "id": "d5-player-02",
           "body": "我们之前关系很好吗？",
-          "time": "2026-02-04 11:13",
+          "time": "2026-02-04 15:13",
           "senderId": "owner",
           "hidden": true
         },
         {
           "id": "d5-shiyu-03",
           "body": "嗯",
-          "time": "2026-02-04 11:14",
+          "time": "2026-02-04 15:14",
           "senderId": "shiyu",
           "hidden": true
         },
         {
           "id": "d5-shiyu-withdrawn",
           "body": "已撤回",
-          "time": "2026-02-04 11:14",
+          "time": "2026-02-04 15:14",
           "senderId": "shiyu",
           "hidden": true,
           "meta": {
@@ -588,21 +602,21 @@
         {
           "id": "d5-shiyu-04",
           "body": "一般吧",
-          "time": "2026-02-04 11:14",
+          "time": "2026-02-04 15:14",
           "senderId": "shiyu",
           "hidden": true
         },
         {
           "id": "d5-player-04",
           "body": "？",
-          "time": "2026-02-04 11:14",
+          "time": "2026-02-04 15:14",
           "senderId": "owner",
           "hidden": true
         },
         {
           "id": "d5-kakao-thread-seed",
           "body": "点击下方输入框，给申惟发消息",
-          "time": "2026-02-04 11:09",
+          "time": "2026-02-04 15:09",
           "senderId": "shiyu",
           "hidden": true,
           "meta": {
@@ -625,92 +639,155 @@
         },
         {
           "id": "d6-msg-03",
-          "body": "随便",
+          "body": "不知道",
           "time": "2026-02-05 11:01",
           "senderId": "owner",
           "hidden": true
         },
         {
           "id": "d6-msg-04",
-          "body": "对哥哥不要这么没礼貌",
+          "body": "还没想好？",
           "time": "2026-02-05 11:02",
           "senderId": "shiyu",
           "hidden": true
         },
         {
           "id": "d6-msg-05",
-          "body": "你先不回信息的啊",
+          "body": "今天不用来了",
           "time": "2026-02-05 11:03",
           "senderId": "owner",
           "hidden": true
         },
         {
           "id": "d6-msg-06",
-          "body": "不要和哥哥说平语",
+          "body": "为什么？",
           "time": "2026-02-05 11:04",
           "senderId": "shiyu",
           "hidden": true
         },
         {
           "id": "d6-msg-07",
-          "body": "？",
+          "body": "我自己一个人呆着也挺好的",
           "time": "2026-02-05 11:05",
           "senderId": "owner",
           "hidden": true
         },
         {
-          "id": "d6-msg-08",
-          "body": "ㅋㅋ..知道了，哥哥给你带好吃的，别生气了",
+          "id": "d6-msg-07a",
+          "body": "ㅋㅋㅋㅋ",
           "time": "2026-02-05 11:06",
           "senderId": "shiyu",
           "hidden": true
         },
         {
+          "id": "d6-msg-07b",
+          "body": "昨天没去找你还在生气呢？",
+          "time": "2026-02-05 11:07",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d6-msg-07c",
+          "body": "哦",
+          "time": "2026-02-05 11:08",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d6-msg-07d",
+          "body": "哦？",
+          "time": "2026-02-05 11:09",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d6-msg-07e",
+          "body": "对哥哥不要这么没礼貌",
+          "time": "2026-02-05 11:10",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d6-msg-07f",
+          "body": "随便你",
+          "time": "2026-02-05 11:11",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d6-msg-07g",
+          "body": "知道了",
+          "time": "2026-02-05 11:12",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d6-msg-08",
+          "body": "哥哥给你带好吃的，别生气了",
+          "time": "2026-02-05 11:13",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
           "id": "d6-msg-09",
-          "body": "电热毯开好了，水给你放在床边了，如果明天有什么想吃的再发信息给我",
-          "time": "2026-02-05 21:00",
+          "body": "电热毯开好了，水给你放在床边了，",
+          "time": "2026-02-05 20:45",
           "senderId": "shiyu",
           "hidden": true
         },
         {
           "id": "d6-msg-10",
-          "body": "做完检查回来以后就好好睡觉吧",
-          "time": "2026-02-05 20:30",
+          "body": "水果也切好了，记得吃",
+          "time": "2026-02-05 20:45",
           "senderId": "shiyu",
           "hidden": true
         },
         {
           "id": "d6-msg-11",
           "body": "哥先回家了",
-          "time": "2026-02-05 20:30",
+          "time": "2026-02-05 20:45",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d6-msg-11a",
+          "body": "到家了跟我说一声",
+          "time": "2026-02-05 21:00",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d6-msg-11b",
+          "body": "好",
+          "time": "2026-02-05 21:01",
           "senderId": "shiyu",
           "hidden": true
         },
         {
           "id": "d6-msg-12",
           "body": "你之前一直对我这么好吗？",
-          "time": "2026-02-05 21:00",
+          "time": "2026-02-05 21:02",
           "senderId": "owner",
           "hidden": true
         },
         {
           "id": "d6-msg-13",
           "body": "嗯，一直是这样。",
-          "time": "2026-02-05 21:01",
+          "time": "2026-02-05 21:03",
           "senderId": "shiyu",
           "hidden": true
         },
         {
           "id": "d6-msg-14",
           "body": "不是说我们之前关系一般吗？",
-          "time": "2026-02-05 21:02",
+          "time": "2026-02-05 21:04",
           "senderId": "owner",
           "hidden": true
         },
         {
           "id": "d6-msg-15",
           "body": "这是作为哥哥的责任啊",
-          "time": "2026-02-05 21:07",
+          "time": "2026-02-05 21:09",
           "senderId": "shiyu",
           "hidden": true
         },
@@ -1642,7 +1719,7 @@
         "id": "d5-diary",
         "title": "2月4日 日记",
         "body": "昨晚做了一个很恐怖的梦…\n\n梦里和申惟一起去了环球影城，好像还是夏天去的，他穿的是一件衬衣，我穿的什么记不清了。\n\n只记得我们一直牵着手，玩了好几个项目。最后我走累了，我们就坐在了路边的长椅上。我居然还主动抱住他，一直往他怀里钻…\n\n更恐怖的是，申惟低头亲了我…\n\n我对哥哥怎么会有这样的想法呢，那可是亲生哥哥啊…这也太奇怪了",
-        "time": "2026-02-04 11:00",
+        "time": "2026-02-04 15:00",
         "sender": "{{playerName}}",
         "kind": "note",
         "folder": "日记",
@@ -1651,7 +1728,7 @@
       {
         "id": "d6-diary",
         "title": "2月5日 日记",
-        "body": "申惟申惟申惟！！！你你你你！！！呀呀呀呀！！！\n明明是他先不回我信息的还好意思说我没礼貌！\n不是说之前关系一般吗还说什么一直都是这样对我好，前后矛盾的撒谎精！讨厌讨厌讨厌…\n而且该死的还总是想起那个梦…{{playerName}}，你清醒一点啊！\n算了，大人有大量不和他计较，明天还要点菜呢…",
+        "body": "本来打算今天也不理他的，结果他下午就过来了，还给我带了好多好吃的。明明早上还说自己一个人待着也挺好的，见到他以后又忍不住跟他说了好多话…一定是因为在医院太无聊了！\n\n哥哥走之前把水果都切好了，连电热毯都记得帮我打开。总觉得和他待在一起的时候，什么事情都不用自己操心。\n\n不过，作为哥哥的责任是什么意思？其实我也不知道自己想听到什么样的答案，但这个吧肯定不是我想听的。\n\n奇怪，明明他对我已经够好了，我到底还在不满意什么呢…",
         "time": "2026-02-05 21:30",
         "sender": "{{playerName}}",
         "kind": "note",
@@ -9685,6 +9762,62 @@
           "profileKey": "potato.pocket",
           "unlockDay": "14"
         }
+      },
+      {
+        "id": "ig-d5-topic-1",
+        "title": "年上男最大的魅力就是一句话就能把人哄好。",
+        "body": "年上男最大的魅力就是一句话就能把人哄好。",
+        "time": "2026-02-04 14:00",
+        "sender": "latehour.diary",
+        "kind": "image",
+        "media": "./photos/js2.HEIC",
+        "likes": 12,
+        "meta": {
+          "handle": "latehour.diary",
+          "unlockDay": "5"
+        }
+      },
+      {
+        "id": "ig-d5-topic-2",
+        "title": "有没有人懂哥哥控，越是被照顾越是容易依赖。",
+        "body": "有没有人懂哥哥控，越是被照顾越是容易依赖。",
+        "time": "2026-02-04 13:00",
+        "sender": "latehour.diary",
+        "kind": "image",
+        "media": "./photos/js2.HEIC",
+        "likes": 13,
+        "meta": {
+          "handle": "latehour.diary",
+          "unlockDay": "5"
+        }
+      },
+      {
+        "id": "ig-d5-topic-3",
+        "title": "梦到哥哥以后醒来总觉得哪里怪怪的。",
+        "body": "梦到哥哥以后醒来总觉得哪里怪怪的。",
+        "time": "2026-02-04 12:00",
+        "sender": "latehour.diary",
+        "kind": "image",
+        "media": "./photos/js2.HEIC",
+        "likes": 14,
+        "meta": {
+          "handle": "latehour.diary",
+          "unlockDay": "5"
+        }
+      },
+      {
+        "id": "ig-d5-topic-4",
+        "title": "怎么最近推送全都是恋哥癖相关的帖子啊。",
+        "body": "怎么最近推送全都是恋哥癖相关的帖子啊。",
+        "time": "2026-02-04 11:00",
+        "sender": "latehour.diary",
+        "kind": "image",
+        "media": "./photos/js2.HEIC",
+        "likes": 15,
+        "meta": {
+          "handle": "latehour.diary",
+          "unlockDay": "5"
+        }
       }
     ]
   },
@@ -10566,7 +10699,7 @@
         {
           "type": "time",
           "key": "",
-          "value": "11:00"
+          "value": "15:00"
         },
         {
           "type": "notification",
@@ -10616,7 +10749,7 @@
     },
     {
       "id": "d5-explore-finished",
-      "label": "第五天 · 三小时自由探索结束后补充日记",
+      "label": "第五天 · 两小时自由探索结束后补充日记",
       "type": "event",
       "event": "d5-explore-finished",
       "target": "",
@@ -10649,7 +10782,9 @@
           "value": true
         }
       ],
-      "next": [],
+      "next": [
+        "d5-first-answer-part-two"
+      ],
       "once": true,
       "x": 4080,
       "y": 500
@@ -10720,7 +10855,7 @@
         "d5-shiyu-after-withdraw"
       ],
       "once": true,
-      "delayMs": 2000,
+      "delayMs": 1000,
       "x": 4080,
       "y": 700
     },
@@ -10747,7 +10882,7 @@
     },
     {
       "id": "d6-start",
-      "label": "第六天 · 20:00 查看白天的聊天记录",
+      "label": "第六天 · 11:00 上午互动",
       "type": "event",
       "event": "__day6__",
       "target": "2026-02-05",
@@ -10767,7 +10902,7 @@
         {
           "type": "time",
           "key": "",
-          "value": "20:00"
+          "value": "11:00"
         },
         {
           "type": "unlock",
@@ -10780,34 +10915,9 @@
           "value": true
         },
         {
-          "type": "unlock",
-          "key": "d6-msg-03",
-          "value": true
-        },
-        {
-          "type": "unlock",
-          "key": "d6-msg-04",
-          "value": true
-        },
-        {
-          "type": "unlock",
-          "key": "d6-msg-05",
-          "value": true
-        },
-        {
-          "type": "unlock",
-          "key": "d6-msg-06",
-          "value": true
-        },
-        {
-          "type": "unlock",
-          "key": "d6-msg-07",
-          "value": true
-        },
-        {
-          "type": "unlock",
-          "key": "d6-msg-08",
-          "value": true
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:有什么想吃的吗"
         }
       ],
       "next": [],
@@ -10817,10 +10927,10 @@
     },
     {
       "id": "d6-evening-message",
-      "label": "第六天 · 21:00 申惟发来电热毯消息",
+      "label": "第六天 · 21:00 恢复亮屏",
       "type": "event",
-      "event": "time",
-      "target": "21:00",
+      "event": "d6-evening",
+      "target": "",
       "conditions": [
         {
           "key": "activeStoryDay",
@@ -10830,124 +10940,46 @@
       ],
       "logic": "and",
       "actions": [
+        {
+          "type": "time",
+          "key": "",
+          "value": "21:00"
+        },
+        {
+          "type": "variable",
+          "key": "d6MorningVisitDone",
+          "value": true
+        },
+        {
+          "type": "variable",
+          "key": "d6MorningVisitPending",
+          "value": false
+        },
         {
           "type": "unlock",
           "key": "d6-msg-09",
           "value": true
         },
         {
+          "type": "unlock",
+          "key": "d6-msg-10",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d6-msg-11",
+          "value": true
+        },
+        {
           "type": "notification",
           "key": "",
-          "value": "KakaoTalk:电热毯开好了，水给你放在床边了，如果明天有什么想吃的再发信息给我"
+          "value": "KakaoTalk:哥先回家了"
         }
       ],
       "next": [],
       "once": true,
       "x": 4740,
       "y": 300
-    },
-    {
-      "id": "d6-player-first",
-      "label": "第六天 · 玩家发出第一问",
-      "type": "event",
-      "event": "d6-player-reply",
-      "target": "1",
-      "conditions": [
-        {
-          "key": "activeStoryDay",
-          "op": "eq",
-          "value": 6
-        }
-      ],
-      "logic": "and",
-      "actions": [
-        {
-          "type": "unlock",
-          "key": "d6-msg-12",
-          "value": true
-        }
-      ],
-      "next": [
-        "d6-first-answer"
-      ],
-      "once": true,
-      "x": 4740,
-      "y": 360
-    },
-    {
-      "id": "d6-first-answer",
-      "label": "第六天 · 申惟回应第一问",
-      "type": "delay",
-      "event": "",
-      "target": "",
-      "conditions": [],
-      "logic": "and",
-      "actions": [
-        {
-          "type": "unlock",
-          "key": "d6-msg-13",
-          "value": true
-        }
-      ],
-      "next": [],
-      "once": true,
-      "delayMs": 1000,
-      "x": 4740,
-      "y": 420
-    },
-    {
-      "id": "d6-player-second",
-      "label": "第六天 · 玩家发出第二问",
-      "type": "event",
-      "event": "d6-player-reply",
-      "target": "2",
-      "conditions": [
-        {
-          "key": "activeStoryDay",
-          "op": "eq",
-          "value": 6
-        }
-      ],
-      "logic": "and",
-      "actions": [
-        {
-          "type": "unlock",
-          "key": "d6-msg-14",
-          "value": true
-        }
-      ],
-      "next": [
-        "d6-final-answer"
-      ],
-      "once": true,
-      "x": 4740,
-      "y": 480
-    },
-    {
-      "id": "d6-final-answer",
-      "label": "第六天 · 五秒后申惟回答",
-      "type": "delay",
-      "event": "",
-      "target": "",
-      "conditions": [],
-      "logic": "and",
-      "actions": [
-        {
-          "type": "unlock",
-          "key": "d6-msg-15",
-          "value": true
-        },
-        {
-          "type": "notification",
-          "key": "",
-          "value": "KakaoTalk:这是作为哥哥的责任啊"
-        }
-      ],
-      "next": [],
-      "once": true,
-      "delayMs": 5000,
-      "x": 4740,
-      "y": 540
     },
     {
       "id": "d6-kakao-exited",
@@ -14128,6 +14160,488 @@
       "once": true,
       "x": 2500,
       "y": 300
+    },
+    {
+      "id": "d5-first-answer-part-two",
+      "label": "d5-first-answer-part-two",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d5-shiyu-02",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 4580,
+      "y": 250,
+      "delayMs": 1000
+    },
+    {
+      "id": "d6-player-reply-1",
+      "label": "d6-player-reply-1",
+      "type": "event",
+      "event": "d6-player-reply",
+      "target": "1",
+      "conditions": [
+        {
+          "key": "activeStoryDay",
+          "op": "eq",
+          "value": 6
+        }
+      ],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d6-msg-03",
+          "value": true
+        }
+      ],
+      "next": [
+        "d6-player-reply-1-answer-0"
+      ],
+      "once": true,
+      "x": 4580,
+      "y": 250
+    },
+    {
+      "id": "d6-player-reply-1-answer-0",
+      "label": "d6-player-reply-1-answer-0",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d6-msg-04",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 4580,
+      "y": 250,
+      "delayMs": 1000
+    },
+    {
+      "id": "d6-player-reply-2",
+      "label": "d6-player-reply-2",
+      "type": "event",
+      "event": "d6-player-reply",
+      "target": "2",
+      "conditions": [
+        {
+          "key": "activeStoryDay",
+          "op": "eq",
+          "value": 6
+        }
+      ],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d6-msg-05",
+          "value": true
+        }
+      ],
+      "next": [
+        "d6-player-reply-2-answer-0"
+      ],
+      "once": true,
+      "x": 4580,
+      "y": 250
+    },
+    {
+      "id": "d6-player-reply-2-answer-0",
+      "label": "d6-player-reply-2-answer-0",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d6-msg-06",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 4580,
+      "y": 250,
+      "delayMs": 1000
+    },
+    {
+      "id": "d6-player-reply-3",
+      "label": "d6-player-reply-3",
+      "type": "event",
+      "event": "d6-player-reply",
+      "target": "3",
+      "conditions": [
+        {
+          "key": "activeStoryDay",
+          "op": "eq",
+          "value": 6
+        }
+      ],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d6-msg-07",
+          "value": true
+        }
+      ],
+      "next": [
+        "d6-player-reply-3-answer-0"
+      ],
+      "once": true,
+      "x": 4580,
+      "y": 250
+    },
+    {
+      "id": "d6-player-reply-3-answer-0",
+      "label": "d6-player-reply-3-answer-0",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d6-msg-07a",
+          "value": true
+        }
+      ],
+      "next": [
+        "d6-player-reply-3-answer-1"
+      ],
+      "once": true,
+      "x": 4580,
+      "y": 250,
+      "delayMs": 1000
+    },
+    {
+      "id": "d6-player-reply-3-answer-1",
+      "label": "d6-player-reply-3-answer-1",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d6-msg-07b",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 4580,
+      "y": 250,
+      "delayMs": 1000
+    },
+    {
+      "id": "d6-player-reply-4",
+      "label": "d6-player-reply-4",
+      "type": "event",
+      "event": "d6-player-reply",
+      "target": "4",
+      "conditions": [
+        {
+          "key": "activeStoryDay",
+          "op": "eq",
+          "value": 6
+        }
+      ],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d6-msg-07c",
+          "value": true
+        }
+      ],
+      "next": [
+        "d6-player-reply-4-answer-0"
+      ],
+      "once": true,
+      "x": 4580,
+      "y": 250
+    },
+    {
+      "id": "d6-player-reply-4-answer-0",
+      "label": "d6-player-reply-4-answer-0",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d6-msg-07d",
+          "value": true
+        }
+      ],
+      "next": [
+        "d6-player-reply-4-answer-1"
+      ],
+      "once": true,
+      "x": 4580,
+      "y": 250,
+      "delayMs": 1000
+    },
+    {
+      "id": "d6-player-reply-4-answer-1",
+      "label": "d6-player-reply-4-answer-1",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d6-msg-07e",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 4580,
+      "y": 250,
+      "delayMs": 1000
+    },
+    {
+      "id": "d6-player-reply-5",
+      "label": "d6-player-reply-5",
+      "type": "event",
+      "event": "d6-player-reply",
+      "target": "5",
+      "conditions": [
+        {
+          "key": "activeStoryDay",
+          "op": "eq",
+          "value": 6
+        }
+      ],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d6-msg-07f",
+          "value": true
+        }
+      ],
+      "next": [
+        "d6-player-reply-5-answer-0"
+      ],
+      "once": true,
+      "x": 4580,
+      "y": 250
+    },
+    {
+      "id": "d6-player-reply-5-answer-0",
+      "label": "d6-player-reply-5-answer-0",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d6-msg-07g",
+          "value": true
+        }
+      ],
+      "next": [
+        "d6-player-reply-5-answer-1"
+      ],
+      "once": true,
+      "x": 4580,
+      "y": 250,
+      "delayMs": 1000
+    },
+    {
+      "id": "d6-player-reply-5-answer-1",
+      "label": "d6-player-reply-5-answer-1",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d6-msg-08",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 4580,
+      "y": 250,
+      "delayMs": 1000
+    },
+    {
+      "id": "d6-player-reply-6",
+      "label": "d6-player-reply-6",
+      "type": "event",
+      "event": "d6-player-reply",
+      "target": "6",
+      "conditions": [
+        {
+          "key": "activeStoryDay",
+          "op": "eq",
+          "value": 6
+        }
+      ],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d6-msg-11a",
+          "value": true
+        }
+      ],
+      "next": [
+        "d6-player-reply-6-answer-0"
+      ],
+      "once": true,
+      "x": 4580,
+      "y": 250
+    },
+    {
+      "id": "d6-player-reply-6-answer-0",
+      "label": "d6-player-reply-6-answer-0",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d6-msg-11b",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 4580,
+      "y": 250,
+      "delayMs": 1000
+    },
+    {
+      "id": "d6-player-reply-7",
+      "label": "d6-player-reply-7",
+      "type": "event",
+      "event": "d6-player-reply",
+      "target": "7",
+      "conditions": [
+        {
+          "key": "activeStoryDay",
+          "op": "eq",
+          "value": 6
+        }
+      ],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d6-msg-12",
+          "value": true
+        }
+      ],
+      "next": [
+        "d6-player-reply-7-answer-0"
+      ],
+      "once": true,
+      "x": 4580,
+      "y": 250
+    },
+    {
+      "id": "d6-player-reply-7-answer-0",
+      "label": "d6-player-reply-7-answer-0",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d6-msg-13",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 4580,
+      "y": 250,
+      "delayMs": 1000
+    },
+    {
+      "id": "d6-player-reply-8",
+      "label": "d6-player-reply-8",
+      "type": "event",
+      "event": "d6-player-reply",
+      "target": "8",
+      "conditions": [
+        {
+          "key": "activeStoryDay",
+          "op": "eq",
+          "value": 6
+        }
+      ],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d6-msg-14",
+          "value": true
+        }
+      ],
+      "next": [
+        "d6-player-reply-8-answer-0"
+      ],
+      "once": true,
+      "x": 4580,
+      "y": 250
+    },
+    {
+      "id": "d6-player-reply-8-answer-0",
+      "label": "d6-player-reply-8-answer-0",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d6-msg-15",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 4580,
+      "y": 250,
+      "delayMs": 5000
     }
   ],
   "tests": [
@@ -14291,18 +14805,11 @@
       "ending": "DAY 04 校验完成"
     },
     {
-      "name": "DAY 06 · 晚间互动、延迟回复、日记及进入第七天",
+      "name": "DAY 06 · 上午互动、探视、晚间互动和日记",
       "steps": [
         {
           "event": "__day6__",
           "target": "2026-02-05"
-        },
-        {
-          "advanceMs": 60000
-        },
-        {
-          "event": "read",
-          "target": "d6-msg-09"
         },
         {
           "event": "d6-player-reply",
@@ -14312,12 +14819,69 @@
           "advanceMs": 1000
         },
         {
-          "event": "read",
-          "target": "d6-msg-13"
+          "advanceMs": 1000
         },
         {
           "event": "d6-player-reply",
           "target": "2"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "d6-player-reply",
+          "target": "3"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "d6-player-reply",
+          "target": "4"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "d6-player-reply",
+          "target": "5"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "d6-evening",
+          "target": ""
+        },
+        {
+          "event": "d6-player-reply",
+          "target": "6"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "d6-player-reply",
+          "target": "7"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "d6-player-reply",
+          "target": "8"
         },
         {
           "advanceMs": 5000
@@ -14352,8 +14916,19 @@
         "d6-msg-05",
         "d6-msg-06",
         "d6-msg-07",
+        "d6-msg-07a",
+        "d6-msg-07b",
+        "d6-msg-07c",
+        "d6-msg-07d",
+        "d6-msg-07e",
+        "d6-msg-07f",
+        "d6-msg-07g",
         "d6-msg-08",
         "d6-msg-09",
+        "d6-msg-10",
+        "d6-msg-11",
+        "d6-msg-11a",
+        "d6-msg-11b",
         "d6-msg-12",
         "d6-msg-13",
         "d6-msg-14",
