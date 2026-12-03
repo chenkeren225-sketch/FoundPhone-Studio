@@ -15,7 +15,7 @@ export const storyChatOrder: Record<number,string[]> = {
   10: ["d10-intro-1","d10-intro-2","d10-player-1","d10-shiyu-1","d10-shiyu-2","d10-player-2","d10-shiyu-3","d10-player-3","d10-shiyu-4","d10-player-4","d10-player-5","d10-shiyu-5"],
   11: ["d11-intro-1","d11-intro-2","d11-player-1","d11-shiyu-1","d11-player-2","d11-shiyu-2","d11-player-3","d11-shiyu-3","d11-shiyu-4","d11-player-4","d11-shiyu-5","d11-shiyu-6"],
   12: ["d12-intro-1","d12-intro-2","d12-intro-3","d12-intro-4","d12-intro-5","d12-intro-6","d12-intro-7","d12-intro-8","d12-intro-9","d12-intro-10","d12-intro-11","d12-intro-12","d12-intro-13","d12-intro-14","d12-night-1","d12-night-2","d12-night-3","d12-night-4","d12-night-5","d12-night-6","d12-night-7","d12-night-8","d12-night-9"],
-  13: ["d13-player-1","d13-shiyu-1"],
+  13: ["d13-player-1","d13-player-2","d13-player-3","d13-shiyu-1","d13-shiyu-2","d13-player-4","d13-player-5","d13-player-6","d13-shiyu-3","d13-shiyu-4","d13-shiyu-5","d13-player-7","d13-player-8","d13-shiyu-6","d13-shiyu-7","d13-shiyu-8","d13-player-9","d13-player-10","d13-player-11","d13-player-12","d13-player-13","d13-shiyu-9","d13-shiyu-10","d13-player-14","d13-player-15","d13-shiyu-11","d13-shiyu-12","d13-player-16","d13-player-17","d13-shiyu-13","d13-shiyu-14"],
   14: ["d14-intro-1","d14-player-1","d14-shiyu-1","d14-shiyu-2","d14-shiyu-3","d14-player-2","d14-player-3","d14-player-4","d14-player-5","d14-player-6"],
 };
 type ChatItem = Pick<Item,"id"|"time">;

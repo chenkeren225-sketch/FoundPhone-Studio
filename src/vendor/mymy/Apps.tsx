@@ -163,13 +163,13 @@ export function MymyKakao(p: SkinProps) {
     dayNineReplyIndex === 10 ? (shopAnswerReady(6) ? 11 : 10) : 11;
   const lateChatDay = ["2026-02-09","2026-02-10","2026-02-11","2026-02-12","2026-02-13"].indexOf(p.virtualTime?.slice(0,10) || "") + 10;
   const lateChat = lateChatDay >= 10;
-  const lateReplies: Record<number,string[]> = {"10":["妈妈没说现在就要来吧？","可是我现在这样，妈妈看见了不会哭吧","啊啊啊我最受不了她哭了","好吧","还好我没有把爸爸妈妈也忘掉"],"11":["原来有事是要陪人吃饭啊","跟我解释干什么，吃饭就吃饭呗","我有什么好生气的？","哥哥，难道我以前喜欢你吗？"],"12":[],"13":["对了，等我出院了，我也给哥哥做顿饭吧。这几天都是你给我带吃的。"],"14":["那你不跟我一起回家啊","好吧","知道啦","哥哥，你的ig主页怎么清空了","？","怎么回事？"]};
+  const lateReplies: Record<number,string[]> = {"10":["妈妈没说现在就要来吧？","可是我现在这样，妈妈看见了不会哭吧","啊啊啊我最受不了她哭了","好吧","还好我没有把爸爸妈妈也忘掉"],"11":["原来有事是要陪人吃饭啊","跟我解释干什么，吃饭就吃饭呗","我有什么好生气的？","哥哥，难道我以前喜欢你吗？"],"12":[],"13":["哥哥","明天就可以回家啦！！！","终于不用吃医院的饭了","当然啦","等我出院了我也给哥哥做顿饭吧","这几天都是你给我带吃的","呀","我会下毒的你给我等着^^","哥哥","我刚刚想了想","我刚醒过来的时候居然还跟你说对不起ㅋㅋㅋ","那时候你是不是很难过啊","我居然一点都不记得你了","不过我这几天真的过得很开心","哥哥呢？","^^","那明天见！"],"14":["那你不跟我一起回家啊","好吧","知道啦","哥哥，你的ig主页怎么清空了","？","怎么回事？"]};
   const lateIndex = Number(p.ui?.[`d${lateChatDay}ReplyCount`] ?? 0);
   const latePhase = p.ui?.[`d${lateChatDay}Phase`];
   const hasAnswer = (i: number) => p.items.some(item => item.id === `d${lateChatDay}-shiyu-${i}`);
   const lateMax = lateChatDay === 10 ? (latePhase === "diary" || latePhase === "explore" ? 0 : lateIndex === 0 ? (p.items.some(item => item.id === "d10-intro-2") ? 1 : 0) : lateIndex === 1 ? (hasAnswer(2) ? 2 : 1) : lateIndex === 2 ? (hasAnswer(3) ? 3 : 2) : lateIndex === 3 ? (hasAnswer(4) ? 5 : 3) : 5) :
     lateChatDay === 11 ? (latePhase === "chat" ? (lateIndex === 0 ? 1 : lateIndex === 1 ? (hasAnswer(1) ? 2 : 1) : lateIndex === 2 ? (hasAnswer(2) ? 3 : 2) : 3) : latePhase === "final" ? 4 : 0) :
-    lateChatDay === 13 ? (latePhase === "chat" ? 1 : 0) :
+    lateChatDay === 13 ? (latePhase === "evening" ? (lateIndex<13?13:lateIndex<15?(hasAnswer(10)?15:13):hasAnswer(12)?17:15) : !latePhase||latePhase==="morning" ? (lateIndex<3?3:lateIndex<6?(hasAnswer(2)?6:3):hasAnswer(5)?8:6) : 0) :
     lateChatDay === 14 ? (latePhase === "failed" ? 6 : latePhase === "free" || latePhase === "profile" ? 3 : lateIndex === 0 ? 1 : hasAnswer(3) ? 3 : 1) : 0;
   const activeReplyIndex = d2ExtraActive ? d2ExtraIndex : lateChat ? lateIndex : dayNineChatEnabled ? dayNineReplyIndex : dayEightChatEnabled ? dayEightReplyIndex : daySevenChatEnabled ? daySevenReplyIndex : daySixChatEnabled ? daySixReplyIndex
     : dayFourChatEnabled ? dayFourReplyIndex : dayFiveChatEnabled ? dayFiveReplyIndex : replyIndex;
@@ -317,7 +317,7 @@ export function MymyKakao(p: SkinProps) {
         }
         const lateAnswer = /^d(1[0134])-shiyu-(\d+)$/.exec(item.id);
         if (lateAnswer) {
-          const anchors: Record<number, number[]> = {10:[1,1,2,3,5],11:[1,2,3,3,4,4],13:[1],14:[1,1,1]};
+          const anchors: Record<number, number[]> = {10:[1,1,2,3,5],11:[1,2,3,3,4,4],13:[3,3,6,6,6,8,8,8,13,13,15,15,17,17],14:[1,1,1]};
           const stamp = p.ui?.[`d${lateAnswer[1]}Sent-${anchors[Number(lateAnswer[1])][Number(lateAnswer[2])-1]}`];
           if (typeof stamp === "string" && stamp) return { ...item, time: stamp };
         }
@@ -435,7 +435,7 @@ export function MymyKakao(p: SkinProps) {
     "2026-02-09": ["d10-shiyu-5"],
     "2026-02-10": ["d11-intro-1","d11-intro-2","d11-shiyu-4","d11-shiyu-6"],
     "2026-02-11": ["d12-intro-14","d12-night-9"],
-    "2026-02-12": ["d13-shiyu-1"],
+    "2026-02-12": ["d13-shiyu-8","d13-shiyu-14"],
   };
   const pendingChatViews = (requiredChatViews[today] || [])
     .filter(id => messages.some(m => m.id === id) && p.ui?.[storyViewKey(id)] !== true)

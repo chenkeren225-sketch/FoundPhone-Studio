@@ -78,7 +78,6 @@ export function pendingStoryReminder(s: Runtime, owner: string): StoryReminder |
       if(v.d9ChatReady===true)return count("d9ReplyCount")<11?chat():null;
       return n?.day9DiarySaved===true?exitNotes():diary();
     case 10:
-      if(v.departureCall==="missed")return hint("callback","请打开电话，回拨未接来电。");
       if(phase==="explore")return null;
       if(phase==="diary")return n?.day10DiarySaved===true?exitNotes():diary();
       return count("d10ReplyCount")<5?chat():null;
@@ -96,9 +95,10 @@ export function pendingStoryReminder(s: Runtime, owner: string): StoryReminder |
       if(phase==="explore")return null;
       return phase==="diary"?(n?.day12DiarySaved===true?exitNotes():diary()):readChat();
     case 13:
-      if(phase==="explore")return null;
-      if(phase==="chat")return count("d13ReplyCount")<1?chat():null;
-      return n?.day13DiarySaved===true?exitNotes():diary();
+      if(["morningExplore","visit","done"].includes(phase))return null;
+      if(phase==="diary")return n?.day13DiarySaved===true?exitNotes():diary();
+      if(phase==="evening")return count("d13ReplyCount")<17?chat():null;
+      return count("d13ReplyCount")<8?chat():null;
     case 14:
       if(v.d14MainFinished===true){
         if(v.endingConfessionRevealed===true)return allEndingDiariesRead(s)?exitNotes():hint("confession","请继续查看备忘录的最近删除。");

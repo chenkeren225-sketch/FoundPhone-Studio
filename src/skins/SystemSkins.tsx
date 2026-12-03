@@ -120,7 +120,7 @@ export function PhoneSkin(p: Props) {
                     {meta(i, "status", "通话记录")}
                   </small>
                 </span>
-                <time>{i.time.slice(5, 10)}</time>
+                <time>{i.id.startsWith("d2-missed-call-") ? i.time.slice(-5) : i.time.slice(5, 10)}</time>
               </button>
             ))}
             <Empty items={list} />
@@ -399,7 +399,7 @@ export function NotesSkin(p: Props) {
   const dayNineDiary = p.virtualTime?.startsWith("2026-02-08") === true;
   const dayNineDiaryBody = "…到底是怎么回事\n为什么又梦到申惟了？？\n这次梦到我和他冷战了好久，他过来哄我，然后我们就接吻了…救命…\n我不会真的喜欢…\n冷静…失忆前的我到底是什么样的？那时候我也会做这样的梦吗？";
   const lateDiaryDay = ["2026-02-09","2026-02-10","2026-02-11","2026-02-12"].indexOf(p.virtualTime?.slice(0,10) || "") + 10;
-  const lateDiaryBodies: Record<number,string> = {"10":"申惟今天终于把我出车祸的事情告诉爸爸妈妈了。\n光是想想妈妈见到我以后哭哭啼啼的样子就有点头疼ㅋㅋ不过这么久没见，我也确实有点想他们了。\n医生说恢复记忆这种事情急不来，让我不要给自己太大的压力。其实我现在已经没有刚醒来的时候那么着急了，反正回家以后应该也能慢慢熟悉起来吧。\n不过说起来真的很奇怪，明明还记得爸爸妈妈的样子，怎么偏偏把申惟忘得那么干净啊？要是他不来找我，我岂不是连自己有个哥哥都不知道了？\n也不知道发现我不认识他的时候，他有没有偷偷难过。\n算了，反正现在也重新认识了。","11":"{{playerName}}，你到底怎么了？只是申惟出去吃个饭而已，这很正常啊\n吃个饭有必要笑的那么开心吗？还要被人拍出来！我是病人啊不来照顾我还去和别人吃饭\n不对不对…不对不对…\n我这是在吃醋吗…我…喜欢申惟吗","12":"今天一睁眼就看见申惟了ㅋㅋ 居然真的那么早就过来了，我还以为他昨天只是哄哄我呢。下午他回家帮我收拾房间了，还问我有没有什么需要的东西。拜托，我连自己的房间长什么样都不知道啊…\n不过感觉什么都不用操心，申惟都会帮我弄好的。","13":"明天就要回家了。\n虽然医生说我恢复的很好，但是除了爸爸妈妈的脸以外，其他的我居然都没想起来。\n一直说想走想离开医院，真的要离开这样的生活，居然有点舍不得了。\n其实也不是，说实话是有点舍不得这样每天被哥哥照顾着的日子。\n如果我以后恢复记忆了，和哥哥又会回到以前那样关系一般的状态吗？如果是那样的话，还是不要想起来好了。\n我喜欢申惟的，我确定。"};
+  const lateDiaryBodies: Record<number,string> = {"10":"申惟今天终于把我出车祸的事情告诉爸爸妈妈了。\n光是想想妈妈见到我以后哭哭啼啼的样子就有点头疼ㅋㅋ不过这么久没见，我也确实有点想他们了。\n医生说恢复记忆这种事情急不来，让我不要给自己太大的压力。其实我现在已经没有刚醒来的时候那么着急了，反正回家以后应该也能慢慢熟悉起来吧。\n不过说起来真的很奇怪，明明还记得爸爸妈妈的样子，怎么偏偏把申惟忘得那么干净啊？要是他不来找我，我岂不是连自己有个哥哥都不知道了？\n也不知道发现我不认识他的时候，他有没有偷偷难过。\n算了，反正现在也重新认识了。","11":"{{playerName}}，你到底怎么了？只是申惟出去吃个饭而已，这很正常啊\n吃个饭有必要笑的那么开心吗？还要被人拍出来！我是病人啊不来照顾我还去和别人吃饭\n不对不对…不对不对…\n我这是在吃醋吗…我…喜欢申惟吗","12":"今天一睁眼就看见申惟了ㅋㅋ 居然真的那么早就过来了，我还以为他昨天只是哄哄我呢。下午他回家帮我收拾房间了，还问我有没有什么需要的东西。拜托，我连自己的房间长什么样都不知道啊…\n不过感觉什么都不用操心，申惟都会帮我弄好的。","13":"明天就要回家了。\n虽然医生说我恢复的很好，但是除了爸爸妈妈的脸以外，其他的我居然都没想起来。\n一直说想走想离开医院，真的要离开这样的生活，居然有点舍不得了。\n其实也不是，说实话是有点舍不得这样每天被哥哥照顾着的日子。\n不过回家了以后就可以天天见面了吧，还可以一起去别的地方玩……去环球影城吧，想想就很开心\n如果我以后恢复记忆了，和哥哥又会回到以前那样关系一般的状态吗？如果是那样的话，还是不要想起来好了。\n我喜欢申惟的，我确定。"};
   const lateDiary = lateDiaryDay >= 10;
   const diaryBody = lateDiary ? lateDiaryBodies[lateDiaryDay].replace("{{playerName}}", p.owner || "机主") : dayNineDiary ? dayNineDiaryBody : dayEightDiary ? dayEightDiaryBody : daySevenDiary ? daySevenDiaryBody : isDaySix ? daySixDiaryBody : isDayFive ? dayFiveDiaryBody : isDayFour ? dayFourDiaryBody : isDayThree ? dayThreeDiaryBody : dayTwoDiaryBody;
   const draftKey = lateDiary ? `day${lateDiaryDay}DiaryDraft` : dayNineDiary ? "day9DiaryDraft" : dayEightDiary ? "day8DiaryDraft" : daySevenDiary ? "day7DiaryDraft" : isDaySix ? "day6DiaryDraft" : isDayFive ? "day5DiaryDraft" : isDayFour ? "day4DiaryDraft" : isDayThree ? "day3DiaryDraft" : "diaryDraft";
@@ -411,7 +411,7 @@ export function NotesSkin(p: Props) {
   const photoAdded = daySevenDiary && p.ui?.day7DiaryPhotoAdded === true;
   const diaryComplete = typedText === diaryBody && (!daySevenDiary || photoAdded);
   const instagramExplored = p.ui?.instagramExplored === true;
-  const canWrite = lateDiary ? (lateDiaryDay === 13 || p.ui?.[`day${lateDiaryDay}DiaryReady`] === true) : dayNineDiary ? true : dayEightDiary ? p.ui?.day8DiaryReady === true : daySevenDiary ? p.ui?.day7DiaryReady === true : isDaySix ? p.ui?.day6DiaryReady === true : isDayFour ? p.ui?.day4DiaryReady === true : isDayFive || (isDayThree
+  const canWrite = lateDiary ? (p.ui?.[`day${lateDiaryDay}DiaryReady`] === true) : dayNineDiary ? true : dayEightDiary ? p.ui?.day8DiaryReady === true : daySevenDiary ? p.ui?.day7DiaryReady === true : isDaySix ? p.ui?.day6DiaryReady === true : isDayFour ? p.ui?.day4DiaryReady === true : isDayFive || (isDayThree
     ? p.ui?.day3DiaryReady === true
     : instagramExplored && p.virtualTime?.startsWith("2026-02-01") === true);
   const showAddDiaryHint = useDelayedHint(!saved && canWrite && !writing ? draftKey : "");

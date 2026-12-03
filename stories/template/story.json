@@ -553,7 +553,7 @@
         },
         {
           "id": "d3-shiyu-02",
-          "body": "还记得昨天说的芒果蛋糕吧？",
+          "body": "今天给你带芒果蛋糕吧",
           "time": "2026-02-02 13:01",
           "senderId": "shiyu",
           "hidden": true
@@ -1304,7 +1304,7 @@
         },
         {
           "id": "d10-intro-1",
-          "body": "我跟爸妈说了你出车祸的事情了。",
+          "body": "我跟爸妈说了。",
           "time": "2026-02-09 15:00",
           "senderId": "shiyu",
           "hidden": true
@@ -1570,15 +1570,218 @@
         },
         {
           "id": "d13-player-1",
-          "body": "对了，等我出院了，我也给哥哥做顿饭吧。这几天都是你给我带吃的。",
-          "time": "2026-02-12 11:01",
+          "body": "哥哥",
+          "time": "2026-02-12 11:03",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d13-player-2",
+          "body": "明天就可以回家啦！！！",
+          "time": "2026-02-12 11:06",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d13-player-3",
+          "body": "终于不用吃医院的饭了",
+          "time": "2026-02-12 11:09",
           "senderId": "owner",
           "hidden": true
         },
         {
           "id": "d13-shiyu-1",
-          "body": "好啊。",
-          "time": "2026-02-12 11:02",
+          "body": "ㅋㅋㅋㅋㅋ",
+          "time": "2026-02-12 11:10",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d13-shiyu-2",
+          "body": "这么开心啊",
+          "time": "2026-02-12 11:11",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d13-player-4",
+          "body": "当然啦",
+          "time": "2026-02-12 11:12",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d13-player-5",
+          "body": "等我出院了我也给哥哥做顿饭吧",
+          "time": "2026-02-12 11:15",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d13-player-6",
+          "body": "这几天都是你给我带吃的",
+          "time": "2026-02-12 11:18",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d13-shiyu-3",
+          "body": "好啊",
+          "time": "2026-02-12 11:19",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d13-shiyu-4",
+          "body": "失忆了也还会做饭吗",
+          "time": "2026-02-12 11:20",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d13-shiyu-5",
+          "body": "不会毒死我吧",
+          "time": "2026-02-12 11:21",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d13-player-7",
+          "body": "呀",
+          "time": "2026-02-12 11:21",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d13-player-8",
+          "body": "我会下毒的你给我等着^^",
+          "time": "2026-02-12 11:24",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d13-shiyu-6",
+          "body": "ㅋㅋㅋㅋ",
+          "time": "2026-02-12 11:25",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d13-shiyu-7",
+          "body": "知道了",
+          "time": "2026-02-12 11:26",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d13-shiyu-8",
+          "body": "下毒了也会吃掉的",
+          "time": "2026-02-12 11:27",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d13-player-9",
+          "body": "哥哥",
+          "time": "2026-02-12 21:03",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d13-player-10",
+          "body": "我刚刚想了想",
+          "time": "2026-02-12 21:06",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d13-player-11",
+          "body": "我刚醒过来的时候居然还跟你说对不起ㅋㅋㅋ",
+          "time": "2026-02-12 21:09",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d13-player-12",
+          "body": "那时候你是不是很难过啊",
+          "time": "2026-02-12 21:12",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d13-player-13",
+          "body": "我居然一点都不记得你了",
+          "time": "2026-02-12 21:15",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d13-shiyu-9",
+          "body": "没有",
+          "time": "2026-02-12 21:16",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d13-shiyu-10",
+          "body": "你能醒过来就很好了",
+          "time": "2026-02-12 21:17",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d13-player-14",
+          "body": "不过我这几天真的过得很开心",
+          "time": "2026-02-12 21:18",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d13-player-15",
+          "body": "哥哥呢？",
+          "time": "2026-02-12 21:21",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d13-shiyu-11",
+          "body": "嗯",
+          "time": "2026-02-12 21:22",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d13-shiyu-12",
+          "body": "我也很开心",
+          "time": "2026-02-12 21:23",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d13-player-16",
+          "body": "^^",
+          "time": "2026-02-12 21:24",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d13-player-17",
+          "body": "那明天见！",
+          "time": "2026-02-12 21:27",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d13-shiyu-13",
+          "body": "早点睡吧",
+          "time": "2026-02-12 21:28",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d13-shiyu-14",
+          "body": "晚安",
+          "time": "2026-02-12 21:29",
           "senderId": "shiyu",
           "hidden": true
         },
@@ -1980,8 +2183,8 @@
       {
         "id": "d13-diary",
         "title": "2月12日 日记",
-        "body": "明天就要回家了。\n虽然医生说我恢复的很好，但是除了爸爸妈妈的脸以外，其他的我居然都没想起来。\n一直说想走想离开医院，真的要离开这样的生活，居然有点舍不得了。\n其实也不是，说实话是有点舍不得这样每天被哥哥照顾着的日子。\n如果我以后恢复记忆了，和哥哥又会回到以前那样关系一般的状态吗？如果是那样的话，还是不要想起来好了。\n我喜欢申惟的，我确定。",
-        "time": "2026-02-12 11:00",
+        "body": "明天就要回家了。\n虽然医生说我恢复的很好，但是除了爸爸妈妈的脸以外，其他的我居然都没想起来。\n一直说想走想离开医院，真的要离开这样的生活，居然有点舍不得了。\n其实也不是，说实话是有点舍不得这样每天被哥哥照顾着的日子。\n不过回家了以后就可以天天见面了吧，还可以一起去别的地方玩……去环球影城吧，想想就很开心\n如果我以后恢复记忆了，和哥哥又会回到以前那样关系一般的状态吗？如果是那样的话，还是不要想起来好了。\n我喜欢申惟的，我确定。",
+        "time": "2026-02-12 21:30",
         "sender": "{{playerName}}",
         "kind": "note",
         "folder": "日记",
@@ -12774,8 +12977,13 @@
         },
         {
           "type": "variable",
-          "key": "d13DiaryReady",
-          "value": true
+          "key": "d13StoryVersion",
+          "value": 2
+        },
+        {
+          "type": "variable",
+          "key": "d13Phase",
+          "value": "morning"
         }
       ],
       "next": [],
@@ -12802,54 +13010,6 @@
       "once": true,
       "x": 7880,
       "y": 1690
-    },
-    {
-      "id": "d13-send-1",
-      "label": "第13天 · 玩家发送第1条",
-      "type": "event",
-      "event": "d13-player-reply",
-      "target": "1",
-      "conditions": [],
-      "logic": "and",
-      "actions": [
-        {
-          "type": "unlock",
-          "key": "d13-player-1",
-          "value": true
-        }
-      ],
-      "next": [
-        "d13-answer-1"
-      ],
-      "once": true,
-      "x": 7880,
-      "y": 1755
-    },
-    {
-      "id": "d13-answer-1",
-      "label": "第13天 · 申惟回复第1条",
-      "type": "delay",
-      "event": "",
-      "target": "",
-      "conditions": [],
-      "logic": "and",
-      "actions": [
-        {
-          "type": "unlock",
-          "key": "d13-shiyu-1",
-          "value": true
-        },
-        {
-          "type": "notification",
-          "key": "",
-          "value": "KakaoTalk:好啊。"
-        }
-      ],
-      "next": [],
-      "once": true,
-      "delayMs": 1000,
-      "x": 7880,
-      "y": 1820
     },
     {
       "id": "d14-start",
@@ -15337,6 +15497,698 @@
       "x": 1300,
       "y": 420,
       "delayMs": 1000
+    },
+    {
+      "id": "d13-send-1",
+      "label": "d13-send-1",
+      "type": "event",
+      "event": "d13-player-reply",
+      "target": "1",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d13-player-1",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 7880,
+      "y": 1755
+    },
+    {
+      "id": "d13-send-2",
+      "label": "d13-send-2",
+      "type": "event",
+      "event": "d13-player-reply",
+      "target": "2",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d13-player-2",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 7880,
+      "y": 1755
+    },
+    {
+      "id": "d13-send-3",
+      "label": "d13-send-3",
+      "type": "event",
+      "event": "d13-player-reply",
+      "target": "3",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d13-player-3",
+          "value": true
+        }
+      ],
+      "next": [
+        "d13-answer-1"
+      ],
+      "once": true,
+      "x": 7880,
+      "y": 1755
+    },
+    {
+      "id": "d13-answer-1",
+      "label": "d13-answer-1",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d13-shiyu-1",
+          "value": true
+        }
+      ],
+      "next": [
+        "d13-answer-2"
+      ],
+      "once": true,
+      "x": 7880,
+      "y": 1755,
+      "delayMs": 1000
+    },
+    {
+      "id": "d13-answer-2",
+      "label": "d13-answer-2",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d13-shiyu-2",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 7880,
+      "y": 1755,
+      "delayMs": 1000
+    },
+    {
+      "id": "d13-send-4",
+      "label": "d13-send-4",
+      "type": "event",
+      "event": "d13-player-reply",
+      "target": "4",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d13-player-4",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 7880,
+      "y": 1755
+    },
+    {
+      "id": "d13-send-5",
+      "label": "d13-send-5",
+      "type": "event",
+      "event": "d13-player-reply",
+      "target": "5",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d13-player-5",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 7880,
+      "y": 1755
+    },
+    {
+      "id": "d13-send-6",
+      "label": "d13-send-6",
+      "type": "event",
+      "event": "d13-player-reply",
+      "target": "6",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d13-player-6",
+          "value": true
+        }
+      ],
+      "next": [
+        "d13-answer-3"
+      ],
+      "once": true,
+      "x": 7880,
+      "y": 1755
+    },
+    {
+      "id": "d13-answer-3",
+      "label": "d13-answer-3",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d13-shiyu-3",
+          "value": true
+        }
+      ],
+      "next": [
+        "d13-answer-4"
+      ],
+      "once": true,
+      "x": 7880,
+      "y": 1755,
+      "delayMs": 1000
+    },
+    {
+      "id": "d13-answer-4",
+      "label": "d13-answer-4",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d13-shiyu-4",
+          "value": true
+        }
+      ],
+      "next": [
+        "d13-answer-5"
+      ],
+      "once": true,
+      "x": 7880,
+      "y": 1755,
+      "delayMs": 1000
+    },
+    {
+      "id": "d13-answer-5",
+      "label": "d13-answer-5",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d13-shiyu-5",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 7880,
+      "y": 1755,
+      "delayMs": 1000
+    },
+    {
+      "id": "d13-send-7",
+      "label": "d13-send-7",
+      "type": "event",
+      "event": "d13-player-reply",
+      "target": "7",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d13-player-7",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 7880,
+      "y": 1755
+    },
+    {
+      "id": "d13-send-8",
+      "label": "d13-send-8",
+      "type": "event",
+      "event": "d13-player-reply",
+      "target": "8",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d13-player-8",
+          "value": true
+        }
+      ],
+      "next": [
+        "d13-answer-6"
+      ],
+      "once": true,
+      "x": 7880,
+      "y": 1755
+    },
+    {
+      "id": "d13-answer-6",
+      "label": "d13-answer-6",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d13-shiyu-6",
+          "value": true
+        }
+      ],
+      "next": [
+        "d13-answer-7"
+      ],
+      "once": true,
+      "x": 7880,
+      "y": 1755,
+      "delayMs": 1000
+    },
+    {
+      "id": "d13-answer-7",
+      "label": "d13-answer-7",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d13-shiyu-7",
+          "value": true
+        }
+      ],
+      "next": [
+        "d13-answer-8"
+      ],
+      "once": true,
+      "x": 7880,
+      "y": 1755,
+      "delayMs": 1000
+    },
+    {
+      "id": "d13-answer-8",
+      "label": "d13-answer-8",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d13-shiyu-8",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 7880,
+      "y": 1755,
+      "delayMs": 1000
+    },
+    {
+      "id": "d13-send-9",
+      "label": "d13-send-9",
+      "type": "event",
+      "event": "d13-player-reply",
+      "target": "9",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d13-player-9",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 7880,
+      "y": 1755
+    },
+    {
+      "id": "d13-send-10",
+      "label": "d13-send-10",
+      "type": "event",
+      "event": "d13-player-reply",
+      "target": "10",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d13-player-10",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 7880,
+      "y": 1755
+    },
+    {
+      "id": "d13-send-11",
+      "label": "d13-send-11",
+      "type": "event",
+      "event": "d13-player-reply",
+      "target": "11",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d13-player-11",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 7880,
+      "y": 1755
+    },
+    {
+      "id": "d13-send-12",
+      "label": "d13-send-12",
+      "type": "event",
+      "event": "d13-player-reply",
+      "target": "12",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d13-player-12",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 7880,
+      "y": 1755
+    },
+    {
+      "id": "d13-send-13",
+      "label": "d13-send-13",
+      "type": "event",
+      "event": "d13-player-reply",
+      "target": "13",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d13-player-13",
+          "value": true
+        }
+      ],
+      "next": [
+        "d13-answer-9"
+      ],
+      "once": true,
+      "x": 7880,
+      "y": 1755
+    },
+    {
+      "id": "d13-answer-9",
+      "label": "d13-answer-9",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d13-shiyu-9",
+          "value": true
+        }
+      ],
+      "next": [
+        "d13-answer-10"
+      ],
+      "once": true,
+      "x": 7880,
+      "y": 1755,
+      "delayMs": 1000
+    },
+    {
+      "id": "d13-answer-10",
+      "label": "d13-answer-10",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d13-shiyu-10",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 7880,
+      "y": 1755,
+      "delayMs": 1000
+    },
+    {
+      "id": "d13-send-14",
+      "label": "d13-send-14",
+      "type": "event",
+      "event": "d13-player-reply",
+      "target": "14",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d13-player-14",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 7880,
+      "y": 1755
+    },
+    {
+      "id": "d13-send-15",
+      "label": "d13-send-15",
+      "type": "event",
+      "event": "d13-player-reply",
+      "target": "15",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d13-player-15",
+          "value": true
+        }
+      ],
+      "next": [
+        "d13-answer-11"
+      ],
+      "once": true,
+      "x": 7880,
+      "y": 1755
+    },
+    {
+      "id": "d13-answer-11",
+      "label": "d13-answer-11",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d13-shiyu-11",
+          "value": true
+        }
+      ],
+      "next": [
+        "d13-answer-12"
+      ],
+      "once": true,
+      "x": 7880,
+      "y": 1755,
+      "delayMs": 3000
+    },
+    {
+      "id": "d13-answer-12",
+      "label": "d13-answer-12",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d13-shiyu-12",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 7880,
+      "y": 1755,
+      "delayMs": 1000
+    },
+    {
+      "id": "d13-send-16",
+      "label": "d13-send-16",
+      "type": "event",
+      "event": "d13-player-reply",
+      "target": "16",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d13-player-16",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 7880,
+      "y": 1755
+    },
+    {
+      "id": "d13-send-17",
+      "label": "d13-send-17",
+      "type": "event",
+      "event": "d13-player-reply",
+      "target": "17",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d13-player-17",
+          "value": true
+        }
+      ],
+      "next": [
+        "d13-answer-13"
+      ],
+      "once": true,
+      "x": 7880,
+      "y": 1755
+    },
+    {
+      "id": "d13-answer-13",
+      "label": "d13-answer-13",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d13-shiyu-13",
+          "value": true
+        }
+      ],
+      "next": [
+        "d13-answer-14"
+      ],
+      "once": true,
+      "x": 7880,
+      "y": 1755,
+      "delayMs": 1000
+    },
+    {
+      "id": "d13-answer-14",
+      "label": "d13-answer-14",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d13-shiyu-14",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 7880,
+      "y": 1755,
+      "delayMs": 1000
+    },
+    {
+      "id": "d13-evening",
+      "label": "d13-evening",
+      "type": "event",
+      "event": "d13-evening",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "time",
+          "key": "",
+          "value": "21:00"
+        },
+        {
+          "type": "variable",
+          "key": "d13VisitPending",
+          "value": false
+        },
+        {
+          "type": "variable",
+          "key": "d13Phase",
+          "value": "evening"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 7880,
+      "y": 1755
     }
   ],
   "tests": [
@@ -16188,15 +17040,239 @@
           "target": "2026-02-12"
         },
         {
-          "event": "d13-diary-saved",
-          "target": ""
-        },
-        {
           "event": "d13-player-reply",
           "target": "1"
         },
         {
-          "advanceMs": 2000
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "d13-player-reply",
+          "target": "2"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "d13-player-reply",
+          "target": "3"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "d13-player-reply",
+          "target": "4"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "d13-player-reply",
+          "target": "5"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "d13-player-reply",
+          "target": "6"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "d13-player-reply",
+          "target": "7"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "d13-player-reply",
+          "target": "8"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "d13-evening",
+          "target": ""
+        },
+        {
+          "event": "d13-player-reply",
+          "target": "9"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "d13-player-reply",
+          "target": "10"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "d13-player-reply",
+          "target": "11"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "d13-player-reply",
+          "target": "12"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "d13-player-reply",
+          "target": "13"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "d13-player-reply",
+          "target": "14"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "d13-player-reply",
+          "target": "15"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "d13-player-reply",
+          "target": "16"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "d13-player-reply",
+          "target": "17"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "d13-diary-saved",
+          "target": ""
         },
         {
           "event": "__test_only__",
@@ -16206,7 +17282,36 @@
       "ending": "DAY 13 校验完成",
       "expectUnlocked": [
         "d13-player-1",
+        "d13-player-2",
+        "d13-player-3",
         "d13-shiyu-1",
+        "d13-shiyu-2",
+        "d13-player-4",
+        "d13-player-5",
+        "d13-player-6",
+        "d13-shiyu-3",
+        "d13-shiyu-4",
+        "d13-shiyu-5",
+        "d13-player-7",
+        "d13-player-8",
+        "d13-shiyu-6",
+        "d13-shiyu-7",
+        "d13-shiyu-8",
+        "d13-player-9",
+        "d13-player-10",
+        "d13-player-11",
+        "d13-player-12",
+        "d13-player-13",
+        "d13-shiyu-9",
+        "d13-shiyu-10",
+        "d13-player-14",
+        "d13-player-15",
+        "d13-shiyu-11",
+        "d13-shiyu-12",
+        "d13-player-16",
+        "d13-player-17",
+        "d13-shiyu-13",
+        "d13-shiyu-14",
         "d13-diary"
       ]
     },

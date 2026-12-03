@@ -67,8 +67,16 @@ export function createDayTestRuntime(work: Work, day: number): Runtime {
 
   if (targetDay >= 3) {
     state = setUi(work, state, "kakao", "replyCount", 6);
-    state = advance(work, state, 1600);
+    for(let i=0;i<4;i++)state=advance(work,state,1000);
+    state=dispatch(work,state,"d2-extra-reply","1");
+    state=dispatch(work,{...state,notifications:[]},"d2-afternoon","");
+    for(let i=2;i<=8;i++){
+      state=dispatch(work,state,"d2-extra-reply",String(i));
+      for(let k=0;k<2;k++)state=advance(work,state,1000);
+    }
+    state={...state,variables:{...state.variables,d2MorningExplore:false,d2AfternoonExited:true,d2InstagramExplored:true},ui:{...state.ui,kakao:{...state.ui?.kakao,d2ExtraCount:8},notes:{...state.ui?.notes,instagramExplored:true}}};
     state = setUi(work, state, "notes", "diarySaved", true);
+    state={...state,notifications:[]};
     state = startDay(work, state, 3);
   }
 
