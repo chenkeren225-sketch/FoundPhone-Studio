@@ -24,10 +24,16 @@ export function pendingStoryReminder(s: Runtime, owner: string): StoryReminder |
       if(has("d1-shared-note"))return viewed("notes","d1-shared-note")?exitNotes():hint("shared","请打开备忘录，查看共享备忘录。");
       return null;
     case 2:
-      if(count("replyCount")<6)return chat();
-      if(!has("d2-shiyu-reply-04"))return null;
-      if(n?.diarySaved===true)return exitNotes();
-      return v.d2InstagramExplored===true?diary():hint("ig-diary","请探索 Instagram 内容，并在探索完成后用备忘录添加今日日记。");
+      if(v.d2CheckPending===true)return null;
+      if(v.d2AfternoonReady===true){
+        if(!has("d2-extra-answer-8-1"))return chat();
+        if(v.d2AfternoonExited!==true)return null;
+        if(n?.diarySaved===true)return exitNotes();
+        return v.d2InstagramExplored===true?diary():hint("ig-diary","请探索 Instagram 内容。");
+      }
+      if(v.d2MorningExplore===true)return null;
+      if(count("replyCount")<6||count("d2ExtraCount")<1)return chat();
+      return null;
     case 3:
       if(count("replyCount")<8)return chat();
       if(n?.day3DiarySaved===true)return exitNotes();

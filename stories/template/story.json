@@ -343,38 +343,206 @@
         },
         {
           "id": "d2-shiyu-01",
-          "body": "{{playerName}}，睡醒了吗？有没有哪里不舒服？",
+          "body": "{{playerName}}，醒了吗？有没有哪里不舒服",
           "time": "2026-02-01 11:00",
           "senderId": "shiyu",
           "hidden": true
         },
         {
           "id": "d2-shiyu-reply-01",
-          "body": "好",
+          "body": "那就先写在手机里吧",
           "time": "2026-02-01 11:04",
           "senderId": "shiyu",
           "hidden": true
         },
         {
           "id": "d2-shiyu-reply-02",
-          "body": "那你就写在备忘录里吧",
+          "body": "下午还有检查吧",
           "time": "2026-02-01 11:06",
           "senderId": "shiyu",
           "hidden": true
         },
         {
           "id": "d2-shiyu-reply-03",
-          "body": "今天先自己玩",
+          "body": "检查完给我发个信息，",
           "time": "2026-02-01 11:08",
           "senderId": "shiyu",
           "hidden": true
         },
         {
           "id": "d2-shiyu-reply-04",
-          "body": "晚上下班了哥哥去找你",
+          "body": "下班以后我就去医院",
           "hidden": true,
           "time": "2026-02-01 11:10",
           "senderId": "shiyu"
+        },
+        {
+          "id": "d2-extra-player-1",
+          "body": "知道了",
+          "time": "2026-02-01 11:12",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d2-afternoon-1",
+          "body": "检查做完了吗？",
+          "time": "2026-02-01 14:40",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d2-afternoon-2",
+          "body": "还没结束吗",
+          "time": "2026-02-01 15:00",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d2-afternoon-3",
+          "body": "看到信息回我一下",
+          "time": "2026-02-01 15:10",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d2-afternoon-4",
+          "body": "手机没带在身边吗",
+          "time": "2026-02-01 15:20",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d2-afternoon-5",
+          "body": "接电话",
+          "time": "2026-02-01 15:25",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d2-afternoon-6",
+          "body": "别吓我",
+          "time": "2026-02-01 15:28",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d2-afternoon-7",
+          "body": "我现在过去",
+          "time": "2026-02-01 15:35",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d2-afternoon-8",
+          "body": "原来是睡着了啊…",
+          "time": "2026-02-01 16:25",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d2-afternoon-9",
+          "body": "我先回公司了",
+          "time": "2026-02-01 16:30",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d2-afternoon-10",
+          "body": "醒了记得吃点东西",
+          "time": "2026-02-01 16:31",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d2-afternoon-11",
+          "body": "下次检查完一定要记得给我发信息",
+          "time": "2026-02-01 16:32",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d2-extra-player-2",
+          "body": "？？？",
+          "time": "2026-02-01 17:02",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d2-extra-player-3",
+          "body": "你刚刚来过了吗",
+          "time": "2026-02-01 17:03",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d2-extra-player-4",
+          "body": "我怎么一点都不知道",
+          "time": "2026-02-01 17:04",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d2-extra-answer-4-1",
+          "body": "嗯",
+          "time": "2026-02-01 17:05",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d2-extra-answer-4-2",
+          "body": "看你睡得挺香的就没叫你",
+          "time": "2026-02-01 17:06",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d2-extra-player-5",
+          "body": "对不起TT",
+          "time": "2026-02-01 17:05",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d2-extra-player-6",
+          "body": "做完检查太困了",
+          "time": "2026-02-01 17:06",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d2-extra-player-7",
+          "body": "忘记给你发信息了",
+          "time": "2026-02-01 17:07",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d2-extra-answer-7-1",
+          "body": "没事",
+          "time": "2026-02-01 17:08",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d2-extra-answer-7-2",
+          "body": "下次记得就好",
+          "time": "2026-02-01 17:09",
+          "senderId": "shiyu",
+          "hidden": true
+        },
+        {
+          "id": "d2-extra-player-8",
+          "body": "你是不是很担心我啊",
+          "time": "2026-02-01 17:08",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "d2-extra-answer-8-1",
+          "body": "嗯",
+          "time": "2026-02-01 17:09",
+          "senderId": "shiyu",
+          "hidden": true
         },
         {
           "id": "d3-shiyu-01",
@@ -1688,7 +1856,7 @@
       {
         "id": "d2-diary",
         "title": "2月1日 日记",
-        "body": "今天是我醒过来的第二天。\n\n在医院待着真的好无聊，还好申惟下班以后就来看我了，还给我带了好多吃的。他说都是自己做的，怕我不肯吃医院的饭。\n\n他说得也没错，医院的饭哪里是人吃的。\n\n哦对了，我今天还看了自己的 IG。原来以前发过这么多东西，失忆以后真的好奇怪，明明都是自己的照片和生活记录，看起来却像是在看另一个人的人生一样。\n\n不过……我之前跟申惟的关系很不好吗？为什么 IG 上几乎找不到他的痕迹？\n\n还是说，兄妹之间本来就应该是这样的？",
+        "body": "今天做完检查以后太困了，回病房就睡着了，完全忘记要给申惟发信息的事情。\n没想到他居然从公司跑到医院来了，我甚至都不知道他来过…\n晚上无聊翻了一下自己的IG，明明记录了那么多生活里的小事，却几乎找不到关于申惟的任何东西。\n好奇怪啊，他那么关心我，怎么会什么也没有。\n我们以前的关系到底是好还是不好呢？",
         "time": "2026-02-01 18:30",
         "sender": "{{playerName}}",
         "kind": "note",
@@ -9819,6 +9987,68 @@
           "unlockDay": "5"
         }
       }
+    ],
+    "phone": [
+      {
+        "id": "d2-missed-call-1",
+        "title": "申惟",
+        "body": "未接来电",
+        "time": "2026-02-01 15:12",
+        "sender": "申惟",
+        "kind": "call",
+        "hidden": true,
+        "meta": {
+          "status": "未接"
+        }
+      },
+      {
+        "id": "d2-missed-call-2",
+        "title": "申惟",
+        "body": "未接来电",
+        "time": "2026-02-01 15:18",
+        "sender": "申惟",
+        "kind": "call",
+        "hidden": true,
+        "meta": {
+          "status": "未接"
+        }
+      },
+      {
+        "id": "d2-missed-call-3",
+        "title": "申惟",
+        "body": "未接来电",
+        "time": "2026-02-01 15:25",
+        "sender": "申惟",
+        "kind": "call",
+        "hidden": true,
+        "meta": {
+          "status": "未接"
+        }
+      },
+      {
+        "id": "d2-missed-call-4",
+        "title": "申惟",
+        "body": "未接来电",
+        "time": "2026-02-01 15:28",
+        "sender": "申惟",
+        "kind": "call",
+        "hidden": true,
+        "meta": {
+          "status": "未接"
+        }
+      },
+      {
+        "id": "d2-missed-call-5",
+        "title": "申惟",
+        "body": "未接来电",
+        "time": "2026-02-01 15:32",
+        "sender": "申惟",
+        "kind": "call",
+        "hidden": true,
+        "meta": {
+          "status": "未接"
+        }
+      }
     ]
   },
   "variables": {
@@ -10105,7 +10335,7 @@
         {
           "type": "notification",
           "key": "",
-          "value": "KakaoTalk:{{playerName}}，睡醒了吗？有没有哪里不舒服？"
+          "value": "KakaoTalk:{{playerName}}，醒了吗？有没有哪里不舒服"
         }
       ],
       "next": [],
@@ -10136,7 +10366,7 @@
         {
           "type": "notification",
           "key": "",
-          "value": "KakaoTalk:好"
+          "value": "KakaoTalk:那就先写在手机里吧"
         }
       ],
       "next": [
@@ -10184,7 +10414,7 @@
         {
           "type": "notification",
           "key": "",
-          "value": "KakaoTalk:那你就写在备忘录里吧"
+          "value": "KakaoTalk:下午还有检查吧"
         }
       ],
       "next": [
@@ -10212,7 +10442,7 @@
         {
           "type": "notification",
           "key": "",
-          "value": "KakaoTalk:今天先自己玩"
+          "value": "KakaoTalk:检查完给我发个信息，"
         }
       ],
       "next": [
@@ -10266,7 +10496,7 @@
         {
           "type": "notification",
           "key": "",
-          "value": "KakaoTalk:晚上下班了哥哥去找你"
+          "value": "KakaoTalk:下班以后我就去医院"
         }
       ],
       "next": [],
@@ -14642,6 +14872,471 @@
       "x": 4580,
       "y": 250,
       "delayMs": 5000
+    },
+    {
+      "id": "d2-afternoon-start",
+      "label": "d2-afternoon-start",
+      "type": "event",
+      "event": "d2-afternoon",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "time",
+          "key": "",
+          "value": "17:00"
+        },
+        {
+          "type": "variable",
+          "key": "d2AfternoonReady",
+          "value": true
+        },
+        {
+          "type": "variable",
+          "key": "d2CheckPending",
+          "value": false
+        },
+        {
+          "type": "unlock",
+          "key": "d2-afternoon-1",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d2-afternoon-2",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d2-afternoon-3",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d2-afternoon-4",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d2-afternoon-5",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d2-afternoon-6",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d2-afternoon-7",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d2-afternoon-8",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d2-afternoon-9",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d2-afternoon-10",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d2-afternoon-11",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d2-missed-call-1",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d2-missed-call-2",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d2-missed-call-3",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d2-missed-call-4",
+          "value": true
+        },
+        {
+          "type": "unlock",
+          "key": "d2-missed-call-5",
+          "value": true
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:检查做完了吗？"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:还没结束吗"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:看到信息回我一下"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:手机没带在身边吗"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:接电话"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:别吓我"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:我现在过去"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:原来是睡着了啊…"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:我先回公司了"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:醒了记得吃点东西"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "KakaoTalk:下次检查完一定要记得给我发信息"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "电话：申惟 · 未接来电"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "电话：申惟 · 未接来电"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "电话：申惟 · 未接来电"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "电话：申惟 · 未接来电"
+        },
+        {
+          "type": "notification",
+          "key": "",
+          "value": "电话：申惟 · 未接来电"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 1300,
+      "y": 420
+    },
+    {
+      "id": "d2-extra-send-1",
+      "label": "d2-extra-send-1",
+      "type": "event",
+      "event": "d2-extra-reply",
+      "target": "1",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d2-extra-player-1",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 1300,
+      "y": 420
+    },
+    {
+      "id": "d2-extra-send-2",
+      "label": "d2-extra-send-2",
+      "type": "event",
+      "event": "d2-extra-reply",
+      "target": "2",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d2-extra-player-2",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 1300,
+      "y": 420
+    },
+    {
+      "id": "d2-extra-send-3",
+      "label": "d2-extra-send-3",
+      "type": "event",
+      "event": "d2-extra-reply",
+      "target": "3",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d2-extra-player-3",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 1300,
+      "y": 420
+    },
+    {
+      "id": "d2-extra-send-4",
+      "label": "d2-extra-send-4",
+      "type": "event",
+      "event": "d2-extra-reply",
+      "target": "4",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d2-extra-player-4",
+          "value": true
+        }
+      ],
+      "next": [
+        "d2-extra-answer-4-1-delay"
+      ],
+      "once": true,
+      "x": 1300,
+      "y": 420
+    },
+    {
+      "id": "d2-extra-answer-4-1-delay",
+      "label": "d2-extra-answer-4-1-delay",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d2-extra-answer-4-1",
+          "value": true
+        }
+      ],
+      "next": [
+        "d2-extra-answer-4-2-delay"
+      ],
+      "once": true,
+      "x": 1300,
+      "y": 420,
+      "delayMs": 1000
+    },
+    {
+      "id": "d2-extra-answer-4-2-delay",
+      "label": "d2-extra-answer-4-2-delay",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d2-extra-answer-4-2",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 1300,
+      "y": 420,
+      "delayMs": 1000
+    },
+    {
+      "id": "d2-extra-send-5",
+      "label": "d2-extra-send-5",
+      "type": "event",
+      "event": "d2-extra-reply",
+      "target": "5",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d2-extra-player-5",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 1300,
+      "y": 420
+    },
+    {
+      "id": "d2-extra-send-6",
+      "label": "d2-extra-send-6",
+      "type": "event",
+      "event": "d2-extra-reply",
+      "target": "6",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d2-extra-player-6",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 1300,
+      "y": 420
+    },
+    {
+      "id": "d2-extra-send-7",
+      "label": "d2-extra-send-7",
+      "type": "event",
+      "event": "d2-extra-reply",
+      "target": "7",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d2-extra-player-7",
+          "value": true
+        }
+      ],
+      "next": [
+        "d2-extra-answer-7-1-delay"
+      ],
+      "once": true,
+      "x": 1300,
+      "y": 420
+    },
+    {
+      "id": "d2-extra-answer-7-1-delay",
+      "label": "d2-extra-answer-7-1-delay",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d2-extra-answer-7-1",
+          "value": true
+        }
+      ],
+      "next": [
+        "d2-extra-answer-7-2-delay"
+      ],
+      "once": true,
+      "x": 1300,
+      "y": 420,
+      "delayMs": 1000
+    },
+    {
+      "id": "d2-extra-answer-7-2-delay",
+      "label": "d2-extra-answer-7-2-delay",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d2-extra-answer-7-2",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 1300,
+      "y": 420,
+      "delayMs": 1000
+    },
+    {
+      "id": "d2-extra-send-8",
+      "label": "d2-extra-send-8",
+      "type": "event",
+      "event": "d2-extra-reply",
+      "target": "8",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d2-extra-player-8",
+          "value": true
+        }
+      ],
+      "next": [
+        "d2-extra-answer-8-1-delay"
+      ],
+      "once": true,
+      "x": 1300,
+      "y": 420
+    },
+    {
+      "id": "d2-extra-answer-8-1-delay",
+      "label": "d2-extra-answer-8-1-delay",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "d2-extra-answer-8-1",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 1300,
+      "y": 420,
+      "delayMs": 1000
     }
   ],
   "tests": [
@@ -14671,13 +15366,126 @@
           "target": "2026-02-01"
         },
         {
+          "event": "d2-afternoon",
+          "target": ""
+        },
+        {
+          "event": "d2-extra-reply",
+          "target": "1"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "d2-extra-reply",
+          "target": "2"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "d2-extra-reply",
+          "target": "3"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "d2-extra-reply",
+          "target": "4"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "d2-extra-reply",
+          "target": "5"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "d2-extra-reply",
+          "target": "6"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "d2-extra-reply",
+          "target": "7"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "event": "d2-extra-reply",
+          "target": "8"
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
+          "advanceMs": 1000
+        },
+        {
           "event": "__test_only__",
           "target": "day02"
         }
       ],
       "ending": "DAY 02 校验完成",
       "expectUnlocked": [
-        "d2-shiyu-01"
+        "d2-shiyu-01",
+        "d2-extra-player-1",
+        "d2-afternoon-1",
+        "d2-afternoon-2",
+        "d2-afternoon-3",
+        "d2-afternoon-4",
+        "d2-afternoon-5",
+        "d2-afternoon-6",
+        "d2-afternoon-7",
+        "d2-afternoon-8",
+        "d2-afternoon-9",
+        "d2-afternoon-10",
+        "d2-afternoon-11",
+        "d2-extra-player-2",
+        "d2-extra-player-3",
+        "d2-extra-player-4",
+        "d2-extra-answer-4-1",
+        "d2-extra-answer-4-2",
+        "d2-extra-player-5",
+        "d2-extra-player-6",
+        "d2-extra-player-7",
+        "d2-extra-answer-7-1",
+        "d2-extra-answer-7-2",
+        "d2-extra-player-8",
+        "d2-extra-answer-8-1",
+        "d2-missed-call-1",
+        "d2-missed-call-2",
+        "d2-missed-call-3",
+        "d2-missed-call-4",
+        "d2-missed-call-5"
       ]
     },
     {

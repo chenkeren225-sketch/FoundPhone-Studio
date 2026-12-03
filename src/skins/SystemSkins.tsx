@@ -384,7 +384,7 @@ export function NotesSkin(p: Props) {
   const [folder, setFolder] = useState<string | null>(null);
   const [writing, setWriting] = useState(false);
   const isDayThree = p.virtualTime?.startsWith("2026-02-02") === true;
-  const dayTwoDiaryBody = "今天是我醒过来的第二天。\n\n在医院待着真的好无聊，还好申惟下班以后就来看我了，还给我带了好多吃的。他说都是自己做的，怕我不肯吃医院的饭。\n\n他说得也没错，医院的饭哪里是人吃的。\n\n哦对了，我今天还看了自己的 IG。原来以前发过这么多东西，失忆以后真的好奇怪，明明都是自己的照片和生活记录，看起来却像是在看另一个人的人生一样。\n\n不过……我之前跟申惟的关系很不好吗？为什么 IG 上几乎找不到他的痕迹？\n\n还是说，兄妹之间本来就应该是这样的？";
+  const dayTwoDiaryBody = "今天做完检查以后太困了，回病房就睡着了，完全忘记要给申惟发信息的事情。\n没想到他居然从公司跑到医院来了，我甚至都不知道他来过…\n晚上无聊翻了一下自己的IG，明明记录了那么多生活里的小事，却几乎找不到关于申惟的任何东西。\n好奇怪啊，他那么关心我，怎么会什么也没有。\n我们以前的关系到底是好还是不好呢？";
   const dayThreeDiaryBody = "今天申惟下班以后又过来了，还给我带了芒果蛋糕。\n\n我们一起吃了蛋糕，味道真的很好。他说我以前也很喜欢吃这个，心情不好的时候吃一点就会开心起来。\n\n感觉申惟好像记得很多我自己都不知道的事情。明明我已经完全不记得他了，但他跟我说话的时候又很自然，好像我们一直都是这样相处的。\n\n还有一件很好笑的事情，申惟说我一直叫他申惟，没大没小的，要叫哥哥才行。好吧，看在每天都有好吃的份上，就勉强叫你哥哥吧 (ง˙∇˙)ว";
   const isDayFour = p.virtualTime?.startsWith("2026-02-03") === true;
   const isDayFive = p.virtualTime?.startsWith("2026-02-04") === true;

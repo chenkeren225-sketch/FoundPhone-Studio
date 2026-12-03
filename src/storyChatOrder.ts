@@ -4,7 +4,7 @@ import type { Item } from "./schema";
 // Local scripted messages are identified by their saved day and original insertion order.
 export const storyChatOrder: Record<number,string[]> = {
   1: ["d1-shiyu-01","d1-shiyu-02","d1-shiyu-03","d1-shiyu-04","local:1","local:2","d1-shiyu-reply-01","d1-shiyu-reply-02","d1-shiyu-reply-03","d1-shiyu-reply-04","d1-shared-note-message"],
-  2: ["d2-shiyu-01","local:1","local:2","local:3","local:4","d2-shiyu-reply-01","d2-shiyu-reply-02","d2-shiyu-reply-03","d2-shiyu-reply-04"],
+  2: ["d2-shiyu-01","local:1","local:2","local:3","local:4","d2-shiyu-reply-01","d2-shiyu-reply-02","d2-shiyu-reply-03","d2-shiyu-reply-04","d2-extra-player-1","d2-afternoon-1","d2-afternoon-2","d2-afternoon-3","d2-afternoon-4","d2-afternoon-5","d2-afternoon-6","d2-afternoon-7","d2-afternoon-8","d2-afternoon-9","d2-afternoon-10","d2-afternoon-11","d2-extra-player-2","d2-extra-player-3","d2-extra-player-4","d2-extra-answer-4-1","d2-extra-answer-4-2","d2-extra-player-5","d2-extra-player-6","d2-extra-player-7","d2-extra-answer-7-1","d2-extra-answer-7-2","d2-extra-player-8","d2-extra-answer-8-1"],
   3: ["d3-shiyu-01","d3-shiyu-02","d3-shiyu-03","local:1","local:2","d3-shiyu-04","d3-shiyu-05","d3-shiyu-evening-01","d3-shiyu-evening-02","d3-shiyu-evening-03"],
   4: ["d4-player-01","d4-shiyu-01","d4-player-03","d4-shiyu-02","d4-shiyu-photo","d4-player-04","d4-player-05","d4-player-06","d4-player-07","d4-shiyu-03","d4-shiyu-04","d4-shiyu-05","d4-shiyu-06","d4-player-08","d4-shiyu-08","d4-shiyu-10"],
   5: ["local:1","d5-shiyu-01","d5-shiyu-02","local:2","local:3","d5-shiyu-03","d5-shiyu-withdrawn","d5-shiyu-04","d5-player-04"],

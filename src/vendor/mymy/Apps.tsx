@@ -102,14 +102,20 @@ export function MymyKakao(p: SkinProps) {
     "对不起…我好像不记得你了",
     "车祸？我出车祸了？",
     "已经起来了",
-    "刚刚医生来看过了说没有什么问题",
-    "就是医生叫我要写日记",
-    "有助于我恢复记忆",
+    "刚刚医生来过了，说没有什么问题",
+    "就是让我开始写日记",
+    "说对我恢复记忆有帮助",
     "真的吗？",
     "你每天都这么忙，还要过来吗？",
   ];
   const replyIndex = Number(p.ui?.replyCount ?? 0);
   const dayTwoReplyEnabled = p.items.some((item) => item.id === "d2-shiyu-01");
+  const d2Active = p.virtualTime?.startsWith("2026-02-01") === true;
+  const d2ExtraIndex = Number(p.ui?.d2ExtraCount??0);
+  const d2Extras = ["知道了","？？？","你刚刚来过了吗","我怎么一点都不知道","对不起TT","做完检查太困了","忘记给你发信息了","你是不是很担心我啊"];
+  const d2Has = (id:string)=>p.items.some(i=>i.id===id);
+  const d2ExtraActive = d2Active && replyIndex>=6;
+  const d2ExtraMax = !d2Has("d2-shiyu-reply-04")?0:!d2Has("d2-afternoon-11")?1:d2ExtraIndex<4?4:d2ExtraIndex<7?(d2Has("d2-extra-answer-4-2")?7:4):d2ExtraIndex===7?(d2Has("d2-extra-answer-7-2")?8:7):8;
   const dayThreeReplyEnabled = p.items.some((item) => item.id === "d3-shiyu-01");
   const dayFourChatEnabled = p.virtualTime?.startsWith("2026-02-03") === true;
   const dayFourReplyIndex=Number(p.ui?.d4ReplyCount??0);
@@ -165,15 +171,15 @@ export function MymyKakao(p: SkinProps) {
     lateChatDay === 11 ? (latePhase === "chat" ? (lateIndex === 0 ? 1 : lateIndex === 1 ? (hasAnswer(1) ? 2 : 1) : lateIndex === 2 ? (hasAnswer(2) ? 3 : 2) : 3) : latePhase === "final" ? 4 : 0) :
     lateChatDay === 13 ? (latePhase === "chat" ? 1 : 0) :
     lateChatDay === 14 ? (latePhase === "failed" ? 6 : latePhase === "free" || latePhase === "profile" ? 3 : lateIndex === 0 ? 1 : hasAnswer(3) ? 3 : 1) : 0;
-  const activeReplyIndex = lateChat ? lateIndex : dayNineChatEnabled ? dayNineReplyIndex : dayEightChatEnabled ? dayEightReplyIndex : daySevenChatEnabled ? daySevenReplyIndex : daySixChatEnabled ? daySixReplyIndex
+  const activeReplyIndex = d2ExtraActive ? d2ExtraIndex : lateChat ? lateIndex : dayNineChatEnabled ? dayNineReplyIndex : dayEightChatEnabled ? dayEightReplyIndex : daySevenChatEnabled ? daySevenReplyIndex : daySixChatEnabled ? daySixReplyIndex
     : dayFourChatEnabled ? dayFourReplyIndex : dayFiveChatEnabled ? dayFiveReplyIndex : replyIndex;
-  const maxReplies = lateChat ? lateMax : dayNineChatEnabled ? dayNineMaxReplies : dayEightChatEnabled ? (p.ui?.d8AfterDiary === true ? 8 : 5)
+  const maxReplies = d2ExtraActive ? d2ExtraMax : lateChat ? lateMax : dayNineChatEnabled ? dayNineMaxReplies : dayEightChatEnabled ? (p.ui?.d8AfterDiary === true ? 8 : 5)
     : daySevenChatEnabled ? (!daySevenFirstMessagesReady ? 0 : daySevenStickerReady ? 4 : 2)
     : daySixChatEnabled ? (daySixFinalAnswered || (daySixReplyIndex >= 5 && !daySixEveningStarted) ? daySixReplyIndex : daySixCanReply ? daySixReplyIndex+1 : daySixReplyIndex)
     : dayFourChatEnabled ? dayFourMaxReplies : dayFiveChatEnabled
     ? dayFiveReplyIndex === 0 ? 1 : dayFiveReplyIndex < 3 ? (dayFiveFirstReplyReady ? 3 : 1) : dayFiveReplyIndex === 3 ? (dayFiveFinalReplyReady ? 4 : 3) : 4
     : dayThreeReplyEnabled ? 8 : dayTwoReplyEnabled ? 6 : 2;
-  const fixedReply = (lateChat ? lateReplies[lateChatDay]?.[lateIndex] : dayNineChatEnabled ? dayNineReplies[dayNineReplyIndex] : dayEightChatEnabled ? dayEightReplies[dayEightReplyIndex] : daySevenChatEnabled ? daySevenReplies[daySevenReplyIndex]
+  const fixedReply = (d2ExtraActive ? d2Extras[d2ExtraIndex] : lateChat ? lateReplies[lateChatDay]?.[lateIndex] : dayNineChatEnabled ? dayNineReplies[dayNineReplyIndex] : dayEightChatEnabled ? dayEightReplies[dayEightReplyIndex] : daySevenChatEnabled ? daySevenReplies[daySevenReplyIndex]
     : daySixChatEnabled ? daySixReplies[daySixReplyIndex]
     : dayFourChatEnabled ? dayFourReplies[dayFourReplyIndex] : dayFiveChatEnabled ? dayFiveReplies[dayFiveReplyIndex] : scriptedReplies[replyIndex]) || "";
   const sendDayEight = () => {
@@ -191,6 +197,12 @@ export function MymyKakao(p: SkinProps) {
       return;
     }
     if (p.appId !== "kakao" || activeReplyIndex >= maxReplies || draft !== fixedReply) return;
+    if(d2ExtraActive){
+      const reply=d2ExtraIndex+1;
+      p.onUi?.(`d2ExtraSent-${reply}`,p.virtualTime||"2026-02-01 17:00");
+      p.onUi?.("d2ExtraCount",reply);
+      setDraft("");openKeyboard(false);return;
+    }
     if (lateChat) {
       const reply = lateIndex + 1;
       p.onUi?.(`d${lateChatDay}Sent-${reply}`, p.virtualTime || "");
@@ -354,6 +366,12 @@ export function MymyKakao(p: SkinProps) {
         const match = /d1-shiyu-reply-0([1-4])$/.exec(item.id);
         if (match && replyTime)
           return { ...item, time: clockStamp(replyTime, clockMinutes(replyTime.slice(-5)) + replyOffsets[Number(match[1]) - 1]) };
+        const d2ExtraPlayer=/^d2-extra-player-(\d+)$/.exec(item.id);
+        const d2ExtraAnswer=/^d2-extra-answer-(\d+)-(\d+)$/.exec(item.id);
+        if(d2ExtraPlayer||d2ExtraAnswer){
+          const stamp=p.ui?.["d2ExtraSent-"+(d2ExtraPlayer||d2ExtraAnswer)?.[1]];
+          if(typeof stamp==="string")return {...item,time:d2ExtraPlayer?stamp:clockStamp(stamp,clockMinutes(stamp.slice(-5))+Number(d2ExtraAnswer?.[2]||1))};
+        }
         const day2Match = /d2-shiyu-reply-0([1-4])$/.exec(item.id);
         if (day2Match && day2ReplyTime)
           return { ...item, time: clockStamp(day2ReplyTime, clockMinutes(day2ReplyTime.slice(-5)) + replyOffsets[Number(day2Match[1]) - 1]) };
