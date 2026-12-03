@@ -185,6 +185,7 @@ export function advance(
   w: Work,
   previous: Runtime,
   milliseconds: number,
+  realMsPerGameMinute = 1000,
 ): Runtime {
   const s = structuredClone(previous);
   const delta = Number.isFinite(milliseconds)
@@ -192,14 +193,18 @@ export function advance(
     : 0;
   const end = (s.elapsedMs ?? 0) + delta;
   s.elapsedMs ??= 0;
-  s.clockRemainderMs ??= 0;
+  // The caller selects the clock speed for the current gameplay state.
+  const minuteMs = Number.isFinite(realMsPerGameMinute)
+    ? Math.max(1, realMsPerGameMinute)
+    : 1000;
+  s.clockRemainderMs = (s.clockRemainderMs ?? 0) % minuteMs;
   s.scheduled ??= [];
   let resumes = 0;
   while (true) {
     s.scheduled.sort((a, b) => a.due - b.due);
     const due =
       w.mode !== "explore" && resumes < 200 ? s.scheduled[0] : undefined;
-    const clockAt = s.elapsedMs + 60000 - s.clockRemainderMs;
+    const clockAt = s.elapsedMs + minuteMs - s.clockRemainderMs;
     const next = Math.min(
       end,
       clockAt,
@@ -207,8 +212,8 @@ export function advance(
     );
     s.clockRemainderMs += next - s.elapsedMs;
     s.elapsedMs = next;
-    if (s.clockRemainderMs >= 60000) {
-      s.clockRemainderMs -= 60000;
+    if (s.clockRemainderMs >= minuteMs) {
+      s.clockRemainderMs -= minuteMs;
       const match = s.time.match(/^(\d{1,2}):(\d{2})$/);
       if (match) {
         const value = (Number(match[1]) * 60 + Number(match[2]) + 1) % 1440;

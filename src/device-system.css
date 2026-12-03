@@ -726,7 +726,10 @@
   }
 }
 .ios18 .keyboard-open .app-screen {
-  padding-bottom: 370px;
+  padding-bottom: 280px;
+}
+.ios18 .keyboard-open[data-app="notes"] .app-screen {
+  padding-bottom: var(--notes-keyboard-height, 280px);
 }
 .ios18 .keyboard-draft {
   display: flex;
@@ -1181,7 +1184,7 @@
   top: 58px;
   left: 8px;
   right: 8px;
-  background: #f3f3f6e8;
+  background: rgba(243, 243, 246, 0.76);
   backdrop-filter: blur(25px);
   border-radius: 21px;
   display: flex;
@@ -1323,4 +1326,94 @@
   padding-right: 16px;
   grid-template-rows: repeat(6, 99px);
   grid-auto-rows: 99px;
+}
+
+.phone-screen-off {
+  --screen-off-duration: 3s;
+  position: absolute;
+  inset: 0;
+  z-index: 10000;
+  background: #000;
+  pointer-events: auto;
+  animation: phone-screen-off-fade 800ms ease-in-out both;
+}
+
+.phone-screen-off-short {
+  --screen-off-duration: 1.8s;
+}
+
+@keyframes phone-screen-off-fade {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+
+.phone-day-title {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-inline-start: .24em;
+  color: #f3ecee;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: .24em;
+  animation: phone-day-title-fade var(--screen-off-duration) ease both;
+}
+
+@keyframes phone-day-title-fade {
+  0% { opacity: 0; transform: translateY(4px); }
+  10% { opacity: 0; transform: translateY(4px); }
+  33%, 65% { opacity: 1; transform: translateY(0); }
+  91%, 100% { opacity: 0; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone-screen-off, .phone-day-title { animation: none; }
+}
+
+/* D14 final scene: fade out, hold the farewell, fade to black, then show the end. */
+.phone-final-ending {
+  position: absolute;
+  inset: 0;
+  z-index: 20000;
+  background: #000;
+  color: #f4eeee;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  touch-action: none;
+  text-align: center;
+  overflow: hidden;
+}
+.phone-final-ending-play {
+  animation: phone-screen-off-fade 2s ease-in-out both;
+}
+.phone-final-quote, .phone-final-title {
+  grid-area: 1 / 1;
+  max-width: 92%;
+  padding: 0 12px;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 2;
+  letter-spacing: .06em;
+}
+.phone-final-quote {
+  opacity: 0;
+  animation: phone-final-quote 6s ease-in-out 1.6s both;
+}
+.phone-final-title {
+  letter-spacing: .18em;
+}
+.phone-final-ending-play .phone-final-title {
+  animation: phone-final-title 1.8s ease-in-out 8.6s both;
+}
+@keyframes phone-final-quote {
+  0% { opacity: 0; }
+  22%, 76% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes phone-final-title {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

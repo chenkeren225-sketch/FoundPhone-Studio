@@ -25,6 +25,14 @@ jobs:
       - run: npm test
       - run: npm run story:validate
       - run: npm run story:test
+      - name: Install HEIC decoder
+        run: python3 -m pip install --user --break-system-packages pillow pillow-heif
+      - name: Install FFmpeg if needed
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
       - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
@@ -33,10 +41,15 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
+# Trigger Pages build after repository Pages activation.
+# Keep this workflow file tracked so a contents-API push can trigger a Pages build.
+# Rebuild D9 Coupang shopping and departure scenes.
+# Rebuild revised exploration timing and pinned Coupang layout.
+# Deploy restored D9 chat, repeated checkout, and repaired D12 transition.
+# Build optional food delivery and D9 restricted App Store installation.
+# Deploy revised interactive Day 4.

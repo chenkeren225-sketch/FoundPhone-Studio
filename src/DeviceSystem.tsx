@@ -39,7 +39,7 @@ import {
 } from "lucide-react";
 import { motion } from "motion/react";
 import type { Work } from "./schema";
-export const KeyboardContext = createContext<(open: boolean) => void>(() => {});
+export const KeyboardContext = createContext<(open: boolean, value?: string, onProgress?: (text: string) => void) => void>(() => {});
 export function NativeComposer({
   creator,
   onAdd,
@@ -64,7 +64,9 @@ export function DeviceLock({
   notices,
   onDismiss,
   pinOpen,
-  setPinOpen,
+  onBeginUnlock,
+  onOpenNotice,
+  onCancelPin,
   error,
   onUnlock,
   onCamera,
@@ -75,7 +77,9 @@ export function DeviceLock({
   notices: string[];
   onDismiss: (index: number) => void;
   pinOpen: boolean;
-  setPinOpen: (v: boolean) => void;
+  onBeginUnlock: () => void;
+  onOpenNotice: (appId: string) => void;
+  onCancelPin: () => void;
   error: string;
   onUnlock: (v: string) => void;
   onCamera: () => void;
@@ -99,7 +103,6 @@ export function DeviceLock({
       setCode("");
     }
   };
-  const open = () => (work.phone.passcode ? setPinOpen(true) : onUnlock(""));
   return (
     <motion.div
       className={"lock-screen device-lock " + (pinOpen ? "pin-open" : "")}
@@ -130,12 +133,12 @@ export function DeviceLock({
                 compact
                 notices={notices}
                 apps={work.apps}
-                onOpen={open}
+                onOpen={onOpenNotice}
                 onDismiss={onDismiss}
               />
             )}
           </div>
-          <UnlockHandle onUnlock={open} />
+          <UnlockHandle onUnlock={onBeginUnlock} />
 
           <div className="lock-tools">
             <button onClick={onLight} aria-label="手电筒">
@@ -217,10 +220,10 @@ export function DeviceLock({
             <button onClick={() => onUnlock(code)}>解锁</button>
           )}
           <div className="pin-footer">
-            <button onClick={() => setPinOpen(false)}>取消</button>
+            <button onClick={onCancelPin}>取消</button>
             <button
               aria-label="删除一位密码"
-              onClick={() => (code ? digit("⌫") : setPinOpen(false))}
+              onClick={() => (code ? digit("⌫") : onCancelPin())}
             >
               {code ? "删除" : "取消"}
             </button>
@@ -404,33 +407,35 @@ export function ControlCenter({
     </motion.div>
   );
 }
-export function DeviceKeyboard({ close }: { close: () => void }) {
-  const [value, setValue] = useState(""),
-    [shift, setShift] = useState(false),
-    [numbers, setNumbers] = useState(false);
+export function DeviceKeyboard({
+  close,
+  value,
+  onProgress,
+  step = 2,
+}: {
+  close: () => void;
+  value: string;
+  onProgress?: (text: string) => void;
+  step?: number;
+}) {
+  const [shift, setShift] = useState(false),
+    [numbers, setNumbers] = useState(false),
+    [typedCount, setTypedCount] = useState(0);
+  useEffect(() => setTypedCount(0), [value]);
+  const characters = Array.from(value);
+  // Short messages advance two characters; longer messages and diary text can opt into five.
+  const typeNext = () => {
+    const next = Math.min(characters.length, typedCount + step);
+    setTypedCount(next);
+    onProgress?.(characters.slice(0, next).join(""));
+  };
+  const eraseOne = () => {
+    const next = Math.max(0, typedCount - step);
+    setTypedCount(next);
+    onProgress?.(characters.slice(0, next).join(""));
+  };
   return (
     <div className="device-keyboard" role="dialog" aria-label="屏幕键盘">
-      <div className="keyboard-draft">
-        <input
-          autoFocus
-          aria-label="消息草稿"
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
-          placeholder="输入消息"
-        />
-        <button aria-label="收起键盘" onClick={close}>
-          <ChevronDown />
-        </button>
-      </div>
-      <div className="keyboard-candidates">
-        {(value ? [value, "好的", "知道了"] : ["我", "你", "好的"]).map(
-          (v, i) => (
-            <button key={i} onClick={() => setValue(value + v)}>
-              {v}
-            </button>
-          ),
-        )}
-      </div>
       {(numbers
         ? ["1234567890", "-/:;()¥&@", ".,?!'"]
         : ["qwertyuiop", "asdfghjkl", "zxcvbnm"]
@@ -448,7 +453,9 @@ export function DeviceKeyboard({ close }: { close: () => void }) {
           {[...row].map((k) => (
             <button
               key={k}
-              onClick={() => setValue(value + (shift ? k.toUpperCase() : k))}
+              type="button"
+              aria-label={k}
+              onClick={typeNext}
             >
               {shift ? k.toUpperCase() : k}
             </button>
@@ -457,7 +464,7 @@ export function DeviceKeyboard({ close }: { close: () => void }) {
             <button
               className="key-special"
               aria-label="退格"
-              onClick={() => setValue(value.slice(0, -1))}
+              onClick={eraseOne}
             >
               <Delete size={20} />
             </button>
@@ -468,14 +475,14 @@ export function DeviceKeyboard({ close }: { close: () => void }) {
         <button onClick={() => setNumbers(!numbers)}>
           {numbers ? "ABC" : "123"}
         </button>
-        <button className="key-space" onClick={() => setValue(value + " ")}>
+        <button className="key-space" onClick={typeNext}>
           空格
         </button>
         <button onClick={close}>完成</button>
       </div>
       <div className="keyboard-accessories">
         <Globe size={24} />
-        <small>草稿</small>
+        <small>固定剧情输入</small>
         <Mic size={23} />
       </div>
     </div>

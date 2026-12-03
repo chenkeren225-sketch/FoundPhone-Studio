@@ -38,7 +38,7 @@ export const originalIconFiles: Record<string, string> = {
   douyin: "douyin.jpg",
   bilibili: "bilibili.jpg",
   alipay: "alipay.jpg",
-  delivery: "delivery.jpg",
+  delivery: "delivery-baemin.svg",
   netease: "netease.jpg",
   taobao: "taobao.jpg",
   whatsapp: "whatsapp.jpg",

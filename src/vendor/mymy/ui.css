@@ -32,7 +32,29 @@
 }
 .mymy-ui .igb {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+}
+.mymy-ui .ig-day-group { display: block; }
+.mymy-ui .ig-date-divider {
+  padding: 12px 14px 7px;
+  color: #8b8b91;
+  background: #fafafa;
+  border-top: 1px solid #eee;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.mymy-ui .lk2 {
+  border: 0;
+  background: transparent;
+  display: block;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
 }
 .mymy-ui .sts {
   display: flex;
@@ -218,6 +240,20 @@
 }
 .mymy-ui .carw {
   position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+.mymy-ui .carw > img,
+.mymy-ui .carw > video,
+.mymy-ui .carw .media,
+.mymy-ui .carw .media img,
+.mymy-ui .carw .media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  object-fit: cover;
 }
 .mymy-ui .iga {
   gap: 14px;
@@ -605,6 +641,10 @@
   color: #111;
   min-width: 0;
 }
+.mymy-ui .kzinp input::placeholder {
+  color: #9aa0a8;
+  opacity: 1;
+}
 .mymy-ui .kzpl2 {
   width: 32px;
   height: 32px;
@@ -896,3 +936,14 @@
 .mymy-ui .kzxx {
   white-space: pre-line;
 }
+
+/* Instagram account avatars are direct profile links. */
+.mymy-ui .ig-profile-avatar { display: flex; padding: 0; border: 0; background: transparent; border-radius: 50%; cursor: pointer; flex: none; }
+
+
+/* Instagram profile keeps the original three-column photo grid. */
+.ig-profile-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; width: 100%; }
+.ig-profile-tile { display: block; position: relative; aspect-ratio: 1 / 1; overflow: hidden; padding: 0; border: 0; background: #eee; }
+.ig-profile-tile > * { width: 100%; height: 100%; }
+.ig-profile-tile img, .ig-profile-tile video { display: block; width: 100%; height: 100%; object-fit: cover; }
+

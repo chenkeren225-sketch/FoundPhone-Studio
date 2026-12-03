@@ -93,10 +93,12 @@ export function Avatar({
   round?: boolean;
   src?: string;
 }) {
+  const avatar = safeMedia(src);
+  const image = avatar.startsWith("data:image/") || /\.(?:png|jpe?g|webp|gif)$/i.test(avatar);
   return (
     <span className={`catalog-avatar ${round ? "round" : ""}`}>
-      {safeMedia(src)?.startsWith("data:image/") ? (
-        <img src={safeMedia(src)} alt="" />
+      {image ? (
+        <img src={avatar} alt="" />
       ) : (
         name.slice(0, 1) || "人"
       )}
@@ -106,11 +108,18 @@ export function Avatar({
 export function Media({
   item,
   className = "",
+  onEnded,
+  disableFullscreen = false,
+  imageLoading = "lazy",
 }: {
   item: Item;
   className?: string;
+  onEnded?: () => void;
+  disableFullscreen?: boolean;
+  imageLoading?: "eager" | "lazy";
 }) {
   const src = safeMedia(item.media);
+  const poster = item.kind === "video" && item.meta.poster ? safeMedia(item.meta.poster) : undefined;
   return src ? (
     item.kind === "audio" ? (
       <audio className={className} controls src={src} />
@@ -119,11 +128,17 @@ export function Media({
         className={className}
         controls
         playsInline
+        controlsList={disableFullscreen ? "nofullscreen noremoteplayback" : undefined}
+        disablePictureInPicture={disableFullscreen}
         src={src}
-        onClick={(e) => e.stopPropagation()}
+        poster={poster}
+        preload={poster ? "none" : "metadata"}
+        muted={false}
+        onClick={(e) => { if (!disableFullscreen) e.stopPropagation(); }}
+        onEnded={onEnded}
       />
     ) : (
-      <img className={className} loading="lazy" alt={item.title} src={src} />
+      <img className={className} loading={imageLoading} alt={item.title} src={src} />
     )
   ) : (
     <div className={`catalog-art ${className}`}>

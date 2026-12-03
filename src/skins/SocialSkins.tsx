@@ -142,8 +142,20 @@ export function WeiboSkin(p: Props) {
     </div>
   );
 }
+function socialGameDay(p: Props) {
+  const date = p.virtualTime?.slice(0, 10) || "2026-01-31";
+  const start = Date.UTC(2026, 0, 31);
+  const parsed = /^\d{4}-\d{2}-\d{2}$/.test(date) ? Date.parse(date + "T00:00:00Z") : start;
+  return Math.max(1, Math.floor((parsed - start) / 86400000) + 1);
+}
+function dailySocialItems(p: Props, items: Item[]) {
+  if (p.creator) return items;
+  const day = socialGameDay(p);
+  return items.filter((i) => !i.meta?.unlockDay || Number(i.meta.unlockDay) === day);
+}
 export function XSkin(p: Props) {
   const { tab, setTab, q, setQ, items } = useContent(p, "为你推荐");
+  const feedItems = dailySocialItems(p, items);
   return (
     <div className="catalog-skin x-ui">
       <Header p={p} />
@@ -163,7 +175,7 @@ export function XSkin(p: Props) {
       </div>
       <div className="catalog-scroll">
         <SearchBox value={q} set={setQ} />
-        {items
+        {feedItems
           .filter((i) => tab === "为你推荐" || i.folder === "正在关注")
           .map((i) => (
             <article className="x-post" key={i.id}>
@@ -195,6 +207,7 @@ export function XSkin(p: Props) {
 }
 export function ThreadsSkin(p: Props) {
   const { tab, setTab, items } = useContent(p, "为你推荐");
+  const feedItems = dailySocialItems(p, items);
   return (
     <div className="catalog-skin threads-ui">
       <Header p={p} />
@@ -208,8 +221,8 @@ export function ThreadsSkin(p: Props) {
       </div>
       <div className="catalog-scroll">
         {(tab === "个人主页"
-          ? items
-          : items.filter((i) => tab !== "正在关注" || i.folder === "正在关注")
+          ? feedItems
+          : feedItems.filter((i) => tab !== "正在关注" || i.folder === "正在关注")
         ).map((i) => (
           <article className="threads-post" key={i.id}>
             <div className="thread-avatar">

@@ -4,7 +4,7 @@ import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
 export default defineConfig(({ command }) => ({
   base: "./",
-  optimizeDeps: { entries: ["index.html"] },
+  optimizeDeps: { entries: ["index.html", "studio.html"] },
   plugins: [
     localIconPlugin(command),
     react(),
@@ -25,4 +25,9 @@ export default defineConfig(({ command }) => ({
       },
     }),
   ],
+  build: {
+    rollupOptions: {
+      input: { player: "index.html", studio: "studio.html" },
+    },
+  },
 }));

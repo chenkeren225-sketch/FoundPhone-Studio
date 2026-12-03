@@ -34,6 +34,7 @@ import {
 import { safeMedia, type Item, type UiValue } from "./schema";
 export type SkinProps = {
   ui?: Record<string, UiValue>;
+  readIds?: string[];
   onUi?: (key: string, value: UiValue) => void;
   appId?: string;
   owner?: string;
@@ -42,6 +43,7 @@ export type SkinProps = {
   items: Item[];
   creator: boolean;
   onRead: (id: string) => void;
+  onVideoEnded?: (id: string) => void;
   onItem: (i: Item) => void;
   onAdd: () => void;
   onBack: () => void;
@@ -69,11 +71,17 @@ function Avatar({
 }
 function ItemMedia({ item }: { item: Item }) {
   const src = safeMedia(item.media);
+  const second = safeMedia(item.meta.media2);
   return src ? (
     item.kind === "audio" ? (
       <audio controls src={src} />
     ) : item.kind === "video" ? (
       <video controls playsInline src={src} />
+    ) : second ? (
+      <div className="ig-media-pair" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 2, width: "100%" }}>
+        <img loading="lazy" alt={item.title} src={src} style={{ width: "100%", aspectRatio: "1 / 1", objectFit: "cover" }} />
+        <img loading="lazy" alt={item.title} src={second} style={{ width: "100%", aspectRatio: "1 / 1", objectFit: "cover" }} />
+      </div>
     ) : (
       <img loading="lazy" alt={item.title} src={src} />
     )
@@ -98,35 +106,23 @@ function MessageList({
 }) {
   return (
     <div className={`skin-messages ${whatsapp ? "wa-wallpaper" : ""}`}>
-      <div className="skin-date">{items[0]?.time.slice(0, 10)}</div>
-      {items.map((i) => (
-        <div
-          key={i.id}
-          className={`skin-message ${i.outgoing ? "outgoing" : ""}`}
-        >
-          {!whatsapp && !i.outgoing && (
-            <Avatar name={i.sender} src={i.avatar} />
+      {items.map((i, index) => (
+        <div key={i.id} style={{ display: "contents" }}>
+          {(index === 0 || items[index - 1].time.slice(0, 10) !== i.time.slice(0, 10)) && (
+            <div className="skin-date">{i.time.slice(0, 10)}</div>
           )}
-          <button
-            className="skin-bubble"
-            onClick={() => (creator ? onItem(i) : onRead(i.id))}
-          >
-            {["image", "audio", "video"].includes(i.kind) ? (
-              <ItemMedia item={i} />
-            ) : i.kind === "transfer" ? (
-              <div className="skin-transfer">
-                ¥ {i.body}
-                <small>转账记录 · 虚构</small>
-              </div>
-            ) : (
-              i.body
-            )}
-            <small className={whatsapp ? undefined : "wx-message-time"}>
-              {i.time.slice(-5)}{" "}
-              {whatsapp && i.outgoing && <CheckCheck size={11} />}
-            </small>
-          </button>
-          {!whatsapp && i.outgoing && <Avatar name={i.sender} src={i.avatar} />}
+          <div className={`skin-message ${i.outgoing ? "outgoing" : ""}`}>
+            {!whatsapp && !i.outgoing && <Avatar name={i.sender} src={i.avatar} />}
+            <button className="skin-bubble" onClick={() => (creator ? onItem(i) : onRead(i.id))}>
+              {["image", "audio", "video"].includes(i.kind) ? <ItemMedia item={i} /> : i.kind === "transfer" ? (
+                <div className="skin-transfer">¥ {i.body}<small>转账记录 · 虚构</small></div>
+              ) : i.body}
+              <small className={whatsapp ? undefined : "wx-message-time"}>
+                {i.time.slice(-5)}{" "}{whatsapp && i.outgoing && <CheckCheck size={11} />}
+              </small>
+            </button>
+            {!whatsapp && i.outgoing && <Avatar name={i.sender} src={i.avatar} />}
+          </div>
         </div>
       ))}
     </div>
@@ -716,20 +712,59 @@ export function WhatsAppSkin(p: SkinProps) {
     </div>
   );
 }
+function gameDayNumber(date: string) {
+  const start = Date.UTC(2026, 0, 31);
+  const parsed = /^\d{4}-\d{2}-\d{2}$/.test(date) ? Date.parse(date + "T00:00:00Z") : start;
+  return Math.max(1, Math.floor((parsed - start) / 86400000) + 1);
+}
+function dailyInstagramFeed(items: Item[], date: string) {
+  let seed = 2166136261;
+  for (const char of date) seed = Math.imul(seed ^ char.charCodeAt(0), 16777619);
+  const random = () => {
+    seed += 0x6d2b79f5;
+    let t = seed;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const shuffled = [...items];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
 export function InstagramSkin(p: SkinProps) {
   const [tab, setTab] = useState("首页"),
     [dm, setDm] = useState(false),
     [query, setQuery] = useState(""),
     [likes, setLikes] = useSkinState<string[]>(p, "likes", []),
     [saved, setSaved] = useSkinState<string[]>(p, "saved", []),
-    [showSaved, setShowSaved] = useState(false);
+    [showSaved, setShowSaved] = useState(false),
+    [profile, setProfile] = useState(p.owner || "我");
+  const currentDate = p.virtualTime?.slice(0, 10) || "2026-01-31";
+  const currentDay = gameDayNumber(currentDate);
   const posts = p.items.filter(
       (i) =>
-        i.kind === "post" ||
-        !["私信", "Story", "Reels", "个人主页"].includes(i.folder),
+        (i.kind === "post" ||
+          !["私信", "Story", "Reels", "个人主页"].includes(i.folder)) &&
+        Number(i.meta.unlockDay || 1) <= currentDay,
     ),
-    stories = p.items.filter((i) => i.folder === "Story"),
-    reels = p.items.filter((i) => i.kind === "video" || i.folder === "Reels"),
+    // Profiles only reveal posts whose in-game release day has arrived.
+    profilePosts = posts.filter((i) => profile === (p.owner || "我")
+      ? i.meta.owner === "true" && (!i.meta.unlockDay || Number(i.meta.unlockDay) === currentDay)
+      : i.sender === profile),
+    // The home feed shows only today's release batch; older posts remain on profiles.
+    dailyPosts = dailyInstagramFeed(
+      p.items.filter((i) =>
+        (i.kind === "post" ||
+          !["私信", "Story", "Reels", "个人主页"].includes(i.folder)) &&
+        Number(i.meta.unlockDay || 1) === currentDay
+      ),
+      currentDate,
+    ),
+    stories = p.items.filter((i) => i.folder === "Story" || i.meta.story === "true"),
+    reels = dailyInstagramFeed(p.items.filter((i) => (i.kind === "video" || i.folder === "Reels") && Number(i.meta.unlockDay || 1) <= currentDay), currentDate + "-reels"),
     messages = p.items.filter((i) => i.folder === "私信");
   const tabs = [
     { label: "首页", icon: Home },
@@ -816,11 +851,11 @@ export function InstagramSkin(p: SkinProps) {
                 </button>
               ))}
             </div>
-            {posts.map((i) => (
+            {dailyPosts.map((i) => (
               <article className="ig-post" key={i.id}>
                 <div className="ig-post-author">
                   <Avatar name={i.sender} round />
-                  <strong>{i.sender}</strong>
+                  <button className="ig-author-link" onClick={() => { setProfile(i.sender); setTab("个人主页"); }}>{i.sender}</button>
                   <button
                     aria-label={`帖子详情${i.title}`}
                     onClick={() => p.onItem(i)}
@@ -925,9 +960,9 @@ export function InstagramSkin(p: SkinProps) {
         ) : (
           <>
             <div className="ig-profile">
-              <Avatar name={posts[0]?.sender ?? "我"} round />
+              <Avatar name={profile} round />
               <div>
-                <strong>{posts.length}</strong>
+                <strong>{profilePosts.length}</strong>
                 <small>帖子</small>
               </div>
               <div>
@@ -939,7 +974,7 @@ export function InstagramSkin(p: SkinProps) {
                 <small>正在关注</small>
               </div>
             </div>
-            <h3 className="ig-profile-name">{posts[0]?.sender ?? "我"}</h3>
+            <h3 className="ig-profile-name">{profile}</h3>
             <div className="ig-profile-tabs">
               <button aria-label="帖子网格" onClick={() => setShowSaved(false)}>
                 <Grid size={21} />
@@ -962,11 +997,14 @@ export function InstagramSkin(p: SkinProps) {
               </button>
             </div>
             <div className="ig-explore">
-              {shown.map((i) => (
+              {(showSaved ? posts.filter((i) => saved.includes(i.id)) : profilePosts).map((i) => (
                 <button key={i.id} onClick={() => p.onItem(i)}>
                   <ItemMedia item={i} />
                 </button>
               ))}
+              {!showSaved && !profilePosts.length && (
+                <p className="skin-empty">还没有发布过帖子</p>
+              )}
             </div>
           </>
         )}
@@ -978,6 +1016,7 @@ export function InstagramSkin(p: SkinProps) {
             className={tab === t.label ? "selected" : ""}
             aria-label={`Instagram ${t.label}`}
             onClick={() => {
+              if (t.label === "个人主页") setProfile(p.owner || "我");
               setTab(t.label);
               setDm(false);
             }}

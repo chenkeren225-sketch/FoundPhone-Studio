@@ -90,7 +90,7 @@ describe("deterministic scheduled story execution", () => {
     ];
     const s = dispatch(w, initialRuntime(w), "start");
     expect(s.clues).toEqual(["variable"]);
-    const done = advance(w, s, 60000);
+    const done = advance(w, s, 1000);
     expect(done.time).toBe("09:42");
     expect(done.clues).toEqual(["variable", "clock"]);
   });
@@ -146,6 +146,15 @@ describe("deterministic scheduled story execution", () => {
   });
 });
 
+it("advances one in-game minute per real second, including split ticks", () => {
+  const w = createWork();
+  const start = initialRuntime(w);
+  const half = advance(w, start, 500);
+  expect(half.time).toBe("09:41");
+  const full = advance(w, half, 500);
+  expect(full.time).toBe("09:42");
+});
+
 it("keeps time action and delay order identical across tick sizes", () => {
   const w = createWork();
   w.nodes = [
@@ -168,5 +177,13 @@ it("keeps time action and delay order identical across tick sizes", () => {
   let split = start;
   for (let i = 0; i < 150; i++) split = advance(w, split, 1000);
   expect(bulk).toEqual(split);
-  expect(bulk.time).toBe("15:01");
+  expect(bulk.time).toBe("16:59");
+});
+
+
+it("advances five in-game minutes per real second at free-exploration speed", () => {
+  const w = createWork();
+  const start = initialRuntime(w);
+  const result = advance(w, start, 1000, 200);
+  expect(result.time).toBe("09:46");
 });

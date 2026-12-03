@@ -33,43 +33,161 @@ export const layoutSchema = z
 export type DeviceLayout = z.infer<typeof layoutSchema>;
 export type Widget = z.infer<typeof widgetSchema>;
 export type AppConfig = Work["apps"][number];
+const isShiyuStory = (id: string) =>
+  id === "shiyu-phone-story-v3" || id.startsWith("shiyu-phone-story-v3-");
 export function ensureAppStore(work: Work): Work {
-  return work.apps.some((a) => a.id === "appstore")
-    ? work
-    : {
-        ...work,
-        apps: [
-          ...work.apps,
-          {
-            id: "appstore",
-            name: "App Store",
-            installed: true,
-            visible: true,
-            dock: false,
-            folder: "",
-            icon: "",
-          },
-        ],
-      };
+  const apps = work.apps.some((a) => a.id === "appstore")
+    ? work.apps
+    : [
+        ...work.apps,
+        {
+          id: "appstore",
+          name: "App Store",
+          installed: true,
+          visible: true,
+          dock: false,
+          folder: "",
+          icon: "",
+        },
+      ];
+  if (!isShiyuStory(work.id)) return { ...work, apps };
+  return {
+    ...work,
+    apps: apps.map((a) =>
+      a.id === "appstore"
+        ? { ...a, name:"App Store", installed: true, visible: true, dock: false, folder: "" }
+        : a,
+    ),
+  };
+}
+function alignSocialAppsWithInstagram(layout: DeviceLayout) {
+  const socialIds = ["instagram", "twitter", "threads"];
+  for (const id of socialIds) {
+    const social = layout.apps.find((a) => a.id === id);
+    if (social) {
+      social.installed = true;
+      social.visible = true;
+      social.folder = "";
+      social.dock = false;
+    }
+  }
+  const baseline: DeviceLayout = {
+    ...layout,
+    apps: layout.apps.map((app) =>
+      app.id === "twitter" || app.id === "threads"
+        ? { ...app, installed: false, visible: false, folder: "", dock: false }
+        : app,
+    ),
+    order: layout.order.filter((id) => !socialIds.includes(id)),
+    positions: { ...layout.positions },
+  };
+  delete baseline.positions.twitter;
+  delete baseline.positions.threads;
+  const baselinePages = packHome(homeEntries(baseline), baseline.positions);
+  const pageIndex = baselinePages.findIndex((page) =>
+    page.some((cell) => cell.entry.key === "instagram"),
+  );
+  const instagramCell =
+    pageIndex >= 0
+      ? baselinePages[pageIndex].find((cell) => cell.entry.key === "instagram")
+      : undefined;
+  const anchor = instagramCell
+    ? { page: pageIndex, x: instagramCell.x, y: instagramCell.y }
+    : { page: 0, x: 0, y: 0 };
+  const adjacent = [0, 1, 2, 3]
+    .filter((x) => x !== anchor.x)
+    .sort((a, b) => Math.abs(a - anchor.x) - Math.abs(b - anchor.x))
+    .slice(0, 2);
+  const targetXs = new Set(adjacent);
+  for (const [key, position] of Object.entries(layout.positions)) {
+    if (
+      !socialIds.includes(key) &&
+      position.page === anchor.page &&
+      position.y === anchor.y &&
+      targetXs.has(position.x)
+    ) {
+      delete layout.positions[key];
+    }
+  }
+  layout.positions.instagram = {
+    page: anchor.page,
+    x: anchor.x,
+    y: anchor.y,
+  };
+  layout.positions.twitter = {
+    page: anchor.page,
+    x: adjacent[0],
+    y: anchor.y,
+  };
+  layout.positions.threads = {
+    page: anchor.page,
+    x: adjacent[1],
+    y: anchor.y,
+  };
+  layout.order = [
+    "instagram",
+    "twitter",
+    "threads",
+    ...layout.order.filter((id) => !socialIds.includes(id)),
+  ];
+}
+// Keep Coupang on the first Home Screen, without relocating the existing social row.
+function pinCoupang(layout: DeviceLayout) {
+  const app=layout.apps.find(a=>a.id==="coupang");
+  if(!app)return;
+  Object.assign(app,{installed:true,visible:true,dock:false,folder:""});
+  delete layout.positions.coupang;
+  const baseline={...layout,apps:layout.apps.filter(a=>a.id!=="coupang")};
+  const page=packHome(homeEntries(baseline),baseline.positions)[0]||[];
+  const occupied=new Set<number>();
+  for(const cell of page)for(let y=cell.y;y<cell.y+cell.h;y++)for(let x=cell.x;x<cell.x+cell.w;x++)occupied.add(y*4+x);
+  let slot=Array.from({length:24},(_,i)=>i).find(i=>!occupied.has(i));
+  if(slot===undefined){
+    const candidate=[...page].reverse().find(c=>c.entry.kind==="app"&&!["instagram","twitter","threads","kakao","notes","calendar","photos"].includes(c.entry.key));
+    if(candidate){slot=candidate.y*4+candidate.x;delete layout.positions[candidate.entry.key];}
+  }
+  if(slot!==undefined)layout.positions.coupang={page:0,x:slot%4,y:Math.floor(slot/4)};
+  layout.order=["coupang",...layout.order.filter(id=>id!=="coupang")];
+}
+
+function resetStoryStore(layout:DeviceLayout){
+  for(const id of ["appstore","delivery","coupang"]){
+    const app=layout.apps.find(a=>a.id===id);
+    if(!app)continue;
+    const visible=id!=="coupang";
+    Object.assign(app,{installed:visible,visible,dock:false,folder:"",...(id==="appstore"?{name:"App Store"}:id==="delivery"?{name:"外卖民族"}:{})});
+    if(id==="coupang")delete layout.positions[id];
+  }
+  layout.order=layout.order.filter(id=>!["appstore","delivery","coupang"].includes(id));
+  layout.order.push("delivery","appstore");
+}
+// The runtime's saved installation flag, not the shared launcher layout, controls the icon.
+export function storyStoreLayout(base:DeviceLayout,installed:boolean):DeviceLayout{
+  const layout=structuredClone(base);
+  resetStoryStore(layout);
+  if(installed)pinCoupang(layout);
+  return layout;
 }
 export function defaultLayout(input: Work): DeviceLayout {
   const w = ensureAppStore(input);
-  return {
+  const layout: DeviceLayout = {
     version: 1,
     workId: w.id,
     previewLayoutRevision: w.id === "ui-test-phone-v2" ? 1 : 0,
-    apps: structuredClone(w.apps)
-      .sort((a, b) => (a.id === "appstore" ? -1 : b.id === "appstore" ? 1 : 0))
-      .map((a) =>
-        a.id === "appstore"
+    apps: structuredClone(w.apps).map((a) =>
+      isShiyuStory(w.id) && ["xiaohongshu", "rednote", "red_note", "xhs"].includes(a.id)
+        ? { ...a, installed: false, visible: false, folder: "", dock: false }
+        : isShiyuStory(w.id) && ["twitter", "threads"].includes(a.id)
           ? { ...a, installed: true, visible: true, folder: "", dock: false }
           : a,
-      ),
+    ),
     widgets: [],
     order: [],
     cleared: [],
     positions: {},
   };
+  if (isShiyuStory(w.id)) {alignSocialAppsWithInstagram(layout);resetStoryStore(layout);}
+  return layout;
 }
 export function validateLayout(raw: unknown, input: Work) {
   const w = ensureAppStore(input);
@@ -88,11 +206,18 @@ export function validateLayout(raw: unknown, input: Work) {
   layout.apps.push(
     ...w.apps.filter((a) => !layout.apps.some((b) => b.id === a.id)),
   );
-  const store = layout.apps.find((a) => a.id === "appstore");
-  if (store) {
-    store.installed = true;
-    store.visible = true;
-    store.folder = "";
+  if (isShiyuStory(w.id)) {
+    for (const id of ["xiaohongshu", "rednote", "red_note", "xhs"]) {
+      const unwanted = layout.apps.find((a) => a.id === id);
+      if (unwanted) {
+        unwanted.installed = false;
+        unwanted.visible = false;
+        unwanted.folder = "";
+        unwanted.dock = false;
+      }
+    }
+    alignSocialAppsWithInstagram(layout);
+    resetStoryStore(layout);
   }
   if (w.id === "ui-test-phone-v2" && layout.previewLayoutRevision < 1) {
     const visibleApps = ["wechat", "douyin"];
@@ -133,7 +258,10 @@ export function validateLayout(raw: unknown, input: Work) {
 }
 export function useDeviceLayout(authored: Work, creator = false) {
   const base = useMemo(() => ensureAppStore(authored), [authored]);
-  const key = "foundphone-layout-v1:" + base.id;
+  const key =
+    "foundphone-layout-v1:" +
+    base.id +
+    (isShiyuStory(base.id) ? ":strict-home-v7" : "");
   const [stored, setStored] = useState(() => {
       try {
         const text = localStorage.getItem(key);
@@ -160,6 +288,7 @@ export function useDeviceLayout(authored: Work, creator = false) {
         old.workId === base.id ? old : defaultLayout(base),
       );
       fn(next);
+      if(isShiyuStory(base.id))resetStoryStore(next);
       return next;
     });
   const work = useMemo(() => {
