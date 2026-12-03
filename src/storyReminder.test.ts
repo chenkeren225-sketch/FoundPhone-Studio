@@ -25,6 +25,14 @@ describe("two game hour story reminders",()=>{
     expect(pendingStoryReminder(state("2026-02-10",{d11Phase:"explore"}),"玩家")).toBeNull();
     expect(pendingStoryReminder(state("2026-02-07",{d8ExploreStartedAt:900}),"玩家")).toBeNull();
   });
+  it("Day 8 follows the diary and second chat without a mandatory calendar or extra exploration",()=>{
+    const date="2026-02-07";
+    expect(pendingStoryReminder(state(date),"玩家")?.key).toBe("8:chat");
+    expect(pendingStoryReminder(state(date,{d8ExploreStartedAt:920},{notes:{day8DiaryReady:true}}),"玩家")?.key).toBe("8:diary");
+    expect(pendingStoryReminder(state(date,{}, {kakao:{d8AfterDiary:true,d8ReplyCount:5}}),"玩家")?.key).toBe("8:report");
+    expect(pendingStoryReminder(state(date,{}, {kakao:{d8AfterDiary:true,d8ReplyCount:9,"storyViewed:d8-shiyu-6":true}},["d8-shiyu-6"]),"玩家")).toBeNull();
+    expect(pendingStoryReminder(state(date,{d8TransitionPending:true},{},["d8-shiyu-6"]),"玩家")).toBeNull();
+  });
   it("treats viewing the video or opening the requested app as engagement", () => {
     expect(isWorkingOnReminder("3:video", "photos")).toBe(true);
     expect(isWorkingOnReminder("3:video", "")).toBe(false);

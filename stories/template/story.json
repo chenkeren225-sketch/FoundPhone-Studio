@@ -11980,7 +11980,7 @@
         "d8-shiyu-send-2"
       ],
       "once": true,
-      "delayMs": 2000,
+      "delayMs": 5000,
       "x": 5530,
       "y": 720
     },
